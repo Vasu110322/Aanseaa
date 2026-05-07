@@ -1,24 +1,30 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Box, Typography, Container, List, ListItemButton, ListItemText } from '@mui/material';
 import { Grid } from '@mui/material';
-
-const servicesList = [
-  'Custom Application Development',
-  'Mobile & Web Application Development',
-  'Managed Services',
-  'Data Services',
-  'IoT Development Services',
-  'Intelligent Automation & AI Services',
-  'Digital Marketing Solutions',
-  'Cyber Security Services',
-  'UI/UX Design Services',
-  'QA & Automation Services',
-  'DevOps and Cloud Services',
-  'Staff Augmentation'
-];
+import { useLocation } from 'react-router-dom';
+import { servicesData } from '../data/services';
 
 const Services: React.FC = () => {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const location = useLocation();
+
+  const serviceKeyFromQuery = useMemo(() => {
+    return new URLSearchParams(location.search).get('service');
+  }, [location.search]);
+
+  const initialSelectedIndex = useMemo(() => {
+    if (!serviceKeyFromQuery) return 0;
+    const idx = servicesData.findIndex((s) => s.key === serviceKeyFromQuery);
+    return idx >= 0 ? idx : 0;
+  }, [serviceKeyFromQuery]);
+
+  const [selectedIndex, setSelectedIndex] = useState(initialSelectedIndex);
+
+  useEffect(() => {
+    // Keeps selection in sync when navigated to from the Home page cards.
+    setSelectedIndex(initialSelectedIndex);
+  }, [initialSelectedIndex]);
+
+  const activeService = servicesData[selectedIndex];
 
   return (
     <Box sx={{ py: { xs: 12, md: 20 } }}>
@@ -30,7 +36,7 @@ const Services: React.FC = () => {
         <Grid container spacing={8}>
           <Grid xs={12} md={4}>
             <List component="nav" sx={{ borderRight: { md: '1px solid #262626' } }}>
-              {servicesList.map((service, index) => (
+              {servicesData.map((service, index) => (
                 <ListItemButton
                   key={index}
                   selected={selectedIndex === index}
@@ -48,7 +54,7 @@ const Services: React.FC = () => {
                     }
                   }}
                 >
-                  <ListItemText primary={service} primaryTypographyProps={{ fontWeight: selectedIndex === index ? 600 : 400 }} />
+                  <ListItemText primary={service.title} />
                 </ListItemButton>
               ))}
             </List>
@@ -56,13 +62,17 @@ const Services: React.FC = () => {
           
           <Grid xs={12} md={8}>
             <Typography variant="h3" sx={{ mb: 4 }}>
-              {servicesList[selectedIndex]}
+              {activeService.title}
             </Typography>
             <Box 
               sx={{ 
                 width: '100%', 
                 height: '300px', 
-                backgroundColor: '#111', 
+                background: `
+                  radial-gradient(420px 220px at 20% 30%, ${activeService.accent.from}, transparent 60%),
+                  radial-gradient(420px 220px at 80% 70%, ${activeService.accent.to}, transparent 55%),
+                  linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))
+                `,
                 borderRadius: '16px',
                 mb: 4,
                 display: 'flex',
@@ -74,11 +84,8 @@ const Services: React.FC = () => {
             >
               <Typography color="text.secondary">[ Image Placeholder ]</Typography>
             </Box>
-            <Typography variant="body1" color="text.secondary" paragraph>
-              Bringing a product to market is a key strategy for enhancing profits and extending a brand's reach for clients and businesses alike. Nevertheless, navigating the intricate process of transforming an idea into a viable, marketable product can be challenging.
-            </Typography>
-            <Typography variant="body1" color="text.secondary">
-              Our role is to assist businesses in this transformative journey, seamlessly transitioning ideas into marketable products. We provide comprehensive application development services, encompassing planning, design, and ongoing application management throughout the entire lifecycle.
+            <Typography variant="body1" color="text.secondary" sx={{ mb: 0 }}>
+              {activeService.description}
             </Typography>
           </Grid>
         </Grid>

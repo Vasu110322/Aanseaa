@@ -5,6 +5,7 @@ import ProductShowcase from '../components/ProductShowcase';
 import Features from '../components/Features';
 import Testimonials from '../components/Testimonials';
 import MissionVision from '../components/MissionVision';
+import OurServices from '../components/OurServices';
 
 const Home: React.FC = () => {
   return (
@@ -13,6 +14,7 @@ const Home: React.FC = () => {
       <ProductShowcase />
       <Features />
       <MissionVision />
+      <OurServices />
       <Testimonials />
     </Box>
   );
