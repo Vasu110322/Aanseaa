@@ -1,0 +1,60 @@
+import React from 'react';
+import { Box, Typography } from '@mui/material';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+
+// Pages
+import Home from './pages/Home';
+import AboutUs from './pages/AboutUs';
+import Products from './pages/Products';
+import Services from './pages/Services';
+import Careers from './pages/Careers';
+import ContactUs from './pages/ContactUs';
+
+function PlaceholderPage({ title }: { title: string }) {
+  return (
+    <Box sx={{ py: 12, px: 2, maxWidth: 560, mx: 'auto' }}>
+      <Typography variant="h4" component="h1" gutterBottom>
+        {title}
+      </Typography>
+      <Typography variant="body1" color="text.secondary">
+        This destination is ready to be wired to your HR or identity provider.
+      </Typography>
+    </Box>
+  );
+}
+
+function AppLayout() {
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
+
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100vw', overflowX: 'hidden' }}>
+      <Navbar />
+      <Box component="main" sx={{ flexGrow: 1, pt: isHomePage ? 0 : '64px' }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="/hr-portal" element={<PlaceholderPage title="HR Portal" />} />
+          <Route path="/employee-login" element={<PlaceholderPage title="Employee Login" />} />
+        </Routes>
+      </Box>
+      <Footer />
+    </Box>
+  );
+}
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <AppLayout />
+    </Router>
+  );
+};
+
+export default App;

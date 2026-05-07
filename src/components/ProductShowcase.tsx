@@ -1,0 +1,407 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Box, Typography, Container, Card, CardContent, Button } from '@mui/material';
+import { keyframes } from '@mui/system';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
+import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
+
+type ShowcaseProduct = {
+  name: string;
+  eyebrow: string;
+  description: string;
+  bullets: string[];
+  accent: { from: string; to: string };
+  Icon: typeof AutoAwesomeOutlinedIcon;
+};
+
+const progressFill = keyframes`
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+`;
+
+const panelEnter = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.995);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+`;
+
+const ProductShowcase: React.FC = () => {
+  const products: ShowcaseProduct[] = useMemo(
+    () => [
+      {
+        name: 'ShiftLeft',
+        eyebrow: 'AI • Quality & productivity',
+        description:
+          'ShiftLeft brings AI into your engineering workflow early—catching issues sooner, accelerating delivery, and improving quality without slowing teams down.',
+        bullets: ['Smarter reviews', 'Earlier risk detection', 'Faster iteration loops'],
+        accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(156,39,176,0.85)' },
+        Icon: AutoAwesomeOutlinedIcon,
+      },
+      {
+        name: 'AgentGuard',
+        eyebrow: 'Agentic AI • Safety & compliance',
+        description:
+          'AgentGuard governs agent behavior with policy-aware guardrails, auditability, and runtime protection—so you can deploy agentic AI confidently.',
+        bullets: ['Policy enforcement', 'Observability & audits', 'Secure-by-default'],
+        accent: { from: 'rgba(0,200,83,0.95)', to: 'rgba(33,150,243,0.85)' },
+        Icon: SecurityOutlinedIcon,
+      },
+      {
+        name: 'LangOrch',
+        eyebrow: 'Agentic AI • Orchestration',
+        description:
+          'LangOrch orchestrates tools, models, and workflows—making complex multi-step agent systems reliable, scalable, and easy to evolve over time.',
+        bullets: ['Workflow routing', 'Tool & model chaining', 'Production-grade reliability'],
+        accent: { from: 'rgba(156,39,176,0.95)', to: 'rgba(255,152,0,0.85)' },
+        Icon: AccountTreeOutlinedIcon,
+      },
+    ],
+    []
+  );
+
+  const intervalMs = 6500;
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [cycleKey, setCycleKey] = useState(0);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setActiveIdx((v) => (v + 1) % products.length);
+      setCycleKey((k) => k + 1);
+    }, intervalMs);
+
+    return () => window.clearTimeout(t);
+  }, [activeIdx, products.length]);
+
+  const active = products[activeIdx];
+  const ActiveIcon = active.Icon;
+
+  const select = (idx: number) => {
+    setActiveIdx(idx);
+    setCycleKey((k) => k + 1);
+  };
+
+  return (
+    <Box
+      sx={{
+        py: { xs: 10, md: 14 },
+        backgroundColor: 'background.default',
+        position: 'relative',
+        overflow: 'hidden',
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          inset: 0,
+          background: `
+            radial-gradient(900px 520px at 18% 28%, rgba(33,150,243,0.12), transparent 60%),
+            radial-gradient(760px 520px at 82% 30%, rgba(156,39,176,0.12), transparent 60%),
+            radial-gradient(900px 520px at 55% 88%, rgba(0,200,83,0.10), transparent 60%)
+          `,
+          pointerEvents: 'none',
+        },
+      }}
+    >
+      <Container maxWidth="lg" sx={{ position: 'relative' }}>
+        <Box sx={{ textAlign: 'left', mb: { xs: 5, md: 7 } }}>
+          <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: 2 }}>
+            Our Products
+          </Typography>
+          <Typography
+            variant="h2"
+            sx={{
+              mt: 1.5,
+              fontWeight: 780,
+              letterSpacing: '-0.02em',
+              maxWidth: 860,
+            }}
+          >
+            AI and Agentic AI products built for real-world outcomes.
+          </Typography>
+        </Box>
+
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: '0.78fr 1.22fr' },
+            gap: { xs: 3, md: 4.5 },
+            alignItems: 'stretch',
+          }}
+        >
+          {/* Left: options */}
+          <Box
+            sx={{
+              borderRadius: 4,
+              border: '1px solid',
+              borderColor: 'divider',
+              background:
+                'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))',
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              overflow: 'hidden',
+            }}
+          >
+            <Box sx={{ p: { xs: 2.5, md: 3 } }}>
+              <Typography variant="h4" sx={{ fontWeight: 760, letterSpacing: '-0.01em' }}>
+                Agent canvases
+              </Typography>
+              <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.7, mt: 1 }}>
+                Select a product to see what it does. The showcase advances automatically.
+              </Typography>
+            </Box>
+
+            <Box sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
+              {products.map((p, idx) => {
+                const isActive = idx === activeIdx;
+                const ItemIcon = p.Icon;
+                return (
+                  <Box
+                    key={p.name}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => select(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') select(idx);
+                    }}
+                    sx={{
+                      px: { xs: 2.5, md: 3 },
+                      py: { xs: 2.1, md: 2.25 },
+                      cursor: 'pointer',
+                      userSelect: 'none',
+                      position: 'relative',
+                      outline: 'none',
+                      transition: 'background-color 180ms ease',
+                      backgroundColor: isActive ? 'rgba(255,255,255,0.06)' : 'transparent',
+                      '&:hover': { backgroundColor: 'rgba(255,255,255,0.06)' },
+                      '&:focus-visible': {
+                        boxShadow: '0 0 0 3px rgba(33,150,243,0.35)',
+                      },
+                      '&:not(:last-of-type)': {
+                        borderBottom: '1px solid',
+                        borderColor: 'divider',
+                      },
+                    }}
+                  >
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.4, minWidth: 0 }}>
+                        <Box
+                          sx={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: 2.5,
+                            display: 'grid',
+                            placeItems: 'center',
+                            color: isActive ? 'primary.main' : 'text.secondary',
+                            background: isActive
+                              ? `linear-gradient(135deg, ${p.accent.from}, ${p.accent.to})`
+                              : 'rgba(255,255,255,0.05)',
+                            boxShadow: isActive ? '0 10px 24px rgba(0,0,0,0.18)' : 'none',
+                            '& svg': { color: isActive ? 'rgba(255,255,255,0.92)' : 'text.secondary' },
+                          }}
+                        >
+                          <ItemIcon fontSize="small" />
+                        </Box>
+                        <Box sx={{ minWidth: 0 }}>
+                          <Typography
+                            variant="h6"
+                            sx={{
+                              fontWeight: isActive ? 780 : 650,
+                              letterSpacing: '-0.01em',
+                              lineHeight: 1.15,
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                            }}
+                          >
+                            {p.name}
+                          </Typography>
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              color: 'text.secondary',
+                              mt: 0.35,
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                            }}
+                          >
+                            {p.eyebrow}
+                          </Typography>
+                        </Box>
+                      </Box>
+
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          color: isActive ? 'text.primary' : 'text.secondary',
+                          fontWeight: 650,
+                        }}
+                      >
+                        {String(idx + 1).padStart(2, '0')}
+                      </Typography>
+                    </Box>
+
+                    <Box sx={{ mt: 1.5, height: 2, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.10)' }}>
+                      {isActive ? (
+                        <Box
+                          key={`${cycleKey}-${activeIdx}`}
+                          sx={{
+                            height: '100%',
+                            width: '100%',
+                            transformOrigin: 'left',
+                            borderRadius: 999,
+                            background: `linear-gradient(90deg, ${p.accent.from}, ${p.accent.to})`,
+                            animation: `${progressFill} ${intervalMs}ms linear both`,
+                            '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+                          }}
+                        />
+                      ) : (
+                        <Box sx={{ height: '100%', width: 0 }} />
+                      )}
+                    </Box>
+                  </Box>
+                );
+              })}
+            </Box>
+          </Box>
+
+          {/* Right: visual panel */}
+          <Box
+            sx={{
+              position: 'relative',
+              borderRadius: 5,
+              overflow: 'hidden',
+              minHeight: { xs: 420, md: 520 },
+              border: '1px solid',
+              borderColor: 'divider',
+              boxShadow: '0 22px 70px rgba(0,0,0,0.22)',
+              background: `
+                linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.55)),
+                radial-gradient(900px 520px at 25% 25%, ${active.accent.from}, transparent 58%),
+                radial-gradient(900px 520px at 78% 35%, ${active.accent.to}, transparent 55%),
+                radial-gradient(850px 520px at 55% 88%, rgba(255,255,255,0.12), transparent 60%)
+              `,
+              animation: `${panelEnter} 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
+              '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+            }}
+          >
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                background:
+                  'linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02))',
+                pointerEvents: 'none',
+              }}
+            />
+
+            <Box sx={{ position: 'absolute', left: { xs: 18, md: 28 }, top: { xs: 18, md: 28 } }}>
+              <Box
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 1,
+                  px: 1.5,
+                  py: 0.75,
+                  borderRadius: 999,
+                  border: '1px solid rgba(255,255,255,0.18)',
+                  backgroundColor: 'rgba(0,0,0,0.28)',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter: 'blur(10px)',
+                }}
+              >
+                <ActiveIcon sx={{ color: 'rgba(255,255,255,0.85)' }} fontSize="small" />
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 650 }}>
+                  {active.eyebrow}
+                </Typography>
+              </Box>
+            </Box>
+
+            <Card
+              sx={{
+                position: 'absolute',
+                left: { xs: 16, md: 28 },
+                right: { xs: 16, md: 28 },
+                bottom: { xs: 16, md: 28 },
+                borderRadius: 4,
+                backgroundColor: 'rgba(10,10,10,0.52)',
+                border: '1px solid rgba(255,255,255,0.16)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
+              }}
+            >
+              <CardContent sx={{ p: { xs: 2.5, md: 3.25 } }}>
+                <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
+                  <Box sx={{ minWidth: 0 }}>
+                    <Typography
+                      variant="h4"
+                      sx={{
+                        fontWeight: 820,
+                        letterSpacing: '-0.02em',
+                        lineHeight: 1.1,
+                        color: 'rgba(255,255,255,0.95)',
+                      }}
+                    >
+                      {active.name}
+                    </Typography>
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        mt: 1.25,
+                        color: 'rgba(255,255,255,0.78)',
+                        lineHeight: 1.7,
+                        maxWidth: 820,
+                      }}
+                    >
+                      {active.description}
+                    </Typography>
+                  </Box>
+
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    sx={{
+                      borderRadius: 999,
+                      px: 2.25,
+                      whiteSpace: 'nowrap',
+                      alignSelf: { xs: 'flex-start', md: 'center' },
+                    }}
+                  >
+                    Explore
+                  </Button>
+                </Box>
+
+                <Box sx={{ mt: 2.25, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                  {active.bullets.map((b) => (
+                    <Box
+                      key={b}
+                      sx={{
+                        px: 1.25,
+                        py: 0.6,
+                        borderRadius: 999,
+                        border: '1px solid rgba(255,255,255,0.16)',
+                        backgroundColor: 'rgba(255,255,255,0.06)',
+                      }}
+                    >
+                      <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.82)', fontWeight: 650 }}>
+                        {b}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </CardContent>
+            </Card>
+          </Box>
+        </Box>
+      </Container>
+    </Box>
+  );
+};
+
+export default ProductShowcase;
