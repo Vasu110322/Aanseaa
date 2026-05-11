@@ -61,7 +61,7 @@ export const servicesData: ServiceData[] = [
       'Seamless CI/CD releases',
     ],
     accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(101,216,196,0.85)' },
-    imageUrl: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/mobile-web.png',
   },
   {
     key: 'managed-services',
@@ -77,7 +77,7 @@ export const servicesData: ServiceData[] = [
       'Security measures & compliance',
     ],
     accent: { from: 'rgba(101,216,196,0.95)', to: 'rgba(0,200,83,0.75)' },
-    imageUrl: 'https://images.unsplash.com/photo-1551808831-ce13f8450ef8?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/managed.png',
   },
   {
     key: 'data-services',
@@ -93,7 +93,7 @@ export const servicesData: ServiceData[] = [
       'Scalable DaaS on cloud platforms',
     ],
     accent: { from: 'rgba(156,39,176,0.95)', to: 'rgba(33,150,243,0.85)' },
-    imageUrl: 'https://images.unsplash.com/photo-1551288049-bbbda5366991?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/data.png',
   },
   {
     key: 'iot-development-services',
@@ -109,7 +109,7 @@ export const servicesData: ServiceData[] = [
       'Integration & cloud scaling',
     ],
     accent: { from: 'rgba(0,200,83,0.95)', to: 'rgba(33,150,243,0.85)' },
-    imageUrl: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/iot.png',
   },
   {
     key: 'intelligent-automation-ai-services',
@@ -166,7 +166,7 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: 'rgba(255,152,0,0.95)', to: 'rgba(156,39,176,0.85)' },
-    imageUrl: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/ai-automation.png',
   },
   {
     key: 'digital-marketing-solutions',
@@ -208,7 +208,7 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: 'rgba(101,216,196,0.95)', to: 'rgba(33,150,243,0.85)' },
-    imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/marketing.png',
   },
   {
     key: 'cybersecurity-services',
@@ -250,7 +250,7 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(156,39,176,0.6)' },
-    imageUrl: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/cybersecurity.png',
   },
   {
     key: 'ui-ux-design-services',
@@ -376,7 +376,7 @@ export const servicesData: ServiceData[] = [
       'Flexible scaling & knowledge transfer',
     ],
     accent: { from: 'rgba(255,152,0,0.95)', to: 'rgba(33,150,243,0.85)' },
-    imageUrl: 'https://images.unsplash.com/photo-1522071823991-b99c22303d9d?auto=format&fit=crop&q=80&w=640&h=480',
+    imageUrl: '/images/services/staff-augmentation.png',
   },
 ];
 

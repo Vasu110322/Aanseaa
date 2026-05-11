@@ -181,11 +181,6 @@ const Navbar: React.FC<NavbarProps> = ({
   };
 
   useEffect(() => {
-    if (!isHomePage) {
-      setHasScrolled(false);
-      return;
-    }
-
     const onScroll = () => {
       setHasScrolled(window.scrollY > 0);
     };
@@ -196,7 +191,7 @@ const Navbar: React.FC<NavbarProps> = ({
     return () => {
       window.removeEventListener('scroll', onScroll);
     };
-  }, [isHomePage]);
+  }, []);
 
   const showNavbarBackground = isHomePage && hasScrolled;
   const glassCapsuleSx = {
@@ -242,7 +237,6 @@ const Navbar: React.FC<NavbarProps> = ({
           onClick={(e) => {
             menuOpen ? setAnchor(null) : openFromHover(e.currentTarget as HTMLElement);
           }}
-          onKeyDown={(e) => handleDropdownKeyDown(e, openFromHover)}
           sx={{
             ...desktopNavItemSx,
             cursor: 'pointer',

@@ -158,7 +158,7 @@ const Features: React.FC<FeaturesProps> = ({
             gap: { xs: 3, md: 4 },
           }}
         >
-          {features.map((feature, idx) => (
+          {features.map((feature, _idx) => (
             <Box component={motion.div} variants={cardVariants} key={feature.title}>
               <Card
                 sx={{

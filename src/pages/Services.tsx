@@ -199,13 +199,24 @@ const Services: React.FC = () => {
 
   const [selectedIndex, setSelectedIndex] = useState(initialSelectedIndex);
   const contentRef = useRef<HTMLDivElement>(null);
+  const sidebarItemRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     setSelectedIndex(initialSelectedIndex);
+    // Scroll sidebar item into view when query parameter changes
+    if (initialSelectedIndex !== null && sidebarItemRefs.current[initialSelectedIndex]) {
+      setTimeout(() => {
+        sidebarItemRefs.current[initialSelectedIndex]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
   }, [initialSelectedIndex]);
 
   const handleSelect = (index: number) => {
     setSelectedIndex(index);
+    // Scroll sidebar item into view
+    if (sidebarItemRefs.current[index]) {
+      sidebarItemRefs.current[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
     // On mobile, scroll to content
     if (window.innerWidth < 900 && contentRef.current) {
       contentRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -305,6 +316,9 @@ const Services: React.FC = () => {
                 border: '1px solid rgba(255,255,255,0.07)',
                 borderRadius: 3,
                 overflow: 'hidden',
+                maxHeight: { md: 'calc(100vh - 140px)' },
+                display: 'flex',
+                flexDirection: 'column',
               }}>
                 <Box sx={{ px: 2.5, py: 2, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                   <Typography sx={{
@@ -314,10 +328,11 @@ const Services: React.FC = () => {
                     Services
                   </Typography>
                 </Box>
-                <List disablePadding>
+                <List disablePadding sx={{ overflowY: 'auto', flex: 1 }}>
                   {servicesData.map((service, index) => (
                     <ListItemButton
                       key={service.key}
+                      ref={(el) => { sidebarItemRefs.current[index] = el; }}
                       selected={selectedIndex === index}
                       onClick={() => handleSelect(index)}
                       sx={{
@@ -525,7 +540,7 @@ const Services: React.FC = () => {
         <Container maxWidth="lg">
           {/* Section header */}
           <AnimatedSection>
-            <Box sx={{ textAlign: 'center', mb: { xs: 8, md: 12 } }}>
+            <Box sx={{ textAlign: 'left', mb: { xs: 8, md: 12 } }}>
               <Box sx={{
                 display: 'inline-flex', px: 2, py: 0.75, mb: 3,
                 borderRadius: '999px',
@@ -546,7 +561,7 @@ const Services: React.FC = () => {
                 Technologies That We Use
               </Typography>
               <Typography sx={{
-                color: 'rgba(255,255,255,0.5)', maxWidth: 520, mx: 'auto',
+                color: 'rgba(255,255,255,0.5)', maxWidth: 520,
                 fontSize: '1rem', lineHeight: 1.7,
               }}>
                 We stay at the forefront of the technology landscape, leveraging modern

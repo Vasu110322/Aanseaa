@@ -1,6 +1,5 @@
 import React from 'react';
 import { Box, Typography, Container, Card, CardContent } from '@mui/material';
-import { Grid } from '@mui/material';
 import { motion } from 'framer-motion';
 import LanguageIcon from '@mui/icons-material/Language';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';

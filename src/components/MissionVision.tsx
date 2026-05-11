@@ -1,69 +1,182 @@
-import React, { useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Box, Typography, Container, Button } from '@mui/material';
-import { keyframes } from '@mui/system';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import AdjustIcon from '@mui/icons-material/Adjust';
+import SettingsSuggestOutlinedIcon from '@mui/icons-material/SettingsSuggestOutlined';
+import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlined';
+import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
 
 type TabKey = 'mission' | 'vision' | 'values';
 
-const contentData = {
+const ACCENT = '#7C3AED';
+
+const tabs: Array<{ key: TabKey; label: string }> = [
+  { key: 'mission', label: 'Our Mission' },
+  { key: 'vision', label: 'Our Vision' },
+  { key: 'values', label: 'Core Values' },
+];
+
+const contentData: Record<TabKey, {
+  eyebrow: string;
+  heading: string;
+  paragraphs: string[];
+  bullets: string[];
+}> = {
   mission: {
     eyebrow: 'OUR MISSION',
     heading: 'Provide profitable product to customers',
     paragraphs: [
-      'We build solutions that empower organizations to operate efficiently and effectively, enabling individuals to achieve remarkable feats.'
+      'We build solutions that empower organizations to operate efficiently and effectively, enabling individuals to achieve remarkable feats.',
     ],
     bullets: [
       'Optimizing workflows to automate processes and enhance efficiency.',
       "Provide outstanding services tailored to our customers' needs",
-      'Accelerate growth through the collaborative integration of people, processes, and technology'
-    ]
+      'Accelerate growth through the collaborative integration of people, processes, and technology',
+    ],
   },
   vision: {
     eyebrow: 'OUR VISION',
     heading: 'To evolve innovative and sustainable solutions',
-    paragraphs: [
-    ],
-    bullets: ['Our vision is to fulfill the worldwide demand for IT services and solutions.',
+    paragraphs: [],
+    bullets: [
+      'Our vision is to fulfill the worldwide demand for IT services and solutions.',
       'We prioritize supporting companies whose values align with ours.',
-      'Our overarching goal is to excel in every aspect of our work. We strive diligently to ensure that every client, irrespective of budget or size, receives the utmost care and attention.'
-    ]
+      'Our overarching goal is to excel in every aspect of our work. We strive diligently to ensure that every client, irrespective of budget or size, receives the utmost care and attention.',
+    ],
   },
   values: {
     eyebrow: 'OUR CORE VALUE',
     heading: 'Enhancing the quality of everyday operations and management while lowering expenses.',
-    paragraphs: [
-
+    paragraphs: [],
+    bullets: [
+      'Our commitment is to bring a consultative and innovative approach to tackle every organizational challenge by providing an extensive array of consulting, development, and quality services, all geared towards ensuring 100% client satisfaction while maintaining our vision.',
     ],
-    bullets: ['Our commitment is to bring a consultative and innovative approach to tackle every organizational challenge by providing an extensive array of consulting, development, and quality services, all geared towards ensuring 100% client satisfaction while maintaining our vision.']
-  }
+  },
 };
 
-const fadeUp = keyframes`
-  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-`;
+const softEase = [0.16, 1, 0.3, 1] as const;
+
+const floaters = [
+  {
+    icon: SettingsSuggestOutlinedIcon,
+    top: '18%',
+    left: '46%',
+    size: 54,
+    strength: 12,
+  },
+  {
+    icon: TipsAndUpdatesOutlinedIcon,
+    top: '52%',
+    left: '50%',
+    size: 46,
+    strength: -8,
+  },
+  {
+    icon: RocketLaunchOutlinedIcon,
+    top: '73%',
+    left: '42%',
+    size: 62,
+    strength: 16,
+  },
+];
 
 const MissionVision: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('mission');
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const textInView = useInView(textRef, { once: true, margin: '-12% 0px -12% 0px' });
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start 82%', 'center 48%'],
+  });
+
+  const imageY = useTransform(scrollYProgress, [0, 1], [28, -4]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [0.965, 1]);
+  const imageShadow = useTransform(
+    scrollYProgress,
+    [0, 0.52, 1],
+    [
+      'inset 14px 14px 34px rgba(0,0,0,0.9), inset -10px -10px 28px rgba(255,255,255,0.035), 0 0 0 rgba(0,0,0,0)',
+      'inset 2px 2px 10px rgba(0,0,0,0.35), 0 10px 24px rgba(0,0,0,0.32)',
+      '22px 30px 70px rgba(0,0,0,0.68), -10px -10px 30px rgba(255,255,255,0.045), 0 0 44px rgba(124,58,237,0.18)',
+    ],
+  );
+  const glassOpacity = useTransform(scrollYProgress, [0, 1], [0.42, 0.06]);
+  const glassBlur = useTransform(scrollYProgress, [0, 1], ['blur(8px)', 'blur(0px)']);
+
+  const activeIndex = useMemo(
+    () => Math.max(0, tabs.findIndex((tab) => tab.key === activeTab)),
+    [activeTab],
+  );
   const activeContent = contentData[activeTab];
+  const headingWords = activeContent.heading.split(' ');
 
   return (
-    <Box sx={{ py: { xs: 8, md: 12 }, backgroundColor: '#000000', position: 'relative', overflow: 'hidden' }}>
-      {/* Background Glow */}
+    <Box
+      ref={sectionRef}
+      onMouseMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        setPointer({
+          x: (event.clientX - rect.left) / rect.width - 0.5,
+          y: (event.clientY - rect.top) / rect.height - 0.5,
+        });
+      }}
+      onMouseLeave={() => setPointer({ x: 0, y: 0 })}
+      sx={{
+        py: { xs: 8, md: 12 },
+        backgroundColor: '#030303',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
       <Box
         sx={{
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(800px 500px at 20% 40%, rgba(124, 58, 237, 0.08), transparent 60%),
-            radial-gradient(800px 500px at 80% 60%, rgba(124, 58, 237, 0.05), transparent 60%)
+            radial-gradient(720px 460px at 20% 38%, rgba(124, 58, 237, 0.095), transparent 62%),
+            radial-gradient(760px 520px at 84% 58%, rgba(255, 255, 255, 0.045), transparent 64%),
+            linear-gradient(180deg, rgba(255,255,255,0.018), rgba(0,0,0,0))
           `,
           pointerEvents: 'none',
         }}
       />
-      <Container maxWidth="lg" sx={{ position: 'relative' }}>
+
+      {floaters.map((floater) => {
+        const Icon = floater.icon;
+        return (
+          <Box
+            key={`${floater.top}-${floater.left}`}
+            sx={{
+              display: { xs: 'none', md: 'flex' },
+              position: 'absolute',
+              top: floater.top,
+              left: floater.left,
+              width: floater.size,
+              height: floater.size,
+              borderRadius: '18px',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'rgba(255,255,255,0.18)',
+              border: '1px solid rgba(255,255,255,0.045)',
+              background: 'linear-gradient(145deg, rgba(18,18,18,0.72), rgba(5,5,5,0.78))',
+              boxShadow: '8px 8px 22px rgba(0,0,0,0.5), -6px -6px 18px rgba(255,255,255,0.025)',
+              transform: `translate3d(${pointer.x * floater.strength}px, ${pointer.y * floater.strength}px, 0)`,
+              transition: 'transform 160ms ease-out',
+              pointerEvents: 'none',
+              opacity: 0.42,
+              zIndex: 1,
+            }}
+          >
+            <Icon sx={{ fontSize: floater.size * 0.46 }} />
+          </Box>
+        );
+      })}
+
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
         <Box
           sx={{
             display: 'grid',
@@ -72,182 +185,315 @@ const MissionVision: React.FC = () => {
             alignItems: 'center',
           }}
         >
-          {/* Left Side Text Content */}
           <Box
-            key={activeTab}
+            ref={textRef}
             sx={{
-              animation: `${fadeUp} 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
               textAlign: { xs: 'center', md: 'left' },
+              transform: { md: `translate3d(${pointer.x * -5}px, ${pointer.y * -5}px, 0)` },
+              transition: 'transform 220ms ease-out',
             }}
           >
-            <Typography
-              component="span"
-              sx={{
-                display: 'inline-block',
-                px: 2,
-                py: 0.6,
-                mb: 3,
-                borderRadius: '999px',
-                border: '1px solid rgba(124, 58, 237, 0.3)',
-                backgroundColor: 'rgba(124, 58, 237, 0.08)',
-                color: '#7C3AED',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-              }}
-            >
-              {activeContent.eyebrow}
-            </Typography>
-            <Typography variant="h2" sx={{ mt: 1.5, mb: 3, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.15, color: '#fff' }}>
-              {activeContent.heading}
-            </Typography>
-
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: { xs: 'center', md: 'flex-start' },
-                gap: 1,
-                mb: 4,
-                opacity: 0.4,
-              }}
-            >
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: '#7C3AED' }} />
-              <Box sx={{ width: 14, height: '1px', backgroundColor: '#7C3AED' }} />
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: '#7C3AED' }} />
-              <Box sx={{ width: 14, height: '1px', backgroundColor: '#7C3AED' }} />
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: '#7C3AED' }} />
-            </Box>
-
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
-              {activeContent.paragraphs.map((p, idx) => (
-                <Typography key={idx} variant="body1" sx={{ color: '#999999', lineHeight: 1.7, fontSize: '1.1rem' }}>
-                  {p}
-                </Typography>
-              ))}
-            </Box>
-
-            {activeContent.bullets.length > 0 && (
+            <Box key={activeTab}>
               <Box
+                component={motion.div}
+                initial={{ opacity: 0, y: 28 }}
+                animate={textInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+                transition={{ duration: 0.42, ease: softEase }}
                 sx={{
-                  mt: 4,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 2.5,
-                  alignItems: { xs: 'center', md: 'flex-start' },
+                  display: 'inline-flex',
+                  px: 2,
+                  py: 0.7,
+                  mb: 3,
+                  borderRadius: '999px',
+                  border: `1px solid rgba(124, 58, 237, 0.36)`,
+                  backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                  boxShadow: '0 12px 30px rgba(124, 58, 237, 0.12)',
                 }}
               >
-                {activeContent.bullets.map((b, idx) => (
+                <Typography
+                  component="span"
+                  sx={{
+                    color: ACCENT,
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {activeContent.eyebrow}
+                </Typography>
+              </Box>
+
+              <Typography
+                variant="h2"
+                component="h2"
+                sx={{
+                  mt: 1.5,
+                  mb: 3,
+                  fontWeight: 800,
+                  letterSpacing: 0,
+                  lineHeight: 1.12,
+                  color: '#fff',
+                  fontSize: { xs: '2.2rem', sm: '2.85rem', md: '3.45rem' },
+                }}
+              >
+                {headingWords.map((word, index) => (
                   <Box
-                    key={idx}
+                    key={`${word}-${index}`}
+                    component="span"
                     sx={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      justifyContent: { xs: 'center', md: 'flex-start' },
-                      gap: 2,
-                      maxWidth: 620,
-                      width: '100%',
+                      display: 'inline-block',
+                      overflow: 'hidden',
+                      verticalAlign: 'bottom',
+                      mr: index === headingWords.length - 1 ? 0 : '0.26em',
                     }}
                   >
-                    <Box sx={{ mt: 0.5, color: '#7C3AED', display: 'flex' }}>
-                      <AdjustIcon fontSize="small" />
+                    <Box
+                      component={motion.span}
+                      initial={{ y: '105%', opacity: 0.15 }}
+                      animate={textInView ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0.15 }}
+                      transition={{
+                        duration: 0.64,
+                        delay: 0.12 + index * 0.08,
+                        ease: softEase,
+                      }}
+                      sx={{ display: 'inline-block' }}
+                    >
+                      {word}
                     </Box>
-                    <Typography variant="body1" sx={{ color: '#999999', lineHeight: 1.6, textAlign: 'left' }}>
-                      {b}
-                    </Typography>
                   </Box>
                 ))}
+              </Typography>
+
+              <Box
+                component={motion.div}
+                initial={{ opacity: 0, y: 12 }}
+                animate={textInView ? { opacity: 0.42, y: 0 } : { opacity: 0, y: 12 }}
+                transition={{ duration: 0.56, delay: 0.54, ease: softEase }}
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: { xs: 'center', md: 'flex-start' },
+                  gap: 1,
+                  mb: 4,
+                }}
+              >
+                <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: ACCENT }} />
+                <Box sx={{ width: 14, height: '1px', backgroundColor: ACCENT }} />
+                <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: ACCENT }} />
+                <Box sx={{ width: 14, height: '1px', backgroundColor: ACCENT }} />
+                <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: ACCENT }} />
               </Box>
-            )}
+
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+                {activeContent.paragraphs.map((paragraph, idx) => (
+                  <Typography
+                    key={idx}
+                    component={motion.p}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={textInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                    transition={{ duration: 0.52, delay: 0.66 + idx * 0.08, ease: softEase }}
+                    variant="body1"
+                    sx={{ color: '#a3a3a3', lineHeight: 1.7, fontSize: '1.08rem', m: 0 }}
+                  >
+                    {paragraph}
+                  </Typography>
+                ))}
+              </Box>
+
+              {activeContent.bullets.length > 0 && (
+                <Box
+                  sx={{
+                    mt: activeContent.paragraphs.length ? 4 : 3,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 2.4,
+                    alignItems: { xs: 'center', md: 'flex-start' },
+                  }}
+                >
+                  {activeContent.bullets.map((bullet, idx) => (
+                    <Box
+                      key={bullet}
+                      component={motion.div}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={textInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+                      transition={{
+                        duration: 0.5,
+                        delay: 0.78 + idx * 0.12,
+                        ease: softEase,
+                      }}
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        justifyContent: { xs: 'center', md: 'flex-start' },
+                        gap: 2,
+                        maxWidth: 620,
+                        width: '100%',
+                      }}
+                    >
+                      <Box
+                        component={motion.div}
+                        initial={{ opacity: 0, scale: 0.7, y: 10 }}
+                        animate={textInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.7, y: 10 }}
+                        transition={{
+                          duration: 0.36,
+                          delay: 0.7 + idx * 0.12,
+                          ease: softEase,
+                        }}
+                        sx={{
+                          mt: 0.35,
+                          color: ACCENT,
+                          display: 'flex',
+                          filter: 'drop-shadow(0 0 12px rgba(124, 58, 237, 0.34))',
+                        }}
+                      >
+                        <AdjustIcon fontSize="small" />
+                      </Box>
+                      <Typography variant="body1" sx={{ color: '#a6a6a6', lineHeight: 1.62, textAlign: 'left' }}>
+                        {bullet}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              )}
+            </Box>
           </Box>
 
-          {/* Right Side Visual and Tabs */}
-          <Box sx={{ position: 'relative', height: { xs: 420, md: 540 } }}>
-            {/* Image Placeholder */}
+          <Box
+            sx={{
+              position: 'relative',
+              height: { xs: 430, sm: 500, md: 560 },
+              transform: { md: `translate3d(${pointer.x * 7}px, ${pointer.y * 7}px, 0)` },
+              transition: 'transform 220ms ease-out',
+            }}
+          >
             <Box
+              component={motion.div}
+              style={{ y: imageY, scale: imageScale, boxShadow: imageShadow }}
               sx={{
                 position: 'absolute',
                 top: 0,
                 right: 0,
-                bottom: 80,
+                bottom: 84,
                 left: 0,
-                borderRadius: '24px',
+                borderRadius: { xs: '22px', md: '28px' },
                 overflow: 'hidden',
-                background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(99, 102, 241, 0.08) 100%)',
-                border: '1px solid rgba(124, 58, 237, 0.15)',
+                border: '1px solid rgba(255,255,255,0.075)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
-                transition: 'all 0.5s ease',
+                background: 'linear-gradient(145deg, #050505, #111111)',
+                isolation: 'isolate',
               }}
             >
-              <Typography variant="h5" sx={{ color: '#999999', opacity: 0.6, letterSpacing: 2 }}>
-                [ {activeTab.toUpperCase()} IMAGE ]
-              </Typography>
+              <Box
+                component={motion.div}
+                style={{ opacity: glassOpacity, backdropFilter: glassBlur, WebkitBackdropFilter: glassBlur }}
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  zIndex: 2,
+                  background: 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(124,58,237,0.1) 42%, rgba(0,0,0,0.14))',
+                  pointerEvents: 'none',
+                }}
+              />
+              <Box
+                component="img"
+                src={`/images/mission-vision/${activeTab}-image.png`}
+                alt={`${activeContent.eyebrow.toLowerCase()} visual`}
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  transition: 'transform 640ms cubic-bezier(0.16, 1, 0.3, 1), filter 640ms cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: 'scale(1.005)',
+                  filter: 'saturate(1.08) contrast(1.05) brightness(1.04)',
+                }}
+              />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  zIndex: 3,
+                  background: 'linear-gradient(180deg, transparent 58%, rgba(0,0,0,0.28))',
+                  pointerEvents: 'none',
+                }}
+              />
             </Box>
 
-            {/* Tab Navigation Overlay */}
             <Box
               sx={{
                 position: 'absolute',
-                bottom: 30,
-                left: { xs: 16, md: 24 },
-                right: { xs: 16, md: 24 },
+                bottom: 28,
+                left: { xs: 10, sm: 18, md: 24 },
+                right: { xs: 10, sm: 18, md: 24 },
                 display: 'flex',
                 alignItems: 'stretch',
-                background: 'rgba(17,17,17,0.92)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255,255,255,0.05)',
+                background: 'rgba(13,13,13,0.68)',
+                backdropFilter: 'blur(24px) saturate(1.25)',
+                WebkitBackdropFilter: 'blur(24px) saturate(1.25)',
+                border: '1px solid rgba(255,255,255,0.075)',
                 borderRadius: '16px',
-                boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
+                boxShadow: '0 24px 70px rgba(0,0,0,0.56), inset 0 1px 0 rgba(255,255,255,0.04)',
                 overflow: 'hidden',
               }}
             >
-              {[
-                { key: 'mission', label: 'Our Mission' },
-                { key: 'vision', label: 'Our Vision' },
-                { key: 'values', label: 'Core Values' }
-              ].map((tab, idx, arr) => {
+              <Box
+                component={motion.div}
+                animate={{ x: `${activeIndex * 100}%` }}
+                transition={{ duration: 0.42, ease: softEase }}
+                sx={{
+                  position: 'absolute',
+                  left: 0,
+                  bottom: 0,
+                  width: '33.333%',
+                  height: 3,
+                  backgroundColor: ACCENT,
+                  boxShadow: '0 0 22px rgba(124,58,237,0.85)',
+                  zIndex: 2,
+                }}
+              />
+
+              {tabs.map((tab, idx) => {
                 const isActive = activeTab === tab.key;
                 return (
                   <React.Fragment key={tab.key}>
                     <Button
-                      onClick={() => setActiveTab(tab.key as TabKey)}
+                      onClick={() => setActiveTab(tab.key)}
                       sx={{
                         flex: 1,
-                        py: 3,
-                        px: 1,
+                        minWidth: 0,
+                        py: { xs: 2.1, sm: 2.5, md: 3 },
+                        px: { xs: 0.6, sm: 1 },
                         textTransform: 'none',
-                        color: isActive ? '#fff' : '#999999',
-                        fontWeight: isActive ? 700 : 500,
-                        fontSize: { xs: '0.9rem', md: '1.05rem' },
+                        color: isActive ? '#fff' : 'rgba(255,255,255,0.48)',
+                        fontWeight: isActive ? 800 : 500,
+                        fontSize: { xs: '0.78rem', sm: '0.9rem', md: '1.04rem' },
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        gap: 1.5,
-                        borderBottom: '3px solid',
-                        borderColor: isActive ? '#7C3AED' : 'transparent',
+                        gap: { xs: 0.65, sm: 1.25 },
                         borderRadius: 0,
-                        transition: 'all 0.3s ease',
-                        backgroundColor: isActive ? 'rgba(124, 58, 237, 0.08)' : 'transparent',
+                        transition: 'color 260ms ease, background-color 260ms ease, opacity 260ms ease',
+                        backgroundColor: isActive ? 'rgba(124, 58, 237, 0.09)' : 'transparent',
+                        opacity: isActive ? 1 : 0.68,
+                        whiteSpace: 'nowrap',
                         '&:hover': {
                           color: '#fff',
-                          backgroundColor: 'rgba(124, 58, 237, 0.05)',
-                        }
+                          opacity: 1,
+                          backgroundColor: 'rgba(124, 58, 237, 0.07)',
+                        },
                       }}
                     >
                       {isActive ? (
-                        <CheckCircleIcon sx={{ color: '#7C3AED' }} fontSize="small" />
+                        <CheckCircleIcon sx={{ color: ACCENT, fontSize: { xs: 17, sm: 19 } }} />
                       ) : (
-                        <CheckCircleOutlinedIcon fontSize="small" />
+                        <CheckCircleOutlinedIcon sx={{ fontSize: { xs: 17, sm: 19 } }} />
                       )}
                       {tab.label}
                     </Button>
-                    {idx < arr.length - 1 && (
-                      <Box sx={{ width: '1px', my: 2, backgroundColor: 'rgba(255,255,255,0.06)' }} />
+                    {idx < tabs.length - 1 && (
+                      <Box sx={{ width: '1px', my: 2, backgroundColor: 'rgba(255,255,255,0.065)' }} />
                     )}
                   </React.Fragment>
                 );

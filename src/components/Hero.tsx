@@ -1,8 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Box, Typography, Button, Container } from '@mui/material';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import { Link as RouterLink } from 'react-router-dom';
 
 /* ─── Framer variants ─────────────────────────────────────────────────────── */

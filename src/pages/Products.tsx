@@ -1,6 +1,5 @@
 import React from 'react';
 import { Box, Typography, Container, Card, CardContent } from '@mui/material';
-import { Grid } from '@mui/material';
 import { motion } from 'framer-motion';
 
 const Products: React.FC = () => {
