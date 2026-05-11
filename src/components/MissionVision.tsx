@@ -50,15 +50,15 @@ const MissionVision: React.FC = () => {
   const activeContent = contentData[activeTab];
 
   return (
-    <Box sx={{ py: { xs: 10, md: 14 }, backgroundColor: 'background.default', position: 'relative', overflow: 'hidden' }}>
+    <Box sx={{ py: { xs: 8, md: 12 }, backgroundColor: '#000000', position: 'relative', overflow: 'hidden' }}>
       {/* Background Glow */}
       <Box
         sx={{
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(800px 500px at 20% 40%, rgba(33,150,243,0.06), transparent 60%),
-            radial-gradient(800px 500px at 80% 60%, rgba(156,39,176,0.06), transparent 60%)
+            radial-gradient(800px 500px at 20% 40%, rgba(124, 58, 237, 0.08), transparent 60%),
+            radial-gradient(800px 500px at 80% 60%, rgba(124, 58, 237, 0.05), transparent 60%)
           `,
           pointerEvents: 'none',
         }}
@@ -80,10 +80,26 @@ const MissionVision: React.FC = () => {
               textAlign: { xs: 'center', md: 'left' },
             }}
           >
-            <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: 2 }}>
+            <Typography
+              component="span"
+              sx={{
+                display: 'inline-block',
+                px: 2,
+                py: 0.6,
+                mb: 3,
+                borderRadius: '999px',
+                border: '1px solid rgba(124, 58, 237, 0.3)',
+                backgroundColor: 'rgba(124, 58, 237, 0.08)',
+                color: '#7C3AED',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+              }}
+            >
               {activeContent.eyebrow}
             </Typography>
-            <Typography variant="h2" sx={{ mt: 1.5, mb: 3, fontWeight: 780, letterSpacing: '-0.02em', lineHeight: 1.15 }}>
+            <Typography variant="h2" sx={{ mt: 1.5, mb: 3, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.15, color: '#fff' }}>
               {activeContent.heading}
             </Typography>
 
@@ -94,19 +110,19 @@ const MissionVision: React.FC = () => {
                 justifyContent: { xs: 'center', md: 'flex-start' },
                 gap: 1,
                 mb: 4,
-                opacity: 0.6,
+                opacity: 0.4,
               }}
             >
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: 'text.secondary' }} />
-              <Box sx={{ width: 14, height: '1px', backgroundColor: 'text.secondary' }} />
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: 'text.secondary' }} />
-              <Box sx={{ width: 14, height: '1px', backgroundColor: 'text.secondary' }} />
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: 'text.secondary' }} />
+              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: '#7C3AED' }} />
+              <Box sx={{ width: 14, height: '1px', backgroundColor: '#7C3AED' }} />
+              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: '#7C3AED' }} />
+              <Box sx={{ width: 14, height: '1px', backgroundColor: '#7C3AED' }} />
+              <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: '#7C3AED' }} />
             </Box>
 
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
               {activeContent.paragraphs.map((p, idx) => (
-                <Typography key={idx} variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '1.1rem' }}>
+                <Typography key={idx} variant="body1" sx={{ color: '#999999', lineHeight: 1.7, fontSize: '1.1rem' }}>
                   {p}
                 </Typography>
               ))}
@@ -134,10 +150,10 @@ const MissionVision: React.FC = () => {
                       width: '100%',
                     }}
                   >
-                    <Box sx={{ mt: 0.5, color: 'primary.main', display: 'flex' }}>
+                    <Box sx={{ mt: 0.5, color: '#7C3AED', display: 'flex' }}>
                       <AdjustIcon fontSize="small" />
                     </Box>
-                    <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.6, textAlign: 'left' }}>
+                    <Typography variant="body1" sx={{ color: '#999999', lineHeight: 1.6, textAlign: 'left' }}>
                       {b}
                     </Typography>
                   </Box>
@@ -156,19 +172,18 @@ const MissionVision: React.FC = () => {
                 right: 0,
                 bottom: 80,
                 left: 0,
-                borderRadius: 4,
+                borderRadius: '24px',
                 overflow: 'hidden',
-                background: 'linear-gradient(135deg, rgba(33,150,243,0.1) 0%, rgba(156,39,176,0.1) 100%)',
-                border: '1px solid',
-                borderColor: 'divider',
+                background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(99, 102, 241, 0.08) 100%)',
+                border: '1px solid rgba(124, 58, 237, 0.15)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
+                boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
                 transition: 'all 0.5s ease',
               }}
             >
-              <Typography variant="h5" sx={{ color: 'text.secondary', opacity: 0.6, letterSpacing: 2 }}>
+              <Typography variant="h5" sx={{ color: '#999999', opacity: 0.6, letterSpacing: 2 }}>
                 [ {activeTab.toUpperCase()} IMAGE ]
               </Typography>
             </Box>
@@ -182,12 +197,12 @@ const MissionVision: React.FC = () => {
                 right: { xs: 16, md: 24 },
                 display: 'flex',
                 alignItems: 'stretch',
-                background: 'rgba(15,15,15,0.85)',
+                background: 'rgba(17,17,17,0.92)',
                 backdropFilter: 'blur(20px)',
                 WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: 3,
-                boxShadow: '0 25px 60px rgba(0,0,0,0.4)',
+                border: '1px solid rgba(255,255,255,0.05)',
+                borderRadius: '16px',
+                boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
                 overflow: 'hidden',
               }}
             >
@@ -206,7 +221,7 @@ const MissionVision: React.FC = () => {
                         py: 3,
                         px: 1,
                         textTransform: 'none',
-                        color: isActive ? 'text.primary' : 'text.secondary',
+                        color: isActive ? '#fff' : '#999999',
                         fontWeight: isActive ? 700 : 500,
                         fontSize: { xs: '0.9rem', md: '1.05rem' },
                         display: 'flex',
@@ -214,25 +229,25 @@ const MissionVision: React.FC = () => {
                         justifyContent: 'center',
                         gap: 1.5,
                         borderBottom: '3px solid',
-                        borderColor: isActive ? 'primary.main' : 'transparent',
+                        borderColor: isActive ? '#7C3AED' : 'transparent',
                         borderRadius: 0,
                         transition: 'all 0.3s ease',
-                        backgroundColor: isActive ? 'rgba(255,255,255,0.03)' : 'transparent',
+                        backgroundColor: isActive ? 'rgba(124, 58, 237, 0.08)' : 'transparent',
                         '&:hover': {
-                          color: 'text.primary',
-                          backgroundColor: 'rgba(255,255,255,0.05)',
+                          color: '#fff',
+                          backgroundColor: 'rgba(124, 58, 237, 0.05)',
                         }
                       }}
                     >
                       {isActive ? (
-                        <CheckCircleIcon sx={{ color: 'primary.main' }} fontSize="small" />
+                        <CheckCircleIcon sx={{ color: '#7C3AED' }} fontSize="small" />
                       ) : (
                         <CheckCircleOutlinedIcon fontSize="small" />
                       )}
                       {tab.label}
                     </Button>
                     {idx < arr.length - 1 && (
-                      <Box sx={{ width: '1px', my: 2, backgroundColor: 'rgba(255,255,255,0.1)' }} />
+                      <Box sx={{ width: '1px', my: 2, backgroundColor: 'rgba(255,255,255,0.06)' }} />
                     )}
                   </React.Fragment>
                 );

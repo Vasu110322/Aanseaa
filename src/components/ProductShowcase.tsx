@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Box, Typography, Container, Card, CardContent, Button } from '@mui/material';
 import { keyframes } from '@mui/system';
+import { motion } from 'framer-motion';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
@@ -41,7 +42,7 @@ const ProductShowcase: React.FC = () => {
         description:
           'ShiftLeft brings AI into your engineering workflow early—catching issues sooner, accelerating delivery, and improving quality without slowing teams down.',
         bullets: ['Smarter reviews', 'Earlier risk detection', 'Faster iteration loops'],
-        accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(156,39,176,0.85)' },
+        accent: { from: 'rgba(124, 58, 237, 0.95)', to: 'rgba(99, 102, 241, 0.85)' },
         Icon: AutoAwesomeOutlinedIcon,
       },
       {
@@ -50,7 +51,7 @@ const ProductShowcase: React.FC = () => {
         description:
           'AgentGuard governs agent behavior with policy-aware guardrails, auditability, and runtime protection—so you can deploy agentic AI confidently.',
         bullets: ['Policy enforcement', 'Observability & audits', 'Secure-by-default'],
-        accent: { from: 'rgba(0,200,83,0.95)', to: 'rgba(33,150,243,0.85)' },
+        accent: { from: 'rgba(139, 92, 246, 0.95)', to: 'rgba(124, 58, 237, 0.85)' },
         Icon: SecurityOutlinedIcon,
       },
       {
@@ -59,7 +60,7 @@ const ProductShowcase: React.FC = () => {
         description:
           'LangOrch orchestrates tools, models, and workflows—making complex multi-step agent systems reliable, scalable, and easy to evolve over time.',
         bullets: ['Workflow routing', 'Tool & model chaining', 'Production-grade reliability'],
-        accent: { from: 'rgba(156,39,176,0.95)', to: 'rgba(255,152,0,0.85)' },
+        accent: { from: 'rgba(168, 85, 247, 0.95)', to: 'rgba(124, 58, 237, 0.85)' },
         Icon: AccountTreeOutlinedIcon,
       },
     ],
@@ -90,8 +91,8 @@ const ProductShowcase: React.FC = () => {
   return (
     <Box
       sx={{
-        py: { xs: 10, md: 14 },
-        backgroundColor: 'background.default',
+        py: { xs: 8, md: 12 },
+        backgroundColor: '#000000',
         position: 'relative',
         overflow: 'hidden',
         '&::before': {
@@ -99,26 +100,49 @@ const ProductShowcase: React.FC = () => {
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(900px 520px at 18% 28%, rgba(33,150,243,0.12), transparent 60%),
-            radial-gradient(760px 520px at 82% 30%, rgba(156,39,176,0.12), transparent 60%),
-            radial-gradient(900px 520px at 55% 88%, rgba(0,200,83,0.10), transparent 60%)
+            radial-gradient(900px 520px at 18% 28%, rgba(124, 58, 237, 0.10), transparent 60%),
+            radial-gradient(760px 520px at 82% 30%, rgba(124, 58, 237, 0.06), transparent 60%)
           `,
           pointerEvents: 'none',
         },
       }}
     >
       <Container maxWidth="lg" sx={{ position: 'relative' }}>
-        <Box sx={{ textAlign: 'left', mb: { xs: 5, md: 7 } }}>
-          <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: 2 }}>
+        <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          sx={{ textAlign: 'left', mb: { xs: 4, md: 6 } }}
+        >
+          <Typography
+            component="span"
+            sx={{
+              display: 'inline-block',
+              px: 2,
+              py: 0.6,
+              mb: 3,
+              borderRadius: '999px',
+              border: '1px solid rgba(124, 58, 237, 0.3)',
+              backgroundColor: 'rgba(124, 58, 237, 0.08)',
+              color: '#7C3AED',
+              fontSize: '0.78rem',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            }}
+          >
             Our Products
           </Typography>
           <Typography
             variant="h2"
             sx={{
               mt: 1.5,
-              fontWeight: 780,
-              letterSpacing: '-0.02em',
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
               maxWidth: 860,
+              color: '#fff',
             }}
           >
             AI and Agentic AI products built for real-world outcomes.
@@ -136,13 +160,9 @@ const ProductShowcase: React.FC = () => {
           {/* Left: options */}
           <Box
             sx={{
-              borderRadius: 4,
-              border: '1px solid',
-              borderColor: 'divider',
-              background:
-                'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
+              borderRadius: '24px',
+              border: '1px solid rgba(255,255,255,0.05)',
+              background: '#111111',
               overflow: 'hidden',
             }}
           >
@@ -176,10 +196,10 @@ const ProductShowcase: React.FC = () => {
                       position: 'relative',
                       outline: 'none',
                       transition: 'background-color 180ms ease',
-                      backgroundColor: isActive ? 'rgba(255,255,255,0.06)' : 'transparent',
-                      '&:hover': { backgroundColor: 'rgba(255,255,255,0.06)' },
+                      backgroundColor: isActive ? 'rgba(124, 58, 237, 0.08)' : 'transparent',
+                      '&:hover': { backgroundColor: 'rgba(124, 58, 237, 0.06)' },
                       '&:focus-visible': {
-                        boxShadow: '0 0 0 3px rgba(33,150,243,0.35)',
+                        boxShadow: '0 0 0 3px rgba(124, 58, 237, 0.35)',
                       },
                       '&:not(:last-of-type)': {
                         borderBottom: '1px solid',
@@ -196,7 +216,7 @@ const ProductShowcase: React.FC = () => {
                             borderRadius: 2.5,
                             display: 'grid',
                             placeItems: 'center',
-                            color: isActive ? 'primary.main' : 'text.secondary',
+                            color: isActive ? '#7C3AED' : 'text.secondary',
                             background: isActive
                               ? `linear-gradient(135deg, ${p.accent.from}, ${p.accent.to})`
                               : 'rgba(255,255,255,0.05)',
@@ -274,17 +294,15 @@ const ProductShowcase: React.FC = () => {
           <Box
             sx={{
               position: 'relative',
-              borderRadius: 5,
+              borderRadius: '24px',
               overflow: 'hidden',
               minHeight: { xs: 420, md: 520 },
-              border: '1px solid',
-              borderColor: 'divider',
-              boxShadow: '0 22px 70px rgba(0,0,0,0.22)',
+              border: '1px solid rgba(124, 58, 237, 0.15)',
+              boxShadow: '0 22px 70px rgba(0,0,0,0.4)',
               background: `
                 linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.55)),
                 radial-gradient(900px 520px at 25% 25%, ${active.accent.from}, transparent 58%),
-                radial-gradient(900px 520px at 78% 35%, ${active.accent.to}, transparent 55%),
-                radial-gradient(850px 520px at 55% 88%, rgba(255,255,255,0.12), transparent 60%)
+                radial-gradient(900px 520px at 78% 35%, ${active.accent.to}, transparent 55%)
               `,
               animation: `${panelEnter} 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
               '@media (prefers-reduced-motion: reduce)': { animation: 'none' },

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography, Container, Card, CardContent } from '@mui/material';
-import { keyframes } from '@mui/system';
+import { motion } from 'framer-motion';
 import DeviceHubIcon from '@mui/icons-material/DeviceHub';
 import CodeIcon from '@mui/icons-material/Code';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
@@ -59,27 +59,41 @@ const defaultFeatures: FeatureItem[] = [
   },
 ];
 
-const fadeInUp = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-`;
+// Framer motion variants
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: 'spring',
+      stiffness: 70,
+      damping: 20,
+    },
+  },
+};
 
 const Features: React.FC<FeaturesProps> = ({
-  sectionTitle = 'Our Features',
+  sectionTitle = 'Our Capabilities',
   sectionSubtitle = 'Beyond Solutions AANSEAA delivers innovative digital services for startups and enterprises.',
   features = defaultFeatures,
 }) => {
   return (
     <Box
       sx={{
-        py: { xs: 10, md: 14 },
-        backgroundColor: 'background.default',
+        py: { xs: 8, md: 12 },
+        backgroundColor: '#000000',
         position: 'relative',
         overflow: 'hidden',
         '&::before': {
@@ -87,36 +101,57 @@ const Features: React.FC<FeaturesProps> = ({
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(900px 520px at 18% 28%, rgba(33,150,243,0.06), transparent 60%),
-            radial-gradient(760px 520px at 82% 30%, rgba(156,39,176,0.06), transparent 60%),
-            radial-gradient(900px 520px at 55% 88%, rgba(0,200,83,0.05), transparent 60%)
+            radial-gradient(800px 600px at 20% 30%, rgba(124, 58, 237, 0.08), transparent 70%),
+            radial-gradient(800px 600px at 80% 80%, rgba(124, 58, 237, 0.06), transparent 70%)
           `,
           pointerEvents: 'none',
         },
       }}
     >
       <Container maxWidth="lg" sx={{ position: 'relative' }}>
-        <Box sx={{ textAlign: 'left', mb: { xs: 5, md: 7 } }}>
-          <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: 2 }}>
+        <Box sx={{ textAlign: 'left', mb: { xs: 4, md: 6 } }}>
+          <Typography
+            component="span"
+            sx={{
+              display: 'inline-block',
+              px: 2,
+              py: 0.6,
+              mb: 3,
+              borderRadius: '999px',
+              border: '1px solid rgba(124, 58, 237, 0.3)',
+              backgroundColor: 'rgba(124, 58, 237, 0.08)',
+              color: '#7C3AED',
+              fontSize: '0.78rem',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+            }}
+          >
             Capabilities
           </Typography>
           <Typography
             variant="h2"
             sx={{
               mt: 1.5,
-              fontWeight: 780,
+              fontWeight: 800,
               letterSpacing: '-0.02em',
               maxWidth: 860,
+              color: '#fff',
             }}
           >
             {sectionTitle}
           </Typography>
-          <Typography variant="body1" sx={{ mt: 1.5, color: 'text.secondary', lineHeight: 1.7, fontSize: '1.1rem', maxWidth: 860 }}>
+          <Typography variant="body1" sx={{ mt: 2.5, color: 'text.secondary', lineHeight: 1.7, fontSize: '1.15rem', maxWidth: 860 }}>
             {sectionSubtitle}
           </Typography>
         </Box>
 
         <Box
+          component={motion.div}
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
@@ -124,77 +159,61 @@ const Features: React.FC<FeaturesProps> = ({
           }}
         >
           {features.map((feature, idx) => (
-            <Card
-              key={feature.title}
-              sx={{
-                position: 'relative',
-                borderRadius: 4,
-                backgroundColor: 'rgba(255,255,255,0.02)',
-                border: '1px solid',
-                borderColor: 'divider',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
-                height: '100%',
-                overflow: 'hidden',
-                animation: `${fadeInUp} 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
-                animationDelay: `${idx * 100}ms`,
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                '&::before': {
-                  content: '""',
-                  position: 'absolute',
-                  inset: 0,
-                  background: 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01))',
-                  opacity: 0,
-                  transition: 'opacity 0.3s ease',
-                  pointerEvents: 'none',
-                },
-                '&:hover': {
-                  transform: 'translateY(-8px)',
-                  borderColor: 'rgba(255,255,255,0.12)',
-                  boxShadow: '0 22px 40px rgba(0,0,0,0.2)',
-                  backgroundColor: 'rgba(255,255,255,0.04)',
-                  '&::before': {
-                    opacity: 1,
+            <Box component={motion.div} variants={cardVariants} key={feature.title}>
+              <Card
+                sx={{
+                  position: 'relative',
+                  borderRadius: '24px',
+                  backgroundColor: '#111111',
+                  border: '1px solid',
+                  borderColor: 'rgba(255, 255, 255, 0.05)',
+                  height: '100%',
+                  overflow: 'hidden',
+                  transition: 'all 0.4s cubic-bezier(0.25, 1, 0.5, 1)',
+                  '&:hover': {
+                    transform: 'translateY(-12px)',
+                    borderColor: 'rgba(124, 58, 237, 0.4)',
+                    boxShadow: '0 24px 48px rgba(0,0,0,0.6)',
+                    backgroundColor: 'rgba(255,255,255,0.02)',
+                    '& .feature-icon-wrapper': {
+                      background: 'rgba(124, 58, 237, 0.15)',
+                      borderColor: 'rgba(124, 58, 237, 0.4)',
+                      boxShadow: '0 0 20px rgba(124, 58, 237, 0.3)',
+                      color: '#fff',
+                    }
                   },
-                  '& .feature-icon-wrapper': {
-                    background: 'linear-gradient(135deg, rgba(33,150,243,0.95), rgba(156,39,176,0.85))',
-                    boxShadow: '0 10px 24px rgba(0,0,0,0.18)',
-                    '& svg': {
-                      color: 'rgba(255,255,255,0.95)',
-                    }
-                  }
-                },
-              }}
-            >
-              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                <Box
-                  className="feature-icon-wrapper"
-                  sx={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 3,
-                    display: 'grid',
-                    placeItems: 'center',
-                    mb: 3,
-                    background: 'rgba(255,255,255,0.05)',
-                    color: 'text.secondary',
-                    transition: 'all 0.3s ease',
-                    '& svg': {
-                      transition: 'color 0.3s ease',
-                      color: 'inherit',
-                    }
-                  }}
-                >
-                  {feature.icon}
-                </Box>
-                <Typography variant="h5" component="h3" sx={{ mb: 1.5, fontWeight: 760, letterSpacing: '-0.01em' }}>
-                  {feature.title}
-                </Typography>
-                <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
-                  {feature.description}
-                </Typography>
-              </CardContent>
-            </Card>
+                }}
+              >
+                <CardContent sx={{ p: { xs: 3.5, md: 4.5 } }}>
+                  <Box
+                    className="feature-icon-wrapper"
+                    sx={{
+                      width: 64,
+                      height: 64,
+                      borderRadius: '50%',
+                      display: 'grid',
+                      placeItems: 'center',
+                      mb: 3.5,
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid rgba(255,255,255,0.08)',
+                      color: '#7C3AED',
+                      transition: 'all 0.4s ease',
+                      '& svg': {
+                        transition: 'color 0.4s ease',
+                      }
+                    }}
+                  >
+                    {feature.icon}
+                  </Box>
+                  <Typography variant="h5" component="h3" sx={{ mb: 2, fontWeight: 700, letterSpacing: '-0.01em', color: '#fff' }}>
+                    {feature.title}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.75, fontSize: '0.95rem' }}>
+                    {feature.description}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Box>
           ))}
         </Box>
       </Container>

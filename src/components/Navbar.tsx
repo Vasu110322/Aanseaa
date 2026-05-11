@@ -20,6 +20,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
 
 export interface NavbarProps {
@@ -396,6 +397,10 @@ const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <AppBar
+      component={motion.header}
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       position="fixed"
       elevation={0}
       sx={{
@@ -403,12 +408,12 @@ const Navbar: React.FC<NavbarProps> = ({
         backgroundColor: (theme) =>
           showNavbarBackground ? `${theme.palette.background.default}EA` : 'transparent !important',
         borderBottom: (theme) => (showNavbarBackground ? `1px solid ${theme.palette.divider}` : 'none'),
-        backdropFilter: showNavbarBackground ? 'blur(12px)' : 'none',
-        WebkitBackdropFilter: showNavbarBackground ? 'blur(12px)' : 'none',
+        backdropFilter: showNavbarBackground ? 'blur(16px)' : 'none',
+        WebkitBackdropFilter: showNavbarBackground ? 'blur(16px)' : 'none',
         boxShadow: 'none',
         top: { xs: 6, md: 10 },
         transition:
-          'background-color 0.26s ease, border-color 0.26s ease, backdrop-filter 0.26s ease',
+          'background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease',
       }}
     >
       <Toolbar

@@ -1,6 +1,7 @@
 import React from 'react';
-import { Box, Typography, Container, Card, CardMedia, CardContent } from '@mui/material';
+import { Box, Typography, Container, Card, CardContent } from '@mui/material';
 import { Grid } from '@mui/material';
+import { motion } from 'framer-motion';
 
 const Products: React.FC = () => {
   const products = [
@@ -9,38 +10,55 @@ const Products: React.FC = () => {
   ];
 
   return (
-    <Box sx={{ py: { xs: 12, md: 20 } }}>
+    <Box sx={{ py: { xs: 14, md: 22 }, backgroundColor: '#000000' }}>
       <Container maxWidth="lg">
-        <Typography variant="h2" sx={{ mb: 8, textAlign: 'center' }}>
-          Software as a Service
-        </Typography>
-        
-        <Grid container spacing={4}>
+        <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          sx={{ textAlign: 'center', mb: 10 }}
+        >
+          <Typography component="span" sx={{
+            display: 'inline-block', px: 2, py: 0.6, mb: 3, borderRadius: '999px',
+            border: '1px solid rgba(124,58,237,0.3)', backgroundColor: 'rgba(124,58,237,0.08)',
+            color: '#7C3AED', fontSize: '0.78rem', fontWeight: 700,
+            letterSpacing: '0.12em', textTransform: 'uppercase',
+          }}>SaaS Products</Typography>
+          <Typography variant="h2" sx={{ fontWeight: 800, letterSpacing: '-0.03em', color: '#fff' }}>
+            Software as a Service
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' },
+            gap: 4,
+          }}
+        >
           {products.map((product, index) => (
-            <Grid xs={12} sm={6} md={4} key={index}>
-              <Card sx={{ height: '100%', transition: 'transform 0.2s', '&:hover': { transform: 'translateY(-4px)', borderColor: 'primary.main' } }}>
-                <Box 
-                  sx={{ 
-                    height: '200px', 
-                    backgroundColor: '#111', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    borderBottom: '1px solid',
-                    borderColor: 'divider'
-                  }}
-                >
-                  <Typography color="text.secondary">[ Image Placeholder ]</Typography>
+            <Box key={index}>
+              <Card sx={{
+                height: '100%', borderRadius: '24px', backgroundColor: '#111',
+                border: '1px solid rgba(255,255,255,0.05)',
+                transition: 'all 0.4s ease',
+                '&:hover': { transform: 'translateY(-12px)', borderColor: 'rgba(124,58,237,0.4)', boxShadow: '0 24px 48px rgba(0,0,0,0.6)' },
+              }}>
+                <Box sx={{
+                  height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  borderBottom: '1px solid rgba(255,255,255,0.05)',
+                  background: 'radial-gradient(ellipse at center, rgba(124,58,237,0.08) 0%, transparent 70%)',
+                }}>
+                  <Typography sx={{ color: '#666' }}>[ Image ]</Typography>
                 </Box>
-                <CardContent>
-                  <Typography variant="h6" sx={{ textAlign: 'center' }}>
-                    {product}
-                  </Typography>
+                <CardContent sx={{ p: 3 }}>
+                  <Typography variant="h6" sx={{ textAlign: 'center', fontWeight: 600, color: '#fff' }}>{product}</Typography>
                 </CardContent>
               </Card>
-            </Grid>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       </Container>
     </Box>
   );

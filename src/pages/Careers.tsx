@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography, Container, Accordion, AccordionSummary, AccordionDetails, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import { Grid } from '@mui/material';
+import { motion } from 'framer-motion';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircle';
 
@@ -12,62 +13,88 @@ const Careers: React.FC = () => {
   ];
 
   return (
-    <Box sx={{ py: { xs: 12, md: 20 } }}>
+    <Box sx={{ py: { xs: 14, md: 22 }, backgroundColor: '#000000' }}>
       <Container maxWidth="lg">
-        <Box sx={{ textAlign: 'center', mb: 12 }}>
-          <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 2, mb: 2, display: 'block' }}>
+        <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
+          sx={{ textAlign: 'center', mb: 12 }}
+        >
+          <Typography
+            component="span"
+            sx={{
+              display: 'inline-block', px: 2, py: 0.6, mb: 3,
+              borderRadius: '999px',
+              border: '1px solid rgba(124, 58, 237, 0.3)',
+              backgroundColor: 'rgba(124, 58, 237, 0.08)',
+              color: '#7C3AED', fontSize: '0.78rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+            }}
+          >
             CAREERS
           </Typography>
-          <Typography variant="h2" sx={{ mb: 2 }}>
+          <Typography variant="h2" sx={{ mb: 2, fontWeight: 800, letterSpacing: '-0.03em', color: '#fff' }}>
             We're Hiring
           </Typography>
-          <Typography variant="subtitle1">
+          <Typography sx={{ color: '#999999', fontSize: '1.15rem' }}>
             JOIN OUR TEAM!
           </Typography>
         </Box>
 
-        <Grid container spacing={8}>
-          <Grid xs={12} md={6}>
-            <Typography variant="h4" sx={{ mb: 4 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            gap: 8,
+          }}
+        >
+          <Box>
+            <Typography variant="h4" sx={{ mb: 4, fontWeight: 700, color: '#fff' }}>
               Current Openings
             </Typography>
             {openings.map((job, index) => (
-              <Accordion 
-                key={index} 
-                sx={{ 
-                  backgroundColor: 'background.paper', 
-                  mb: 2, 
-                  border: '1px solid', 
-                  borderColor: 'divider',
-                  '&:before': { display: 'none' } 
+              <Accordion
+                key={index}
+                sx={{
+                  backgroundColor: '#111111',
+                  mb: 2,
+                  borderRadius: '16px !important',
+                  border: '1px solid rgba(255,255,255,0.05)',
+                  '&:before': { display: 'none' },
+                  overflow: 'hidden',
+                  transition: 'border-color 0.3s ease',
+                  '&:hover': { borderColor: 'rgba(124, 58, 237, 0.3)' },
                 }}
               >
-                <AccordionSummary expandIcon={<ExpandMoreIcon color="primary" />} sx={{ p: 2 }}>
-                  <Typography variant="h6">{job.title}</Typography>
+                <AccordionSummary expandIcon={<ExpandMoreIcon sx={{ color: '#7C3AED' }} />} sx={{ p: 2 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 600, color: '#fff' }}>{job.title}</Typography>
                 </AccordionSummary>
-                <AccordionDetails sx={{ p: 3, pt: 0, borderTop: '1px solid', borderColor: 'divider' }}>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 2, mb: 1 }}>
-                    <strong>Key Skills:</strong> {job.skills}
+                <AccordionDetails sx={{ p: 3, pt: 0, borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+                  <Typography variant="body2" sx={{ color: '#999999', mt: 2, mb: 1 }}>
+                    <strong style={{ color: '#fff' }}>Key Skills:</strong> {job.skills}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-                    <strong>Experience:</strong> {job.exp}
+                  <Typography variant="body2" sx={{ color: '#999999', mb: 3 }}>
+                    <strong style={{ color: '#fff' }}>Experience:</strong> {job.exp}
                   </Typography>
-                  <Typography variant="body1" sx={{ mb: 2, fontWeight: 600 }}>
+                  <Typography variant="body1" sx={{ mb: 2, fontWeight: 600, color: '#fff' }}>
                     Position Summary:
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" paragraph>
+                  <Typography variant="body2" sx={{ color: '#999999' }}>
                     We are looking for a strong developer to join our team...
                   </Typography>
                 </AccordionDetails>
               </Accordion>
             ))}
-          </Grid>
+          </Box>
 
-          <Grid xs={12} md={6}>
-            <Typography variant="h4" sx={{ mb: 4 }}>
+          <Box>
+            <Typography variant="h4" sx={{ mb: 4, fontWeight: 700, color: '#fff' }}>
               What we offer
             </Typography>
-            <List spacing={4}>
+            <List>
               {[
                 { title: 'Exciting Projects', desc: 'We focus on industries like High-Tech, communication, media, healthcare, retail and telecom.' },
                 { title: 'Collaborative Environment', desc: 'You can expand your skills by collaborating with a diverse team of highly talented people in an open, laidback environment.' },
@@ -76,24 +103,46 @@ const Careers: React.FC = () => {
               ].map((offer, index) => (
                 <ListItem key={index} alignItems="flex-start" sx={{ px: 0, mb: 3 }}>
                   <ListItemIcon sx={{ mt: 0.5 }}>
-                    <CheckCircleOutlineIcon color="primary" />
+                    <CheckCircleOutlineIcon sx={{ color: '#7C3AED' }} />
                   </ListItemIcon>
-                  <ListItemText 
-                    primary={<Typography variant="h6" sx={{ mb: 1 }}>{offer.title}</Typography>}
-                    secondary={<Typography variant="body2" color="text.secondary">{offer.desc}</Typography>}
+                  <ListItemText
+                    primary={<Typography variant="h6" sx={{ mb: 1, fontWeight: 600, color: '#fff' }}>{offer.title}</Typography>}
+                    secondary={<Typography variant="body2" sx={{ color: '#999999', lineHeight: 1.7 }}>{offer.desc}</Typography>}
                   />
                 </ListItem>
               ))}
             </List>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
 
-        <Box sx={{ mt: 12, textAlign: 'center', p: 6, backgroundColor: 'background.paper', borderRadius: '16px', border: '1px solid', borderColor: 'divider' }}>
-          <Typography variant="h5" sx={{ mb: 2 }}>JOIN US & BE A PART OF AANSEAA ROBUST AND GROWING TEAM</Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+        <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
+          sx={{
+            mt: 16,
+            textAlign: 'center',
+            p: { xs: 5, md: 8 },
+            backgroundColor: '#111111',
+            borderRadius: '24px',
+            border: '1px solid rgba(124, 58, 237, 0.15)',
+            position: 'relative',
+            overflow: 'hidden',
+          }}
+        >
+          <Box sx={{
+            position: 'absolute', inset: 0, pointerEvents: 'none',
+            background: 'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.08) 0%, transparent 70%)',
+          }} />
+          <Typography variant="h5" sx={{ mb: 2, fontWeight: 700, color: '#fff', position: 'relative', zIndex: 1 }}>
+            JOIN US & BE A PART OF AANSEAA ROBUST AND GROWING TEAM
+          </Typography>
+          <Typography variant="body1" sx={{ color: '#999999', mb: 4, position: 'relative', zIndex: 1 }}>
             If you are interested in applying for a position at AANSEAA, please forward your resume to below mail id
           </Typography>
-          <Typography variant="h4" color="primary">
+          <Typography variant="h4" sx={{ color: '#7C3AED', fontWeight: 700, position: 'relative', zIndex: 1 }}>
             info@aansea.com
           </Typography>
         </Box>

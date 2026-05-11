@@ -1,7 +1,133 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Box, Typography, Button, Container } from '@mui/material';
-import heroImage from '../assets/hero.png';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import { Link as RouterLink } from 'react-router-dom';
 
+/* ─── Framer variants ─────────────────────────────────────────────────────── */
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.18, delayChildren: 0.1 } },
+};
+const itemUp = {
+  hidden: { opacity: 0, y: 50, filter: 'blur(8px)' },
+  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const } },
+};
+const itemUpFast = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const } },
+};
+
+/* ─── Noise texture (base64 SVG filter) ──────────────────────────────────── */
+const NoiseSvg = () => (
+  <svg style={{ position: 'absolute', width: 0, height: 0 }}>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feBlend in="SourceGraphic" mode="multiply" />
+    </filter>
+  </svg>
+);
+
+/* ─── Orb component ───────────────────────────────────────────────────────── */
+const GlowOrb: React.FC<{
+  color: string; size: number; top?: string; left?: string; right?: string; bottom?: string; opacity?: number; blur?: number;
+}> = ({ color, size, top, left, right, bottom, opacity = 0.35, blur = 120 }) => (
+  <Box
+    sx={{
+      position: 'absolute',
+      width: size, height: size,
+      top, left, right, bottom,
+      borderRadius: '50%',
+      background: color,
+      filter: `blur(${blur}px)`,
+      opacity,
+      pointerEvents: 'none',
+    }}
+  />
+);
+
+/* ─── Floating dashboard card preview ────────────────────────────────────── */
+const FloatingPreview: React.FC = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 60, scale: 0.9 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
+    style={{ width: '100%' }}
+  >
+    <Box
+      sx={{
+        width: '100%',
+        maxWidth: 900,
+        mx: 'auto',
+        mt: { xs: 6, md: 10 },
+        borderRadius: '24px',
+        border: '1px solid rgba(255,255,255,0.08)',
+        backgroundColor: 'rgba(17,17,17,0.8)',
+        backdropFilter: 'blur(20px)',
+        overflow: 'hidden',
+        boxShadow: '0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04)',
+        position: 'relative',
+      }}
+    >
+      {/* Window chrome */}
+      <Box sx={{ px: 3, py: 2, display: 'flex', alignItems: 'center', gap: 1, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+        {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
+          <Box key={c} sx={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: c }} />
+        ))}
+        <Box sx={{ flex: 1, mx: 2, height: 28, borderRadius: 99, backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', px: 2 }}>
+          <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.3)' }}>aanseaa.com/dashboard</Typography>
+        </Box>
+      </Box>
+
+      {/* Dashboard content */}
+      <Box sx={{ p: { xs: 2.5, md: 4 }, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 2 }}>
+        {/* Stat cards */}
+        {[
+          { label: 'Active Projects', value: '112', change: '+25%', color: '#7C3AED' },
+          { label: 'Industries Covered', value: '15+', change: '+10%', color: '#6366F1' },
+          { label: 'Expert', value: '150', change: '+17%', color: '#8B5CF6' },
+        ].map((stat) => (
+          <Box key={stat.label} sx={{
+            p: 2.5, borderRadius: '16px', backgroundColor: 'rgba(255,255,255,0.03)',
+            border: '1px solid rgba(255,255,255,0.06)',
+          }}>
+            <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', mb: 1 }}>{stat.label}</Typography>
+            <Typography sx={{ fontSize: '1.8rem', fontWeight: 800, color: '#fff', lineHeight: 1 }}>{stat.value}</Typography>
+            <Typography sx={{ fontSize: '0.75rem', color: stat.color, mt: 0.5, fontWeight: 600 }}>{stat.change} this month</Typography>
+          </Box>
+        ))}
+      </Box>
+
+      {/* Chart area */}
+      <Box sx={{ px: { xs: 2.5, md: 4 }, pb: { xs: 2.5, md: 4 } }}>
+        <Box sx={{ borderRadius: '16px', backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', p: 3, height: 140, position: 'relative', overflow: 'hidden' }}>
+          <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', mb: 2 }}>Performance Overview</Typography>
+          {/* Simulated chart bars */}
+          <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1.5, height: 80, position: 'absolute', bottom: 20, left: 24, right: 24 }}>
+            {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
+              <Box key={i} sx={{
+                flex: 1, height: `${h}%`, borderRadius: '4px 4px 0 0',
+                background: i === 10 ? 'linear-gradient(to top, #7C3AED, #a78bfa)' : 'rgba(124,58,237,0.2)',
+                transition: 'all 0.3s ease',
+              }} />
+            ))}
+          </Box>
+        </Box>
+      </Box>
+
+      {/* Gradient bottom fade */}
+      <Box sx={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%',
+        background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
+        pointerEvents: 'none',
+      }} />
+    </Box>
+  </motion.div>
+);
+
+/* ─── Main Hero component ─────────────────────────────────────────────────── */
 export interface HeroProps {
   headline?: string;
   subheadline?: string;
@@ -9,64 +135,226 @@ export interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({
-  headline = 'Boost your business with our smart minds today!',
-  subheadline = 'Beyond Solutions AANSEAA, Empowers Startups and Enterprises with Innovative Digital Services',
+  subheadline = 'Beyond Solutions — AANSEAA empowers startups and enterprises with innovative AI-driven digital services that deliver real business outcomes.',
   primaryCtaText = 'Get Started',
 }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+
   return (
     <Box
+      ref={ref}
       sx={{
-        pt: { xs: 14, md: 20 },
-        pb: { xs: 10, md: 14 },
+        position: 'relative',
+        overflow: 'hidden',
+        backgroundColor: '#000000',
+        minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        textAlign: 'center',
-        position: 'relative',
-        overflow: 'hidden',
-        minHeight: { xs: '78vh', md: '86vh' },
-        backgroundImage: `linear-gradient(to bottom, rgba(8,8,8,0.15) 0%, rgba(8,8,8,0.70) 55%, rgba(8,8,8,1) 100%), url(${heroImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
       }}
     >
-      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
-        <Typography
-          variant="overline"
-          sx={{
-            color: 'text.secondary',
-            fontWeight: 700,
-            letterSpacing: 2,
-            display: 'block',
-            mb: 2,
-          }}
-        >
-          Grow your business with us
-        </Typography>
+      {/* SVG noise filter */}
+      <NoiseSvg />
 
-        <Typography variant="h1" component="h1" sx={{ fontWeight: 500, mb: 2 }}>
-          {headline}
-        </Typography>
+      {/* Grain texture overlay */}
+      <Box
+        sx={{
+          position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
+          opacity: 0.03,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          backgroundSize: '128px 128px',
+        }}
+      />
 
-        <Typography
-          variant="subtitle1"
-          sx={{
-            maxWidth: '780px',
-            mx: 'auto',
-            fontWeight: 500,
-            color: 'text.secondary',
-          }}
-        >
-          {subheadline}
-        </Typography>
+      {/* Glowing orbs */}
+      <GlowOrb color="rgba(124, 58, 237, 0.6)" size={700} top="-200px" left="50%" opacity={0.3} blur={160} />
+      <GlowOrb color="rgba(99, 102, 241, 0.5)" size={500} top="10%" left="-100px" opacity={0.2} blur={140} />
+      <GlowOrb color="rgba(139, 92, 246, 0.4)" size={400} top="15%" right="-80px" opacity={0.2} blur={120} />
 
-        <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center' }}>
-          <Button variant="contained" color="secondary" size="large" sx={{ px: 4, borderRadius: 999 }}>
-            {primaryCtaText}
-          </Button>
-        </Box>
-      </Container>
+      {/* Subtle grid lines */}
+      <Box sx={{
+        position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', opacity: 0.03,
+        backgroundImage: `
+          linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
+        `,
+        backgroundSize: '72px 72px',
+      }} />
+
+      {/* Parallax wrapper */}
+      <motion.div style={{ y, opacity, width: '100%' }}>
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 16 }, pb: { xs: 4, md: 6 } }}>
+          <Box
+            component={motion.div}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            sx={{ textAlign: 'center' }}
+          >
+            {/* Badge */}
+            <motion.div variants={itemUp}>
+              <Box
+                component={motion.span}
+                whileHover={{ scale: 1.05 }}
+                sx={{
+                  display: 'inline-flex', alignItems: 'center', gap: 1,
+                  px: 2.5, py: 0.8, mb: 5,
+                  borderRadius: '999px',
+                  border: '1px solid rgba(124, 58, 237, 0.35)',
+                  backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                  backdropFilter: 'blur(8px)',
+                  cursor: 'default',
+                }}
+              >
+                <Box sx={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#7C3AED', boxShadow: '0 0 8px #7C3AED' }} />
+                <Typography sx={{
+                  color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', fontWeight: 600,
+                  letterSpacing: '0.06em',
+                }}>
+                  AI-Powered Digital Solutions
+                </Typography>
+              </Box>
+            </motion.div>
+
+            {/* Main headline */}
+            <motion.div variants={itemUp}>
+              <Typography
+                component="h1"
+                sx={{
+                  fontSize: { xs: '2.8rem', sm: '3.8rem', md: '5.5rem', lg: '6.5rem' },
+                  fontWeight: 800,
+                  lineHeight: 1.0,
+                  letterSpacing: '-0.04em',
+                  mb: 4,
+                  color: '#fff',
+                }}
+              >
+                Boost your business{' '}
+                <Box
+                  component="span"
+                  sx={{
+                    background: 'linear-gradient(135deg, #a78bfa 0%, #7C3AED 40%, #6366F1 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                    display: 'inline',
+                  }}
+                >
+                  with smart minds
+                </Box>
+                <br />
+                today!
+              </Typography>
+            </motion.div>
+
+            {/* Subheadline */}
+            <motion.div variants={itemUp}>
+              <Typography
+                sx={{
+                  maxWidth: '640px',
+                  mx: 'auto',
+                  fontSize: { xs: '1rem', md: '1.2rem' },
+                  lineHeight: 1.7,
+                  color: 'rgba(255,255,255,0.5)',
+                  mb: 6,
+                }}
+              >
+                {subheadline}
+              </Typography>
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div variants={itemUp}>
+              <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap', mb: 4 }}>
+                <Button
+                  component={RouterLink}
+                  to="/contact"
+                  variant="contained"
+                  size="large"
+                  endIcon={<ArrowForwardIcon />}
+                  sx={{
+                    px: 4, py: 1.75,
+                    borderRadius: '999px',
+                    fontSize: '1rem',
+                    fontWeight: 700,
+                    backgroundColor: '#7C3AED',
+                    boxShadow: '0 0 40px rgba(124,58,237,0.4)',
+                    '&:hover': {
+                      backgroundColor: '#6D28D9',
+                      boxShadow: '0 0 60px rgba(124,58,237,0.6)',
+                      transform: 'translateY(-3px)',
+                    },
+                    transition: 'all 0.3s ease',
+                  }}
+                >
+                  {primaryCtaText}
+                </Button>
+                {/* <Button
+                  variant="outlined"
+                  size="large"
+                  startIcon={<PlayArrowIcon />}
+                  sx={{
+                    px: 4, py: 1.75,
+                    borderRadius: '999px',
+                    fontSize: '1rem',
+                    fontWeight: 600,
+                    borderColor: 'rgba(255,255,255,0.12)',
+                    color: 'rgba(255,255,255,0.75)',
+                    backdropFilter: 'blur(8px)',
+                    backgroundColor: 'rgba(255,255,255,0.04)',
+                    '&:hover': {
+                      borderColor: 'rgba(255,255,255,0.3)',
+                      backgroundColor: 'rgba(255,255,255,0.08)',
+                      color: '#fff',
+                      transform: 'translateY(-3px)',
+                      boxShadow: 'none',
+                    },
+                    transition: 'all 0.3s ease',
+                  }}
+                >
+                  Watch Demo
+                </Button> */}
+              </Box>
+            </motion.div>
+
+            {/* Social proof */}
+            <motion.div variants={itemUpFast}>
+              <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
+                {/* Avatar stack */}
+                <Box sx={{ display: 'flex' }}>
+                  {['#7C3AED', '#6366F1', '#8B5CF6', '#A855F7', '#9B59B6'].map((c, i) => (
+                    <Box key={i} sx={{
+                      width: 32, height: 32, borderRadius: '50%',
+                      backgroundColor: c,
+                      border: '2px solid #000',
+                      ml: i === 0 ? 0 : -1.2,
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    }}>
+                      <Typography sx={{ fontSize: '0.6rem', fontWeight: 700, color: '#fff' }}>{String.fromCharCode(65 + i)}</Typography>
+                    </Box>
+                  ))}
+                </Box>
+                <Typography sx={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)' }}>
+                  Trusted by <Box component="span" sx={{ color: 'rgba(255,255,255,0.8)', fontWeight: 700 }}>50+ businesses</Box> worldwide
+                </Typography>
+              </Box>
+            </motion.div>
+          </Box>
+
+          {/* Floating dashboard preview */}
+          <FloatingPreview />
+        </Container>
+      </motion.div>
+
+      {/* Bottom gradient fade to next section */}
+      <Box sx={{
+        position: 'absolute', bottom: 0, left: 0, right: 0, height: '200px', zIndex: 1,
+        background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
+        pointerEvents: 'none',
+      }} />
     </Box>
   );
 };

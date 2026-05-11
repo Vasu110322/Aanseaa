@@ -1,7 +1,9 @@
 import React from 'react';
-import { Box, Container, Typography, Divider, Link as MuiLink } from '@mui/material';
+import { Box, Container, Typography, Divider, Link as MuiLink, Button } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 const Footer: React.FC = () => {
   const usefulLinks = [
@@ -26,47 +28,133 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <Box sx={{ py: { xs: 8, md: 10 }, backgroundColor: 'background.default' }}>
+    <Box sx={{ backgroundColor: '#000000', position: 'relative', overflow: 'hidden' }}>
+      {/* CTA Banner */}
       <Container maxWidth="lg">
+        <Box
+          component={motion.div}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          sx={{
+            py: { xs: 8, md: 10 },
+            px: { xs: 4, md: 8 },
+            borderRadius: '32px',
+            border: '1px solid rgba(124, 58, 237, 0.2)',
+            background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)',
+            textAlign: 'center',
+            position: 'relative',
+            overflow: 'hidden',
+            mb: { xs: 8, md: 10 },
+          }}
+        >
+          {/* Decorative glow */}
+          <Box
+            sx={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: '80%',
+              height: '80%',
+              background: 'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.12) 0%, transparent 70%)',
+              pointerEvents: 'none',
+            }}
+          />
+
+          <Typography
+            variant="h2"
+            sx={{
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
+              mb: 2,
+              color: '#fff',
+              position: 'relative',
+              zIndex: 1,
+            }}
+          >
+            Let's Build Something{' '}
+            <Box component="span" sx={{ color: '#7C3AED' }}>
+              Amazing
+            </Box>
+          </Typography>
+          <Typography
+            sx={{
+              fontSize: '1.15rem',
+              color: '#999999',
+              maxWidth: 540,
+              mx: 'auto',
+              mb: 4,
+              lineHeight: 1.7,
+              position: 'relative',
+              zIndex: 1,
+            }}
+          >
+            Ready to transform your business with cutting-edge technology? Get in touch with our team.
+          </Typography>
+          <Button
+            component={RouterLink}
+            to="/contact"
+            variant="contained"
+            color="primary"
+            size="large"
+            endIcon={<ArrowForwardIcon />}
+            sx={{
+              px: 4,
+              py: 1.5,
+              borderRadius: 999,
+              fontSize: '1rem',
+              position: 'relative',
+              zIndex: 1,
+            }}
+          >
+            Talk to Us
+          </Button>
+        </Box>
+      </Container>
+
+      {/* Footer Content */}
+      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1.2fr 1fr 1fr' },
-            gap: { xs: 3, md: 5 },
+            gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr 1fr' },
+            gap: { xs: 5, md: 6 },
           }}
         >
           <Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
               <Box component="img" src={aanseaaLogo} alt="Aanseaa Technologies" sx={{ width: 170, height: 'auto' }} />
             </Box>
 
-            <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 460, lineHeight: 1.8 }}>
+            <Typography variant="body2" sx={{ color: '#999999', maxWidth: 420, lineHeight: 1.8 }}>
               We are a team of highly seasoned tech enthusiasts, confident in our ability to deliver optimal solutions
               for our clients. With a wealth of experience and innovative thinking, we position ourselves as the
               ideal partner for your software requirements.
             </Typography>
 
-            <Box sx={{ mt: 3, display: 'flex', flexDirection: 'column', gap: 0.9 }}>
-              <Typography variant="body2" color="text.secondary">
+            <Box sx={{ mt: 4, display: 'flex', flexDirection: 'column', gap: 1 }}>
+              <Typography variant="body2" sx={{ color: '#999999' }}>
                 +91 96004 74842
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: '#999999' }}>
                 +91 97895 98428
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: '#999999' }}>
                 +1(615)502-2132
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: '#7C3AED', fontWeight: 600 }}>
                 info@aanseaa.com
               </Typography>
             </Box>
           </Box>
 
           <Box>
-            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
+            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: '#fff' }}>
               Useful Links
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               {usefulLinks.map((l) => (
                 <MuiLink
                   key={l.label}
@@ -74,9 +162,12 @@ const Footer: React.FC = () => {
                   to={l.path}
                   underline="none"
                   sx={{
-                    color: 'text.secondary',
-                    '&:hover': { color: 'text.primary' },
+                    color: '#999999',
+                    fontSize: '0.9rem',
+                    transition: 'color 0.3s ease, transform 0.3s ease',
+                    '&:hover': { color: '#7C3AED', transform: 'translateX(4px)' },
                     width: 'fit-content',
+                    display: 'inline-block',
                   }}
                 >
                   {l.label}
@@ -86,10 +177,10 @@ const Footer: React.FC = () => {
           </Box>
 
           <Box>
-            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
+            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: '#fff' }}>
               Our Services
             </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               {ourServices.map((s) => (
                 <MuiLink
                   key={s}
@@ -97,9 +188,12 @@ const Footer: React.FC = () => {
                   to="/services"
                   underline="none"
                   sx={{
-                    color: 'text.secondary',
-                    '&:hover': { color: 'text.primary' },
+                    color: '#999999',
+                    fontSize: '0.9rem',
+                    transition: 'color 0.3s ease, transform 0.3s ease',
+                    '&:hover': { color: '#7C3AED', transform: 'translateX(4px)' },
                     width: 'fit-content',
+                    display: 'inline-block',
                   }}
                 >
                   {s}
@@ -109,13 +203,13 @@ const Footer: React.FC = () => {
           </Box>
         </Box>
 
-        <Divider sx={{ my: { xs: 4, md: 6 } }} />
+        <Divider sx={{ my: { xs: 5, md: 6 }, borderColor: 'rgba(255,255,255,0.06)' }} />
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 3, flexWrap: 'wrap' }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: '#666666', fontSize: '0.85rem' }}>
           Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: '#666666', fontSize: '0.85rem' }}>
             CIN: U72900KA2022PTC156344
           </Typography>
         </Box>
