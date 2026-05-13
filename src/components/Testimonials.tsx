@@ -142,9 +142,9 @@ const TestimonialCard: React.FC<{
   <Box
     sx={{
       flexShrink: 0,
-      width: { xs: 280, sm: 320, md: 340 },
+      width: { xs: 224, sm: 256, md: 272 },
       mx: 1.5,
-      p: 3.5,
+      p: 2.8,
       borderRadius: '24px',
       border: '1px solid rgba(255, 255, 255, 0.05)',
       backgroundColor: '#111111',
@@ -171,7 +171,7 @@ const TestimonialCard: React.FC<{
     />
 
     {/* Avatar + Name */}
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.6 }}>
       <Avatar
         sx={{
           width: 48,
@@ -282,7 +282,7 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
   return (
     <Box
       sx={{
-        py: { xs: 8, md: 12 },
+        py: { xs: 6.4, md: 9.6 },
         backgroundColor: '#000000',
         overflow: 'hidden',
         position: 'relative',
@@ -306,7 +306,7 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-            mb: { xs: 4, md: 6 },
+            mb: { xs: 3.2, md: 4.8 },
           }}
         >
           {/* Left column: all text */}
@@ -317,7 +317,7 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
                 display: 'inline-block',
                 px: 2,
                 py: 0.6,
-                mb: 3,
+                mb: 2.4,
                 borderRadius: '999px',
                 border: '1px solid rgba(124, 58, 237, 0.3)',
                 backgroundColor: 'rgba(124, 58, 237, 0.08)',
@@ -338,7 +338,7 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
                 fontSize: { xs: '2.2rem', md: '3rem' },
                 lineHeight: 1.15,
                 letterSpacing: '-0.03em',
-                mb: 2.5,
+                mb: 2,
                 textAlign: 'left',
                 color: '#fff',
               }}
@@ -366,7 +366,7 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
       </Container>
 
       {/* Marquee rows — full bleed, no container constraint */}
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.4 }}>
         <MarqueeRow items={testimonials} direction="left" speed={38} />
         <MarqueeRow items={testimonials2} direction="right" speed={32} />
       </Box>

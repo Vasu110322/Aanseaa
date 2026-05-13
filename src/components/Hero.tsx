@@ -60,7 +60,7 @@ const FloatingPreview: React.FC = () => (
         width: '100%',
         maxWidth: 900,
         mx: 'auto',
-        mt: { xs: 6, md: 10 },
+        mt: { xs: 4, md: 7 },
         borderRadius: '24px',
         border: '1px solid rgba(255,255,255,0.08)',
         backgroundColor: 'rgba(17,17,17,0.8)',
@@ -149,7 +149,7 @@ const Hero: React.FC<HeroProps> = ({
         position: 'relative',
         overflow: 'hidden',
         backgroundColor: '#000000',
-        minHeight: '100vh',
+        minHeight: '65vh',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -185,7 +185,7 @@ const Hero: React.FC<HeroProps> = ({
 
       {/* Parallax wrapper */}
       <motion.div style={{ y, opacity, width: '100%' }}>
-        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 16 }, pb: { xs: 4, md: 6 } }}>
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 7, md: 9 }, pb: { xs: 3, md: 4 } }}>
           <Box
             component={motion.div}
             variants={containerVariants}
@@ -200,7 +200,7 @@ const Hero: React.FC<HeroProps> = ({
                 whileHover={{ scale: 1.05 }}
                 sx={{
                   display: 'inline-flex', alignItems: 'center', gap: 1,
-                  px: 2.5, py: 0.8, mb: 5,
+                  px: 2.5, py: 0.8, mb: 3.5,
                   borderRadius: '999px',
                   border: '1px solid rgba(124, 58, 237, 0.35)',
                   backgroundColor: 'rgba(124, 58, 237, 0.1)',
@@ -227,7 +227,7 @@ const Hero: React.FC<HeroProps> = ({
                   fontWeight: 800,
                   lineHeight: 1.0,
                   letterSpacing: '-0.04em',
-                  mb: 4,
+                  mb: 3,
                   color: '#fff',
                 }}
               >
@@ -258,7 +258,7 @@ const Hero: React.FC<HeroProps> = ({
                   fontSize: { xs: '1rem', md: '1.2rem' },
                   lineHeight: 1.7,
                   color: 'rgba(255,255,255,0.5)',
-                  mb: 6,
+                  mb: 4.5,
                 }}
               >
                 {subheadline}

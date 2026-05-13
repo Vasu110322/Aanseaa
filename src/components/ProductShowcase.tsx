@@ -91,7 +91,7 @@ const ProductShowcase: React.FC = () => {
   return (
     <Box
       sx={{
-        py: { xs: 8, md: 12 },
+        py: { xs: 6, md: 9 },
         backgroundColor: '#000000',
         position: 'relative',
         overflow: 'hidden',
@@ -114,7 +114,7 @@ const ProductShowcase: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          sx={{ textAlign: 'left', mb: { xs: 4, md: 6 } }}
+          sx={{ textAlign: 'left', mb: { xs: 3, md: 4 } }}
         >
           <Typography
             component="span"
@@ -122,7 +122,7 @@ const ProductShowcase: React.FC = () => {
               display: 'inline-block',
               px: 2,
               py: 0.6,
-              mb: 3,
+              mb: 2,
               borderRadius: '999px',
               border: '1px solid rgba(124, 58, 237, 0.3)',
               backgroundColor: 'rgba(124, 58, 237, 0.08)',
@@ -138,7 +138,7 @@ const ProductShowcase: React.FC = () => {
           <Typography
             variant="h2"
             sx={{
-              mt: 1.5,
+              mt: 1,
               fontWeight: 800,
               letterSpacing: '-0.03em',
               maxWidth: 860,
@@ -166,7 +166,7 @@ const ProductShowcase: React.FC = () => {
               overflow: 'hidden',
             }}
           >
-            <Box sx={{ p: { xs: 2.5, md: 3 } }}>
+            <Box sx={{ p: { xs: 2, md: 2.5 } }}>
               <Typography variant="h4" sx={{ fontWeight: 760, letterSpacing: '-0.01em' }}>
                 Agent canvases
               </Typography>
@@ -190,7 +190,7 @@ const ProductShowcase: React.FC = () => {
                     }}
                     sx={{
                       px: { xs: 2.5, md: 3 },
-                      py: { xs: 2.1, md: 2.25 },
+                      py: { xs: 1.6, md: 1.8 },
                       cursor: 'pointer',
                       userSelect: 'none',
                       position: 'relative',
@@ -296,7 +296,7 @@ const ProductShowcase: React.FC = () => {
               position: 'relative',
               borderRadius: '24px',
               overflow: 'hidden',
-              minHeight: { xs: 420, md: 520 },
+              minHeight: { xs: 340, md: 420 },
               border: '1px solid rgba(124, 58, 237, 0.15)',
               boxShadow: '0 22px 70px rgba(0,0,0,0.4)',
               background: `
@@ -354,7 +354,7 @@ const ProductShowcase: React.FC = () => {
                 boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
               }}
             >
-              <CardContent sx={{ p: { xs: 2.5, md: 3.25 } }}>
+              <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
                 <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
                   <Box sx={{ minWidth: 0 }}>
                     <Typography
@@ -395,7 +395,7 @@ const ProductShowcase: React.FC = () => {
                   </Button>
                 </Box>
 
-                <Box sx={{ mt: 2.25, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                <Box sx={{ mt: 1.5, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                   {active.bullets.map((b) => (
                     <Box
                       key={b}

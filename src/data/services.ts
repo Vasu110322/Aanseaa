@@ -30,6 +30,14 @@ export type ServiceData = {
   imageUrl?: string;
 };
 
+// Standardized color tokens
+const V = {
+  v1: "#7C3AED", // Violet
+  v2: "#A78BFA", // Light Violet
+  v3: "#6366F1", // Indigo
+  v4: "#c084fc", // Purple
+};
+
 export const servicesData: ServiceData[] = [
   {
     key: 'application-development',
@@ -44,7 +52,7 @@ export const servicesData: ServiceData[] = [
       'Full lifecycle application management',
       'Launch planning & ongoing support',
     ],
-    accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(156,39,176,0.85)' },
+    accent: { from: V.v1, to: V.v3 },
     imageUrl: '/images/services/app-dev.png',
   },
   {
@@ -60,7 +68,7 @@ export const servicesData: ServiceData[] = [
       'Performance & security hardening',
       'Seamless CI/CD releases',
     ],
-    accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(101,216,196,0.85)' },
+    accent: { from: V.v2, to: V.v4 },
     imageUrl: '/images/services/mobile-web.png',
   },
   {
@@ -76,7 +84,7 @@ export const servicesData: ServiceData[] = [
       'SLA-based support tiers',
       'Security measures & compliance',
     ],
-    accent: { from: 'rgba(101,216,196,0.95)', to: 'rgba(0,200,83,0.75)' },
+    accent: { from: V.v3, to: V.v1 },
     imageUrl: '/images/services/managed.png',
   },
   {
@@ -92,7 +100,7 @@ export const servicesData: ServiceData[] = [
       'Analytics, reporting & governance',
       'Scalable DaaS on cloud platforms',
     ],
-    accent: { from: 'rgba(156,39,176,0.95)', to: 'rgba(33,150,243,0.85)' },
+    accent: { from: V.v4, to: V.v2 },
     imageUrl: '/images/services/data.png',
   },
   {
@@ -108,7 +116,7 @@ export const servicesData: ServiceData[] = [
       'Web & mobile apps for connected systems',
       'Integration & cloud scaling',
     ],
-    accent: { from: 'rgba(0,200,83,0.95)', to: 'rgba(33,150,243,0.85)' },
+    accent: { from: V.v1, to: V.v4 },
     imageUrl: '/images/services/iot.png',
   },
   {
@@ -165,7 +173,7 @@ export const servicesData: ServiceData[] = [
         ],
       },
     ],
-    accent: { from: 'rgba(255,152,0,0.95)', to: 'rgba(156,39,176,0.85)' },
+    accent: { from: V.v3, to: V.v2 },
     imageUrl: '/images/services/ai-automation.png',
   },
   {
@@ -207,7 +215,7 @@ export const servicesData: ServiceData[] = [
         body: 'Every click counts. We provide real-time dashboards and actionable insights to continuously improve your campaigns.',
       },
     ],
-    accent: { from: 'rgba(101,216,196,0.95)', to: 'rgba(33,150,243,0.85)' },
+    accent: { from: V.v2, to: V.v1 },
     imageUrl: '/images/services/marketing.png',
   },
   {
@@ -249,7 +257,7 @@ export const servicesData: ServiceData[] = [
         body: 'Secure your AWS, Azure, or GCP environments with architecture reviews, IAM policy assessments, and data protection best practices.',
       },
     ],
-    accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(156,39,176,0.6)' },
+    accent: { from: V.v1, to: V.v3 },
     imageUrl: '/images/services/cybersecurity.png',
   },
   {
@@ -291,7 +299,7 @@ export const servicesData: ServiceData[] = [
         body: 'We create scalable UI frameworks and component libraries that promote design consistency and speed up development for multi-product environments.',
       },
     ],
-    accent: { from: 'rgba(156,39,176,0.95)', to: 'rgba(101,216,196,0.85)' },
+    accent: { from: V.v4, to: V.v1 },
     imageUrl: '/images/services/ui-ux.png',
   },
   {
@@ -343,7 +351,7 @@ export const servicesData: ServiceData[] = [
         ],
       },
     ],
-    accent: { from: 'rgba(33,150,243,0.95)', to: 'rgba(255,152,0,0.85)' },
+    accent: { from: V.v3, to: V.v1 },
     imageUrl: '/images/services/qa.png',
   },
   {
@@ -359,7 +367,7 @@ export const servicesData: ServiceData[] = [
       'Kubernetes & container orchestration',
       'Reliability engineering & scaling',
     ],
-    accent: { from: 'rgba(101,216,196,0.95)', to: 'rgba(0,200,83,0.85)' },
+    accent: { from: V.v1, to: V.v2 },
     imageUrl: '/images/services/devops.png',
   },
   {
@@ -375,7 +383,7 @@ export const servicesData: ServiceData[] = [
       'Quality assurance professionals',
       'Flexible scaling & knowledge transfer',
     ],
-    accent: { from: 'rgba(255,152,0,0.95)', to: 'rgba(33,150,243,0.85)' },
+    accent: { from: V.v2, to: V.v3 },
     imageUrl: '/images/services/staff-augmentation.png',
   },
 ];
@@ -386,41 +394,41 @@ export const technologiesData = [
     description:
       'Modern development stacks include .NET 7/8, Java 21, Node.js, React, Angular, and Spring Boot for scalable, high-performance applications. Emerging trends also include Kotlin Multiplatform, Python 3.12+, and Next.js 14.',
     icon: '⚙️',
-    accent: { from: 'rgba(33,150,243,0.4)', to: 'rgba(101,216,196,0.2)' },
+    accent: { from: V.v1, to: V.v3 },
   },
   {
     category: 'Cloud & DevOps Technologies',
     description:
       'Cloud platforms like AWS, Azure, and GCP lead the way with tools like Kubernetes, Docker, and Helm for scalable deployments. IaC with Terraform, CI/CD using ArgoCD, GitOps, and serverless models are widely adopted.',
     icon: '☁️',
-    accent: { from: 'rgba(101,216,196,0.4)', to: 'rgba(0,200,83,0.2)' },
+    accent: { from: V.v2, to: V.v4 },
   },
   {
     category: 'AI, Data & Automation',
     description:
       'AI technologies such as OpenAI, LangChain, and TensorFlow power modern automation and intelligence-driven apps. Data platforms like Apache Spark, Snowflake, and tools for MLOps and AutoML are gaining traction.',
     icon: '🤖',
-    accent: { from: 'rgba(255,152,0,0.4)', to: 'rgba(156,39,176,0.2)' },
+    accent: { from: V.v3, to: V.v2 },
   },
   {
     category: 'Database & Backend Technologies',
     description:
       'SQL (PostgreSQL) and NoSQL (MongoDB, Redis) databases support structured and flexible data storage. GraphQL APIs, edge computing, and data lakehouse platforms are also evolving rapidly.',
     icon: '🗄️',
-    accent: { from: 'rgba(156,39,176,0.4)', to: 'rgba(33,150,243,0.2)' },
+    accent: { from: V.v4, to: V.v1 },
   },
   {
     category: 'Agile & Project Tools',
     description:
       'SCRUM, KANBAN, Jira, and Confluence streamline project management and team collaboration. Widely used in Agile-based software development life cycles.',
     icon: '📋',
-    accent: { from: 'rgba(33,150,243,0.4)', to: 'rgba(255,152,0,0.2)' },
+    accent: { from: V.v1, to: V.v4 },
   },
   {
     category: 'Legacy & Low-Code Modernization',
     description:
       'Mainframe modernization and hybrid cloud transitions are helping enterprises move from legacy systems. Low-code/no-code platforms like PowerApps and OutSystems speed up development.',
     icon: '🔄',
-    accent: { from: 'rgba(101,216,196,0.4)', to: 'rgba(156,39,176,0.2)' },
+    accent: { from: V.v2, to: V.v3 },
   },
 ];

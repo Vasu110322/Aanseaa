@@ -69,7 +69,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen }: ServiceCa
       onClick={open}
       onKeyDown={keyDown}
       sx={{
-        width: { xs: '100%', md: isCenter ? 460 : 420 },
+        width: { xs: '100%', md: isCenter ? 380 : 340 },
         maxWidth: { xs: 520, md: 'unset' },
         borderRadius: 5,
         overflow: 'hidden',
@@ -100,8 +100,8 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen }: ServiceCa
         opacity: isCenter ? 1 : 0.4,
       }} />
 
-      <Box sx={{ position: 'relative', p: { xs: 3, md: 4 } }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
+      <Box sx={{ position: 'relative', p: { xs: 2, md: 2.6 } }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.3 }}>
           <Typography variant="overline" sx={{
             color: '#7C3AED',
             fontWeight: 800,
@@ -123,12 +123,12 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen }: ServiceCa
           lineHeight: 1.1,
           mb: 2,
           color: '#fff',
-          fontSize: { xs: '1.5rem', md: '1.75rem' }
+          fontSize: { xs: '1.2rem', md: '1.4rem' }
         }}>
           {service.title}
         </Typography>
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2, mb: 3.5 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2, mb: 2.3 }}>
           {(service.bullets ?? []).slice(0, 4).map((b) => (
             <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
               <CheckCircleIcon sx={{ mt: 0.2, color: '#7C3AED', fontSize: '1.1rem' }} />
@@ -158,7 +158,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen }: ServiceCa
       {/* Decorative Visual Element */}
       <Box aria-hidden="true" sx={{
         position: 'relative',
-        height: 140,
+        height: 110,
         borderTop: '1px solid rgba(255,255,255,0.08)',
         background: 'rgba(0,0,0,0.3)',
         display: 'flex',
@@ -318,7 +318,7 @@ const OurServices: React.FC = () => {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       sx={{
-        py: { xs: 12, md: 20 },
+        py: { xs: 8, md: 13 },
         backgroundColor: '#000000',
         position: 'relative',
         overflow: 'hidden',
@@ -340,7 +340,7 @@ const OurServices: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          sx={{ textAlign: 'left', mb: { xs: 4, md: 6 } }}
+          sx={{ textAlign: 'left', mb: { xs: 2.6, md: 4 } }}
         >
           <Typography
             component="span"
@@ -348,7 +348,7 @@ const OurServices: React.FC = () => {
               display: 'inline-block',
               px: 2.5,
               py: 0.8,
-              mb: 1.5,
+              mb: 1,
               borderRadius: '999px',
               border: '1px solid rgba(124, 58, 237, 0.3)',
               backgroundColor: 'rgba(124, 58, 237, 0.08)',
@@ -367,7 +367,7 @@ const OurServices: React.FC = () => {
             lineHeight: 1.1,
             color: '#fff',
             maxWidth: 800,
-            fontSize: { xs: '2.5rem', md: '3.5rem' }
+            fontSize: { xs: '2rem', md: '2.8rem' }
           }}>
             Solutions Designed for the <Box component="span" sx={{ color: '#7C3AED' }}>Future</Box>
           </Typography>
@@ -405,7 +405,7 @@ const OurServices: React.FC = () => {
           {/* ── Stage ── */}
           <Box
             sx={{
-              position: 'relative', height: { xs: 580, md: 620 },
+              position: 'relative', height: { xs: 450, md: 500 },
               overflow: 'hidden', touchAction: 'pan-y',
               cursor: isDragging ? 'grabbing' : 'grab',
               userSelect: 'none',
@@ -425,7 +425,7 @@ const OurServices: React.FC = () => {
                 <Box sx={{
                   position: 'absolute', inset: 0,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transform: `translateX(calc(-45% + ${dragOffset * 0.2}px)) translateY(20px) rotateY(-15deg) scale(0.85)`,
+                  transform: `translateX(calc(-35% + ${dragOffset * 0.2}px)) translateY(20px) rotateY(-15deg) scale(0.85)`,
                   opacity: 0.4, filter: 'blur(4px)',
                   pointerEvents: 'none',
                   transition: sideTx,
@@ -456,7 +456,7 @@ const OurServices: React.FC = () => {
                 <Box sx={{
                   position: 'absolute', inset: 0,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transform: `translateX(calc(45% + ${dragOffset * 0.2}px)) translateY(20px) rotateY(15deg) scale(0.85)`,
+                  transform: `translateX(calc(35% + ${dragOffset * 0.2}px)) translateY(20px) rotateY(15deg) scale(0.85)`,
                   opacity: 0.4, filter: 'blur(4px)',
                   pointerEvents: 'none',
                   transition: sideTx,

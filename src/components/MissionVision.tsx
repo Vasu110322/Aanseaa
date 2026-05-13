@@ -126,7 +126,7 @@ const MissionVision: React.FC = () => {
       }}
       onMouseLeave={() => setPointer({ x: 0, y: 0 })}
       sx={{
-        py: { xs: 8, md: 12 },
+        py: { xs: 6, md: 9 },
         backgroundColor: '#030303',
         position: 'relative',
         overflow: 'hidden',
@@ -181,7 +181,7 @@ const MissionVision: React.FC = () => {
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', md: '1fr 1.2fr' },
-            gap: { xs: 8, md: 10 },
+            gap: { xs: 6, md: 7.5 },
             alignItems: 'center',
           }}
         >
@@ -228,8 +228,8 @@ const MissionVision: React.FC = () => {
                 variant="h2"
                 component="h2"
                 sx={{
-                  mt: 1.5,
-                  mb: 3,
+                  mt: 1,
+                  mb: 2.5,
                   fontWeight: 800,
                   letterSpacing: 0,
                   lineHeight: 1.12,
@@ -275,7 +275,7 @@ const MissionVision: React.FC = () => {
                   alignItems: 'center',
                   justifyContent: { xs: 'center', md: 'flex-start' },
                   gap: 1,
-                  mb: 4,
+                  mb: 3,
                 }}
               >
                 <Box sx={{ width: 6, height: 6, borderRadius: '50%', border: '1px solid', borderColor: ACCENT }} />
@@ -307,7 +307,7 @@ const MissionVision: React.FC = () => {
                     mt: activeContent.paragraphs.length ? 4 : 3,
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: 2.4,
+                    gap: 1.8,
                     alignItems: { xs: 'center', md: 'flex-start' },
                   }}
                 >
@@ -362,7 +362,7 @@ const MissionVision: React.FC = () => {
           <Box
             sx={{
               position: 'relative',
-              height: { xs: 430, sm: 500, md: 560 },
+              height: { xs: 340, sm: 400, md: 450 },
               transform: { md: `translate3d(${pointer.x * 7}px, ${pointer.y * 7}px, 0)` },
               transition: 'transform 220ms ease-out',
             }}
@@ -463,7 +463,7 @@ const MissionVision: React.FC = () => {
                       sx={{
                         flex: 1,
                         minWidth: 0,
-                        py: { xs: 2.1, sm: 2.5, md: 3 },
+                        py: { xs: 1.6, sm: 1.8, md: 2.2 },
                         px: { xs: 0.6, sm: 1 },
                         textTransform: 'none',
                         color: isActive ? '#fff' : 'rgba(255,255,255,0.48)',

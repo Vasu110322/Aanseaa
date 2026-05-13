@@ -52,8 +52,6 @@ const NAV_CORPORATE: NavDropdownGroup = {
     { label: 'About Us', path: '/about' },
     { label: 'Careers', path: '/careers' },
     { label: 'Contact Us', path: '/contact' },
-    { label: 'Who We Are', path: '/about#who-we-are' },
-    { label: 'Our Group Companies', path: '/about#our-group-companies' },
   ],
 };
 
@@ -74,7 +72,7 @@ const MENU_PAPER_SX = {
   WebkitBackdropFilter: 'blur(16px)',
   border: '1px solid rgba(255,255,255,0.08)',
   borderRadius: 2,
-  minWidth: 220,
+  width: 240,
   '& .MuiMenuItem-root': {
     typography: 'body2',
     py: 1.25,
@@ -119,8 +117,6 @@ const navLinkUnderlineSx = {
   },
 };
 
-const HOVER_CLOSE_MS = 120;
-
 const Navbar: React.FC<NavbarProps> = ({
   logoSrc = aanseaaLogo,
   hrPortalHref = '/hr-portal',
@@ -135,6 +131,9 @@ const Navbar: React.FC<NavbarProps> = ({
 
   const [corporateAnchor, setCorporateAnchor] = useState<null | HTMLElement>(null);
   const [solutionsAnchor, setSolutionsAnchor] = useState<null | HTMLElement>(null);
+  const [isPersistent, setIsPersistent] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const capsuleRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearCloseTimer = useCallback(() => {
@@ -146,38 +145,36 @@ const Navbar: React.FC<NavbarProps> = ({
 
   const scheduleCloseMenus = useCallback(() => {
     clearCloseTimer();
-    closeTimerRef.current = setTimeout(() => {
-      setCorporateAnchor(null);
-      setSolutionsAnchor(null);
-    }, HOVER_CLOSE_MS);
-  }, [clearCloseTimer]);
+    // Only schedule close if NOT in persistent (clicked) mode
+    if (!isPersistent) {
+      closeTimerRef.current = setTimeout(() => {
+        setCorporateAnchor(null);
+        setSolutionsAnchor(null);
+      }, 120);
+    }
+  }, [clearCloseTimer, isPersistent]);
 
-  const openCorporate = (el: HTMLElement) => {
+  const openCorporate = () => {
     clearCloseTimer();
     setSolutionsAnchor(null);
-    setCorporateAnchor(el);
+    if (capsuleRef.current) {
+      setCorporateAnchor(capsuleRef.current);
+    }
   };
 
-  const openSolutions = (el: HTMLElement) => {
+  const openSolutions = () => {
     clearCloseTimer();
     setCorporateAnchor(null);
-    setSolutionsAnchor(el);
-  };
-
-  const handleDropdownKeyDown = (e: React.KeyboardEvent, open: (el: HTMLElement) => void) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      open(e.currentTarget as HTMLElement);
-    }
-    if (e.key === 'Escape') {
-      setCorporateAnchor(null);
-      setSolutionsAnchor(null);
+    if (capsuleRef.current) {
+      setSolutionsAnchor(capsuleRef.current);
     }
   };
 
   const closeAllMenus = () => {
+    clearCloseTimer();
     setCorporateAnchor(null);
     setSolutionsAnchor(null);
+    setIsPersistent(false);
   };
 
   useEffect(() => {
@@ -192,6 +189,22 @@ const Navbar: React.FC<NavbarProps> = ({
       window.removeEventListener('scroll', onScroll);
     };
   }, []);
+
+  // Global click listener to close menus when clicking anywhere
+  useEffect(() => {
+    if (corporateAnchor || solutionsAnchor) {
+      const handleGlobalClick = () => {
+        closeAllMenus();
+      };
+      const timer = setTimeout(() => {
+        window.addEventListener('click', handleGlobalClick);
+      }, 0);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('click', handleGlobalClick);
+      };
+    }
+  }, [corporateAnchor, solutionsAnchor]);
 
   const showNavbarBackground = isHomePage && hasScrolled;
   const glassCapsuleSx = {
@@ -215,14 +228,27 @@ const Navbar: React.FC<NavbarProps> = ({
   const renderDropdownTrigger = (
     group: NavDropdownGroup,
     anchor: HTMLElement | null,
-    setAnchor: (v: null | HTMLElement) => void,
-    openFromHover: (el: HTMLElement) => void,
+    openFromHover: () => void,
     which: 'corporate' | 'solutions',
   ) => {
     const menuOpen = Boolean(anchor);
+    const handleMouseEnter = () => {
+      openFromHover();
+    };
+
+    const handleClick = (e: React.MouseEvent) => {
+      e.stopPropagation(); // Prevent global click from firing immediately
+      if (menuOpen && isPersistent) {
+        closeAllMenus();
+      } else {
+        setIsPersistent(true);
+        openFromHover();
+      }
+    };
+
     return (
       <Box
-        onMouseEnter={(e) => openFromHover(e.currentTarget as HTMLElement)}
+        onMouseEnter={handleMouseEnter}
         onMouseLeave={scheduleCloseMenus}
         sx={{ display: 'inline-flex' }}
       >
@@ -234,9 +260,7 @@ const Navbar: React.FC<NavbarProps> = ({
           aria-haspopup="true"
           aria-expanded={menuOpen}
           aria-controls={menuOpen ? `${which}-menu` : undefined}
-          onClick={(e) => {
-            menuOpen ? setAnchor(null) : openFromHover(e.currentTarget as HTMLElement);
-          }}
+          onClick={handleClick}
           sx={{
             ...desktopNavItemSx,
             cursor: 'pointer',
@@ -261,35 +285,43 @@ const Navbar: React.FC<NavbarProps> = ({
           id={`${which}-menu`}
           anchorEl={anchor}
           open={menuOpen}
-          onClose={() => setAnchor(null)}
+          onClose={closeAllMenus}
           slotProps={{
             paper: {
               elevation: 0,
               sx: MENU_PAPER_SX,
             },
             list: {
-              onMouseEnter: clearCloseTimer,
-              onMouseLeave: scheduleCloseMenus,
               'aria-labelledby': `${which}-trigger`,
               autoFocus: false,
               dense: true,
             },
           }}
-          anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-          transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
           disableAutoFocusItem
           transitionDuration={150}
+          disableEnforceFocus
+          disableAutoFocus
+          disableRestoreFocus
+          sx={{ pointerEvents: 'none' }}
         >
-          {group.items.map((item) => (
-            <MenuItem
-              key={item.path}
-              component={Link}
-              to={item.path}
-              onClick={closeAllMenus}
-            >
-              {item.label}
-            </MenuItem>
-          ))}
+          <Box 
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleCloseMenus}
+            sx={{ pointerEvents: 'auto' }}
+          >
+            {group.items.map((item) => (
+              <MenuItem
+                key={item.path}
+                component={Link}
+                to={item.path}
+                onClick={closeAllMenus}
+              >
+                {item.label}
+              </MenuItem>
+            ))}
+          </Box>
         </Menu>
       </Box>
     );
@@ -421,6 +453,7 @@ const Navbar: React.FC<NavbarProps> = ({
         }}
       >
         <Box
+          ref={capsuleRef}
           sx={{
             ...glassCapsuleSx,
             display: { xs: 'none', md: 'inline-flex' },
@@ -455,6 +488,7 @@ const Navbar: React.FC<NavbarProps> = ({
           </Box>
 
           <Box
+            ref={navRef}
             component="nav"
             aria-label="Primary"
             sx={{
@@ -481,14 +515,12 @@ const Navbar: React.FC<NavbarProps> = ({
             {renderDropdownTrigger(
               NAV_CORPORATE,
               corporateAnchor,
-              setCorporateAnchor,
               openCorporate,
               'corporate',
             )}
             {renderDropdownTrigger(
               NAV_SOLUTIONS,
               solutionsAnchor,
-              setSolutionsAnchor,
               openSolutions,
               'solutions',
             )}

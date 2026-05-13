@@ -1,14 +1,16 @@
 import React from 'react';
 import { Box, Container, Typography, Divider, Link as MuiLink, Button } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 const Footer: React.FC = () => {
+  const location = useLocation();
+  const isContactPage = location.pathname === '/contact';
+
   const usefulLinks = [
     { label: 'Home', path: '/' },
-    { label: 'Who We are', path: '/about#who-we-are' },
     { label: 'Our Group Companies', path: '/about#our-group-companies' },
     { label: 'Products', path: '/products' },
     { label: 'Services', path: '/services' },
@@ -30,89 +32,91 @@ const Footer: React.FC = () => {
   return (
     <Box sx={{ backgroundColor: '#000000', position: 'relative', overflow: 'hidden' }}>
       {/* CTA Banner */}
-      <Container maxWidth="lg">
-        <Box
-          component={motion.div}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          sx={{
-            py: { xs: 8, md: 10 },
-            px: { xs: 4, md: 8 },
-            borderRadius: '32px',
-            border: '1px solid rgba(124, 58, 237, 0.2)',
-            background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)',
-            textAlign: 'center',
-            position: 'relative',
-            overflow: 'hidden',
-            mb: { xs: 8, md: 10 },
-          }}
-        >
-          {/* Decorative glow */}
+      {!isContactPage && (
+        <Container maxWidth="lg">
           <Box
+            component={motion.div}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             sx={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: '80%',
-              height: '80%',
-              background: 'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.12) 0%, transparent 70%)',
-              pointerEvents: 'none',
+              py: { xs: 8, md: 10 },
+              px: { xs: 4, md: 8 },
+              borderRadius: '32px',
+              border: '1px solid rgba(124, 58, 237, 0.2)',
+              background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)',
+              textAlign: 'center',
+              position: 'relative',
+              overflow: 'hidden',
+              mb: { xs: 8, md: 10 },
             }}
-          />
+          >
+            {/* Decorative glow */}
+            <Box
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: '80%',
+                height: '80%',
+                background: 'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.12) 0%, transparent 70%)',
+                pointerEvents: 'none',
+              }}
+            />
 
-          <Typography
-            variant="h2"
-            sx={{
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
-              mb: 2,
-              color: '#fff',
-              position: 'relative',
-              zIndex: 1,
-            }}
-          >
-            Let's Build Something{' '}
-            <Box component="span" sx={{ color: '#7C3AED' }}>
-              Amazing
-            </Box>
-          </Typography>
-          <Typography
-            sx={{
-              fontSize: '1.15rem',
-              color: '#999999',
-              maxWidth: 540,
-              mx: 'auto',
-              mb: 4,
-              lineHeight: 1.7,
-              position: 'relative',
-              zIndex: 1,
-            }}
-          >
-            Ready to transform your business with cutting-edge technology? Get in touch with our team.
-          </Typography>
-          <Button
-            component={RouterLink}
-            to="/contact"
-            variant="contained"
-            color="primary"
-            size="large"
-            endIcon={<ArrowForwardIcon />}
-            sx={{
-              px: 4,
-              py: 1.5,
-              borderRadius: 999,
-              fontSize: '1rem',
-              position: 'relative',
-              zIndex: 1,
-            }}
-          >
-            Talk to Us
-          </Button>
-        </Box>
-      </Container>
+            <Typography
+              variant="h2"
+              sx={{
+                fontWeight: 800,
+                letterSpacing: '-0.03em',
+                mb: 2,
+                color: '#fff',
+                position: 'relative',
+                zIndex: 1,
+              }}
+            >
+              Let's Build Something{' '}
+              <Box component="span" sx={{ color: '#7C3AED' }}>
+                Amazing
+              </Box>
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: '1.15rem',
+                color: '#999999',
+                maxWidth: 540,
+                mx: 'auto',
+                mb: 4,
+                lineHeight: 1.7,
+                position: 'relative',
+                zIndex: 1,
+              }}
+            >
+              Ready to transform your business with cutting-edge technology? Get in touch with our team.
+            </Typography>
+            <Button
+              component={RouterLink}
+              to="/contact"
+              variant="contained"
+              color="primary"
+              size="large"
+              endIcon={<ArrowForwardIcon />}
+              sx={{
+                px: 4,
+                py: 1.5,
+                borderRadius: 999,
+                fontSize: '1rem',
+                position: 'relative',
+                zIndex: 1,
+              }}
+            >
+              Talk to Us
+            </Button>
+          </Box>
+        </Container>
+      )}
 
       {/* Footer Content */}
       <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>

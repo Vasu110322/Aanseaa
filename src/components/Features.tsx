@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, Typography, Container, Card, CardContent } from '@mui/material';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import DeviceHubIcon from '@mui/icons-material/DeviceHub';
 import CodeIcon from '@mui/icons-material/Code';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
@@ -60,7 +60,7 @@ const defaultFeatures: FeatureItem[] = [
 ];
 
 // Framer motion variants
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -71,7 +71,7 @@ const containerVariants = {
   },
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 50 },
   visible: {
     opacity: 1,
@@ -92,7 +92,7 @@ const Features: React.FC<FeaturesProps> = ({
   return (
     <Box
       sx={{
-        py: { xs: 8, md: 12 },
+        py: { xs: 6, md: 9 },
         backgroundColor: '#000000',
         position: 'relative',
         overflow: 'hidden',
@@ -109,14 +109,14 @@ const Features: React.FC<FeaturesProps> = ({
       }}
     >
       <Container maxWidth="lg" sx={{ position: 'relative' }}>
-        <Box sx={{ textAlign: 'left', mb: { xs: 4, md: 6 } }}>
+        <Box sx={{ textAlign: 'left', mb: { xs: 3, md: 4 } }}>
           <Typography
             component="span"
             sx={{
               display: 'inline-block',
               px: 2,
               py: 0.6,
-              mb: 3,
+              mb: 2,
               borderRadius: '999px',
               border: '1px solid rgba(124, 58, 237, 0.3)',
               backgroundColor: 'rgba(124, 58, 237, 0.08)',
@@ -132,7 +132,7 @@ const Features: React.FC<FeaturesProps> = ({
           <Typography
             variant="h2"
             sx={{
-              mt: 1.5,
+              mt: 1,
               fontWeight: 800,
               letterSpacing: '-0.02em',
               maxWidth: 860,
@@ -141,7 +141,7 @@ const Features: React.FC<FeaturesProps> = ({
           >
             {sectionTitle}
           </Typography>
-          <Typography variant="body1" sx={{ mt: 2.5, color: 'text.secondary', lineHeight: 1.7, fontSize: '1.15rem', maxWidth: 860 }}>
+          <Typography variant="body1" sx={{ mt: 1.5, color: 'text.secondary', lineHeight: 1.7, fontSize: '1.15rem', maxWidth: 860 }}>
             {sectionSubtitle}
           </Typography>
         </Box>
@@ -184,7 +184,7 @@ const Features: React.FC<FeaturesProps> = ({
                   },
                 }}
               >
-                <CardContent sx={{ p: { xs: 3.5, md: 4.5 } }}>
+                <CardContent sx={{ p: { xs: 2.8, md: 3.5 } }}>
                   <Box
                     className="feature-icon-wrapper"
                     sx={{
@@ -193,7 +193,7 @@ const Features: React.FC<FeaturesProps> = ({
                       borderRadius: '50%',
                       display: 'grid',
                       placeItems: 'center',
-                      mb: 3.5,
+                      mb: 2.5,
                       background: 'rgba(255,255,255,0.03)',
                       border: '1px solid rgba(255,255,255,0.08)',
                       color: '#7C3AED',
@@ -205,7 +205,7 @@ const Features: React.FC<FeaturesProps> = ({
                   >
                     {feature.icon}
                   </Box>
-                  <Typography variant="h5" component="h3" sx={{ mb: 2, fontWeight: 700, letterSpacing: '-0.01em', color: '#fff' }}>
+                  <Typography variant="h5" component="h3" sx={{ mb: 1, fontWeight: 700, letterSpacing: '-0.01em', color: '#fff' }}>
                     {feature.title}
                   </Typography>
                   <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.75, fontSize: '0.95rem' }}>
