@@ -40,9 +40,9 @@ const contactCards = [
         <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85, mb: 2 }}>
           677, 1st floor, 27th Main 13th cross,<br />HSR Layout, 1 sector, Bangalore,<br />Karnataka – 560102, India
         </Typography>
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Tiruppur</Typography>
+        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Coimbatore</Typography>
         <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85, mb: 2 }}>
-          2/165/1, Kottamangalam Village,<br />Udumalaipettai City, Tiruppur<br />Tamil Nadu – 642201, India
+          2/165/1, Kottamangalam Village,<br />Udumalaipettai City, Coimbatore<br />Tamil Nadu – 642201, India
         </Typography>
         <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>USA</Typography>
         <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85 }}>
@@ -310,8 +310,8 @@ const ContactUs: React.FC = () => {
 
             {/* Badge pill — identical to "WHY CHOOSE US" on your about page */}
             <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.15 }}>
-              <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 2.5, py: 0.8, mb: 4, border: '1px solid rgba(124,58,237,0.4)', borderRadius: '20px', backgroundColor: C.violetBadge }}>
-                <Box sx={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: C.violetLight, animation: 'glow-pulse 2s ease-in-out infinite', position: 'relative', '&::after': { content: '""', position: 'absolute', inset: -3, borderRadius: '50%', border: `1px solid ${C.violetLight}`, animation: 'pulse-ring 2s ease-out infinite' } }} />
+              <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 2.2, py: 0.7, mb: 4, borderRadius: '999px', border: '1px solid rgba(167,139,250,0.28)', background: C.violetBg }}>
+                <Box sx={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: C.violetLight, animation: 'glow-pulse 2s ease-in-out infinite', position: 'relative', '&::after': { content: '""', position: 'absolute', inset: -3, borderRadius: '50%', border: `1.5px solid ${C.violetLight}`, animation: 'pulse-ring 2s ease-out infinite' } }} />
                 <Typography sx={{ fontFamily: FONT, fontSize: '0.68rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.2em', textTransform: 'uppercase' }}>
                   Get in Touch
                 </Typography>
@@ -322,25 +322,55 @@ const ContactUs: React.FC = () => {
             <Box ref={headingRef} sx={{ mb: 3 }}>
               <motion.div initial={{ opacity: 0, y: 24 }} animate={headingInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
                 <Typography
+                  variant="h1"
                   sx={{
                     fontFamily: FONT,
-                    fontSize: { xs: '2.2rem', md: '3rem' },
+                    fontSize: {
+                      xs: 'clamp(2.75rem, 15vw, 3.5rem)',
+                      sm: 'clamp(3.5rem, 9vw, 4.4rem)',
+                      md: 'clamp(4.5rem, 8vw, 5.5rem)',
+                    },
                     fontWeight: 800,
-                    lineHeight: 1.15,
-                    letterSpacing: '-0.03em',
+                    lineHeight: 1.08,
+                    letterSpacing: '-0.04em',
                     mb: 2,
-                    background: 'linear-gradient(135deg, #a78bfa 0%, #7C3AED 40%, #6366F1 100%)',
+                    pb: 0.5,
+                    maxWidth: '100%',
+                    overflow: 'visible',
+                    overflowWrap: 'normal',
+                    background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
                     display: 'inline-block',
                   }}
                 >
-                  Let's Connect
+                  Let's{' '}
+                  <Box
+                    component="em"
+                    sx={{
+                      display: 'inline',
+                      fontStyle: 'italic',
+                      fontWeight: 400,
+                      background: `linear-gradient(120deg,${C.violetLight},#c084fc,${C.violet})`,
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
+                      backgroundSize: '200%',
+                      animation: 'shimmer 5s ease infinite',
+                      pr: '0.08em',
+                      '@keyframes shimmer': {
+                        '0%': { backgroundPosition: '0%' },
+                        '100%': { backgroundPosition: '200%' },
+                      },
+                    }}
+                  >
+                    Connect
+                  </Box>
                 </Typography>
               </motion.div>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={headingInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.55, delay: 0.18 }}>
-                <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: { xs: '0.93rem', md: '1rem' }, maxWidth: 440, mx: 'auto', fontWeight: 400, lineHeight: 1.8 }}>
+                <Typography sx={{ color: 'rgba(255,255,255,0.4)', fontFamily: FONT, fontSize: { xs: '0.78rem', md: '1rem' }, letterSpacing: { xs: '0.16em', md: '0.25em' }, textTransform: 'uppercase', maxWidth: 640, mx: 'auto', fontWeight: 400, lineHeight: 1.8 }}>
                   We bridge the gap between complex technology and human intuition.
                 </Typography>
               </motion.div>

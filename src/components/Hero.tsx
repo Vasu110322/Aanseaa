@@ -233,13 +233,22 @@ const Hero: React.FC<HeroProps> = ({
               >
                 Boost your business{' '}
                 <Box
-                  component="span"
+                  component="em"
                   sx={{
-                    background: 'linear-gradient(135deg, #a78bfa 0%, #7C3AED 40%, #6366F1 100%)',
+                    fontStyle: 'italic',
+                    fontWeight: 400,
+                    background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
+                    backgroundSize: '200%',
+                    animation: 'shimmer 5s ease infinite',
                     display: 'inline',
+                    pr: '0.08em',
+                    '@keyframes shimmer': {
+                      '0%': { backgroundPosition: '0%' },
+                      '100%': { backgroundPosition: '200%' },
+                    },
                   }}
                 >
                   with smart minds

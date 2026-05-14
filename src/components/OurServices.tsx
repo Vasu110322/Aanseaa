@@ -364,12 +364,37 @@ const OurServices: React.FC = () => {
           <Typography variant="h2" sx={{
             fontWeight: 900,
             letterSpacing: '-0.04em',
-            lineHeight: 1.1,
-            color: '#fff',
+            lineHeight: 1.08,
             maxWidth: 800,
-            fontSize: { xs: '2rem', md: '2.8rem' }
+            fontSize: { xs: '2rem', md: '2.8rem' },
+            pb: 0.5,
+            background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
           }}>
-            Solutions Designed for the <Box component="span" sx={{ color: '#7C3AED' }}>Future</Box>
+            Solutions Designed for the{' '}
+            <Box
+              component="em"
+              sx={{
+                display: 'inline',
+                fontStyle: 'italic',
+                fontWeight: 400,
+                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                backgroundSize: '200%',
+                animation: 'shimmer 5s ease infinite',
+                pr: '0.08em',
+                '@keyframes shimmer': {
+                  '0%': { backgroundPosition: '0%' },
+                  '100%': { backgroundPosition: '200%' },
+                },
+              }}
+            >
+              Future
+            </Box>
           </Typography>
 
           <Box sx={{ mt: 2, display: 'flex', justifyContent: 'flex-start' }}>

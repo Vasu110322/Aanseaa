@@ -134,12 +134,42 @@ const Features: React.FC<FeaturesProps> = ({
             sx={{
               mt: 1,
               fontWeight: 800,
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.04em',
+              lineHeight: 1.08,
               maxWidth: 860,
-              color: '#fff',
+              pb: 0.5,
+              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
             }}
           >
-            {sectionTitle}
+            {sectionTitle === 'Our Capabilities' ? (
+              <>
+                Our{' '}
+                <Box
+                  component="em"
+                  sx={{
+                    display: 'inline',
+                    fontStyle: 'italic',
+                    fontWeight: 400,
+                    background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                    backgroundSize: '200%',
+                    animation: 'shimmer 5s ease infinite',
+                    pr: '0.08em',
+                    '@keyframes shimmer': {
+                      '0%': { backgroundPosition: '0%' },
+                      '100%': { backgroundPosition: '200%' },
+                    },
+                  }}
+                >
+                  Capabilities
+                </Box>
+              </>
+            ) : sectionTitle}
           </Typography>
           <Typography variant="body1" sx={{ mt: 1.5, color: 'text.secondary', lineHeight: 1.7, fontSize: '1.15rem', maxWidth: 860 }}>
             {sectionSubtitle}
