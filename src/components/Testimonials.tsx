@@ -314,20 +314,45 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
             <Typography
               component="span"
               sx={{
-                display: 'inline-block',
-                px: 2,
-                py: 0.6,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 2.2,
+                py: 0.7,
                 mb: 2.4,
                 borderRadius: '999px',
-                border: '1px solid rgba(124, 58, 237, 0.3)',
-                backgroundColor: 'rgba(124, 58, 237, 0.08)',
-                color: '#7C3AED',
-                fontSize: '0.78rem',
+                border: '1px solid rgba(167,139,250,0.28)',
+                background: 'rgba(124,58,237,0.10)',
+                color: '#a78bfa',
+                fontSize: '0.72rem',
                 fontWeight: 700,
-                letterSpacing: '0.12em',
+                letterSpacing: '0.2em',
                 textTransform: 'uppercase',
               }}
             >
+              <Box
+                component="span"
+                sx={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: '50%',
+                  background: '#a78bfa',
+                  position: 'relative',
+                  '&::after': {
+                    content: '""',
+                    position: 'absolute',
+                    inset: -3,
+                    borderRadius: '50%',
+                    border: '1.5px solid #a78bfa',
+                    animation: 'pring 2s ease-out infinite',
+                  },
+                  '@keyframes pring': {
+                    '0%': { transform: 'scale(1)', opacity: 0.7 },
+                    '70%': { transform: 'scale(2.4)', opacity: 0 },
+                    '100%': { opacity: 0 },
+                  },
+                }}
+              />
               CLIENT REVIEWS
             </Typography>
 
@@ -336,15 +361,37 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
               sx={{
                 fontWeight: 800,
                 fontSize: { xs: '2.2rem', md: '3rem' },
-                lineHeight: 1.15,
-                letterSpacing: '-0.03em',
+                lineHeight: 1.08,
+                letterSpacing: '-0.04em',
                 mb: 2,
+                pb: 0.5,
                 textAlign: 'left',
-                color: '#fff',
+                background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
               }}
             >
               What Our Clients Say{' '}
-              <Box component="span" sx={{ color: '#7C3AED' }}>
+              <Box
+                component="em"
+                sx={{
+                  display: 'inline',
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  backgroundSize: '200%',
+                  animation: 'shimmer 5s ease infinite',
+                  pr: '0.08em',
+                  '@keyframes shimmer': {
+                    '0%': { backgroundPosition: '0%' },
+                    '100%': { backgroundPosition: '200%' },
+                  },
+                }}
+              >
                 About Us
               </Box>
             </Typography>

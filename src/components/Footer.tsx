@@ -11,7 +11,6 @@ const Footer: React.FC = () => {
 
   const usefulLinks = [
     { label: 'Home', path: '/' },
-    { label: 'Our Group Companies', path: '/about#our-group-companies' },
     { label: 'Products', path: '/products' },
     { label: 'Services', path: '/services' },
     { label: 'Careers', path: '/careers' },

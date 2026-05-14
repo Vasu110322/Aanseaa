@@ -140,12 +140,56 @@ const ProductShowcase: React.FC = () => {
             sx={{
               mt: 1,
               fontWeight: 800,
-              letterSpacing: '-0.03em',
+              letterSpacing: '-0.04em',
+              lineHeight: 1.08,
               maxWidth: 860,
-              color: '#fff',
+              pb: 0.5,
+              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
             }}
           >
-            AI and Agentic AI products built for real-world outcomes.
+            <Box
+              component="em"
+              sx={{
+                display: 'inline',
+                fontStyle: 'italic',
+                fontWeight: 400,
+                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                backgroundSize: '200%',
+                animation: 'shimmer 5s ease infinite',
+                pr: '0.08em',
+                '@keyframes shimmer': {
+                  '0%': { backgroundPosition: '0%' },
+                  '100%': { backgroundPosition: '200%' },
+                },
+              }}
+            >
+              AI
+            </Box>{' '}
+            and{' '}
+            <Box
+              component="em"
+              sx={{
+                display: 'inline',
+                fontStyle: 'italic',
+                fontWeight: 400,
+                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                backgroundSize: '200%',
+                animation: 'shimmer 5s ease infinite',
+                pr: '0.08em',
+              }}
+            >
+              Agentic AI
+            </Box>{' '}
+            products built for real-world outcomes.
           </Typography>
         </Box>
 
