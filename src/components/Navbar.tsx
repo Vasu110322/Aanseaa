@@ -306,7 +306,7 @@ const Navbar: React.FC<NavbarProps> = ({
           disableRestoreFocus
           sx={{ pointerEvents: 'none' }}
         >
-          <Box 
+          <Box
             onMouseEnter={clearCloseTimer}
             onMouseLeave={scheduleCloseMenus}
             sx={{ pointerEvents: 'auto' }}
