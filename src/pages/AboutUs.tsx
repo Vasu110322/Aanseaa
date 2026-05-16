@@ -171,6 +171,31 @@ const AboutUs: React.FC = () => {
             >
               <Box sx={{ maxWidth: 880 }}>
                 <motion.div variants={revealUp}>
+                  <Box
+                    component={motion.span}
+                    whileHover={{ scale: 1.05 }}
+                    sx={{
+                      display: 'inline-flex', alignItems: 'center', gap: 1,
+                      px: 2.5, py: 0.8, mb: 3.5,
+                      borderRadius: '999px',
+                      border: '1px solid rgba(124, 58, 237, 0.35)',
+                      backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                      backdropFilter: 'blur(8px)',
+                      cursor: 'default',
+                    }}
+                  >
+                    <Box sx={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#7C3AED', boxShadow: '0 0 8px #7C3AED' }} />
+                    <Typography sx={{
+                      color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', fontWeight: 600,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                    }}>
+                      About Aanseaa
+                    </Typography>
+                  </Box>
+                </motion.div>
+
+                <motion.div variants={revealUp}>
                   <Typography
                     variant="h1"
                     sx={{
@@ -205,64 +230,16 @@ const AboutUs: React.FC = () => {
                     We combine design, engineering and strategy to deliver scalable products and services that empower businesses globally.
                   </Typography>
                 </motion.div>
-
-                <motion.div variants={revealUp}>
-                  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                    <Button
-                      variant="contained"
-                      size="large"
-                      sx={{
-                        height: 56,
-                        px: 4,
-                        borderRadius: '999px',
-                        fontSize: '1rem',
-                        fontWeight: 700,
-                        textTransform: 'none',
-                        backgroundColor: '#7C3AED',
-                        boxShadow: '0 10px 30px rgba(124, 58, 237, 0.3)',
-                        '&:hover': {
-                          backgroundColor: '#6D28D9',
-                          boxShadow: '0 15px 40px rgba(124, 58, 237, 0.4)',
-                        }
-                      }}
-                    >
-                      Our Services
-                    </Button>
-                  </Stack>
-                </motion.div>
               </Box>
             </motion.div>
           </Container>
         </Box>
 
-        {/* Content Sections with Scroll Transitions */}
+        {/* Content Sections */}
         <Box sx={{ position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <WhoWeAreSection />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <WhyChooseUs />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <GroupCompanies />
-          </motion.div>
+          <WhoWeAreSection />
+          <WhyChooseUs />
+          <GroupCompanies />
         </Box>
       </Box>
     </Box>

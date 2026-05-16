@@ -5,6 +5,9 @@ import { motion } from 'framer-motion';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
+import ShiftLeftImg from '../assets/ShiftLeft.png';
+import AgentGuardImg from '../assets/AgentGuard.png';
+import LangorcImg from '../assets/Langorc.png';
 
 type ShowcaseProduct = {
   name: string;
@@ -13,6 +16,8 @@ type ShowcaseProduct = {
   bullets: string[];
   accent: { from: string; to: string };
   Icon: typeof AutoAwesomeOutlinedIcon;
+  image: string;
+  exploreLink: string;
 };
 
 const progressFill = keyframes`
@@ -42,8 +47,10 @@ const ProductShowcase: React.FC = () => {
         description:
           'ShiftLeft brings AI into your engineering workflow early—catching issues sooner, accelerating delivery, and improving quality without slowing teams down.',
         bullets: ['Smarter reviews', 'Earlier risk detection', 'Faster iteration loops'],
-        accent: { from: 'rgba(124, 58, 237, 0.95)', to: 'rgba(99, 102, 241, 0.85)' },
+        accent: { from: 'rgba(255, 100, 0, 0.95)', to: 'rgba(255, 160, 0, 0.85)' },
         Icon: AutoAwesomeOutlinedIcon,
+        image: ShiftLeftImg,
+        exploreLink: '#',
       },
       {
         name: 'AgentGuard',
@@ -53,6 +60,8 @@ const ProductShowcase: React.FC = () => {
         bullets: ['Policy enforcement', 'Observability & audits', 'Secure-by-default'],
         accent: { from: 'rgba(139, 92, 246, 0.95)', to: 'rgba(124, 58, 237, 0.85)' },
         Icon: SecurityOutlinedIcon,
+        image: AgentGuardImg,
+        exploreLink: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/',
       },
       {
         name: 'LangOrch',
@@ -60,8 +69,10 @@ const ProductShowcase: React.FC = () => {
         description:
           'LangOrch orchestrates tools, models, and workflows—making complex multi-step agent systems reliable, scalable, and easy to evolve over time.',
         bullets: ['Workflow routing', 'Tool & model chaining', 'Production-grade reliability'],
-        accent: { from: 'rgba(168, 85, 247, 0.95)', to: 'rgba(124, 58, 237, 0.85)' },
+        accent: { from: 'rgba(122, 71, 8, 0.95)', to: 'rgba(99, 50, 14, 0.85)' },
         Icon: AccountTreeOutlinedIcon,
+        image: LangorcImg,
+        exploreLink: '#',
       },
     ],
     []
@@ -335,130 +346,153 @@ const ProductShowcase: React.FC = () => {
           </Box>
 
           {/* Right: visual panel */}
-          <Box
-            sx={{
-              position: 'relative',
-              borderRadius: '24px',
-              overflow: 'hidden',
-              minHeight: { xs: 340, md: 420 },
-              border: '1px solid rgba(124, 58, 237, 0.15)',
-              boxShadow: '0 22px 70px rgba(0,0,0,0.4)',
-              background: `
-                linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.55)),
-                radial-gradient(900px 520px at 25% 25%, ${active.accent.from}, transparent 58%),
-                radial-gradient(900px 520px at 78% 35%, ${active.accent.to}, transparent 55%)
-              `,
-              animation: `${panelEnter} 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
-              '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
-            }}
-          >
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Box
               sx={{
-                position: 'absolute',
-                inset: 0,
-                background:
-                  'linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02))',
-                pointerEvents: 'none',
-              }}
-            />
-
-            <Box sx={{ position: 'absolute', left: { xs: 18, md: 28 }, top: { xs: 18, md: 28 } }}>
-              <Box
-                sx={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 1,
-                  px: 1.5,
-                  py: 0.75,
-                  borderRadius: 999,
-                  border: '1px solid rgba(255,255,255,0.18)',
-                  backgroundColor: 'rgba(0,0,0,0.28)',
-                  backdropFilter: 'blur(10px)',
-                  WebkitBackdropFilter: 'blur(10px)',
-                }}
-              >
-                <ActiveIcon sx={{ color: 'rgba(255,255,255,0.85)' }} fontSize="small" />
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 650 }}>
-                  {active.eyebrow}
-                </Typography>
-              </Box>
-            </Box>
-
-            <Card
-              sx={{
-                position: 'absolute',
-                left: { xs: 16, md: 28 },
-                right: { xs: 16, md: 28 },
-                bottom: { xs: 16, md: 28 },
-                borderRadius: 4,
-                backgroundColor: 'rgba(10,10,10,0.52)',
-                border: '1px solid rgba(255,255,255,0.16)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 1.5,
+                py: 0.75,
+                borderRadius: 999,
+                border: '1px solid rgba(255,255,255,0.18)',
+                backgroundColor: 'rgba(0,0,0,0.28)',
+                backdropFilter: 'blur(10px)',
+                WebkitBackdropFilter: 'blur(10px)',
+                alignSelf: 'flex-start',
               }}
             >
-              <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
-                <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
-                  <Box sx={{ minWidth: 0 }}>
-                    <Typography
-                      variant="h4"
-                      sx={{
-                        fontWeight: 820,
-                        letterSpacing: '-0.02em',
-                        lineHeight: 1.1,
-                        color: 'rgba(255,255,255,0.95)',
-                      }}
-                    >
-                      {active.name}
-                    </Typography>
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        mt: 1.25,
-                        color: 'rgba(255,255,255,0.78)',
-                        lineHeight: 1.7,
-                        maxWidth: 820,
-                      }}
-                    >
-                      {active.description}
-                    </Typography>
-                  </Box>
+              <ActiveIcon sx={{ color: 'rgba(255,255,255,0.85)' }} fontSize="small" />
+              <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 650 }}>
+                {active.eyebrow}
+              </Typography>
+            </Box>
 
-                  <Button
-                    variant="contained"
-                    color="secondary"
-                    sx={{
-                      borderRadius: 999,
-                      px: 2.25,
-                      whiteSpace: 'nowrap',
-                      alignSelf: { xs: 'flex-start', md: 'center' },
-                    }}
-                  >
-                    Explore
-                  </Button>
-                </Box>
+            <Box
+              sx={{
+                position: 'relative',
+                borderRadius: '24px',
+                overflow: 'hidden',
+                minHeight: { xs: 280, md: 350 },
+                border: `1px solid ${active.name === 'ShiftLeft' ? 'rgba(253, 119, 3, 0.3)' : active.accent.from}`,
+                boxShadow: '0 22px 70px rgba(0,0,0,0.4)',
+                background: (active.name === 'ShiftLeft' || active.name === 'LangOrch')
+                  ? 'rgba(10, 10, 10, 0.95)'
+                  : `
+                    linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.55)),
+                    radial-gradient(900px 520px at 25% 25%, ${active.accent.from}, transparent 58%),
+                    radial-gradient(900px 520px at 78% 35%, ${active.accent.to}, transparent 55%)
+                  `,
+                animation: `${panelEnter} 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
+                '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+              }}
+            >
+              <Box
+                component="img"
+                src={active.image}
+                alt={active.name}
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'fill',
+                  zIndex: 0,
+                }}
+              />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: 0,
+                  background:
+                    'linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02))',
+                  pointerEvents: 'none',
+                  zIndex: 1,
+                }}
+              />
 
-                <Box sx={{ mt: 1.5, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                  {active.bullets.map((b) => (
-                    <Box
-                      key={b}
-                      sx={{
-                        px: 1.25,
-                        py: 0.6,
-                        borderRadius: 999,
-                        border: '1px solid rgba(255,255,255,0.16)',
-                        backgroundColor: 'rgba(255,255,255,0.06)',
-                      }}
-                    >
-                      <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.82)', fontWeight: 650 }}>
-                        {b}
+
+
+              <Card
+                sx={{
+                  position: 'absolute',
+                  left: { xs: 16, md: 28 },
+                  right: { xs: 16, md: 28 },
+                  bottom: { xs: 16, md: 28 },
+                  borderRadius: 4,
+                  backgroundColor: 'rgba(10,10,10,0.15)',
+                  border: '1px solid rgba(255,255,255,0.16)',
+                  backdropFilter: 'blur(4px)',
+                  WebkitBackdropFilter: 'blur(4px)',
+                  boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
+                }}
+              >
+                <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
+                  <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography
+                        variant="h4"
+                        sx={{
+                          fontWeight: 820,
+                          letterSpacing: '-0.02em',
+                          lineHeight: 1.1,
+                          color: 'rgba(255,255,255,0.95)',
+                        }}
+                      >
+                        {active.name}
+                      </Typography>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          mt: 1.25,
+                          color: 'rgba(255,255,255,0.78)',
+                          lineHeight: 1.7,
+                          maxWidth: 820,
+                        }}
+                      >
+                        {active.description}
                       </Typography>
                     </Box>
-                  ))}
-                </Box>
-              </CardContent>
-            </Card>
+
+                    <Button
+                      variant="contained"
+                      color="secondary"
+                      component="a"
+                      href={active.exploreLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{
+                        borderRadius: 999,
+                        px: 2.25,
+                        whiteSpace: 'nowrap',
+                        alignSelf: { xs: 'flex-start', md: 'center' },
+                      }}
+                    >
+                      Explore
+                    </Button>
+                  </Box>
+
+                  <Box sx={{ mt: 1.5, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                    {active.bullets.map((b) => (
+                      <Box
+                        key={b}
+                        sx={{
+                          px: 1.25,
+                          py: 0.6,
+                          borderRadius: 999,
+                          border: '1px solid rgba(255,255,255,0.16)',
+                          backgroundColor: 'rgba(255,255,255,0.06)',
+                        }}
+                      >
+                        <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.82)', fontWeight: 650 }}>
+                          {b}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Box>
+                </CardContent>
+              </Card>
+            </Box>
           </Box>
         </Box>
       </Container>
