@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, Container, Card, CardContent, Chip, Divider, Avatar } from '@mui/material';
+import { Box, Typography, Container, Card, Chip, Divider, Avatar } from '@mui/material';
 import { motion, type Variants } from 'framer-motion';
 import DeviceHubIcon from '@mui/icons-material/DeviceHub';
 import CodeIcon from '@mui/icons-material/Code';

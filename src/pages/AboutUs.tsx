@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { Box, Container, Typography, alpha, useTheme, Button, Stack } from '@mui/material';
+import { Box, Container, Typography, alpha, useTheme, } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import WhoWeAreSection from '../components/about_us/WhoWeAreSection';
 import WhyChooseUs from '../components/about_us/WhyChooseUs';
