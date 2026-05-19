@@ -10,7 +10,42 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { eyebrowSx } from '../design';
+
+// Mui Icons for services
+import CodeIcon from '@mui/icons-material/Code';
+import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
+import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
+import StorageIcon from '@mui/icons-material/Storage';
+import RouterIcon from '@mui/icons-material/Router';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import CampaignIcon from '@mui/icons-material/Campaign';
+import ShieldIcon from '@mui/icons-material/Shield';
+import PaletteIcon from '@mui/icons-material/Palette';
+import BugReportIcon from '@mui/icons-material/BugReport';
+import CloudQueueIcon from '@mui/icons-material/CloudQueue';
+import GroupsIcon from '@mui/icons-material/Groups';
+
 import { servicesData } from '../data/services';
+
+// Helper to map service keys to icons
+const getServiceIcon = (key: string) => {
+  switch (key) {
+    case 'application-development': return CodeIcon;
+    case 'mobile-web-development': return PhoneIphoneIcon;
+    case 'managed-services': return SettingsSuggestIcon;
+    case 'data-services': return StorageIcon;
+    case 'iot-development-services': return RouterIcon;
+    case 'intelligent-automation-ai-services': return PsychologyIcon;
+    case 'digital-marketing-solutions': return CampaignIcon;
+    case 'cybersecurity-services': return ShieldIcon;
+    case 'ui-ux-design-services': return PaletteIcon;
+    case 'qa-automation-services': return BugReportIcon;
+    case 'devops-cloud-services': return CloudQueueIcon;
+    case 'staff-augmentation': return GroupsIcon;
+    default: return CodeIcon;
+  }
+};
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 const INTERVAL_MS = 5200; // ms between auto-advances
@@ -33,10 +68,7 @@ const enterFromLeft = keyframes`
   to   { opacity: 1; transform: translateX(0) scale(1); }
 `;
 
-const float = keyframes`
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-`;
+
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 function wrapIndex(idx: number, total: number) {
@@ -53,14 +85,23 @@ interface ServiceCardProps {
   isCenter: boolean;
   isSide: boolean;
   onOpen: (key: string) => void;
+  onClickSide?: () => void;
 }
 
-const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen }: ServiceCardProps) => {
-  const open = useCallback(() => { if (!isSide) onOpen(service.key); }, [isSide, onOpen, service.key]);
+const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide }: ServiceCardProps) => {
+  const open = useCallback(() => {
+    if (isSide && onClickSide) {
+      onClickSide();
+    } else if (!isSide) {
+      onOpen(service.key);
+    }
+  }, [isSide, onOpen, onClickSide, service.key]);
   const openBtn = useCallback((e: React.MouseEvent) => { e.stopPropagation(); onOpen(service.key); }, [onOpen, service.key]);
   const keyDown = useCallback((e: React.KeyboardEvent) => {
     if (!isSide && (e.key === 'Enter' || e.key === ' ')) onOpen(service.key);
   }, [isSide, onOpen, service.key]);
+
+  const Icon = getServiceIcon(service.key);
 
   return (
     <Card
@@ -74,114 +115,125 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen }: ServiceCa
         borderRadius: 5,
         overflow: 'hidden',
         position: 'relative',
-        background: isCenter ? 'rgba(15, 15, 15, 0.7)' : 'rgba(10, 10, 10, 0.4)',
+        background: isCenter ? 'rgba(15, 15, 15, 0.82)' : 'rgba(10, 10, 10, 0.52)',
         border: '1px solid',
-        borderColor: isCenter ? 'rgba(124, 58, 237, 0.4)' : 'rgba(255, 255, 255, 0.08)',
+        borderColor: isCenter ? 'rgba(124, 58, 237, 0.35)' : 'rgba(255, 255, 255, 0.08)',
         boxShadow: isCenter ? '0 40px 100px rgba(124, 58, 237, 0.15)' : '0 20px 50px rgba(0, 0, 0, 0.3)',
         backdropFilter: 'blur(24px)',
         WebkitBackdropFilter: 'blur(24px)',
         cursor: isSide ? 'default' : 'pointer',
         transition: 'all 600ms cubic-bezier(0.16, 1, 0.3, 1)',
         userSelect: 'none',
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        justifyContent: 'space-between',
         '&:hover': isCenter ? {
           borderColor: 'rgba(124, 58, 237, 0.6)',
           transform: 'translateY(-8px)',
-          boxShadow: '0 50px 120px rgba(124, 58, 237, 0.25)',
+          boxShadow: '0 50px 120px rgba(124, 58, 237, 0.22)',
         } : {},
       }}
     >
-      {/* Dynamic Accent Background */}
+      {/* Brand Accent Glowing Background */}
       <Box aria-hidden="true" sx={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background: `
-          radial-gradient(circle at 0% 0%, ${service.accent.from}22, transparent 50%),
-          radial-gradient(circle at 100% 100%, ${service.accent.to}22, transparent 50%)
+          radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.18), transparent 50%),
+          radial-gradient(circle at 100% 100%, rgba(79, 70, 229, 0.18), transparent 50%)
         `,
         opacity: isCenter ? 1 : 0.4,
       }} />
 
-      <Box sx={{ position: 'relative', p: { xs: 2, md: 2.6 } }}>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.3 }}>
-          <Typography variant="overline" sx={{
-            color: '#7C3AED',
-            fontWeight: 800,
-            letterSpacing: 3,
-            textTransform: 'uppercase',
-            backgroundColor: 'rgba(124, 58, 237, 0.1)',
-            px: 1.5,
-            py: 0.5,
-            borderRadius: 1,
-            fontSize: '0.65rem'
-          }}>
-            {service.badge ?? 'Service'}
-          </Typography>
-        </Box>
-
-        <Typography variant="h4" sx={{
-          fontWeight: 800,
-          letterSpacing: '-0.02em',
-          lineHeight: 1.1,
-          mb: 2,
-          color: '#fff',
-          fontSize: { xs: '1.2rem', md: '1.4rem' }
-        }}>
-          {service.title}
-        </Typography>
-
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2, mb: 2.3 }}>
-          {(service.bullets ?? []).slice(0, 4).map((b) => (
-            <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-              <CheckCircleIcon sx={{ mt: 0.2, color: '#7C3AED', fontSize: '1.1rem' }} />
-              <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, fontSize: '0.9rem' }}>{b}</Typography>
+      <Box sx={{
+        position: 'relative',
+        p: { xs: 2.8, md: 3.5 },
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        justifyContent: 'space-between',
+        flexGrow: 1
+      }}>
+        <Box>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.5 }}>
+            {/* Glowing Icon Container with Unified Brand Purple */}
+            <Box sx={{
+              width: 44,
+              height: 44,
+              borderRadius: '12px',
+              background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(79, 70, 229, 0.08))',
+              border: '1px solid rgba(124, 58, 237, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 8px 20px rgba(124, 58, 237, 0.08)',
+            }}>
+              <Icon sx={{ color: '#7C3AED', fontSize: '1.3rem' }} />
             </Box>
-          ))}
+
+            <Typography variant="overline" sx={{
+              color: '#7C3AED',
+              fontWeight: 800,
+              letterSpacing: 2,
+              textTransform: 'uppercase',
+              backgroundColor: 'rgba(124, 58, 237, 0.12)',
+              px: 1.5,
+              py: 0.5,
+              borderRadius: 1.5,
+              fontSize: '0.62rem'
+            }}>
+              {service.badge ?? 'Service'}
+            </Typography>
+          </Box>
+
+          <Typography variant="h4" sx={{
+            fontWeight: 800,
+            letterSpacing: '-0.02em',
+            lineHeight: 1.1,
+            mb: 2,
+            color: '#fff',
+            fontSize: { xs: '1.2rem', md: '1.4rem' }
+          }}>
+            {service.title}
+          </Typography>
+
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2, mb: 2.5 }}>
+            {(service.bullets ?? []).slice(0, 4).map((b) => (
+              <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
+                <CheckCircleIcon sx={{ mt: 0.2, color: '#7C3AED', fontSize: '1.05rem' }} />
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.45, fontSize: '0.88rem' }}>{b}</Typography>
+              </Box>
+            ))}
+          </Box>
         </Box>
 
+        {/* Unified Premium SaaS Call-to-Action Button */}
         <Button
-          variant="text"
+          variant="contained"
           onClick={openBtn}
           endIcon={<ArrowForwardIcon />}
           sx={{
+            mt: 2,
+            width: '100%',
+            borderRadius: 2.5,
+            background: isCenter ? 'linear-gradient(135deg, #7C3AED, #4F46E5)' : 'rgba(255,255,255,0.06)',
             color: '#fff',
-            p: 0,
-            '&:hover': { background: 'transparent', color: '#7C3AED', '& .MuiButton-endIcon': { transform: 'translateX(4px)' } },
+            py: 1.2,
+            border: isCenter ? 'none' : '1px solid rgba(255,255,255,0.1)',
+            boxShadow: isCenter ? '0 10px 25px rgba(124, 58, 237, 0.25)' : 'none',
+            '&:hover': {
+              background: isCenter ? 'linear-gradient(135deg, #8B5CF6, #6366F1)' : 'rgba(255,255,255,0.12)',
+              border: isCenter ? 'none' : '1px solid rgba(255,255,255,0.18)',
+              '& .MuiButton-endIcon': { transform: 'translateX(4px)' }
+            },
             '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
             textTransform: 'none',
             fontWeight: 700,
-            fontSize: '0.95rem'
+            fontSize: '0.9rem'
           }}
         >
           Explore Details
         </Button>
-      </Box>
-
-      {/* Decorative Visual Element */}
-      <Box aria-hidden="true" sx={{
-        position: 'relative',
-        height: 110,
-        borderTop: '1px solid rgba(255,255,255,0.08)',
-        background: 'rgba(0,0,0,0.3)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        overflow: 'hidden'
-      }}>
-        <Box sx={{
-          position: 'absolute',
-          width: '120%',
-          height: '1px',
-          background: `linear-gradient(90deg, transparent, ${service.accent.from}, ${service.accent.to}, transparent)`,
-          top: '20%',
-          opacity: 0.3,
-          animation: `${float} 6s ease-in-out infinite`
-        }} />
-        <Box sx={{
-          width: '60%',
-          height: '40%',
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${service.accent.from}33, transparent 70%)`,
-          filter: 'blur(20px)'
-        }} />
       </Box>
     </Card>
   );
@@ -285,15 +337,9 @@ const OurServices: React.FC = () => {
     setIsPaused(false);
   }, []);
 
-  const prevIdx = wrapIndex(activeIndex - 1, cardCount);
-  const nextIdx = wrapIndex(activeIndex + 1, cardCount);
 
-  const sideTx = isDragging
-    ? 'none'
-    : `all ${SLIDE_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`;
 
   const navBtnSx = {
-    position: 'absolute' as const, top: '50%', zIndex: 10,
     backgroundColor: 'rgba(20, 20, 20, 0.6)',
     backdropFilter: 'blur(10px)',
     border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -304,10 +350,10 @@ const OurServices: React.FC = () => {
     '&:hover': {
       backgroundColor: '#7C3AED',
       borderColor: '#7C3AED',
-      transform: 'translateY(-50%) scale(1.1)',
+      transform: 'scale(1.1)',
       boxShadow: '0 10px 20px rgba(124, 58, 237, 0.3)'
     },
-    '&:active': { transform: 'translateY(-50%) scale(0.95)' },
+    '&:active': { transform: 'scale(0.95)' },
   };
 
   return (
@@ -340,74 +386,70 @@ const OurServices: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          sx={{ textAlign: 'left', mb: { xs: 2.6, md: 4 } }}
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column', md: 'row' },
+            alignItems: { xs: 'flex-start', md: 'flex-end' },
+            justifyContent: 'space-between',
+            mb: { xs: 4, md: 6 },
+            gap: 3
+          }}
         >
-          <Typography
-            component="span"
-            sx={{
-              display: 'inline-block',
-              px: 2.5,
-              py: 0.8,
-              mb: 1,
-              borderRadius: '999px',
-              border: '1px solid rgba(124, 58, 237, 0.3)',
-              backgroundColor: 'rgba(124, 58, 237, 0.08)',
-              color: '#7C3AED',
-              fontSize: '0.75rem',
-              fontWeight: 800,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-            }}
-          >
-            OUR SERVICES
-          </Typography>
-          <Typography variant="h2" sx={{
-            fontWeight: 900,
-            letterSpacing: '-0.04em',
-            lineHeight: 1.08,
-            maxWidth: 800,
-            fontSize: { xs: '2rem', md: '2.8rem' },
-            pb: 0.5,
-            background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
-            Solutions Designed for the{' '}
-            <Box
-              component="em"
-              sx={{
-                display: 'inline',
-                fontStyle: 'italic',
-                fontWeight: 400,
-                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-                backgroundSize: '200%',
-                animation: 'shimmer 5s ease infinite',
-                pr: '0.08em',
-                '@keyframes shimmer': {
-                  '0%': { backgroundPosition: '0%' },
-                  '100%': { backgroundPosition: '200%' },
-                },
-              }}
+          <Box sx={{ textAlign: 'left' }}>
+            <Typography
+              component="span"
+              sx={eyebrowSx}
             >
-              Future
-            </Box>
-          </Typography>
-
-          <Box sx={{ mt: 2, display: 'flex', justifyContent: 'flex-start' }}>
-            <Box sx={{ height: 3, width: 240, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.08)' }}>
+              OUR SERVICES
+            </Typography>
+            <Typography variant="h2" sx={{
+              fontWeight: 900,
+              letterSpacing: '-0.04em',
+              lineHeight: 1.08,
+              maxWidth: 800,
+              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
+              pb: 0.5,
+              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+            }}>
+              Solutions Designed for the{' '}
               <Box
-                key={progressKey}
+                component="em"
                 sx={{
-                  height: '100%', width: '100%', transformOrigin: 'left',
-                  background: 'linear-gradient(90deg, #7C3AED, #4F46E5)',
-                  animation: `${progressFill} ${INTERVAL_MS}ms linear both`,
-                  animationPlayState: isPaused ? 'paused' : 'running',
+                  display: 'inline',
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  backgroundSize: '200%',
+                  animation: 'shimmer 5s ease infinite',
+                  pr: '0.08em',
+                  '@keyframes shimmer': {
+                    '0%': { backgroundPosition: '0%' },
+                    '100%': { backgroundPosition: '200%' },
+                  },
                 }}
-              />
+              >
+                Future
+              </Box>
+            </Typography>
+
+            <Box sx={{ mt: 2.5, display: 'flex', justifyContent: 'flex-start' }}>
+              <Box sx={{ height: 3, width: 240, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.08)' }}>
+                <Box
+                  key={progressKey}
+                  sx={{
+                    height: '100%', width: '100%', transformOrigin: 'left',
+                    background: 'linear-gradient(90deg, #7C3AED, #4F46E5)',
+                    animation: `${progressFill} ${INTERVAL_MS}ms linear both`,
+                    animationPlayState: isPaused ? 'paused' : 'running',
+                  }}
+                />
+              </Box>
             </Box>
           </Box>
         </Box>
@@ -422,11 +464,58 @@ const OurServices: React.FC = () => {
           sx={{
             position: 'relative',
             borderRadius: '40px',
-            overflow: 'visible', // Changed to visible so shadows aren't clipped
+            overflow: 'visible',
           }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
+          {/* Left Arrow Button Overlay (Centered Vertically) */}
+          {cardCount > 1 && isMdUp && (
+            <IconButton
+              onClick={prev}
+              sx={{
+                ...navBtnSx,
+                position: 'absolute',
+                left: { md: -28, lg: -42 },
+                top: '50%',
+                transform: 'translateY(-50%)',
+                zIndex: 20,
+                width: 52,
+                height: 52,
+                '&:hover': {
+                  ...navBtnSx['&:hover'],
+                  transform: 'translateY(-50%) scale(1.1)',
+                },
+                '&:active': { transform: 'translateY(-50%) scale(0.95)' },
+              }}
+            >
+              <ChevronLeftIcon sx={{ fontSize: '1.8rem' }} />
+            </IconButton>
+          )}
+
+          {/* Right Arrow Button Overlay (Centered Vertically) */}
+          {cardCount > 1 && isMdUp && (
+            <IconButton
+              onClick={next}
+              sx={{
+                ...navBtnSx,
+                position: 'absolute',
+                right: { md: -28, lg: -42 },
+                top: '50%',
+                transform: 'translateY(-50%)',
+                zIndex: 20,
+                width: 52,
+                height: 52,
+                '&:hover': {
+                  ...navBtnSx['&:hover'],
+                  transform: 'translateY(-50%) scale(1.1)',
+                },
+                '&:active': { transform: 'translateY(-50%) scale(0.95)' },
+              }}
+            >
+              <ChevronRightIcon sx={{ fontSize: '1.8rem' }} />
+            </IconButton>
+          )}
           {/* ── Stage ── */}
           <Box
             sx={{
@@ -445,50 +534,50 @@ const OurServices: React.FC = () => {
             onPointerCancel={onPointerCancel}
           >
             {isMdUp && (
-              <Box sx={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {/* ── Previous card ── */}
-                <Box sx={{
-                  position: 'absolute', inset: 0,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transform: `translateX(calc(-35% + ${dragOffset * 0.2}px)) translateY(20px) rotateY(-15deg) scale(0.85)`,
-                  opacity: 0.4, filter: 'blur(4px)',
-                  pointerEvents: 'none',
-                  transition: sideTx,
-                  willChange: 'transform, opacity, filter',
-                }}>
-                  <ServiceCard service={servicesData[prevIdx]} isCenter={false} isSide={true} onOpen={onOpenService} />
-                </Box>
+              <Box sx={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', perspective: '1500px', overflow: 'visible' }}>
+                {servicesData.map((service, i) => {
+                  let diff = i - activeIndex;
+                  if (diff < -cardCount / 2) diff += cardCount;
+                  if (diff > cardCount / 2) diff -= cardCount;
 
-                {/* ── Center card ── */}
-                <Box
-                  ref={centerWrapRef}
-                  sx={{
-                    position: 'absolute', inset: 0,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    transform: isDragging
-                      ? `translateX(${dragOffset * 0.6}px) translateY(0) scale(1)`
-                      : undefined,
-                    opacity: 1, filter: 'none',
-                    pointerEvents: isDragging ? 'none' : 'auto',
-                    willChange: 'transform, opacity',
-                    zIndex: 2,
-                  }}
-                >
-                  <ServiceCard service={servicesData[activeIndex]} isCenter={true} isSide={false} onOpen={onOpenService} />
-                </Box>
+                  const isCenter = diff === 0;
+                  const isSide = Math.abs(diff) === 1;
 
-                {/* ── Next card ── */}
-                <Box sx={{
-                  position: 'absolute', inset: 0,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transform: `translateX(calc(35% + ${dragOffset * 0.2}px)) translateY(20px) rotateY(15deg) scale(0.85)`,
-                  opacity: 0.4, filter: 'blur(4px)',
-                  pointerEvents: 'none',
-                  transition: sideTx,
-                  willChange: 'transform, opacity, filter',
-                }}>
-                  <ServiceCard service={servicesData[nextIdx]} isCenter={false} isSide={true} onOpen={onOpenService} />
-                </Box>
+                  return (
+                    <Box
+                      key={service.key}
+                      component={motion.div}
+                      animate={{
+                        x: diff * 340 + dragOffset * 0.65,
+                        y: isCenter ? 0 : 25,
+                        rotateY: diff * -25,
+                        scale: isCenter ? 1 : 0.8,
+                        opacity: isCenter ? 1 : (isSide ? 0.35 : 0),
+                        filter: isCenter ? 'blur(0px)' : 'blur(4px)',
+                        zIndex: 10 - Math.abs(diff),
+                      }}
+                      transition={{
+                        type: 'spring',
+                        stiffness: 90,
+                        damping: 22,
+                        mass: 1.2
+                      }}
+                      sx={{
+                        position: 'absolute',
+                        pointerEvents: isCenter ? 'auto' : (isSide ? 'auto' : 'none'),
+                        willChange: 'transform, opacity, filter',
+                      }}
+                    >
+                      <ServiceCard
+                        service={service}
+                        isCenter={isCenter}
+                        isSide={!isCenter}
+                        onOpen={onOpenService}
+                        onClickSide={() => goTo(i, diff > 0 ? 1 : -1)}
+                      />
+                    </Box>
+                  );
+                })}
               </Box>
             )}
 
@@ -507,35 +596,37 @@ const OurServices: React.FC = () => {
               </Box>
             )}
 
-            {/* ── Navigation Controls ── */}
-            {cardCount > 1 && (
-              <>
-                <IconButton onClick={prev} sx={{ ...navBtnSx, left: 24 }}>
-                  <ChevronLeftIcon />
+            {/* ── Dot & Mobile Navigation Controls ── */}
+            <Box sx={{ position: 'absolute', left: 0, right: 0, bottom: 25, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 3, zIndex: 10 }}>
+              {!isMdUp && cardCount > 1 && (
+                <IconButton onClick={prev} sx={{ ...navBtnSx, width: 36, height: 36 }}>
+                  <ChevronLeftIcon sx={{ fontSize: '1.1rem' }} />
                 </IconButton>
-                <IconButton onClick={next} sx={{ ...navBtnSx, right: 24 }}>
-                  <ChevronRightIcon />
-                </IconButton>
-              </>
-            )}
+              )}
 
-            {/* ── Dot Indicators ── */}
-            <Box sx={{ position: 'absolute', left: 0, right: 0, bottom: 30, display: 'flex', justifyContent: 'center', gap: 1.5, zIndex: 10 }}>
-              {servicesData.map((s, i) => (
-                <Box
-                  key={s.key}
-                  onClick={() => goTo(i, i > activeIndex ? 1 : -1)}
-                  sx={{
-                    width: i === activeIndex ? 32 : 10,
-                    height: 6,
-                    borderRadius: 999,
-                    backgroundColor: i === activeIndex ? '#7C3AED' : 'rgba(255,255,255,0.2)',
-                    transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
-                    cursor: 'pointer',
-                    '&:hover': { backgroundColor: i === activeIndex ? '#7C3AED' : 'rgba(255,255,255,0.4)' }
-                  }}
-                />
-              ))}
+              <Box sx={{ display: 'flex', gap: 1.2 }}>
+                {servicesData.map((s, i) => (
+                  <Box
+                    key={s.key}
+                    onClick={() => goTo(i, i > activeIndex ? 1 : -1)}
+                    sx={{
+                      width: i === activeIndex ? 24 : 8,
+                      height: 8,
+                      borderRadius: 999,
+                      backgroundColor: i === activeIndex ? '#7C3AED' : 'rgba(255,255,255,0.2)',
+                      transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
+                      cursor: 'pointer',
+                      '&:hover': { backgroundColor: i === activeIndex ? '#7C3AED' : 'rgba(255,255,255,0.4)' }
+                    }}
+                  />
+                ))}
+              </Box>
+
+              {!isMdUp && cardCount > 1 && (
+                <IconButton onClick={next} sx={{ ...navBtnSx, width: 36, height: 36 }}>
+                  <ChevronRightIcon sx={{ fontSize: '1.1rem' }} />
+                </IconButton>
+              )}
             </Box>
           </Box>
         </Box>

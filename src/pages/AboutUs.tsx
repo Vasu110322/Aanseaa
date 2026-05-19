@@ -3,7 +3,7 @@ import { Box, Container, Typography, alpha, useTheme, } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import WhoWeAreSection from '../components/about_us/WhoWeAreSection';
 import WhyChooseUs from '../components/about_us/WhyChooseUs';
-import GroupCompanies from '../components/about_us/GroupCompanies';
+import MissionVision from '../components/about_us/MissionVision';
 import { gradientTextSx, revealUp, staggerReveal } from '../design';
 
 const ModernGlowBackground = () => {
@@ -199,17 +199,39 @@ const AboutUs: React.FC = () => {
                   <Typography
                     variant="h1"
                     sx={{
+                      mt: 1,
+                      fontWeight: 800,
+                      letterSpacing: '-0.04em',
+                      lineHeight: 1.08,
+                      pb: 0.5,
                       fontSize: { xs: '3rem', sm: '4rem', md: '5.5rem' },
-                      fontWeight: 900,
-                      color: '#fff',
-                      lineHeight: 1,
+                      background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
                       mb: 3,
-                      letterSpacing: '-0.02em',
-                      textShadow: '0 10px 30px rgba(0,0,0,0.5)',
                     }}
                   >
                     We build modern{' '}
-                    <Box component="span" sx={gradientTextSx(theme)}>
+                    <Box
+                      component="em"
+                      sx={{
+                        display: 'inline',
+                        fontStyle: 'italic',
+                        fontWeight: 400,
+                        background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        backgroundClip: 'text',
+                        backgroundSize: '200%',
+                        animation: 'shimmer 5s ease infinite',
+                        pr: '0.08em',
+                        '@keyframes shimmer': {
+                          '0%': { backgroundPosition: '0%' },
+                          '100%': { backgroundPosition: '200%' },
+                        }
+                      }}
+                    >
                       digital experiences
                     </Box>
                   </Typography>
@@ -238,8 +260,8 @@ const AboutUs: React.FC = () => {
         {/* Content Sections */}
         <Box sx={{ position: 'relative', zIndex: 1 }}>
           <WhoWeAreSection />
+          <MissionVision />
           <WhyChooseUs />
-          <GroupCompanies />
         </Box>
       </Box>
     </Box>

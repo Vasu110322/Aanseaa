@@ -8,6 +8,7 @@ import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
 import ShiftLeftImg from '../assets/ShiftLeft.png';
 import AgentGuardImg from '../assets/AgentGuard.png';
 import LangorcImg from '../assets/Langorc.png';
+import { eyebrowSx } from '../design';
 
 type ShowcaseProduct = {
   name: string;
@@ -129,20 +130,7 @@ const ProductShowcase: React.FC = () => {
         >
           <Typography
             component="span"
-            sx={{
-              display: 'inline-block',
-              px: 2,
-              py: 0.6,
-              mb: 2,
-              borderRadius: '999px',
-              border: '1px solid rgba(124, 58, 237, 0.3)',
-              backgroundColor: 'rgba(124, 58, 237, 0.08)',
-              color: '#7C3AED',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-            }}
+            sx={eyebrowSx}
           >
             Our Products
           </Typography>
@@ -155,6 +143,7 @@ const ProductShowcase: React.FC = () => {
               lineHeight: 1.08,
               maxWidth: 860,
               pb: 0.5,
+              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
               background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
@@ -182,7 +171,7 @@ const ProductShowcase: React.FC = () => {
             >
               AI
             </Box>{' '}
-            and{' '}
+            &{' '}
             <Box
               component="em"
               sx={{
@@ -200,7 +189,7 @@ const ProductShowcase: React.FC = () => {
             >
               Agentic AI
             </Box>{' '}
-            products built for real-world outcomes.
+            for Real-World Impact
           </Typography>
         </Box>
 
@@ -373,7 +362,7 @@ const ProductShowcase: React.FC = () => {
                 position: 'relative',
                 borderRadius: '24px',
                 overflow: 'hidden',
-                minHeight: { xs: 280, md: 350 },
+                minHeight: { xs: 450, sm: 420, md: 350 },
                 border: `1px solid ${active.name === 'ShiftLeft' ? 'rgba(253, 119, 3, 0.3)' : active.accent.from}`,
                 boxShadow: '0 22px 70px rgba(0,0,0,0.4)',
                 background: (active.name === 'ShiftLeft' || active.name === 'LangOrch')
@@ -428,7 +417,7 @@ const ProductShowcase: React.FC = () => {
                 }}
               >
                 <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
-                  <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
+                  <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'flex-start', md: 'center' }, justifyContent: 'space-between', gap: 2 }}>
                     <Box sx={{ minWidth: 0 }}>
                       <Typography
                         variant="h4"
@@ -436,6 +425,7 @@ const ProductShowcase: React.FC = () => {
                           fontWeight: 820,
                           letterSpacing: '-0.02em',
                           lineHeight: 1.1,
+                          fontSize: { xs: '1.5rem', md: '2.125rem' },
                           color: 'rgba(255,255,255,0.95)',
                         }}
                       >
@@ -444,9 +434,10 @@ const ProductShowcase: React.FC = () => {
                       <Typography
                         variant="body1"
                         sx={{
-                          mt: 1.25,
+                          mt: { xs: 0.75, md: 1.25 },
                           color: 'rgba(255,255,255,0.78)',
-                          lineHeight: 1.7,
+                          lineHeight: { xs: 1.5, md: 1.7 },
+                          fontSize: { xs: '0.875rem', md: '1rem' },
                           maxWidth: 820,
                         }}
                       >
@@ -463,9 +454,11 @@ const ProductShowcase: React.FC = () => {
                       rel="noopener noreferrer"
                       sx={{
                         borderRadius: 999,
-                        px: 2.25,
+                        px: { xs: 2, md: 2.25 },
+                        py: { xs: 0.75, md: 1 },
                         whiteSpace: 'nowrap',
-                        alignSelf: { xs: 'flex-start', md: 'center' },
+                        width: { xs: '100%', sm: 'auto' },
+                        alignSelf: { xs: 'stretch', sm: 'flex-start', md: 'center' },
                       }}
                     >
                       Explore

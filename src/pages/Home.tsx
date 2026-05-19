@@ -4,7 +4,7 @@ import Hero from '../components/Hero';
 import LogoMarquee from '../components/LogoMarquee';
 import ProductShowcase from '../components/ProductShowcase';
 import Features from '../components/Features';
-import MissionVision from '../components/MissionVision';
+import MissionVisionOverview from '../components/MissionVisionOverview';
 import OurServices from '../components/OurServices';
 import Testimonials from '../components/Testimonials';
 
@@ -15,7 +15,7 @@ const Home: React.FC = () => {
       <LogoMarquee />
       <Features />
       <ProductShowcase />
-      <MissionVision />
+      <MissionVisionOverview />
       <OurServices />
       <Testimonials />
     </Box>

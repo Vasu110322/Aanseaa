@@ -1,18 +1,12 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Box, Typography, Container, Avatar } from '@mui/material';
 import { motion } from 'framer-motion';
 import StarIcon from '@mui/icons-material/Star';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
-import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 
-export interface TestimonialsProps {
-  quote?: string;
-  author?: string;
-  company?: string;
-}
-
-// ── testimonial data ──────────────────────────────────────────────────────────
+// ── Testimonials Original Data ────────────────────────────────────────────────
 const testimonials = [
   {
     name: 'Floyd Miles',
@@ -34,7 +28,7 @@ const testimonials = [
     name: 'Brooklyn Simmons',
     role: 'Head of Engineering',
     rating: 4,
-    text: 'Sharing our data through Aanseaa\'s enterprise platform is effortless. The QR-code integrations and API suite are best-in-class.',
+    text: "Sharing our data through Aanseaa's enterprise platform is effortless. The QR-code integrations and API suite are best-in-class.",
     avatar: 'BS',
     color: '#6366F1',
   },
@@ -42,7 +36,7 @@ const testimonials = [
     name: 'Esther Howard',
     role: 'Data Scientist',
     rating: 5,
-    text: 'What sets Aanseaa apart is their deep understanding of real-world business constraints. Their solutions are not just technically sound — they\'re practical.',
+    text: "What sets Aanseaa apart is their deep understanding of real-world business constraints. Their solutions are not just technically sound — they're practical.",
     avatar: 'EH',
     color: '#8B5CF6',
   },
@@ -77,7 +71,7 @@ const testimonials2 = [
     name: 'Leslie Alexander',
     role: 'Healthcare Analyst',
     rating: 4.5,
-    text: 'I lost several months of patient data due to a system failure, but Aanseaa\'s cloud backup had everything covered. A true lifesaver for professionals.',
+    text: "I lost several months of patient data due to a system failure, but Aanseaa's cloud backup had everything covered. A true lifesaver for professionals.",
     avatar: 'LA',
     color: '#8B5CF6',
   },
@@ -101,7 +95,7 @@ const testimonials2 = [
     name: 'Wade Warren',
     role: 'Cloud Architect',
     rating: 4,
-    text: 'Aanseaa is more than a data platform — it\'s a complete business intelligence solution. From strategy to execution, they stay focused on measurable results.',
+    text: "Aanseaa is more than a data platform — it's a complete business intelligence solution. From strategy to execution, they stay focused on measurable results.",
     avatar: 'WW',
     color: '#9B59B6',
   },
@@ -115,22 +109,28 @@ const testimonials2 = [
   },
 ];
 
-// ── star renderer ─────────────────────────────────────────────────────────────
+// Combine all 12 original reviews into a single list
+const allTestimonials = [...testimonials, ...testimonials2];
+
+// Triplicate the combined array to create a seamless infinite scrolling loop
+const duplicatedTestimonials = [...allTestimonials, ...allTestimonials, ...allTestimonials];
+
+// ── Star Rating Component ───────────────────────────────────────────────────
 const StarRating: React.FC<{ rating: number }> = ({ rating }) => {
   const stars = [];
   for (let i = 1; i <= 5; i++) {
     if (rating >= i) {
-      stars.push(<StarIcon key={i} sx={{ fontSize: 16, color: '#7C3AED' }} />);
+      stars.push(<StarIcon key={i} sx={{ fontSize: 14, color: '#7C3AED' }} />);
     } else if (rating >= i - 0.5) {
-      stars.push(<StarHalfIcon key={i} sx={{ fontSize: 16, color: '#7C3AED' }} />);
+      stars.push(<StarHalfIcon key={i} sx={{ fontSize: 14, color: '#7C3AED' }} />);
     } else {
-      stars.push(<StarBorderIcon key={i} sx={{ fontSize: 16, color: 'rgba(124, 58, 237, 0.3)' }} />);
+      stars.push(<StarBorderIcon key={i} sx={{ fontSize: 14, color: 'rgba(124, 58, 237, 0.3)' }} />);
     }
   }
-  return <Box sx={{ display: 'flex', gap: '1px', mt: 0.5 }}>{stars}</Box>;
+  return <Box sx={{ display: 'flex', gap: '2px', mt: 0.5 }}>{stars}</Box>;
 };
 
-// ── single testimonial card ────────────────────────────────────────────────────
+// ── Single Testimonial Card ──────────────────────────────────────────────────
 const TestimonialCard: React.FC<{
   name: string;
   role: string;
@@ -141,176 +141,139 @@ const TestimonialCard: React.FC<{
 }> = ({ name, role, rating, text, avatar, color }) => (
   <Box
     sx={{
-      flexShrink: 0,
-      width: { xs: 224, sm: 256, md: 272 },
-      mx: 1.5,
-      p: 2.8,
-      borderRadius: '24px',
+      p: 2.6,
+      borderRadius: '20px',
       border: '1px solid rgba(255, 255, 255, 0.05)',
-      backgroundColor: '#111111',
+      backgroundColor: 'rgba(15, 15, 15, 0.52)',
+      backdropFilter: 'blur(16px)',
       position: 'relative',
-      transition: 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease',
+      transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
       cursor: 'default',
+      overflow: 'hidden',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 1.6,
       '&:hover': {
-        transform: 'translateY(-8px)',
+        transform: 'translateY(-5px)',
         borderColor: 'rgba(124, 58, 237, 0.4)',
-        boxShadow: '0 16px 48px rgba(124, 58, 237, 0.12)',
+        boxShadow: '0 16px 40px rgba(124, 58, 237, 0.12)',
+        backgroundColor: 'rgba(20, 20, 20, 0.72)',
+        '& .card-glow': { opacity: 0.12 }
       },
     }}
   >
-    {/* Quote icon */}
-    <FormatQuoteIcon
+    {/* Spotlight Glow Overlay */}
+    <Box
+      className="card-glow"
       sx={{
         position: 'absolute',
-        top: 20,
-        right: 20,
-        fontSize: 28,
-        color: 'rgba(124, 58, 237, 0.2)',
-        transform: 'scaleX(-1)',
+        inset: 0,
+        borderRadius: 'inherit',
+        background: 'radial-gradient(circle at 50% 50%, #7C3AED, transparent 65%)',
+        opacity: 0,
+        pointerEvents: 'none',
+        transition: 'opacity 0.4s ease',
+        zIndex: 0
       }}
     />
 
-    {/* Avatar + Name */}
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.6 }}>
-      <Avatar
+    <Box sx={{ zIndex: 1, position: 'relative' }}>
+      {/* Header Row: Avatar, Name, Role Info */}
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Avatar
+            sx={{
+              width: 42,
+              height: 42,
+              backgroundColor: color,
+              fontSize: '0.8rem',
+              fontWeight: 700,
+              border: '2px solid rgba(124, 58, 237, 0.25)',
+              boxShadow: `0 4px 10px ${color}20`
+            }}
+          >
+            {avatar}
+          </Avatar>
+          <Box>
+            <Typography sx={{ fontWeight: 700, fontSize: '0.92rem', color: '#fff', lineHeight: 1.2 }}>
+              {name}
+            </Typography>
+            <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)' }}>
+              {role}
+            </Typography>
+          </Box>
+        </Box>
+        <StarRating rating={rating} />
+      </Box>
+
+      {/* Review Text */}
+      <Typography
         sx={{
-          width: 48,
-          height: 48,
-          backgroundColor: color,
-          fontSize: '0.85rem',
-          fontWeight: 700,
-          border: '2px solid rgba(124, 58, 237, 0.2)',
+          fontSize: '0.86rem',
+          color: 'rgba(255,255,255,0.7)',
+          lineHeight: 1.6,
         }}
       >
-        {avatar}
-      </Avatar>
-      <Box>
-        <Typography
-          sx={{ fontWeight: 700, fontSize: '0.95rem', color: '#fff', lineHeight: 1.2 }}
-        >
-          {name}
-        </Typography>
-        <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.45)' }}>
-          {role}
-        </Typography>
-      </Box>
+        "{text}"
+      </Typography>
     </Box>
-
-    {/* Stars */}
-    <StarRating rating={rating} />
-
-    {/* Quote text */}
-    <Typography
-      sx={{
-        mt: 2,
-        fontSize: '0.9rem',
-        color: 'rgba(255,255,255,0.6)',
-        lineHeight: 1.7,
-        display: '-webkit-box',
-        WebkitLineClamp: 4,
-        WebkitBoxOrient: 'vertical',
-        overflow: 'hidden',
-      }}
-    >
-      {text}
-    </Typography>
   </Box>
 );
 
-// ── marquee row ───────────────────────────────────────────────────────────────
-const MarqueeRow: React.FC<{
-  items: typeof testimonials;
-  direction?: 'left' | 'right';
-  speed?: number;
-}> = ({ items, direction = 'left', speed = 40 }) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  // We duplicate items 3× so the loop is seamless
-  const repeated = [...items, ...items, ...items];
-  const totalCards = items.length;
-  // Each card width + margin: ~355px (340 + 2*15 margin)
-  const cardWidth = 355;
-  const duration = (totalCards * cardWidth) / speed;
-
-  const animationName = direction === 'left' ? 'marqueeLeft' : 'marqueeRight';
-
+// ── Main Testimonials Component ──────────────────────────────────────────────
+const Testimonials: React.FC = () => {
   return (
     <Box
       sx={{
-        overflow: 'hidden',
-        width: '100%',
-        position: 'relative',
-        py: 4, // Add vertical padding to prevent hover translation/shadow from being clipped
-        // Fade edges
-        maskImage:
-          'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
-        WebkitMaskImage:
-          'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
-        '&:hover .marquee-track': {
-          animationPlayState: 'paused',
-        },
-      }}
-    >
-      <Box
-        ref={trackRef}
-        className="marquee-track"
-        sx={{
-          display: 'flex',
-          alignItems: 'stretch',
-          animation: `${animationName} ${duration}s linear infinite`,
-          width: 'max-content',
-          '@keyframes marqueeLeft': {
-            '0%': { transform: 'translateX(0)' },
-            '100%': { transform: `translateX(-${totalCards * cardWidth}px)` },
-          },
-          '@keyframes marqueeRight': {
-            '0%': { transform: `translateX(-${totalCards * cardWidth}px)` },
-            '100%': { transform: 'translateX(0)' },
-          },
-        }}
-      >
-        {repeated.map((item, idx) => (
-          <TestimonialCard key={`${item.name}-${idx}`} {...item} />
-        ))}
-      </Box>
-    </Box>
-  );
-};
-
-// ── main component ─────────────────────────────────────────────────────────────
-const Testimonials: React.FC<TestimonialsProps> = () => {
-  return (
-    <Box
-      sx={{
-        py: { xs: 6.4, md: 9.6 },
+        py: { xs: 8, md: 14 },
         backgroundColor: '#000000',
         overflow: 'hidden',
         position: 'relative',
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 60%)',
-          pointerEvents: 'none',
-        },
       }}
     >
-      <Container maxWidth="lg">
-        {/* Section header — left-aligned */}
-        <Box
-          component={motion.div}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-            mb: { xs: 3.2, md: 4.8 },
-          }}
-        >
-          {/* Left column: all text */}
-          <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      {/* Aurora / Blurred Gradient Orbs */}
+      <Box sx={{
+        position: 'absolute',
+        top: '20%',
+        left: '5%',
+        width: '350px',
+        height: '350px',
+        borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%)',
+        filter: 'blur(50px)',
+        pointerEvents: 'none',
+        zIndex: 1
+      }} />
+      <Box sx={{
+        position: 'absolute',
+        bottom: '15%',
+        right: '5%',
+        width: '400px',
+        height: '400px',
+        borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(79, 70, 229, 0.06) 0%, transparent 70%)',
+        filter: 'blur(60px)',
+        pointerEvents: 'none',
+        zIndex: 1
+      }} />
+
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
+        <Box sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: '4fr 6fr' },
+          gap: { xs: 6, md: 8 },
+          alignItems: 'center'
+        }}>
+
+          {/* ── Left Content Section (40% width) ── */}
+          <Box
+            component={motion.div}
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}
+          >
             <Typography
               component="span"
               sx={{
@@ -319,104 +282,136 @@ const Testimonials: React.FC<TestimonialsProps> = () => {
                 gap: 1,
                 px: 2.2,
                 py: 0.7,
-                mb: 2.4,
+                mb: 2.5,
                 borderRadius: '999px',
-                border: '1px solid rgba(167,139,250,0.28)',
-                background: 'rgba(124,58,237,0.10)',
-                color: '#a78bfa',
+                border: '1px solid rgba(124, 58, 237, 0.3)',
+                background: 'rgba(124, 58, 237, 0.08)',
+                color: '#7C3AED',
                 fontSize: '0.72rem',
                 fontWeight: 700,
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
               }}
             >
-              <Box
-                component="span"
-                sx={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: '50%',
-                  background: '#a78bfa',
-                  position: 'relative',
-                  '&::after': {
-                    content: '""',
-                    position: 'absolute',
-                    inset: -3,
-                    borderRadius: '50%',
-                    border: '1.5px solid #a78bfa',
-                    animation: 'pring 2s ease-out infinite',
-                  },
-                  '@keyframes pring': {
-                    '0%': { transform: 'scale(1)', opacity: 0.7 },
-                    '70%': { transform: 'scale(2.4)', opacity: 0 },
-                    '100%': { opacity: 0 },
-                  },
-                }}
-              />
-              CLIENT REVIEWS
+              <AutoAwesomeOutlinedIcon sx={{ fontSize: '0.85rem' }} />
+              Client Reviews
             </Typography>
 
             <Typography
               variant="h2"
               sx={{
-                fontWeight: 800,
-                fontSize: { xs: '2.2rem', md: '3rem' },
+                fontWeight: 900,
+                fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
                 lineHeight: 1.08,
                 letterSpacing: '-0.04em',
-                mb: 2,
-                pb: 0.5,
+                mb: 2.5,
                 textAlign: 'left',
-                background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                background: 'linear-gradient(120deg, #ffffff 40%, #c084fc 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
               }}
             >
-              What Our Clients Say{' '}
+              Voices Behind<br />
+              Our{' '}
               <Box
-                component="em"
+                component="span"
                 sx={{
                   display: 'inline',
                   fontStyle: 'italic',
                   fontWeight: 400,
-                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: 'linear-gradient(120deg, #c084fc, #a78bfa, #7c3aed)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
-                  backgroundSize: '200%',
-                  animation: 'shimmer 5s ease infinite',
-                  pr: '0.08em',
-                  '@keyframes shimmer': {
-                    '0%': { backgroundPosition: '0%' },
-                    '100%': { backgroundPosition: '200%' },
-                  },
                 }}
               >
-                About Us
+                Success
               </Box>
             </Typography>
 
             <Typography
               sx={{
-                fontSize: '1.1rem',
-                color: '#999999',
+                fontSize: '1.02rem',
+                color: 'rgba(255,255,255,0.6)',
                 lineHeight: 1.7,
                 textAlign: 'left',
+                mb: 4
               }}
             >
-              Trusted by industry leaders across retail, healthcare, banking, and e-commerce.
+              Our clients’ success stories reflect our commitment to innovation, quality, and delivering technology solutions that create measurable business impact.
             </Typography>
+
+            {/* Premium Live Stats Grid */}
+            <Box sx={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, 1fr)',
+              gap: { xs: 2, sm: 3 },
+              width: '100%',
+              maxWidth: '280px',
+              mb: 5,
+              borderTop: '1px solid rgba(255,255,255,0.06)',
+              pt: 4
+            }}>
+              <Box>
+                <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
+                  99.8%
+                </Typography>
+                <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
+                  Satisfaction
+                </Typography>
+              </Box>
+              <Box>
+                <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
+                  150+
+                </Typography>
+                <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
+                  Deployments
+                </Typography>
+              </Box>
+            </Box>
           </Box>
-          {/* Right column: intentionally empty */}
-          <Box />
+
+          {/* ── Right Testimonials Section (60% width) ── */}
+          <Box
+            component={motion.div}
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            sx={{
+              position: 'relative',
+              height: { xs: 450, md: 560 },
+              overflow: 'hidden',
+              // Premium Fade Masking at Top and Bottom
+              maskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
+            }}
+          >
+            {/* Infinite Vertical Scrolling Track */}
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 3,
+                animation: 'scrollUpVertical 40s linear infinite',
+                '&:hover': {
+                  animationPlayState: 'paused'
+                },
+                '@keyframes scrollUpVertical': {
+                  '0%': { transform: 'translateY(0)' },
+                  '100%': { transform: 'translateY(-33.333%)' }
+                }
+              }}
+            >
+              {duplicatedTestimonials.map((item, idx) => (
+                <TestimonialCard key={`${item.name}-${idx}`} {...item} />
+              ))}
+            </Box>
+          </Box>
+
         </Box>
       </Container>
-
-      {/* Marquee rows — full bleed, no container constraint */}
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.4 }}>
-        <MarqueeRow items={testimonials} direction="left" speed={38} />
-        <MarqueeRow items={testimonials2} direction="right" speed={32} />
-      </Box>
     </Box>
   );
 };

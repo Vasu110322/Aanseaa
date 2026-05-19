@@ -7,6 +7,7 @@ import AdjustIcon from '@mui/icons-material/Adjust';
 import SettingsSuggestOutlinedIcon from '@mui/icons-material/SettingsSuggestOutlined';
 import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlined';
 import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
+import { eyebrowSx } from '../../design';
 
 type TabKey = 'mission' | 'vision' | 'values';
 
@@ -26,7 +27,7 @@ const contentData: Record<TabKey, {
 }> = {
   mission: {
     eyebrow: 'OUR MISSION',
-    heading: 'Provide profitable product to customers',
+    heading: 'Empowering Customer Success',
     paragraphs: [
       'We build solutions that empower organizations to operate efficiently and effectively, enabling individuals to achieve remarkable feats.',
     ],
@@ -48,10 +49,12 @@ const contentData: Record<TabKey, {
   },
   values: {
     eyebrow: 'OUR CORE VALUE',
-    heading: 'Enhancing the quality of everyday operations and management while lowering expenses.',
+    heading: 'Enhancing Operations, Reducing Costs',
     paragraphs: [],
     bullets: [
-      'Our commitment is to bring a consultative and innovative approach to tackle every organizational challenge by providing an extensive array of consulting, development, and quality services, all geared towards ensuring 100% client satisfaction while maintaining our vision.',
+      'We combine industry expertise with innovative thinking to understand business challenges deeply and deliver strategic technology solutions tailored to organizational goals.',
+      'From consulting and custom software development to AI solutions, cloud integration, and quality assurance, we provide comprehensive digital services that support scalable business growth.',
+      'Our focus is on delivering high-quality, future-ready solutions that ensure reliability, performance, and complete client satisfaction while aligning with long-term business vision.',
     ],
   },
 };
@@ -199,29 +202,9 @@ const MissionVision: React.FC = () => {
                 initial={{ opacity: 0, y: 28 }}
                 animate={textInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
                 transition={{ duration: 0.42, ease: softEase }}
-                sx={{
-                  display: 'inline-flex',
-                  px: 2,
-                  py: 0.7,
-                  mb: 3,
-                  borderRadius: '999px',
-                  border: `1px solid rgba(124, 58, 237, 0.36)`,
-                  backgroundColor: 'rgba(124, 58, 237, 0.1)',
-                  boxShadow: '0 12px 30px rgba(124, 58, 237, 0.12)',
-                }}
+                sx={eyebrowSx}
               >
-                <Typography
-                  component="span"
-                  sx={{
-                    color: ACCENT,
-                    fontSize: '0.78rem',
-                    fontWeight: 800,
-                    letterSpacing: '0.12em',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  {activeContent.eyebrow}
-                </Typography>
+                {activeContent.eyebrow}
               </Box>
 
               <Typography
@@ -231,9 +214,13 @@ const MissionVision: React.FC = () => {
                   mt: 1,
                   mb: 2.5,
                   fontWeight: 800,
-                  letterSpacing: 0,
-                  lineHeight: 1.12,
-                  color: '#fff',
+                  letterSpacing: '-0.04em',
+                  lineHeight: 1.08,
+                  pb: 0.5,
+                  background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
                   fontSize: { xs: '2.2rem', sm: '2.85rem', md: '3.45rem' },
                 }}
               >
@@ -257,7 +244,23 @@ const MissionVision: React.FC = () => {
                         delay: 0.12 + index * 0.08,
                         ease: softEase,
                       }}
-                      sx={{ display: 'inline-block' }}
+                      sx={{ 
+                        display: 'inline-block',
+                        ...(index === headingWords.length - 1 && {
+                          fontStyle: 'italic',
+                          fontWeight: 400,
+                          background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                          WebkitBackgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                          backgroundClip: 'text',
+                          backgroundSize: '200%',
+                          animation: 'shimmer 5s ease infinite',
+                          '@keyframes shimmer': {
+                            '0%': { backgroundPosition: '0%' },
+                            '100%': { backgroundPosition: '200%' },
+                          }
+                        })
+                      }}
                     >
                       {word}
                     </Box>

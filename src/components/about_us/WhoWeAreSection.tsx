@@ -51,15 +51,38 @@ const WhoWeAreSection: React.FC = () => {
                                 <Typography
                                     variant="h2"
                                     sx={{
+                                        mt: 1,
                                         fontWeight: 800,
+                                        letterSpacing: '-0.04em',
+                                        lineHeight: 1.08,
+                                        pb: 0.5,
                                         fontSize: { xs: '2.4rem', md: '3.8rem' },
-                                        color: 'text.primary',
-                                        lineHeight: 1.1,
+                                        background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                                        WebkitBackgroundClip: 'text',
+                                        WebkitTextFillColor: 'transparent',
+                                        backgroundClip: 'text',
                                         mb: 1,
                                     }}
                                 >
                                     We Provide{' '}
-                                    <Box component="span" sx={gradientTextSx(theme)}>
+                                    <Box
+                                        component="em"
+                                        sx={{
+                                            display: 'inline',
+                                            fontStyle: 'italic',
+                                            fontWeight: 400,
+                                            background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                            WebkitBackgroundClip: 'text',
+                                            WebkitTextFillColor: 'transparent',
+                                            backgroundClip: 'text',
+                                            backgroundSize: '200%',
+                                            animation: 'shimmer 5s ease infinite',
+                                            '@keyframes shimmer': {
+                                                '0%': { backgroundPosition: '0%' },
+                                                '100%': { backgroundPosition: '200%' },
+                                            }
+                                        }}
+                                    >
                                         Technology Solutions
                                     </Box>
                                 </Typography>

@@ -36,20 +36,40 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge }) => {
                 height: '100%',
                 overflow: 'hidden',
                 cursor: 'pointer',
-                transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                transition: 'border-color 0.3s ease, transform 0.3s ease',
                 '&:hover': {
-                    borderColor: alpha(theme.palette.primary.main, 0.5),
-                    boxShadow: `0 0 30px ${alpha(theme.palette.primary.main, 0.15)}, 0 20px 40px ${alpha(theme.palette.common.black, 0.4)}`,
+                    borderColor: 'rgba(124,58,237,0.45)',
+                    transform: 'translateY(-4px)',
                     '& .feature-icon-container': {
-                        background: theme.palette.primary.main,
-                        color: theme.palette.common.white,
-                        transform: 'scale(1.1) rotate(15deg)', // Added rotation
-                        boxShadow: `0 0 25px ${alpha(theme.palette.primary.main, 0.8)}`,
+                        background: 'linear-gradient(135deg, #7c3aed, #c084fc)',
+                        borderColor: 'transparent',
+                        color: '#fff',
+                        transform: 'scale(1.12) rotate(-4deg)',
+                        boxShadow: `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)`,
+                    },
+                    '& .feature-icon-container::before': {
+                        animation: 'iconRipple1 1.2s ease-out infinite',
+                    },
+                    '& .feature-icon-container::after': {
+                        animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
                     },
                     '& .feature-glow': {
                         opacity: 1,
-                        transform: 'scale(1.2)',
+                    },
+                    '& .feature-title': {
+                        color: '#fff',
+                    },
+                    '& .violet-rule': {
+                        width: '100%',
                     }
+                },
+                '@keyframes iconRipple1': {
+                    '0%': { transform: 'scale(1)', opacity: 0.5 },
+                    '100%': { transform: 'scale(1.55)', opacity: 0 },
+                },
+                '@keyframes iconRipple2': {
+                    '0%': { transform: 'scale(1)', opacity: 0.4 },
+                    '100%': { transform: 'scale(1.7)', opacity: 0 },
                 }
             }}
         >
@@ -62,12 +82,11 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge }) => {
                     left: 0,
                     width: '100%',
                     height: '100%',
-                    background: `radial-gradient(circle at center, ${alpha(theme.palette.primary.main, 0.2)}, transparent 70%)`,
+                    background: `radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.13) 0%, transparent 60%)`,
                     opacity: 0,
-                    transition: 'all 0.6s ease',
+                    transition: 'opacity 0.4s ease',
                     pointerEvents: 'none',
                     zIndex: 0,
-                    transform: 'scale(0.8)',
                 }}
             />
 
@@ -87,29 +106,58 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge }) => {
                     color: theme.palette.primary.main,
                     transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                     zIndex: 1,
+                    position: 'relative',
+                    '&::before, &::after': {
+                        content: '""',
+                        position: 'absolute',
+                        inset: -6,
+                        borderRadius: isLarge ? '28px' : '20px',
+                        opacity: 0,
+                        pointerEvents: 'none',
+                    },
+                    '&::before': {
+                        border: '1.5px solid #a78bfa',
+                    },
+                    '&::after': {
+                        border: '1.5px solid #7c3aed',
+                    }
                 }}
             >
                 {feature.icon}
             </Box>
 
             {/* Text Content */}
-            <Box sx={{ zIndex: 1, position: 'relative' }}>
+            <Box sx={{ zIndex: 1, position: 'relative', width: '100%' }}>
                 <Typography
+                    className="feature-title"
                     variant={isLarge ? "h4" : "h6"}
                     sx={{
                         fontWeight: 800,
                         mb: 1.5,
-                        color: 'text.primary',
+                        color: 'rgba(255,255,255,0.90)',
                         letterSpacing: '-0.01em',
+                        transition: 'color 0.3s ease',
                         fontSize: isLarge ? { xs: '1.5rem', md: '1.8rem' } : '1.25rem'
                     }}
                 >
                     {feature.title}
                 </Typography>
+
+                <Box
+                    className="violet-rule"
+                    sx={{
+                        height: '1px',
+                        width: '32px',
+                        background: 'linear-gradient(to right, #7c3aed, transparent)',
+                        mb: 2.5,
+                        transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+                    }}
+                />
+
                 <Typography
                     variant="body1"
                     sx={{
-                        color: 'text.secondary',
+                        color: 'rgba(255,255,255,0.55)',
                         lineHeight: 1.6,
                         fontSize: isLarge ? '1.1rem' : '0.95rem',
                         maxWidth: isLarge ? '80%' : '100%'

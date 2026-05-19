@@ -8,18 +8,34 @@ import type { Variants } from 'framer-motion';
 
 // Small uppercase label above headings
 export const eyebrowSx = {
-    display: 'inline-block',
-    px: 2,
-    py: 0.6,
-    mb: 2.5,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '8px',
+    px: 2.2,
+    py: 0.7,
+    mb: 3,
     borderRadius: '999px',
-    border: '1px solid rgba(124, 58, 237, 0.3)',
-    backgroundColor: 'rgba(124, 58, 237, 0.08)',
-    color: '#7C3AED',
-    fontSize: '0.78rem',
+    border: '1px solid rgba(167,139,250,0.28)',
+    backgroundColor: 'rgba(124,58,237,0.10)',
+    color: '#a78bfa',
+    fontSize: '0.72rem',
     fontWeight: 700,
-    letterSpacing: '0.12em',
+    letterSpacing: '0.2em',
     textTransform: 'uppercase' as const,
+    '&::before': {
+        content: '""',
+        display: 'block',
+        width: '6px',
+        height: '6px',
+        borderRadius: '50%',
+        backgroundColor: '#a78bfa',
+        animation: 'pringRing 2s ease-out infinite',
+    },
+    '@keyframes pringRing': {
+        '0%': { boxShadow: '0 0 0 0px rgba(167,139,250,0.7)' },
+        '70%': { boxShadow: '0 0 0 8px rgba(167,139,250,0)' },
+        '100%': { boxShadow: '0 0 0 0px rgba(167,139,250,0)' },
+    }
 };
 
 // Gradient text effect using theme colors

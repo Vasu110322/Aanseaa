@@ -7,7 +7,9 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import AutoGraphIcon from '@mui/icons-material/AutoGraph';
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 import bespokeDevelopmentImg from '../assets/bespoke_development.png';
+import { eyebrowSx } from '../design';
 
 export interface FeatureItem {
   title: string;
@@ -143,20 +145,7 @@ const Features: React.FC<FeaturesProps> = ({
         <Box sx={{ textAlign: 'left', mb: { xs: 3, md: 4 } }}>
           <Typography
             component="span"
-            sx={{
-              display: 'inline-block',
-              px: 2,
-              py: 0.6,
-              mb: 2,
-              borderRadius: '999px',
-              border: '1px solid rgba(124, 58, 237, 0.3)',
-              backgroundColor: 'rgba(124, 58, 237, 0.08)',
-              color: '#7C3AED',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-            }}
+            sx={eyebrowSx}
           >
             Capabilities
           </Typography>
@@ -169,6 +158,7 @@ const Features: React.FC<FeaturesProps> = ({
               lineHeight: 1.08,
               maxWidth: 860,
               pb: 0.5,
+              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
               background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
