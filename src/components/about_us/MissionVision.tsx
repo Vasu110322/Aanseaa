@@ -244,7 +244,7 @@ const MissionVision: React.FC = () => {
                         delay: 0.12 + index * 0.08,
                         ease: softEase,
                       }}
-                      sx={{ 
+                      sx={{
                         display: 'inline-block',
                         ...(index === headingWords.length - 1 && {
                           fontStyle: 'italic',

@@ -189,19 +189,24 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
           <Typography variant="h4" sx={{
             fontWeight: 800,
             letterSpacing: '-0.02em',
-            lineHeight: 1.1,
+            lineHeight: 1.2,
             mb: 2,
             color: '#fff',
-            fontSize: { xs: '1.12rem', sm: '1.2rem', md: '1.4rem' }
+            fontSize: { xs: '1.12rem', sm: '1.2rem', md: '1.4rem' },
+            minHeight: { xs: '3.12rem', md: '3.36rem' },
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
           }}>
             {service.title}
           </Typography>
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 1, md: 1.2 }, mb: { xs: 2, md: 2.5 } }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 1, md: 1.4 }, mb: { xs: 2, md: 2.5 }, minHeight: { xs: 160, md: 175 } }}>
             {(service.bullets ?? []).slice(0, 4).map((b) => (
               <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-                <CheckCircleIcon sx={{ mt: 0.2, color: '#7C3AED', fontSize: '1.05rem' }} />
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.45, fontSize: { xs: '0.8rem', sm: '0.88rem' } }}>{b}</Typography>
+                <CheckCircleIcon sx={{ mt: 0.25, color: '#7C3AED', fontSize: { xs: '1rem', md: '1.1rem' }, filter: 'drop-shadow(0 0 4px rgba(124, 58, 237, 0.4))' }} />
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.78)', lineHeight: 1.5, fontSize: { xs: '0.8rem', sm: '0.88rem', md: '0.9rem' }, fontWeight: 500 }}>{b}</Typography>
               </Box>
             ))}
           </Box>
@@ -213,7 +218,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
           onClick={openBtn}
           endIcon={<ArrowForwardIcon />}
           sx={{
-            mt: 2,
+            mt: 'auto',
             width: { xs: 'min(100%, 260px)', md: '100%' },
             alignSelf: { xs: 'center', md: 'stretch' },
             borderRadius: 2.5,
