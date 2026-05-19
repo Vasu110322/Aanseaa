@@ -111,8 +111,8 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
       onKeyDown={keyDown}
       sx={{
         width: { xs: '100%', md: isCenter ? 380 : 340 },
-        maxWidth: { xs: 520, md: 'unset' },
-        borderRadius: 5,
+        maxWidth: { xs: '100%', md: 'unset' },
+        borderRadius: { xs: 3, md: 5 },
         overflow: 'hidden',
         position: 'relative',
         background: isCenter ? 'rgba(15, 15, 15, 0.82)' : 'rgba(10, 10, 10, 0.52)',
@@ -127,7 +127,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
-        justifyContent: 'space-between',
+        justifyContent: { xs: 'flex-start', md: 'space-between' },
         '&:hover': isCenter ? {
           borderColor: 'rgba(124, 58, 237, 0.6)',
           transform: 'translateY(-8px)',
@@ -147,15 +147,15 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
 
       <Box sx={{
         position: 'relative',
-        p: { xs: 2.8, md: 3.5 },
+        p: { xs: 2.25, sm: 2.8, md: 3.5 },
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
-        justifyContent: 'space-between',
+        justifyContent: { xs: 'flex-start', md: 'space-between' },
         flexGrow: 1
       }}>
         <Box>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2.5 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1.5, mb: { xs: 2, md: 2.5 } }}>
             {/* Glowing Icon Container with Unified Brand Purple */}
             <Box sx={{
               width: 44,
@@ -180,7 +180,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
               px: 1.5,
               py: 0.5,
               borderRadius: 1.5,
-              fontSize: '0.62rem'
+              fontSize: { xs: '0.58rem', md: '0.62rem' }
             }}>
               {service.badge ?? 'Service'}
             </Typography>
@@ -192,16 +192,16 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
             lineHeight: 1.1,
             mb: 2,
             color: '#fff',
-            fontSize: { xs: '1.2rem', md: '1.4rem' }
+            fontSize: { xs: '1.12rem', sm: '1.2rem', md: '1.4rem' }
           }}>
             {service.title}
           </Typography>
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2, mb: 2.5 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 1, md: 1.2 }, mb: { xs: 2, md: 2.5 } }}>
             {(service.bullets ?? []).slice(0, 4).map((b) => (
               <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
                 <CheckCircleIcon sx={{ mt: 0.2, color: '#7C3AED', fontSize: '1.05rem' }} />
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.45, fontSize: '0.88rem' }}>{b}</Typography>
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1.45, fontSize: { xs: '0.8rem', sm: '0.88rem' } }}>{b}</Typography>
               </Box>
             ))}
           </Box>
@@ -214,7 +214,8 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
           endIcon={<ArrowForwardIcon />}
           sx={{
             mt: 2,
-            width: '100%',
+            width: { xs: 'min(100%, 260px)', md: '100%' },
+            alignSelf: { xs: 'center', md: 'stretch' },
             borderRadius: 2.5,
             background: isCenter ? 'linear-gradient(135deg, #7C3AED, #4F46E5)' : 'rgba(255,255,255,0.06)',
             color: '#fff',
@@ -229,7 +230,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
             '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
             textTransform: 'none',
             fontWeight: 700,
-            fontSize: '0.9rem'
+            fontSize: { xs: '0.85rem', md: '0.9rem' }
           }}
         >
           Explore Details
@@ -519,11 +520,11 @@ const OurServices: React.FC = () => {
           {/* ── Stage ── */}
           <Box
             sx={{
-              position: 'relative', height: { xs: 450, md: 500 },
+              position: 'relative', height: { xs: 'auto', md: 500 },
               overflow: 'hidden', touchAction: 'pan-y',
               cursor: isDragging ? 'grabbing' : 'grab',
               userSelect: 'none',
-              borderRadius: '40px',
+              borderRadius: { xs: '24px', md: '40px' },
               border: '1px solid rgba(255,255,255,0.05)',
               background: 'rgba(10, 10, 10, 0.5)',
               backdropFilter: 'blur(10px)',
@@ -582,36 +583,89 @@ const OurServices: React.FC = () => {
             )}
 
             {!isMdUp && (
-              <Box sx={{
-                display: 'flex', height: '100%',
-                transform: `translateX(calc(-${activeIndex * 100}% + ${dragOffset}px))`,
-                transition: isDragging ? 'none' : `transform ${SLIDE_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`,
-                willChange: 'transform',
-              }}>
-                {servicesData.map((service, i) => (
-                  <Box key={service.key} sx={{ flex: '0 0 100%', display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2, py: 4 }}>
-                    <ServiceCard service={service} isCenter={i === activeIndex} isSide={false} onOpen={onOpenService} />
-                  </Box>
-                ))}
+              <Box sx={{ position: 'relative' }}>
+                <Box sx={{
+                  display: 'flex',
+                  transform: `translateX(calc(-${activeIndex * 100}% + ${dragOffset}px))`,
+                  transition: isDragging ? 'none' : `transform ${SLIDE_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`,
+                  willChange: 'transform',
+                }}>
+                  {servicesData.map((service, i) => (
+                    <Box key={service.key} sx={{ flex: '0 0 100%', display: 'flex', alignItems: 'stretch', justifyContent: 'center', px: { xs: 1.5, sm: 2 }, pt: 2, pb: 1.5 }}>
+                      <ServiceCard service={service} isCenter={i === activeIndex} isSide={false} onOpen={onOpenService} />
+                    </Box>
+                  ))}
+                </Box>
+
+                {cardCount > 1 && (
+                  <>
+                    <IconButton
+                      onClick={prev}
+                      sx={{
+                        ...navBtnSx,
+                        position: 'absolute',
+                        left: { xs: 4, sm: 8 },
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        zIndex: 20,
+                        width: 40,
+                        height: 40,
+                        '&:hover': {
+                          ...navBtnSx['&:hover'],
+                          transform: 'translateY(-50%) scale(1.08)',
+                        },
+                        '&:active': { transform: 'translateY(-50%) scale(0.95)' },
+                      }}
+                    >
+                      <ChevronLeftIcon sx={{ fontSize: '1.2rem' }} />
+                    </IconButton>
+                    <IconButton
+                      onClick={next}
+                      sx={{
+                        ...navBtnSx,
+                        position: 'absolute',
+                        right: { xs: 4, sm: 8 },
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        zIndex: 20,
+                        width: 40,
+                        height: 40,
+                        '&:hover': {
+                          ...navBtnSx['&:hover'],
+                          transform: 'translateY(-50%) scale(1.08)',
+                        },
+                        '&:active': { transform: 'translateY(-50%) scale(0.95)' },
+                      }}
+                    >
+                      <ChevronRightIcon sx={{ fontSize: '1.2rem' }} />
+                    </IconButton>
+                  </>
+                )}
               </Box>
             )}
 
             {/* ── Dot & Mobile Navigation Controls ── */}
-            <Box sx={{ position: 'absolute', left: 0, right: 0, bottom: 25, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 3, zIndex: 10 }}>
-              {!isMdUp && cardCount > 1 && (
-                <IconButton onClick={prev} sx={{ ...navBtnSx, width: 36, height: 36 }}>
-                  <ChevronLeftIcon sx={{ fontSize: '1.1rem' }} />
-                </IconButton>
-              )}
-
-              <Box sx={{ display: 'flex', gap: 1.2 }}>
+            <Box sx={{
+              position: { xs: 'relative', md: 'absolute' },
+              left: { md: 0 },
+              right: { md: 0 },
+              bottom: { md: 25 },
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: { xs: 1.25, md: 3 },
+              zIndex: 10,
+              px: { xs: 1.5, md: 0 },
+              pb: { xs: 2, md: 0 },
+            }}>
+              <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: { xs: 0.7, md: 1.2 }, minWidth: 0 }}>
                 {servicesData.map((s, i) => (
                   <Box
                     key={s.key}
                     onClick={() => goTo(i, i > activeIndex ? 1 : -1)}
                     sx={{
-                      width: i === activeIndex ? 24 : 8,
-                      height: 8,
+                      width: { xs: i === activeIndex ? 18 : 6, md: i === activeIndex ? 24 : 8 },
+                      height: { xs: 6, md: 8 },
                       borderRadius: 999,
                       backgroundColor: i === activeIndex ? '#7C3AED' : 'rgba(255,255,255,0.2)',
                       transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
@@ -621,12 +675,6 @@ const OurServices: React.FC = () => {
                   />
                 ))}
               </Box>
-
-              {!isMdUp && cardCount > 1 && (
-                <IconButton onClick={next} sx={{ ...navBtnSx, width: 36, height: 36 }}>
-                  <ChevronRightIcon sx={{ fontSize: '1.1rem' }} />
-                </IconButton>
-              )}
             </Box>
           </Box>
         </Box>

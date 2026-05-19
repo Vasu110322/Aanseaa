@@ -14,9 +14,9 @@ import {
   ListItemText,
   Collapse,
 } from '@mui/material';
-import type { Theme } from '@mui/material/styles';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import { Link, useLocation } from 'react-router-dom';
@@ -117,10 +117,46 @@ const navLinkUnderlineSx = {
   },
 };
 
+const mobileNavItemSx = {
+  mx: 0,
+  my: 0,
+  px: 2.25,
+  py: 1.45,
+  borderRadius: 0,
+  color: 'rgba(255,255,255,0.92)',
+  border: '1px solid transparent',
+  borderBottom: '1px solid rgba(255,255,255,0.06)',
+  transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+  '&:hover': {
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderColor: 'transparent',
+    borderBottomColor: 'rgba(255,255,255,0.06)',
+  },
+  '& .MuiListItemText-primary': {
+    fontSize: '0.875rem',
+    fontWeight: 500,
+    color: 'inherit',
+  },
+  '& .MuiSvgIcon-root': {
+    color: 'rgba(255,255,255,0.72)',
+  },
+} as const;
+
+const mobileSubItemSx = {
+  ...mobileNavItemSx,
+  pl: 3.25,
+  py: 1.25,
+  backgroundColor: 'rgba(255,255,255,0.025)',
+  borderBottomColor: 'rgba(255,255,255,0.045)',
+  '&:hover': {
+    backgroundColor: 'rgba(255,255,255,0.075)',
+    borderBottomColor: 'rgba(255,255,255,0.045)',
+  },
+} as const;
+
 const Navbar: React.FC<NavbarProps> = ({
   logoSrc = aanseaaLogo,
   hrPortalHref = '/hr-portal',
-  employeeLoginHref = '/employee-login',
 }) => {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
@@ -328,30 +364,115 @@ const Navbar: React.FC<NavbarProps> = ({
   };
 
   const drawer = (
-    <Box sx={{ width: 280, pt: 2, pb: 4, px: 1 }} role="presentation">
-      <List component="nav" aria-label="Mobile navigation">
+    <Box
+      sx={{
+        width: { xs: 292, sm: 328 },
+        minHeight: '100%',
+        position: 'relative',
+        overflow: 'hidden',
+        px: 0,
+        pb: 0,
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          inset: 0,
+          background: `
+            radial-gradient(280px 220px at 18% 8%, rgba(124,58,237,0.22), transparent 62%),
+            radial-gradient(260px 220px at 100% 72%, rgba(79,70,229,0.14), transparent 62%),
+            linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012))
+          `,
+          pointerEvents: 'none',
+        },
+      }}
+      role="presentation"
+    >
+      <Box
+        sx={{
+          position: 'relative',
+          zIndex: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 1.5,
+          px: 2,
+          py: 1.8,
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          backgroundColor: 'rgba(255,255,255,0.025)',
+        }}
+      >
+        <Box
+          component={Link}
+          to="/"
+          onClick={() => setMobileOpen(false)}
+          sx={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            textDecoration: 'none',
+            minWidth: 0,
+          }}
+        >
+          <Box
+            component="img"
+            src={logoSrc}
+            alt="Aanseaa Technologies"
+            sx={{
+              width: 132,
+              height: 'auto',
+              display: 'block',
+              mixBlendMode: 'screen',
+            }}
+          />
+        </Box>
+        <IconButton
+          aria-label="Close navigation menu"
+          onClick={() => setMobileOpen(false)}
+          sx={{
+            width: 36,
+            height: 36,
+            color: 'rgba(255,255,255,0.9)',
+            border: '1px solid rgba(255,255,255,0.10)',
+            backgroundColor: 'rgba(255,255,255,0.06)',
+            '&:hover': {
+              backgroundColor: 'rgba(255,255,255,0.10)',
+            },
+          }}
+        >
+          <CloseIcon sx={{ fontSize: 18 }} />
+        </IconButton>
+      </Box>
+
+      <List component="nav" aria-label="Mobile navigation" sx={{ position: 'relative', zIndex: 1, px: 0, py: 0 }}>
         {NAV_SINGLE.map((item) => (
           <ListItemButton
             key={item.path}
             component={Link}
             to={item.path}
+            sx={mobileNavItemSx}
             onClick={() => setMobileOpen(false)}
           >
             <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
           </ListItemButton>
         ))}
-        <ListItemButton onClick={() => setMobileCorporateOpen((v) => !v)} aria-expanded={mobileCorporateOpen}>
+        <ListItemButton
+          onClick={() => setMobileCorporateOpen((v) => !v)}
+          aria-expanded={mobileCorporateOpen}
+          sx={{
+            ...mobileNavItemSx,
+            backgroundColor: mobileCorporateOpen ? 'rgba(255,255,255,0.07)' : 'transparent',
+            boxShadow: mobileCorporateOpen ? 'inset 3px 0 0 rgba(167,139,250,0.75)' : 'none',
+          }}
+        >
           <ListItemText primary={NAV_CORPORATE.label} slotProps={{ primary: { variant: 'body2' } }} />
           {mobileCorporateOpen ? <ExpandLess /> : <ExpandMore />}
         </ListItemButton>
         <Collapse in={mobileCorporateOpen} timeout="auto" unmountOnExit>
-          <List component="div" disablePadding>
+          <List component="div" disablePadding sx={{ py: 0 }}>
             {NAV_CORPORATE.items.map((item) => (
               <ListItemButton
                 key={item.path}
                 component={Link}
                 to={item.path}
-                sx={{ pl: 4 }}
+                sx={mobileSubItemSx}
                 onClick={() => setMobileOpen(false)}
               >
                 <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
@@ -359,18 +480,26 @@ const Navbar: React.FC<NavbarProps> = ({
             ))}
           </List>
         </Collapse>
-        <ListItemButton onClick={() => setMobileSolutionsOpen((v) => !v)} aria-expanded={mobileSolutionsOpen}>
+        <ListItemButton
+          onClick={() => setMobileSolutionsOpen((v) => !v)}
+          aria-expanded={mobileSolutionsOpen}
+          sx={{
+            ...mobileNavItemSx,
+            backgroundColor: mobileSolutionsOpen ? 'rgba(255,255,255,0.07)' : 'transparent',
+            boxShadow: mobileSolutionsOpen ? 'inset 3px 0 0 rgba(167,139,250,0.75)' : 'none',
+          }}
+        >
           <ListItemText primary={NAV_SOLUTIONS.label} slotProps={{ primary: { variant: 'body2' } }} />
           {mobileSolutionsOpen ? <ExpandLess /> : <ExpandMore />}
         </ListItemButton>
         <Collapse in={mobileSolutionsOpen} timeout="auto" unmountOnExit>
-          <List component="div" disablePadding>
+          <List component="div" disablePadding sx={{ py: 0 }}>
             {NAV_SOLUTIONS.items.map((item) => (
               <ListItemButton
                 key={item.path}
                 component={Link}
                 to={item.path}
-                sx={{ pl: 4 }}
+                sx={mobileSubItemSx}
                 onClick={() => setMobileOpen(false)}
               >
                 <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
@@ -379,44 +508,58 @@ const Navbar: React.FC<NavbarProps> = ({
           </List>
         </Collapse>
       </List>
-      <Box sx={{ px: 2, pt: 2, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+      <Box
+        sx={{
+          position: 'relative',
+          zIndex: 1,
+          mt: 0,
+          p: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 1.4,
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          background: 'linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015))',
+        }}
+      >
         <MuiLink
           {...(isExternalHref(hrPortalHref)
             ? { href: hrPortalHref, target: '_blank', rel: 'noopener noreferrer' }
             : { component: Link, to: hrPortalHref })}
           underline="none"
           variant="body2"
-          sx={{ ...navLinkUnderlineSx, color: 'text.secondary' }}
+          onClick={() => setMobileOpen(false)}
+          sx={{
+            color: 'rgba(255,255,255,0.72)',
+            textDecoration: 'none',
+            fontSize: '0.875rem',
+            fontWeight: 500,
+            px: 1,
+            '&:hover': { color: 'rgba(255,255,255,0.92)' },
+          }}
         >
-          HR Portal
+          Sign in
         </MuiLink>
-        {isExternalHref(employeeLoginHref) ? (
-          <Button
-            href={employeeLoginHref}
-            component="a"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="outlined"
-            color="secondary"
-            fullWidth
-            onClick={() => setMobileOpen(false)}
-            sx={{ borderRadius: 999 }}
-          >
-            Employee Login
-          </Button>
-        ) : (
-          <Button
-            component={Link}
-            to={employeeLoginHref}
-            variant="outlined"
-            color="secondary"
-            fullWidth
-            onClick={() => setMobileOpen(false)}
-            sx={{ borderRadius: 999 }}
-          >
-            Employee Login
-          </Button>
-        )}
+        <Button
+          component={Link}
+          to="/contact"
+          variant="outlined"
+          fullWidth
+          onClick={() => setMobileOpen(false)}
+          sx={{
+            borderRadius: 999,
+            backgroundColor: '#FFFFFF',
+            color: '#0C0C0C',
+            borderColor: '#FFFFFF',
+            textTransform: 'none',
+            fontWeight: 500,
+            '&:hover': {
+              backgroundColor: '#F2F2F2',
+              borderColor: '#F2F2F2',
+            },
+          }}
+        >
+          Talk to us
+        </Button>
       </Box>
     </Box>
   );
@@ -640,9 +783,25 @@ const Navbar: React.FC<NavbarProps> = ({
         slotProps={{
           paper: {
             sx: {
-              backgroundColor: (theme: Theme) => `${theme.palette.background.default}F2`,
-              backdropFilter: 'blur(12px)',
-              borderLeft: (theme: Theme) => `1px solid ${theme.palette.divider}`,
+              mt: 1,
+              mb: 1,
+              mr: 1,
+              height: 'calc(100% - 16px)',
+              borderRadius: 2.5,
+              overflow: 'hidden',
+              filter: 'drop-shadow(0px 18px 44px rgba(0,0,0,0.55))',
+              backgroundColor: 'rgba(20, 26, 33, 0.68)',
+              backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015))',
+              backdropFilter: 'blur(22px) saturate(135%)',
+              WebkitBackdropFilter: 'blur(22px) saturate(135%)',
+              border: '1px solid rgba(255,255,255,0.10)',
+            },
+          },
+          backdrop: {
+            sx: {
+              backgroundColor: 'rgba(0,0,0,0.34)',
+              backdropFilter: 'blur(7px)',
+              WebkitBackdropFilter: 'blur(7px)',
             },
           },
         }}

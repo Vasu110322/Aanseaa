@@ -94,6 +94,8 @@ const ProductShowcase: React.FC = () => {
 
   const active = products[activeIdx];
   const ActiveIcon = active.Icon;
+  const activeImageAspect =
+    active.name === 'AgentGuard' ? '1885 / 843' : active.name === 'ShiftLeft' ? '1918 / 869' : '1918 / 844';
 
   const select = (idx: number) => {
     setActiveIdx(idx);
@@ -360,9 +362,11 @@ const ProductShowcase: React.FC = () => {
             <Box
               sx={{
                 position: 'relative',
+                width: { xs: 'calc(100% + 24px)', sm: '100%' },
+                ml: { xs: '-12px', sm: 0 },
                 borderRadius: '24px',
                 overflow: 'hidden',
-                minHeight: { xs: 450, sm: 420, md: 350 },
+                minHeight: { xs: 'auto', md: 350 },
                 border: `1px solid ${active.name === 'ShiftLeft' ? 'rgba(253, 119, 3, 0.3)' : active.accent.from}`,
                 boxShadow: '0 22px 70px rgba(0,0,0,0.4)',
                 background: (active.name === 'ShiftLeft' || active.name === 'LangOrch')
@@ -381,20 +385,25 @@ const ProductShowcase: React.FC = () => {
                 src={active.image}
                 alt={active.name}
                 sx={{
-                  position: 'absolute',
-                  inset: 0,
+                  position: { xs: 'relative', md: 'absolute' },
+                  inset: { md: 0 },
                   width: '100%',
-                  height: '100%',
-                  objectFit: 'fill',
+                  height: { xs: 'auto', md: '100%' },
+                  aspectRatio: { xs: activeImageAspect, md: 'auto' },
+                  objectFit: { xs: 'contain', md: 'fill' },
                   zIndex: 0,
+                  display: 'block',
                 }}
               />
               <Box
                 sx={{
                   position: 'absolute',
                   inset: 0,
+                  display: { xs: 'none', md: 'block' },
                   background:
-                    'linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02))',
+                    {
+                      md: 'linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02))',
+                    },
                   pointerEvents: 'none',
                   zIndex: 1,
                 }}
@@ -408,12 +417,14 @@ const ProductShowcase: React.FC = () => {
                   left: { xs: 16, md: 28 },
                   right: { xs: 16, md: 28 },
                   bottom: { xs: 16, md: 28 },
-                  borderRadius: 4,
+                  borderRadius: { xs: 3, md: 4 },
+                  display: { xs: 'none', md: 'block' },
                   backgroundColor: 'rgba(10,10,10,0.15)',
                   border: '1px solid rgba(255,255,255,0.16)',
                   backdropFilter: 'blur(4px)',
                   WebkitBackdropFilter: 'blur(4px)',
                   boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
+                  zIndex: 2,
                 }}
               >
                 <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
@@ -485,6 +496,81 @@ const ProductShowcase: React.FC = () => {
                   </Box>
                 </CardContent>
               </Card>
+
+              <Box
+                sx={{
+                  display: { xs: 'block', md: 'none' },
+                  position: 'relative',
+                  zIndex: 2,
+                  p: 2,
+                  pt: 1.75,
+                  borderTop: '1px solid rgba(255,255,255,0.10)',
+                  backgroundColor: 'rgba(10,10,10,0.82)',
+                }}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1.5, mb: 1 }}>
+                  <Typography
+                    variant="h5"
+                    sx={{
+                      fontWeight: 820,
+                      letterSpacing: '-0.02em',
+                      lineHeight: 1.1,
+                      fontSize: { xs: '1.25rem', sm: '1.45rem' },
+                      color: 'rgba(255,255,255,0.95)',
+                    }}
+                  >
+                    {active.name}
+                  </Typography>
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    component="a"
+                    href={active.exploreLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{
+                      borderRadius: 999,
+                      px: 1.75,
+                      py: 0.65,
+                      minWidth: 92,
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
+                    }}
+                  >
+                    Explore
+                  </Button>
+                </Box>
+
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'rgba(255,255,255,0.72)',
+                    lineHeight: 1.55,
+                    fontSize: { xs: '0.8rem', sm: '0.875rem' },
+                  }}
+                >
+                  {active.description}
+                </Typography>
+
+                <Box sx={{ mt: 1.25, display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
+                  {active.bullets.map((b) => (
+                    <Box
+                      key={b}
+                      sx={{
+                        px: 1,
+                        py: 0.45,
+                        borderRadius: 999,
+                        border: '1px solid rgba(255,255,255,0.14)',
+                        backgroundColor: 'rgba(255,255,255,0.06)',
+                      }}
+                    >
+                      <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.78)', fontWeight: 650, fontSize: '0.72rem' }}>
+                        {b}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
             </Box>
           </Box>
         </Box>
