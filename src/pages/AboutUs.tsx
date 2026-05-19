@@ -1,10 +1,10 @@
 import React, { useRef, useEffect } from 'react';
-import { Box, Container, Typography, alpha, useTheme, } from '@mui/material';
+import { Box, Container, Typography, alpha } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import WhoWeAreSection from '../components/about_us/WhoWeAreSection';
 import WhyChooseUs from '../components/about_us/WhyChooseUs';
 import MissionVision from '../components/about_us/MissionVision';
-import { gradientTextSx, revealUp, staggerReveal } from '../design';
+import { revealUp, staggerReveal } from '../design';
 
 const ModernGlowBackground = () => {
   const mouseX = useMotionValue(0);
@@ -123,7 +123,6 @@ const ModernGlowBackground = () => {
 };
 
 const AboutUs: React.FC = () => {
-  const theme = useTheme();
   const heroRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({

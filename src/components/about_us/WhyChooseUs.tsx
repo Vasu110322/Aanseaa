@@ -6,7 +6,7 @@ import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
 import FeatureCard from './FeatureCard';
 import whychoose1 from '../../assets/img.jpg';
-import { eyebrowSx, gradientTextSx, revealUp, sectionSx } from '../../design';
+import { eyebrowSx, revealUp, sectionSx } from '../../design';
 
 const features = [
     {

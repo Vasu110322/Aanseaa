@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { alpha, Box, Container, Stack, Typography, useTheme } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import aboutimg from '../../assets/about-img1.jpg';
-import { eyebrowSx, gradientTextSx, revealUp, sectionBgSx, sectionSx, staggerReveal } from '../../design';
+import { eyebrowSx, revealUp, sectionBgSx, sectionSx, staggerReveal } from '../../design';
 
 const WhoWeAreSection: React.FC = () => {
     const theme = useTheme();

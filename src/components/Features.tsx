@@ -7,7 +7,6 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import AutoGraphIcon from '@mui/icons-material/AutoGraph';
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
-import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 import bespokeDevelopmentImg from '../assets/bespoke_development.png';
 import { eyebrowSx } from '../design';
 
