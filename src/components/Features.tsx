@@ -32,7 +32,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'As the world undergoes a digital shift, it becomes imperative to proactively advance and actively participate in this transformative revolution. Our team is prepared to Facilitate this digital transformation via software development and digital services.',
     icon: <AutoGraphIcon fontSize="medium" />,
-    image: '/images/features/digital-transformation.jpg',
+    image: '/images/features/digital-transformation.png',
     badge: 'Trending',
     tags: ['Cloud', 'Strategy', 'DevOps']
   },
@@ -52,7 +52,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'The Internet of Things (IoT) has ascended the ranks, emerging as a highly potent technological solution in contemporary times. Invite our team of IoT experts to seamlessly integrate into your development process and begin generating prompt, tangible outcomes.',
     icon: <DeviceHubIcon fontSize="medium" />,
-    image: '/images/features/iot.jpg',
+    image: '/images/features/iot.png',
     badge: 'Advanced',
     tags: ['Smart Hardware', 'Real-time', 'Sensors']
   },
@@ -62,7 +62,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'AI is here. And it is disrupting industries, communities and the world at large. For your business, it’s no longer a “nice to have” but an imperative that should be woven into the core fabric of your enterprise. To do this effectively requires a partner who goes beyond technology implementation.',
     icon: <SmartToyIcon fontSize="medium" />,
-    image: '/images/features/ai.jpg',
+    image: '/images/features/ai.png',
     badge: 'Hot',
     tags: ['ML', 'NLP', 'Data Science']
   },
@@ -72,7 +72,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'We are committed to providing sustained support for your IT team over the long term, addressing everything from end-of-life legacy platforms, such as Microsoft Technologies, to classic technology. Count on us for ongoing assistance, support, and enhancement.',
     icon: <SupportAgentIcon fontSize="medium" />,
-    image: '/images/features/support.jpg',
+    image: '/images/features/support.png',
     badge: 'Reliable',
     tags: ['24/7 Support', 'Legacy', 'Maintenance']
   },
