@@ -27,7 +27,18 @@ const V = {
 const FONT = '"Inter", "Segoe UI", sans-serif';
  
 // ── Data ─────────────────────────────────────────────────────────────────────
-const openings = [
+type Opening = {
+  title: string;
+  subtitle?: string;
+  type: string;
+  mode: string;
+  exp: string;
+  skills: string;
+  icon: React.ReactNode;
+  summary: string;
+};
+ 
+const openings: Opening[] = [
   {
     title: 'UI/UX Developer',
     type: 'Full Time',
@@ -35,7 +46,8 @@ const openings = [
     exp: '5 Years',
     skills: 'HTML5, JavaScript, jQuery, CSS',
     icon: <CodeIcon sx={{ fontSize: 20 }} />,
-    summary: 'We are looking for a creative and detail-oriented UI/UX Developer to design and implement intuitive, pixel-perfect interfaces. You will collaborate with product and engineering teams to bring great user experiences to life across web and mobile platforms.',
+    summary:
+      'We are looking for a creative and detail-oriented UI/UX Developer to design and implement intuitive, pixel-perfect interfaces. You will collaborate with product and engineering teams to bring great user experiences to life across web and mobile platforms.',
   },
   {
     title: 'Senior C# Engineer',
@@ -45,7 +57,8 @@ const openings = [
     exp: '5+ Years',
     skills: 'C#, .NET, Cloud (Azure/AWS), Microservices, Docker',
     icon: <StorageIcon sx={{ fontSize: 20 }} />,
-    summary: 'We need a seasoned C# engineer experienced with distributed systems and cloud-native architectures. You will design scalable microservices, lead technical discussions, and mentor junior engineers in a fast-moving product environment.',
+    summary:
+      'We need a seasoned C# engineer experienced with distributed systems and cloud-native architectures. You will design scalable microservices, lead technical discussions, and mentor junior engineers in a fast-moving product environment.',
   },
   {
     title: 'DevOps Engineer',
@@ -54,7 +67,8 @@ const openings = [
     exp: '4+ Years',
     skills: 'AWS, Docker, Kubernetes, CI/CD, Terraform',
     icon: <WorkOutlinedIcon sx={{ fontSize: 20 }} />,
-    summary: 'Join our infrastructure team to build, automate, and maintain robust deployment pipelines. You will own CI/CD processes, cloud infrastructure, container orchestration, and observability tooling that powers our global product suite.',
+    summary:
+      'Join our infrastructure team to build, automate, and maintain robust deployment pipelines. You will own CI/CD processes, cloud infrastructure, container orchestration, and observability tooling that powers our global product suite.',
   },
 ];
  
@@ -86,15 +100,109 @@ const easeOutQuint = [0.16, 1, 0.3, 1] as const;
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 32 },
   show: (i = 0) => ({
-    opacity: 1, y: 0,
+    opacity: 1,
+    y: 0,
     transition: { duration: 0.7, delay: i * 0.1, ease: easeOutQuint },
   }),
 };
  
-// ── Components ───────────────────────────────────────────────────────────────
+// ── TASK 1: Animated words for "Robust & Growing Team" ───────────────────────
+const animatedWords = ['Robust', '&', 'Growing', 'Team'];
  
-function JobCard({ job, index, open, onToggle }: {
-  job: typeof openings[0];
+function AnimatedHeadlineWords() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-60px' });
+ 
+  return (
+    <Box
+      ref={ref}
+      component="span"
+      sx={{ display: 'inline', fontFamily: FONT }}
+    >
+      {animatedWords.map((word, i) => (
+        <motion.span
+          key={word + i}
+          initial={{ opacity: 0, y: 22, filter: 'blur(8px)' }}
+          animate={inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+          transition={{
+            duration: 0.65,
+            delay: 0.1 + i * 0.13,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          style={{ display: 'inline-block', marginRight: word === '&' ? '0.3em' : '0.22em' }}
+        >
+          <Box
+            component="span"
+            sx={{
+              fontFamily: FONT,
+              fontWeight: 800,
+              background: `linear-gradient(120deg, ${V.mid} 0%, ${V.light} 50%, #e879f9 100%)`,
+              backgroundSize: '200% auto',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              animation: `wordShimmer 4s linear ${i * 0.4}s infinite`,
+              display: 'inline',
+              letterSpacing: '-0.03em',
+            }}
+          >
+            {word}
+          </Box>
+        </motion.span>
+      ))}
+    </Box>
+  );
+}
+ 
+// ── Apply button — simple "Apply →" pill ─────────────────────────────────────
+function ApplyButton() {
+  return (
+    <Box
+      component="a"
+      href="mailto:info@aanseaa.com"
+      onClick={(e: React.MouseEvent) => e.stopPropagation()}
+      sx={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 1,
+        mt: 3,
+        px: 2.8,
+        py: 1.15,
+        borderRadius: '100px',
+        border: `1.5px solid rgba(167,139,250,0.35)`,
+        background: 'rgba(124,58,237,0.08)',
+        color: V.mid,
+        textDecoration: 'none',
+        fontFamily: FONT,
+        fontSize: '0.82rem',
+        fontWeight: 600,
+        letterSpacing: '0.04em',
+        transition: 'all 0.25s ease',
+        userSelect: 'none',
+        '&:hover': {
+          borderColor: V.mid,
+          background: 'rgba(124,58,237,0.18)',
+          color: '#fff',
+          transform: 'translateY(-2px)',
+          boxShadow: `0 6px 24px rgba(124,58,237,0.28)`,
+        },
+        '&:active': { transform: 'translateY(0)' },
+      }}
+    >
+      Apply
+      <Box component="span" sx={{ fontSize: '1rem', lineHeight: 1, mt: '1px' }}>→</Box>
+    </Box>
+  );
+}
+ 
+// ── JobCard with redesigned Apply button ─────────────────────────────────────
+function JobCard({
+  job,
+  index,
+  open,
+  onToggle,
+}: {
+  job: Opening;
   index: number;
   open: boolean;
   onToggle: () => void;
@@ -104,53 +212,214 @@ function JobCard({ job, index, open, onToggle }: {
       <Box
         onClick={onToggle}
         sx={{
-          mb: 2.5, borderRadius: '18px',
+          mb: 2.5,
+          borderRadius: '18px',
           border: `1px solid ${open ? V.tagBd : 'rgba(255,255,255,0.06)'}`,
-          background: open ? 'linear-gradient(135deg,rgba(124,58,237,0.09) 0%,rgba(18,18,28,1) 100%)' : 'rgba(255,255,255,0.03)',
-          backdropFilter: 'blur(12px)', cursor: 'pointer', overflow: 'hidden',
-          transition: 'all 0.35s', boxShadow: open ? `0 0 32px ${V.glow}` : 'none',
+          background: open
+            ? 'linear-gradient(135deg,rgba(124,58,237,0.09) 0%,rgba(18,18,28,1) 100%)'
+            : 'rgba(255,255,255,0.03)',
+          backdropFilter: 'blur(12px)',
+          cursor: 'pointer',
+          overflow: 'hidden',
+          transition: 'all 0.35s',
+          boxShadow: open ? `0 0 32px ${V.glow}` : 'none',
           '&:hover': { borderColor: V.tagBd, boxShadow: `0 0 24px ${V.glow}` },
         }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: 3, py: 2.5, gap: 2 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Box sx={{ width: 40, height: 40, borderRadius: '12px', background: V.tagBg, border: `1px solid ${V.tagBd}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: V.mid, flexShrink: 0 }}>
+        {/* Header row */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'row', sm: 'row' },
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            px: { xs: 2, sm: 3 },
+            py: { xs: 2, sm: 2.5 },
+            gap: { xs: 1.5, sm: 2 },
+          }}
+        >
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2 }, flex: 1, minWidth: 0 }}>
+            <Box
+              sx={{
+                width: { xs: 36, sm: 40 },
+                height: { xs: 36, sm: 40 },
+                borderRadius: '12px',
+                background: V.tagBg,
+                border: `1px solid ${V.tagBd}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: V.mid,
+                flexShrink: 0,
+              }}
+            >
               {job.icon}
             </Box>
-            <Box>
-              <Typography sx={{ fontWeight: 700, color: '#fff', fontSize: '1rem', lineHeight: 1.2 }}>{job.title}</Typography>
-              {(job as any).subtitle && <Typography sx={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.45)', mt: 0.3 }}>{(job as any).subtitle}</Typography>}
-              <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                sx={{
+                  fontWeight: 700,
+                  color: '#fff',
+                  fontSize: { xs: '0.9rem', sm: '1rem' },
+                  lineHeight: 1.2,
+                  fontFamily: FONT,
+                }}
+              >
+                {job.title}
+              </Typography>
+              {job.subtitle && (
+                <Typography
+                  sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.45)', mt: 0.3, fontFamily: FONT }}
+                >
+                  {job.subtitle}
+                </Typography>
+              )}
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.8, mt: 0.8 }}>
                 {[job.type, job.mode, `${job.exp} exp`].map((tag) => (
-                  <Box key={tag} sx={{ px: 1.2, py: 0.3, borderRadius: '100px', background: V.tagBg, border: `1px solid ${V.tagBd}`, color: V.mid, fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                  <Box
+                    key={tag}
+                    sx={{
+                      px: 1.2,
+                      py: 0.3,
+                      borderRadius: '100px',
+                      background: V.tagBg,
+                      border: `1px solid ${V.tagBd}`,
+                      color: V.mid,
+                      fontSize: '0.6rem',
+                      fontWeight: 600,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      fontFamily: FONT,
+                    }}
+                  >
                     {tag}
                   </Box>
                 ))}
               </Box>
             </Box>
           </Box>
-          <Box sx={{ width: 32, height: 32, borderRadius: '50%', flexShrink: 0, background: open ? V.tagBg : 'rgba(255,255,255,0.05)', border: `1px solid ${open ? V.tagBd : 'rgba(255,255,255,0.08)'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: open ? V.mid : 'rgba(255,255,255,0.5)', transition: 'all 0.3s' }}>
+ 
+          {/* Expand toggle */}
+          <Box
+            sx={{
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              flexShrink: 0,
+              background: open ? V.tagBg : 'rgba(255,255,255,0.05)',
+              border: `1px solid ${open ? V.tagBd : 'rgba(255,255,255,0.08)'}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: open ? V.mid : 'rgba(255,255,255,0.5)',
+              transition: 'all 0.3s',
+            }}
+          >
             {open ? <RemoveIcon sx={{ fontSize: 16 }} /> : <AddIcon sx={{ fontSize: 16 }} />}
           </Box>
         </Box>
+ 
+        {/* Expanded body */}
         <AnimatePresence initial={false}>
           {open && (
-            <motion.div key="body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }} style={{ overflow: 'hidden' }}>
-              <Box sx={{ px: 3, pb: 3, pt: 0, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                <Box sx={{ width: '100%', height: '1px', mb: 2.5, background: `linear-gradient(90deg, ${V.deep}, transparent)`, opacity: 0.5 }} />
-                <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, mb: 2.5 }}>
-                  {[{ label: 'Key Skills', value: job.skills }, { label: 'Experience', value: job.exp }].map((item) => (
-                    <Box key={item.label} sx={{ p: 2, borderRadius: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                      <Typography sx={{ fontSize: '0.7rem', fontWeight: 700, color: V.mid, letterSpacing: '0.1em', textTransform: 'uppercase', mb: 0.5 }}>{item.label}</Typography>
-                      <Typography sx={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)', fontWeight: 400 }}>{item.value}</Typography>
+            <motion.div
+              key="body"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              style={{ overflow: 'hidden' }}
+            >
+              <Box
+                onClick={(e) => e.stopPropagation()}
+                sx={{ px: { xs: 2, sm: 3 }, pb: { xs: 2.5, sm: 3 }, pt: 0, borderTop: '1px solid rgba(255,255,255,0.06)' }}
+              >
+                <Box
+                  sx={{
+                    width: '100%',
+                    height: '1px',
+                    mb: 2.5,
+                    background: `linear-gradient(90deg, ${V.deep}, transparent)`,
+                    opacity: 0.5,
+                  }}
+                />
+ 
+                {/* Skills + Exp grid */}
+                <Box
+                  sx={{
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                    gap: 2,
+                    mb: 2.5,
+                  }}
+                >
+                  {[
+                    { label: 'Key Skills', value: job.skills },
+                    { label: 'Experience', value: job.exp },
+                  ].map((item) => (
+                    <Box
+                      key={item.label}
+                      sx={{
+                        p: 2,
+                        borderRadius: '12px',
+                        background: 'rgba(255,255,255,0.03)',
+                        border: '1px solid rgba(255,255,255,0.05)',
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontSize: '0.7rem',
+                          fontWeight: 700,
+                          color: V.mid,
+                          letterSpacing: '0.1em',
+                          textTransform: 'uppercase',
+                          mb: 0.5,
+                          fontFamily: FONT,
+                        }}
+                      >
+                        {item.label}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: '0.85rem',
+                          color: 'rgba(255,255,255,0.75)',
+                          fontWeight: 400,
+                          fontFamily: FONT,
+                        }}
+                      >
+                        {item.value}
+                      </Typography>
                     </Box>
                   ))}
                 </Box>
-                <Typography sx={{ fontSize: '0.7rem', fontWeight: 700, color: V.mid, letterSpacing: '0.1em', textTransform: 'uppercase', mb: 1 }}>Position Summary</Typography>
-                <Typography sx={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.8 }}>{job.summary}</Typography>
-                <Box component="a" href="mailto:info@aansea.com" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, mt: 3, px: 3, py: 1.2, borderRadius: '100px', background: `linear-gradient(135deg,${V.deep},${V.light})`, color: '#fff', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none', transition: 'all 0.2s', '&:hover': { transform: 'translateY(-2px)', boxShadow: `0 6px 24px ${V.glowMd}` } }}>
-                  Apply Now →
-                </Box>
+ 
+                <Typography
+                  sx={{
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    color: V.mid,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    mb: 1,
+                    fontFamily: FONT,
+                  }}
+                >
+                  Position Summary
+                </Typography>
+                <Typography
+                  sx={{
+                    fontSize: '0.88rem',
+                    color: 'rgba(255,255,255,0.6)',
+                    lineHeight: 1.8,
+                    fontFamily: FONT,
+                    mb: 0.5,
+                  }}
+                >
+                  {job.summary}
+                </Typography>
+ 
+                {/* TASK 2: Apply button redesigned as CopyEmail style */}
+                <ApplyButton />
               </Box>
             </motion.div>
           )}
@@ -161,7 +430,7 @@ function JobCard({ job, index, open, onToggle }: {
 }
  
 // ── OfferCard ────────────────────────────────────────────────────────────────
-function OfferCard({ offer, index }: { offer: typeof offers[0]; index: number }) {
+function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-50px' });
@@ -176,122 +445,119 @@ function OfferCard({ offer, index }: { offer: typeof offers[0]; index: number })
       onHoverEnd={() => setHovered(false)}
       style={{ height: '100%' }}
     >
-      <Box sx={{
-        p: { xs: 3.5, md: 4 },
-        borderRadius: '16px',
-        backgroundColor: '#131313',
-        border: `1px solid ${hovered ? 'rgba(124,58,237,0.45)' : 'rgba(255,255,255,0.07)'}`,
-        position: 'relative',
-        overflow: 'hidden',
-        transition: 'border-color 0.3s ease, transform 0.3s ease',
-        transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
-        height: '100%',
-        // Subtle background glow sweep on hover
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          inset: 0,
-          background: `radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.13) 0%, transparent 60%)`,
-          opacity: hovered ? 1 : 0,
-          transition: 'opacity 0.4s ease',
-          pointerEvents: 'none',
-        },
-      }}>
-        {/* Ghost number */}
-        <Typography sx={{
-          position: 'absolute', top: 16, right: 20,
-          fontFamily: FONT, fontSize: '3.8rem', fontWeight: 800,
-          color: hovered ? 'rgba(124,58,237,0.10)' : 'rgba(124,58,237,0.05)',
-          lineHeight: 1, userSelect: 'none',
-          transition: 'color 0.4s ease',
-        }}>
-        </Typography>
- 
-        {/* Icon badge — the animated element */}
+      <Box
+        sx={{
+          p: { xs: 3, md: 3.5 },
+          borderRadius: '16px',
+          backgroundColor: '#131313',
+          border: `1px solid ${hovered ? 'rgba(124,58,237,0.45)' : 'rgba(255,255,255,0.07)'}`,
+          position: 'relative',
+          overflow: 'hidden',
+          transition: 'border-color 0.3s ease, transform 0.3s ease',
+          transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
+          height: '100%',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            inset: 0,
+            background: `radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.13) 0%, transparent 60%)`,
+            opacity: hovered ? 1 : 0,
+            transition: 'opacity 0.4s ease',
+            pointerEvents: 'none',
+          },
+        }}
+      >
+        {/* Icon badge */}
         <Box sx={{ position: 'relative', width: 48, height: 48, mb: 2.5 }}>
-          {/* Ripple rings on hover */}
           {hovered && (
             <>
-              <Box sx={{
-                position: 'absolute', inset: -6,
-                borderRadius: '18px',
-                border: `1.5px solid ${V.mid}`,
-                opacity: 0,
-                animation: 'iconRipple1 1.2s ease-out infinite',
-                '@keyframes iconRipple1': {
-                  '0%': { transform: 'scale(1)', opacity: 0.5 },
-                  '100%': { transform: 'scale(1.55)', opacity: 0 },
-                },
-                pointerEvents: 'none',
-              }} />
-              <Box sx={{
-                position: 'absolute', inset: -6,
-                borderRadius: '18px',
-                border: `1.5px solid ${V.deep}`,
-                opacity: 0,
-                animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
-                '@keyframes iconRipple2': {
-                  '0%': { transform: 'scale(1)', opacity: 0.4 },
-                  '100%': { transform: 'scale(1.7)', opacity: 0 },
-                },
-                pointerEvents: 'none',
-              }} />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: -6,
+                  borderRadius: '18px',
+                  border: `1.5px solid ${V.mid}`,
+                  opacity: 0,
+                  animation: 'iconRipple1 1.2s ease-out infinite',
+                  '@keyframes iconRipple1': {
+                    '0%': { transform: 'scale(1)', opacity: 0.5 },
+                    '100%': { transform: 'scale(1.55)', opacity: 0 },
+                  },
+                  pointerEvents: 'none',
+                }}
+              />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: -6,
+                  borderRadius: '18px',
+                  border: `1.5px solid ${V.deep}`,
+                  opacity: 0,
+                  animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
+                  '@keyframes iconRipple2': {
+                    '0%': { transform: 'scale(1)', opacity: 0.4 },
+                    '100%': { transform: 'scale(1.7)', opacity: 0 },
+                  },
+                  pointerEvents: 'none',
+                }}
+              />
             </>
           )}
- 
-          {/* Icon box */}
-          <Box sx={{
-            width: 48, height: 48,
-            borderRadius: '12px',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: hovered
-              ? `linear-gradient(135deg, ${V.deep}, ${V.light})`
-              : V.tagBg,
-            border: `1px solid ${hovered ? 'transparent' : V.tagBd}`,
-            color: '#fff',
-            transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease',
-            boxShadow: hovered ? `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)` : 'none',
-            transform: hovered ? 'scale(1.12) rotate(-4deg)' : 'scale(1) rotate(0deg)',
-            position: 'relative',
-            zIndex: 1,
-          }}>
-            {/* Clone the icon so we can pass a color — icon is already sized 24 */}
-            <Box sx={{
+          <Box
+            sx={{
+              width: 48,
+              height: 48,
+              borderRadius: '12px',
               display: 'flex',
-              color: hovered ? '#fff' : V.mid,
-              transition: 'color 0.3s ease',
-              '& svg': { fontSize: '24px !important' },
-            }}>
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: hovered ? `linear-gradient(135deg, ${V.deep}, ${V.light})` : V.tagBg,
+              border: `1px solid ${hovered ? 'transparent' : V.tagBd}`,
+              color: '#fff',
+              transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease',
+              boxShadow: hovered ? `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)` : 'none',
+              transform: hovered ? 'scale(1.12) rotate(-4deg)' : 'scale(1) rotate(0deg)',
+              position: 'relative',
+              zIndex: 1,
+            }}
+          >
+            <Box
+              sx={{
+                display: 'flex',
+                color: hovered ? '#fff' : V.mid,
+                transition: 'color 0.3s ease',
+                '& svg': { fontSize: '24px !important' },
+              }}
+            >
               {offer.icon}
             </Box>
           </Box>
         </Box>
  
-        {/* Title */}
-        <Typography sx={{
-          fontFamily: FONT, fontSize: '1.05rem', fontWeight: 600,
-          color: hovered ? '#fff' : 'rgba(255,255,255,0.90)',
-          mb: 1.5,
-          transition: 'color 0.3s ease',
-        }}>
+        <Typography
+          sx={{
+            fontFamily: FONT,
+            fontSize: '1.05rem',
+            fontWeight: 600,
+            color: hovered ? '#fff' : 'rgba(255,255,255,0.90)',
+            mb: 1.5,
+            transition: 'color 0.3s ease',
+          }}
+        >
           {offer.title}
         </Typography>
  
-        {/* Violet rule */}
-        <Box sx={{
-          height: '1px',
-          width: hovered ? '100%' : '32px',
-          background: `linear-gradient(to right, ${V.deep}, transparent)`,
-          mb: 2.5,
-          transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
-        }} />
+        <Box
+          sx={{
+            height: '1px',
+            width: hovered ? '100%' : '32px',
+            background: `linear-gradient(to right, ${V.deep}, transparent)`,
+            mb: 2.5,
+            transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+          }}
+        />
  
-        <Typography sx={{
-          fontSize: '0.875rem',
-          color: 'rgba(255,255,255,0.55)',
-          lineHeight: 1.7,
-          textAlign: 'left',
-        }}>
+        <Typography sx={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.7, fontFamily: FONT }}>
           {offer.desc}
         </Typography>
       </Box>
@@ -299,9 +565,10 @@ function OfferCard({ offer, index }: { offer: typeof offers[0]; index: number })
   );
 }
  
+// ── CopyEmail (bottom CTA banner) — updated email ─────────────────────────────
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
-  const email = 'info@aansea.com';
+  const email = 'info@aanseaa.com'; // TASK 1: fixed email
  
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -313,15 +580,27 @@ function CopyEmail() {
       document.body.appendChild(ta);
       ta.focus();
       ta.select();
-      try { document.execCommand('copy'); } finally { document.body.removeChild(ta); }
+      try {
+        document.execCommand('copy');
+      } finally {
+        document.body.removeChild(ta);
+      }
     };
     const run = async () => {
       if (navigator.clipboard && window.isSecureContext) {
-        try { await navigator.clipboard.writeText(email); return; } catch {}
+        try {
+          await navigator.clipboard.writeText(email);
+          return;
+        } catch {
+          /* ignore */
+        }
       }
       fallback();
     };
-    run().finally(() => { setCopied(true); setTimeout(() => setCopied(false), 2200); });
+    run().finally(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    });
   };
  
   return (
@@ -330,8 +609,13 @@ function CopyEmail() {
       role="button"
       aria-label="Copy email address"
       sx={{
-        display: 'inline-flex', alignItems: 'center', gap: 1.5,
-        cursor: 'pointer', mt: 3, px: 2, py: 1.4,
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: { xs: 1, sm: 1.5 },
+        cursor: 'pointer',
+        mt: 3,
+        px: { xs: 1.5, sm: 2 },
+        py: 1.4,
         borderRadius: '14px',
         background: 'transparent',
         border: `1.5px solid ${copied ? 'rgba(110,231,183,0.5)' : 'rgba(167,139,250,0.45)'}`,
@@ -347,82 +631,303 @@ function CopyEmail() {
         '&:active': { transform: 'translateY(0px)' },
       }}
     >
-      {/* Left: email envelope icon */}
-      <Box sx={{
-        width: 36, height: 36, borderRadius: '9px', flexShrink: 0,
-        background: copied ? 'rgba(16,185,129,0.12)' : 'rgba(124,58,237,0.15)',
-        border: `1px solid ${copied ? 'rgba(110,231,183,0.3)' : 'rgba(167,139,250,0.3)'}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transition: 'all 0.3s',
-      }}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+      <Box
+        sx={{
+          width: 36,
+          height: 36,
+          borderRadius: '9px',
+          flexShrink: 0,
+          background: copied ? 'rgba(16,185,129,0.12)' : 'rgba(124,58,237,0.15)',
+          border: `1px solid ${copied ? 'rgba(110,231,183,0.3)' : 'rgba(167,139,250,0.3)'}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transition: 'all 0.3s',
+        }}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
           stroke={copied ? '#6ee7b7' : '#a78bfa'}
-          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <polyline points="2,4 12,13 22,4"/>
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <polyline points="2,4 12,13 22,4" />
         </svg>
       </Box>
  
-      {/* Middle: label + email */}
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2px', textAlign: 'left' }}>
- 
-        <Typography sx={{
-          fontSize: '0.95rem', fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.3,
-          color: copied ? '#6ee7b7' : '#e2d9ff',
-          transition: 'color 0.3s',
-        }}>
+        <Typography
+          sx={{
+            fontSize: '0.95rem',
+            fontWeight: 600,
+            letterSpacing: '-0.01em',
+            lineHeight: 1.3,
+            color: copied ? '#6ee7b7' : '#e2d9ff',
+            transition: 'color 0.3s',
+            fontFamily: FONT,
+          }}
+        >
           {email}
         </Typography>
       </Box>
  
-      {/* Right: copy / check icon */}
-      <Box sx={{
-        width: 32, height: 32, borderRadius: '8px', flexShrink: 0, ml: 0.5,
-        background: copied ? 'rgba(16,185,129,0.15)' : 'rgba(124,58,237,0.12)',
-        border: `1px solid ${copied ? 'rgba(110,231,183,0.3)' : 'rgba(167,139,250,0.2)'}`,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transition: 'all 0.3s',
-        transform: copied ? 'scale(1.1)' : 'scale(1)',
-      }}>
-        {copied
-          ? <CheckIcon sx={{ fontSize: 15, color: '#6ee7b7' }} />
-          : <ContentCopyIcon sx={{ fontSize: 15, color: V.mid }} />}
+      <Box
+        sx={{
+          width: 32,
+          height: 32,
+          borderRadius: '8px',
+          flexShrink: 0,
+          ml: 0.5,
+          background: copied ? 'rgba(16,185,129,0.15)' : 'rgba(124,58,237,0.12)',
+          border: `1px solid ${copied ? 'rgba(110,231,183,0.3)' : 'rgba(167,139,250,0.2)'}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transition: 'all 0.3s',
+          transform: copied ? 'scale(1.1)' : 'scale(1)',
+        }}
+      >
+        {copied ? (
+          <CheckIcon sx={{ fontSize: 15, color: '#6ee7b7' }} />
+        ) : (
+          <ContentCopyIcon sx={{ fontSize: 15, color: V.mid }} />
+        )}
       </Box>
     </Box>
   );
 }
  
+// ── Main Page ─────────────────────────────────────────────────────────────────
 const Careers: React.FC = () => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
  
   return (
-    <Box sx={{ backgroundColor: '#000000', minHeight: '100vh', position: 'relative', overflow: 'hidden' }}>
-      <Box sx={{ position: 'fixed', width: 700, height: 700, top: -250, left: -200, borderRadius: '50%', background: 'radial-gradient(circle,rgba(124,58,237,.09) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(60px,50px)' } } }} />
-      <Box sx={{ position: 'fixed', width: 500, height: 500, bottom: -120, right: -140, borderRadius: '50%', background: 'radial-gradient(circle,rgba(192,132,252,.07) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift2 26s ease-in-out infinite', '@keyframes drift2': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(-50px,-60px)' } } }} />
-      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.025, pointerEvents: 'none', zIndex: 0, backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
+    <Box
+      sx={{
+        backgroundColor: '#000000',
+        minHeight: '100vh',
+        position: 'relative',
+        overflowX: 'hidden',
+        fontFamily: FONT,
+      }}
+    >
+      {/* Keyframes for shimmer and wordShimmer */}
+      <style>{`
+        @keyframes wordShimmer {
+          0% { background-position: 0% center; }
+          100% { background-position: 200% center; }
+        }
+        @keyframes shimmer {
+          0% { background-position: 0%; }
+          100% { background-position: 200%; }
+        }
+        * { box-sizing: border-box; }
+      `}</style>
  
-      <Box sx={{ position: 'relative', zIndex: 2, py: { xs: 14, md: 18 } }}>
-        <Container maxWidth="lg">
-          {/* HERO */}
-          <Box component={motion.div} initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} sx={{ textAlign: 'center', mb: { xs: 10, md: 14 } }}>
-            <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 2.2, py: 0.7, mb: 4, borderRadius: '999px', border: `1px solid ${V.tagBd}`, background: V.tagBg, color: V.mid, fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', background: V.mid, position: 'relative', '&::after': { content: '""', position: 'absolute', inset: -3, borderRadius: '50%', border: `1.5px solid ${V.mid}`, animation: 'pring 2s ease-out infinite' }, '@keyframes pring': { '0%': { transform: 'scale(1)', opacity: 0.7 }, '70%': { transform: 'scale(2.4)', opacity: 0 }, '100%': { opacity: 0 } } }} />
+      {/* BG orbs */}
+      <Box
+        sx={{
+          position: 'fixed',
+          width: { xs: 320, sm: 440, md: 700 },
+          height: { xs: 320, sm: 440, md: 700 },
+          top: { xs: -140, md: -250 },
+          left: { xs: -160, md: -200 },
+          borderRadius: '50%',
+          background: 'radial-gradient(circle,rgba(124,58,237,.09) 0%,transparent 70%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+          animation: 'drift1 22s ease-in-out infinite',
+          '@keyframes drift1': {
+            '0%,100%': { transform: 'translate(0,0)' },
+            '50%': { transform: 'translate(60px,50px)' },
+          },
+        }}
+      />
+      <Box
+        sx={{
+          position: 'fixed',
+          width: { xs: 260, sm: 360, md: 500 },
+          height: { xs: 260, sm: 360, md: 500 },
+          bottom: { xs: -120, md: -120 },
+          right: { xs: -140, md: -140 },
+          borderRadius: '50%',
+          background: 'radial-gradient(circle,rgba(192,132,252,.07) 0%,transparent 70%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+          animation: 'drift2 26s ease-in-out infinite',
+          '@keyframes drift2': {
+            '0%,100%': { transform: 'translate(0,0)' },
+            '50%': { transform: 'translate(-50px,-60px)' },
+          },
+        }}
+      />
+      {/* Noise texture */}
+      <Box
+        sx={{
+          position: 'fixed',
+          inset: 0,
+          opacity: 0.025,
+          pointerEvents: 'none',
+          zIndex: 0,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+        }}
+      />
+ 
+      <Box sx={{ position: 'relative', zIndex: 2, py: { xs: 10, sm: 12, md: 18 } }}>
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
+ 
+          {/* ── HERO ── */}
+          <Box
+            component={motion.div}
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            sx={{ textAlign: 'center', mb: { xs: 8, sm: 10, md: 14 } }}
+          >
+            {/* Badge */}
+            <Box
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 2.2,
+                py: 0.7,
+                mb: 4,
+                borderRadius: '999px',
+                border: `1px solid ${V.tagBd}`,
+                background: V.tagBg,
+                color: V.mid,
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                fontFamily: FONT,
+              }}
+            >
+              <Box
+                sx={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: '50%',
+                  background: V.mid,
+                  position: 'relative',
+                  '&::after': {
+                    content: '""',
+                    position: 'absolute',
+                    inset: -3,
+                    borderRadius: '50%',
+                    border: `1.5px solid ${V.mid}`,
+                    animation: 'pring 2s ease-out infinite',
+                  },
+                  '@keyframes pring': {
+                    '0%': { transform: 'scale(1)', opacity: 0.7 },
+                    '70%': { transform: 'scale(2.4)', opacity: 0 },
+                    '100%': { opacity: 0 },
+                  },
+                }}
+              />
               Careers
             </Box>
-            <Typography variant="h1" sx={{ fontWeight: 800, fontSize: { xs: '3.5rem', md: '5.5rem' }, letterSpacing: '-0.04em', lineHeight: 1, mb: 2, background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              We're <Box component="em" sx={{ fontStyle: 'italic', fontWeight: 400, background: `linear-gradient(120deg,${V.light},${V.mid},${V.deep})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>Hiring</Box>
+ 
+            <Typography
+              variant="h1"
+              sx={{
+                fontFamily: FONT,
+                fontWeight: 800,
+                fontSize: {
+                  xs: 'clamp(2.4rem, 10vw, 3.2rem)',
+                  sm: 'clamp(3rem, 9vw, 4rem)',
+                  md: 'clamp(4.5rem, 8vw, 5.5rem)',
+                },
+                letterSpacing: '-0.04em',
+                lineHeight: 1,
+                mb: 2,
+                background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+              }}
+            >
+              We're{' '}
+              <Box
+                component="em"
+                sx={{
+                  fontWeight: 400,
+                  background: `linear-gradient(120deg,${V.light},${V.mid},${V.deep})`,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundSize: '200%',
+                  animation: 'shimmer 5s ease infinite',
+                  fontFamily: FONT,
+                }}
+              >
+                Hiring
+              </Box>
             </Typography>
-            <Typography sx={{ color: 'rgba(255,255,255,0.4)', fontSize: '1rem', letterSpacing: '0.25em', textTransform: 'uppercase' }}>Join Our Team</Typography>
+ 
+            <Typography
+              sx={{
+                color: 'rgba(255,255,255,0.4)',
+                fontSize: { xs: '0.8rem', sm: '0.92rem', md: '1rem' },
+                letterSpacing: { xs: '0.12em', sm: '0.2em', md: '0.25em' },
+                textTransform: 'uppercase',
+                fontFamily: FONT,
+              }}
+            >
+              Join Our Team
+            </Typography>
           </Box>
  
-          {/* TWO-COLUMN CONTENT */}
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 8, md: 10 }, mb: { xs: 10, md: 16 } }}>
+          {/* ── TWO-COLUMN CONTENT ── */}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              gap: { xs: 6, sm: 8, md: 10 },
+              mb: { xs: 8, sm: 10, md: 16 },
+            }}
+          >
             {/* Openings */}
             <Box>
               <Box sx={{ mb: 4 }}>
-                <Typography sx={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: V.mid, mb: 1.5 }}>Open Positions</Typography>
-                <Typography variant="h4" sx={{ fontWeight: 700, color: '#fff', letterSpacing: '-0.02em' }}>Current Openings</Typography>
-                <Box sx={{ width: 40, height: 2, mt: 1.5, background: `linear-gradient(90deg,${V.deep},transparent)`, borderRadius: 2 }} />
+                <Typography
+                  sx={{
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    color: V.mid,
+                    mb: 1.5,
+                    fontFamily: FONT,
+                  }}
+                >
+                  Open Positions
+                </Typography>
+                <Typography
+                  variant="h4"
+                  sx={{
+                    fontFamily: FONT,
+                    fontWeight: 700,
+                    color: '#fff',
+                    letterSpacing: '-0.02em',
+                    fontSize: { xs: '1.4rem', sm: '1.6rem', md: '1.75rem' },
+                  }}
+                >
+                  Current Openings
+                </Typography>
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 2,
+                    mt: 1.5,
+                    background: `linear-gradient(90deg,${V.deep},transparent)`,
+                    borderRadius: 2,
+                  }}
+                />
               </Box>
               {openings.map((job, i) => (
                 <JobCard
@@ -435,29 +940,128 @@ const Careers: React.FC = () => {
               ))}
             </Box>
  
-            {/* Offer Section */}
+            {/* What We Offer */}
             <Box>
               <Box sx={{ mb: 4 }}>
-                <Typography sx={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: V.mid, mb: 1.5 }}>Why Aanseaa</Typography>
-                <Typography variant="h4" sx={{ fontWeight: 700, color: '#fff', letterSpacing: '-0.02em' }}>What We Offer</Typography>
-                <Box sx={{ width: 40, height: 2, mt: 1.5, background: `linear-gradient(90deg,${V.deep},transparent)`, borderRadius: 2 }} />
+                <Typography
+                  sx={{
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    color: V.mid,
+                    mb: 1.5,
+                    fontFamily: FONT,
+                  }}
+                >
+                  Why Aanseaa
+                </Typography>
+                <Typography
+                  variant="h4"
+                  sx={{
+                    fontFamily: FONT,
+                    fontWeight: 700,
+                    color: '#fff',
+                    letterSpacing: '-0.02em',
+                    fontSize: { xs: '1.4rem', sm: '1.6rem', md: '1.75rem' },
+                  }}
+                >
+                  What We Offer
+                </Typography>
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 2,
+                    mt: 1.5,
+                    background: `linear-gradient(90deg,${V.deep},transparent)`,
+                    borderRadius: 2,
+                  }}
+                />
               </Box>
-              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
-                {offers.map((offer, i) => <OfferCard key={i} offer={offer} index={i} />)}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                  gap: { xs: 2, sm: 2.5 },
+                }}
+              >
+                {offers.map((offer, i) => (
+                  <OfferCard key={i} offer={offer} index={i} />
+                ))}
               </Box>
             </Box>
           </Box>
  
-          {/* CTA BANNER */}
-          <Box sx={{ textAlign: 'center', p: { xs: 5, md: 9 }, borderRadius: '28px', background: 'rgba(255,255,255,0.02)', border: `1px solid ${V.tagBd}`, position: 'relative', overflow: 'hidden' }}>
-            <Box sx={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at center, rgba(124,58,237,0.12) 0%, transparent 70%)` }} />
-            <Typography sx={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: V.mid, mb: 2.5, position: 'relative' }}>Join Us</Typography>
-            <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff', mb: 2, position: 'relative', fontSize: { xs: '1.5rem', md: '2rem' } }}>
-              Be Part of Aanseaa's <Box component="span" sx={{ background: `linear-gradient(120deg,${V.mid},${V.light})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Robust & Growing Team</Box>
+          {/* ── CTA BANNER ── */}
+          <Box
+            sx={{
+              textAlign: 'center',
+              p: { xs: 4, sm: 6, md: 9 },
+              borderRadius: { xs: '20px', md: '28px' },
+              background: 'rgba(255,255,255,0.02)',
+              border: `1px solid ${V.tagBd}`,
+              position: 'relative',
+              overflow: 'hidden',
+            }}
+          >
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                background: `radial-gradient(ellipse at center, rgba(124,58,237,0.12) 0%, transparent 70%)`,
+              }}
+            />
+ 
+            <Typography
+              sx={{
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                letterSpacing: '0.22em',
+                textTransform: 'uppercase',
+                color: V.mid,
+                mb: 2.5,
+                position: 'relative',
+                fontFamily: FONT,
+              }}
+            >
+              Join Us
             </Typography>
-            <Typography sx={{ color: 'rgba(255,255,255,0.45)', fontSize: '0.95rem', mb: 1, position: 'relative' }}>If you are interested in applying, please forward your resume to the email below.</Typography>
-            <CopyEmail />
+ 
+            {/* TASK 1: Animated heading */}
+            <Typography
+              variant="h4"
+              sx={{
+                fontFamily: FONT,
+                fontWeight: 800,
+                color: '#fff',
+                mb: 2,
+                position: 'relative',
+                fontSize: { xs: '1.35rem', sm: '1.6rem', md: '2rem' },
+                lineHeight: 1.25,
+                letterSpacing: '-0.02em',
+              }}
+            >
+              Be Part of Aanseaa's{' '}
+              <AnimatedHeadlineWords />
+            </Typography>
+ 
+            <Typography
+              sx={{
+                color: 'rgba(255,255,255,0.45)',
+                fontSize: { xs: '0.88rem', sm: '0.95rem' },
+                mb: 1,
+                position: 'relative',
+                fontFamily: FONT,
+              }}
+            >
+              If you are interested in applying, please forward your resume to the email below.
+            </Typography>
+ 
+            <Box sx={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+              <CopyEmail />
+            </Box>
           </Box>
+ 
         </Container>
       </Box>
     </Box>

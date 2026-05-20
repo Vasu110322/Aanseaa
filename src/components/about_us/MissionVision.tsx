@@ -94,7 +94,7 @@ const MissionVision: React.FC = () => {
                       const inactiveHeight = 60;
                       const finalTopOffset = index * inactiveHeight + index * gap;
                       const finalY = containerRect.top + window.scrollY + finalTopOffset - 60;
-                      
+
                       window.scrollTo({ top: finalY, behavior: 'smooth' });
                     }
                   }
@@ -295,13 +295,15 @@ const MissionVision: React.FC = () => {
                             <Box>
                               {content.paragraphs.map((p, i) => (
                                 <Typography
-                                  variant="h3"
+                                  variant="body1"
                                   key={i}
                                   sx={{
-                                    color: 'white',
-                                    fontWeight: 700,
-                                    fontSize: { xs: '0.9rem', md: '1.1rem' },
-                                    mb: 2, textAlign: 'center',
+                                    color: 'rgba(255, 255, 255, 0.85)',
+                                    fontWeight: 400,
+                                    fontSize: { xs: '1rem', md: '1.1rem' },
+                                    lineHeight: 1.7,
+                                    mb: 3,
+                                    textAlign: 'center',
                                   }}
                                 >
                                   {p}

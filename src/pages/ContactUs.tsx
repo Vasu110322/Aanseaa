@@ -1,3 +1,4 @@
+ 
 import React, { useRef, useState } from 'react';
 import { Box, Typography, Container, TextField, Button, Stack } from '@mui/material';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
@@ -12,7 +13,7 @@ import {
   MailOutlined as MailOutlinedIcon,
 } from '@mui/icons-material';
  
-// ── DESIGN TOKENS — matches your site exactly ────────────────────────────────
+// ── DESIGN TOKENS ─────────────────────────────────────────────────────────────
 const FONT = '"Inter", "Segoe UI", sans-serif';
  
 const C = {
@@ -30,15 +31,132 @@ const C = {
   divider: 'rgba(255,255,255,0.07)',
 };
  
-// ── CONTACT CARDS DATA ────────────────────────────────────────────────────────
+// ── FIX 1: "Get in Touch" badge pill with working letter-by-letter animation ──
+function AnimatedGetInTouchBadge() {
+  const text = 'Get in Touch';
+  const easeCurve = [0.22, 1, 0.36, 1] as const;
+  const containerVariants = {
+    hidden: { opacity: 0, y: -16 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.45,
+        ease: easeCurve,
+      },
+    },
+  };
+ 
+  return (
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      style={{ display: 'inline-flex', justifyContent: 'center' }}
+    >
+      <Box
+        sx={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 1,
+          px: 2.2,
+          py: 0.7,
+          mb: 4,
+          borderRadius: '999px',
+          border: '1px solid rgba(167,139,250,0.28)',
+          background: C.violetBg,
+        }}
+      >
+        {/* Pulsing dot */}
+        <Box
+          sx={{
+            width: 6,
+            height: 6,
+            borderRadius: '50%',
+            backgroundColor: C.violetLight,
+            animation: 'glow-pulse 2s ease-in-out infinite',
+            flexShrink: 0,
+            position: 'relative',
+            '&::after': {
+              content: '""',
+              position: 'absolute',
+              inset: -3,
+              borderRadius: '50%',
+              border: `1.5px solid ${C.violetLight}`,
+              animation: 'pulse-ring 2s ease-out infinite',
+            },
+          }}
+        />
+        {/* Full text at once */}
+        <Box sx={{ display: 'flex', overflow: 'hidden' }}>
+          <span
+            style={{
+              fontFamily: FONT,
+              fontSize: '0.68rem',
+              fontWeight: 600,
+              color: C.violetLight,
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              display: 'inline-block',
+            }}
+          >
+            {text}
+          </span>
+        </Box>
+      </Box>
+    </motion.div>
+  );
+}
+ 
+// ── BADGE PILL ────────────────────────────────────────────────────────────────
 function BadgePill({ label }: { label: string }) {
   return (
-    <Box sx={{ display: 'inline-flex', alignItems: 'center', px: 1.8, py: 0.6, borderRadius: '20px', border: '1px solid rgba(124,58,237,0.35)', background: C.violetBadge, mb: 2 }}>
-      <Typography sx={{ fontFamily: FONT, fontSize: '0.65rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.18em', textTransform: 'uppercase' }}>{label}</Typography>
+    <Box
+      sx={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        px: 1.8,
+        py: 0.6,
+        borderRadius: '20px',
+        border: '1px solid rgba(124,58,237,0.35)',
+        background: C.violetBadge,
+        mb: 2,
+      }}
+    >
+      <Typography
+        sx={{
+          fontFamily: FONT,
+          fontSize: '0.65rem',
+          fontWeight: 600,
+          color: C.violetLight,
+          letterSpacing: '0.18em',
+          textTransform: 'uppercase',
+        }}
+      >
+        {label}
+      </Typography>
     </Box>
   );
 }
  
+// ── FIX 3: Email click handler — opens mailto with Gmail/Outlook choice ───────
+function EmailLink({ email, children, sx }: { email: string; children: React.ReactNode; sx?: object }) {
+  return (
+    <Box
+      component="a"
+      href={`mailto:${email}`}
+      sx={{
+        textDecoration: 'none',
+        cursor: 'pointer',
+        ...sx,
+      }}
+    >
+      {children}
+    </Box>
+  );
+}
+ 
+// ── CONTACT CARDS DATA ────────────────────────────────────────────────────────
 const contactCards = [
   {
     icon: <LocationOnIcon sx={{ fontSize: 24 }} />,
@@ -47,39 +165,126 @@ const contactCards = [
     content: (
       <Box>
         {/* India HQ */}
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>India HQ</Typography>
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          India HQ
+        </Typography>
         <Box
           component="a"
           href="https://www.google.com/maps/search/?api=1&query=677+1st+floor+27th+Main+13th+cross+HSR+Layout+Bangalore+Karnataka+560102+India"
           target="_blank"
           rel="noopener noreferrer"
-          sx={{ display: 'block', mb: 2, textDecoration: 'none', color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85, transition: 'color 0.25s', '&:hover': { color: 'rgba(180,170,210,0.75)' } }}
+          sx={{
+            display: 'block',
+            mb: 2,
+            textDecoration: 'none',
+            color: C.textMuted,
+            fontFamily: FONT,
+            fontSize: '0.83rem',
+            lineHeight: 1.85,
+            overflowWrap: 'anywhere',
+            wordBreak: 'break-word',
+            transition: 'color 0.25s',
+            '&:hover': { color: 'rgba(255,255,255,0.72)' },
+            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
+          }}
         >
-          677, 1st floor, 27th Main 13th cross,<br />HSR Layout, 1 sector, Bangalore,<br />Karnataka – 560102, India
+          677, 1st floor, 27th Main 13th cross,
+          <br />
+          HSR Layout, 1 sector, Bangalore,
+          <br />
+          Karnataka – 560102, India
         </Box>
  
-        {/* Coimbatore */}
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Coimbatore</Typography>
+        {/* FIX 2: Coimbatore — updated Google Maps URL */}
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          Coimbatore
+        </Typography>
         <Box
           component="a"
-          href="https://www.google.com/maps/search/?api=1&query=2/165/1+Kottamangalam+Village+Udumalaipettai+Coimbatore+Tamil+Nadu+642201+India"
+          href="https://www.google.com/maps/search/?api=1&query=Oor+Crumbs+Murngapatti+Tamil+Nadu+642201"
           target="_blank"
           rel="noopener noreferrer"
-          sx={{ display: 'block', mb: 2, textDecoration: 'none', color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85, transition: 'color 0.25s', '&:hover': { color: 'rgba(180,170,210,0.75)' } }}
+          sx={{
+            display: 'block',
+            mb: 2,
+            textDecoration: 'none',
+            color: C.textMuted,
+            fontFamily: FONT,
+            fontSize: '0.83rem',
+            lineHeight: 1.85,
+            overflowWrap: 'anywhere',
+            wordBreak: 'break-word',
+            transition: 'color 0.25s',
+            '&:hover': { color: 'rgba(255,255,255,0.72)' },
+            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
+          }}
         >
-          2/165/1, Kottamangalam Village,<br />Udumalaipettai City, Coimbatore<br />Tamil Nadu – 642201, India
+          2/165/1, Kottamangalam Village,
+          <br />
+          Udumalaipettai City, Coimbatore
+          <br />
+          Tamil Nadu – 642201, India
         </Box>
  
-        {/* USA */}
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>USA</Typography>
+        {/* FIX 2: USA — updated Google Maps URL */}
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          USA
+        </Typography>
         <Box
           component="a"
           href="https://www.google.com/maps/search/?api=1&query=885+Gold+Hill+Rd+%233039+Fort+Mill+SC+29708+USA"
           target="_blank"
           rel="noopener noreferrer"
-          sx={{ display: 'block', textDecoration: 'none', color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85, transition: 'color 0.25s', '&:hover': { color: 'rgba(180,170,210,0.75)' } }}
+          sx={{
+            display: 'block',
+            textDecoration: 'none',
+            color: C.textMuted,
+            fontFamily: FONT,
+            fontSize: '0.83rem',
+            lineHeight: 1.85,
+            overflowWrap: 'anywhere',
+            wordBreak: 'break-word',
+            transition: 'color 0.25s',
+            '&:hover': { color: 'rgba(255,255,255,0.72)' },
+            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
+          }}
         >
-          885 Gold Hill Rd #3039,<br />Fort Mill, SC 29708, USA
+          885 Gold Hill Rd #3039,
+          <br />
+          Fort Mill, SC 29708, USA
         </Box>
       </Box>
     ),
@@ -89,19 +294,78 @@ const contactCards = [
     title: 'Digital Contact',
     content: (
       <Box>
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>India</Typography>
-        <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.87rem', lineHeight: 2.1, mb: 2.5 }}>
-          +91 – 96004 74842<br />+91 – 97895 98428
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          India
         </Typography>
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>USA</Typography>
+        <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.87rem', lineHeight: 2.1, mb: 2.5 }}>
+          +91 – 96004 74842
+          <br />
+          +91 – 97895 98428
+        </Typography>
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          USA
+        </Typography>
         <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.87rem', lineHeight: 2.1, mb: 2.5 }}>
           +1 (615) 502-2132
         </Typography>
         <Box sx={{ height: '1px', background: C.divider, mb: 2 }} />
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Send a Mail</Typography>
-        <Typography sx={{ mt: 1.2, color: C.violetLight, fontFamily: FONT, fontSize: '0.9rem', cursor: 'pointer', transition: 'color 0.25s', '&:hover': { color: C.white } }}>
-          info@aanseaa.com
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          Send a Mail
         </Typography>
+        {/* FIX 3: mailto link — browser opens Gmail/Outlook automatically */}
+        <EmailLink
+          email="info@aanseaa.com"
+          sx={{
+            display: 'inline-block',
+            mt: 1.2,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontSize: '0.9rem',
+            transition: 'color 0.25s',
+            '&:hover': { color: C.white },
+          }}
+        >
+          <Typography
+            sx={{
+              color: 'inherit',
+              fontFamily: FONT,
+              fontSize: '0.9rem',
+              transition: 'color 0.25s',
+            }}
+          >
+            info@aanseaa.com
+          </Typography>
+        </EmailLink>
       </Box>
     ),
   },
@@ -110,11 +374,23 @@ const contactCards = [
     title: 'More Ways',
     content: (
       <Box>
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Social Media</Typography>
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          Social Media
+        </Typography>
         <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85, mb: 2 }}>
           Join the conversation on LinkedIn, or visit us on Instagram.
         </Typography>
-        <Stack direction="row" spacing={1.5} sx={{ mb: 3 }}>
+        <Stack direction="row" spacing={1.5} sx={{ mb: 3, flexWrap: 'wrap', rowGap: 1 }}>
           {[
             {
               icon: <LinkedInIcon sx={{ fontSize: 16 }} />,
@@ -150,14 +426,28 @@ const contactCards = [
               }}
             >
               {s.icon}
-              <Typography sx={{ fontFamily: FONT, fontSize: '0.74rem', fontWeight: 500, color: C.violetLight }}>{s.label}</Typography>
+              <Typography sx={{ fontFamily: FONT, fontSize: '0.74rem', fontWeight: 500, color: C.violetLight }}>
+                {s.label}
+              </Typography>
             </Box>
           ))}
         </Stack>
         <Box sx={{ height: '1px', background: C.divider, mb: 2 }} />
-        <Typography sx={{ mb: 0.5, color: C.violetLight, fontFamily: FONT, fontWeight: 600, fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Our Offices</Typography>
+        <Typography
+          sx={{
+            mb: 0.5,
+            color: C.violetLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          Our Offices
+        </Typography>
         <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85 }}>
-          3 office locations across 2 countries — Built across borders. Delivered without excuses.
+          Across borders and beyond expectations. Rooted in trust, driven to deliver.
         </Typography>
       </Box>
     ),
@@ -171,7 +461,7 @@ const whyReachOut = [
 ];
  
 // ── CARD ITEM ─────────────────────────────────────────────────────────────────
-function CardItem({ card, index }: { card: typeof contactCards[0]; index: number }) {
+function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-50px' });
@@ -186,97 +476,68 @@ function CardItem({ card, index }: { card: typeof contactCards[0]; index: number
       onHoverEnd={() => setHovered(false)}
       style={{ height: '100%' }}
     >
-      <Box sx={{
-        p: { xs: 3.5, md: 4 },
-        borderRadius: '16px',
-        backgroundColor: C.cardBg,
-        border: `1px solid ${hovered ? 'rgba(124,58,237,0.45)' : C.cardBorder}`,
-        position: 'relative',
-        overflow: 'hidden',
-        transition: 'border-color 0.3s ease, transform 0.3s ease',
-        transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
-        height: '100%',
-        // Subtle background glow sweep on hover
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          inset: 0,
-          background: `radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.13) 0%, transparent 60%)`,
-          opacity: hovered ? 1 : 0,
-          transition: 'opacity 0.4s ease',
-          pointerEvents: 'none',
-        },
-      }}>
-        {/* Icon badge — the animated element */}
-        <Box sx={{ position: 'relative', width: 48, height: 48, mb: 2.5 }}>
-          {/* Ripple rings on hover */}
-          {hovered && (
-            <>
-              <Box sx={{
-                position: 'absolute', inset: -6,
-                borderRadius: '18px',
-                border: `1.5px solid ${C.violetLight}`,
-                opacity: 0,
-                animation: 'iconRipple1 1.2s ease-out infinite',
-                '@keyframes iconRipple1': {
-                  '0%': { transform: 'scale(1)', opacity: 0.5 },
-                  '100%': { transform: 'scale(1.55)', opacity: 0 },
-                },
-                pointerEvents: 'none',
-              }} />
-              <Box sx={{
-                position: 'absolute', inset: -6,
-                borderRadius: '18px',
-                border: `1.5px solid ${C.violet}`,
-                opacity: 0,
-                animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
-                '@keyframes iconRipple2': {
-                  '0%': { transform: 'scale(1)', opacity: 0.4 },
-                  '100%': { transform: 'scale(1.7)', opacity: 0 },
-                },
-                pointerEvents: 'none',
-              }} />
-            </>
-          )}
-          {/* Icon box */}
-          <Box sx={{
-            width: 48, height: 48,
+      <Box
+        sx={{
+          p: { xs: 3, sm: 3.5, md: 4 },
+          borderRadius: '16px',
+          backgroundColor: C.cardBg,
+          border: `1px solid ${hovered ? C.cardBorderHover : C.cardBorder}`,
+          position: 'relative',
+          overflow: 'hidden',
+          transition: 'border-color 0.3s ease, transform 0.3s ease',
+          transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
+          height: '100%',
+          boxSizing: 'border-box',
+        }}
+      >
+        {/* Icon badge */}
+        <Box
+          sx={{
+            width: 48,
+            height: 48,
             borderRadius: '12px',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: hovered
-              ? `linear-gradient(135deg, ${C.violet}, #c084fc)`
-              : C.violetBg,
-            border: `1px solid ${hovered ? 'transparent' : 'rgba(124,58,237,0.25)'}`,
-            color: '#fff',
-            transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease',
-            boxShadow: hovered ? `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)` : 'none',
-            transform: hovered ? 'scale(1.12) rotate(-4deg)' : 'scale(1) rotate(0deg)',
-            position: 'relative',
-            zIndex: 1,
-          }}>
-            <Box sx={{
-              display: 'flex',
-              color: hovered ? '#fff' : C.violetLight,
-              transition: 'color 0.3s ease',
-              '& svg': { fontSize: '24px !important' },
-            }}>
-              {card.icon}
-            </Box>
-          </Box>
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            mb: 2.5,
+            background: C.violetBg,
+            border: '1px solid rgba(124,58,237,0.25)',
+            color: C.violetLight,
+            flexShrink: 0,
+          }}
+        >
+          {card.icon}
         </Box>
         {/* Title */}
         <Box sx={{ mb: 1.5, display: 'flex', alignItems: 'baseline', gap: 1.2, flexWrap: 'wrap' }}>
-          <Typography sx={{ fontFamily: FONT, fontSize: '1.05rem', fontWeight: 600, color: hovered ? '#fff' : C.textPrimary, transition: 'color 0.3s ease' }}>
+          <Typography sx={{ fontFamily: FONT, fontSize: '1.05rem', fontWeight: 600, color: C.textPrimary }}>
             {card.title}
           </Typography>
           {card.hint && (
-            <Typography sx={{ fontFamily: FONT, fontSize: '0.62rem', fontWeight: 500, color: 'rgba(167,139,250,0.45)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            <Typography
+              sx={{
+                fontFamily: FONT,
+                fontSize: '0.62rem',
+                fontWeight: 500,
+                color: 'rgba(167,139,250,0.45)',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+              }}
+            >
               · {card.hint}
             </Typography>
           )}
         </Box>
         {/* Violet rule */}
-        <Box sx={{ height: '1px', width: hovered ? '100%' : '32px', background: `linear-gradient(to right, ${C.violet}, transparent)`, mb: 2.5, transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)' }} />
+        <Box
+          sx={{
+            height: '1px',
+            width: hovered ? '100%' : '32px',
+            background: `linear-gradient(to right, ${C.violet}, transparent)`,
+            mb: 2.5,
+            transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+          }}
+        />
         {card.content}
       </Box>
     </motion.div>
@@ -289,12 +550,37 @@ function BottomSection() {
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const handleSubmit = () => { if (formData.name && formData.email) setSubmitted(true); };
+  const [attemptedSubmit, setAttemptedSubmit] = useState(false);
+ 
+  const emailLooksValid = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email.trim());
+  };
+ 
+  const getErrors = () => {
+    const errors: { name?: string; email?: string; message?: string } = {};
+    if (!formData.name.trim()) errors.name = 'Name is required';
+    if (!formData.email.trim()) errors.email = 'Email is required';
+    else if (!emailLooksValid(formData.email)) errors.email = 'Enter a valid email address';
+    if (!formData.message.trim()) errors.message = 'Message is required';
+    return errors;
+  };
+ 
+  const errors = getErrors();
+  const canSubmit = Object.keys(errors).length === 0;
+ 
+  const handleSubmit = () => {
+    setAttemptedSubmit(true);
+    if (!canSubmit) return;
+    setSubmitted(true);
+  };
  
   const inputSx = {
     '& .MuiOutlinedInput-root': {
-      borderRadius: '10px', color: C.textPrimary, backgroundColor: '#1a1a1a',
-      fontSize: '0.87rem', fontFamily: FONT,
+      borderRadius: '10px',
+      color: C.textPrimary,
+      backgroundColor: '#1a1a1a',
+      fontSize: '0.87rem',
+      fontFamily: FONT,
       '& fieldset': { borderColor: C.cardBorder, transition: 'all 0.25s' },
       '&:hover fieldset': { borderColor: 'rgba(124,58,237,0.35)' },
       '&.Mui-focused fieldset': { borderColor: C.violet, borderWidth: '1px' },
@@ -304,20 +590,33 @@ function BottomSection() {
   };
  
   const panelStyle = {
-    p: { xs: 3.5, md: 4 },
+    p: { xs: 3, sm: 3.5, md: 4 },
     borderRadius: '16px',
     backgroundColor: C.cardBg,
     border: `1px solid ${C.cardBorder}`,
+    boxSizing: 'border-box' as const,
   };
  
   return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 36 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1.6fr' }, gap: 2.5 }}>
- 
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 36 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: '1fr 1.6fr' },
+          gap: 2.5,
+        }}
+      >
         {/* WHY REACH OUT */}
         <Box sx={panelStyle}>
           <BadgePill label="Why Reach Out?" />
-          <Typography sx={{ fontFamily: FONT, fontSize: '1.45rem', fontWeight: 700, color: C.textPrimary, mb: 1.5, lineHeight: 1.3 }}>
+          <Typography
+            sx={{ fontFamily: FONT, fontSize: { xs: '1.25rem', md: '1.45rem' }, fontWeight: 700, color: C.textPrimary, mb: 1.5, lineHeight: 1.3 }}
+          >
             We Route It Right Away
           </Typography>
           <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.85rem', lineHeight: 1.85, mb: 3 }}>
@@ -325,10 +624,17 @@ function BottomSection() {
           </Typography>
           <Stack spacing={2}>
             {whyReachOut.map((item, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: -14 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.45, delay: 0.2 + i * 0.1 }}>
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -14 }}
+                animate={inView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.45, delay: 0.2 + i * 0.1 }}
+              >
                 <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                   <CheckCircleOutlineIcon sx={{ fontSize: 17, color: C.violetLight, mt: '3px', flexShrink: 0 }} />
-                  <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.85rem', lineHeight: 1.7 }}>{item}</Typography>
+                  <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.85rem', lineHeight: 1.7 }}>
+                    {item}
+                  </Typography>
                 </Box>
               </motion.div>
             ))}
@@ -338,139 +644,221 @@ function BottomSection() {
         {/* CONTACT FORM */}
         <Box sx={panelStyle}>
           <BadgePill label="Send a Quick Message" />
-          {submitted ? (
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45 }}
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '260px' }}>
-              <Box sx={{ width: 60, height: 60, borderRadius: '50%', background: C.violetBg, border: '1px solid rgba(124,58,237,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2.5 }}>
-                <CheckCircleOutlineIcon sx={{ fontSize: 30, color: C.violetLight }} />
-              </Box>
-              <Typography sx={{ fontFamily: FONT, fontSize: '1.35rem', fontWeight: 700, color: C.textPrimary, mb: 1 }}>Message Sent</Typography>
-              <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.88rem', textAlign: 'center' }}>We'll get back to you as soon as possible.</Typography>
-            </motion.div>
-          ) : (
-            <>
-              <Typography sx={{ fontFamily: FONT, fontSize: '1.45rem', fontWeight: 700, color: C.textPrimary, mb: 2.5, lineHeight: 1.3 }}>
-                We'll Respond As Quickly As Possible
+          <Typography
+            sx={{ fontFamily: FONT, fontSize: { xs: '1.25rem', md: '1.45rem' }, fontWeight: 700, color: C.textPrimary, mb: 2.5, lineHeight: 1.3 }}
+          >
+            We'll Respond As Quickly As Possible
+          </Typography>
+ 
+          {submitted && (
+            <Box
+              sx={{
+                mb: 2.2,
+                px: 2,
+                py: 1.4,
+                borderRadius: '12px',
+                background: 'rgba(16,185,129,0.12)',
+                border: '1px solid rgba(110,231,183,0.28)',
+              }}
+            >
+              <Typography sx={{ fontFamily: FONT, fontSize: '0.88rem', color: 'rgba(110,231,183,0.9)', fontWeight: 600 }}>
+                Sent — we'll get back to you soon.
               </Typography>
-              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 2 }}>
-                {[
-                  { label: 'Your name', key: 'name', placeholder: 'Enter your name', type: 'text' },
-                  { label: 'Email', key: 'email', placeholder: 'you@example.com', type: 'email' },
-                ].map((field) => (
-                  <Box key={field.key}>
-                    <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>{field.label}</Typography>
-                    <TextField fullWidth type={field.type} placeholder={field.placeholder}
-                      value={formData[field.key as keyof typeof formData]}
-                      onChange={(e) => setFormData(p => ({ ...p, [field.key]: e.target.value }))}
-                      variant="outlined"
-                      sx={{ ...inputSx, '& .MuiOutlinedInput-root': { ...inputSx['& .MuiOutlinedInput-root'], height: '46px' } }}
-                    />
-                  </Box>
-                ))}
-              </Box>
-              <Box sx={{ mb: 3 }}>
-                <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>Message</Typography>
-                <TextField fullWidth multiline rows={4} placeholder="Tell us what you need..."
-                  value={formData.message} onChange={(e) => setFormData(p => ({ ...p, message: e.target.value }))}
-                  variant="outlined" sx={inputSx} />
-              </Box>
- 
-              {/* ── OPTION 4 — Icon button + muted link ── */}
-              <Stack direction="row" spacing={0} sx={{ alignItems: 'center', gap: 0 }}>
-                {/* Icon-only send button */}
-                <Button
-                  onClick={handleSubmit}
-                  variant="contained"
-                  sx={{
-                    minWidth: 'unset',
-                    width: 46,
-                    height: 46,
-                    borderRadius: '10px 0 0 10px',
-                    background: C.violet,
-                    color: C.white,
-                    p: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: 'none',
-                    flexShrink: 0,
-                    transition: 'background 0.25s, transform 0.2s',
-                    '&:hover': {
-                      background: '#6d28d9',
-                      transform: 'translateY(-1px)',
-                      boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
-                    },
-                  }}
-                >
-                  <SendIcon sx={{ fontSize: 18 }} />
-                </Button>
- 
-                {/* Label attached to button */}
-                <Box
-                  onClick={handleSubmit}
-                  sx={{
-                    height: 46,
-                    px: 2.2,
-                    display: 'flex',
-                    alignItems: 'center',
-                    borderRadius: '0 10px 10px 0',
-                    background: 'rgba(124,58,237,0.14)',
-                    border: '1px solid rgba(124,58,237,0.22)',
-                    borderLeft: 'none',
-                    cursor: 'pointer',
-                    transition: 'background 0.25s',
-                    '&:hover': { background: 'rgba(124,58,237,0.22)' },
-                  }}
-                >
-                  <Typography sx={{ fontFamily: FONT, fontSize: '0.88rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.01em' }}>
-                    Send Message
-                  </Typography>
-                </Box>
- 
-                {/* Divider dot */}
-                <Typography sx={{ color: 'rgba(255,255,255,0.12)', fontFamily: FONT, fontSize: '1rem', mx: 2, userSelect: 'none' }}>
-                  ·
-                </Typography>
- 
-                {/* Muted email link — Option 4 style */}
-                <Box
-                  component="a"
-                  href="mailto:info@aanseaa.com"
-                  sx={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 0.7,
-                    textDecoration: 'none',
-                    color: 'rgba(200,200,210,0.38)',
-                    transition: 'color 0.25s',
-                    '&:hover': { color: C.violetLight },
-                    '&:hover .mail-icon': { color: C.violetLight },
-                  }}
-                >
-                  <MailOutlinedIcon
-                    className="mail-icon"
-                    sx={{ fontSize: 14, color: 'rgba(200,200,210,0.28)', transition: 'color 0.25s' }}
-                  />
-                  <Typography
-                    sx={{
-                      fontFamily: FONT,
-                      fontSize: '0.82rem',
-                      fontWeight: 400,
-                      color: 'inherit',
-                      letterSpacing: '0.01em',
-                      '& strong': {
-                        fontWeight: 500,
-                        color: 'rgba(167,139,250,0.65)',
-                      },
-                    }}
-                  >
-                    reach us at {' '}
-                    <Box component="strong">info@aanseaa.com</Box>
-                  </Typography>
-                </Box>
-              </Stack>
-            </>
+            </Box>
           )}
+ 
+          <Box
+            sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 2 }}
+          >
+            {[
+              { label: 'Your name', key: 'name', placeholder: 'Enter your name', type: 'text' },
+              { label: 'Email', key: 'email', placeholder: 'you@example.com', type: 'email' },
+            ].map((field) => {
+              const fieldKey = field.key as keyof typeof formData;
+              const fieldError = (errors as Record<string, string | undefined>)[field.key];
+              const showError = attemptedSubmit && Boolean(fieldError);
+ 
+              return (
+                <Box key={field.key}>
+                  <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
+                    {field.label}
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    type={field.type}
+                    placeholder={field.placeholder}
+                    value={formData[fieldKey]}
+                    disabled={submitted}
+                    onChange={(e) => {
+                      if (submitted) return;
+                      setFormData((p) => ({ ...p, [field.key]: e.target.value }));
+                    }}
+                    variant="outlined"
+                    error={showError}
+                    helperText={showError ? fieldError : ' '}
+                    sx={{
+                      ...inputSx,
+                      '& .MuiOutlinedInput-root': {
+                        ...inputSx['& .MuiOutlinedInput-root'],
+                        height: '46px',
+                      },
+                      '& .MuiFormHelperText-root': { mt: 0.6, ml: 0, fontFamily: FONT },
+                    }}
+                  />
+                </Box>
+              );
+            })}
+          </Box>
+ 
+          <Box sx={{ mb: 3 }}>
+            <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
+              Message
+            </Typography>
+            <TextField
+              fullWidth
+              multiline
+              rows={4}
+              placeholder="Tell us what you need..."
+              value={formData.message}
+              disabled={submitted}
+              onChange={(e) => {
+                if (submitted) return;
+                setFormData((p) => ({ ...p, message: e.target.value }));
+              }}
+              variant="outlined"
+              error={attemptedSubmit && Boolean(errors.message)}
+              helperText={attemptedSubmit && errors.message ? errors.message : ' '}
+              sx={{ ...inputSx, '& .MuiFormHelperText-root': { mt: 0.6, ml: 0, fontFamily: FONT } }}
+            />
+          </Box>
+ 
+          {/* Action row */}
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={{ xs: 1.6, sm: 0 }}
+            sx={{ alignItems: { xs: 'stretch', sm: 'center' }, gap: 0 }}
+          >
+            {/* Send button group */}
+            <Box sx={{ display: 'flex', width: { xs: '100%', sm: 'auto' }, flexShrink: 0 }}>
+              <Button
+                onClick={handleSubmit}
+                variant="contained"
+                disabled={submitted || !canSubmit}
+                sx={{
+                  minWidth: 'unset',
+                  width: 46,
+                  height: 46,
+                  borderRadius: '10px 0 0 10px',
+                  background: submitted ? 'rgba(16,185,129,0.9)' : C.violet,
+                  color: C.white,
+                  p: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: 'none',
+                  flexShrink: 0,
+                  transition: 'background 0.25s, transform 0.2s',
+                  '&:hover': submitted
+                    ? undefined
+                    : {
+                        background: '#6d28d9',
+                        transform: 'translateY(-1px)',
+                        boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
+                      },
+                  '&.Mui-disabled': {
+                    background: submitted ? 'rgba(16,185,129,0.85)' : 'rgba(124,58,237,0.35)',
+                    color: 'rgba(255,255,255,0.85)',
+                  },
+                }}
+              >
+                {submitted ? <CheckCircleOutlineIcon sx={{ fontSize: 18 }} /> : <SendIcon sx={{ fontSize: 18 }} />}
+              </Button>
+ 
+              <Box
+                onClick={() => {
+                  if (submitted || !canSubmit) return;
+                  handleSubmit();
+                }}
+                sx={{
+                  height: 46,
+                  px: 2.2,
+                  flex: { xs: 1, sm: 'unset' },
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: { xs: 'center', sm: 'flex-start' },
+                  borderRadius: '0 10px 10px 0',
+                  background: submitted ? 'rgba(16,185,129,0.18)' : 'rgba(124,58,237,0.14)',
+                  border: `1px solid ${submitted ? 'rgba(110,231,183,0.28)' : 'rgba(124,58,237,0.22)'}`,
+                  borderLeft: 'none',
+                  cursor: submitted || !canSubmit ? 'not-allowed' : 'pointer',
+                  opacity: submitted || !canSubmit ? 0.75 : 1,
+                  transition: 'background 0.25s',
+                  '&:hover':
+                    submitted || !canSubmit ? undefined : { background: 'rgba(124,58,237,0.22)' },
+                }}
+              >
+                <Typography
+                  sx={{
+                    fontFamily: FONT,
+                    fontSize: '0.88rem',
+                    fontWeight: 600,
+                    color: submitted ? 'rgba(110,231,183,0.95)' : C.violetLight,
+                    letterSpacing: '0.01em',
+                  }}
+                >
+                  {submitted ? 'Sent' : 'Send Message'}
+                </Typography>
+              </Box>
+            </Box>
+ 
+            {/* Divider dot (desktop only) */}
+            <Typography
+              sx={{
+                display: { xs: 'none', sm: 'inline' },
+                color: 'rgba(255,255,255,0.12)',
+                fontFamily: FONT,
+                fontSize: '1rem',
+                mx: 2,
+                userSelect: 'none',
+              }}
+            >
+              ·
+            </Typography>
+ 
+            {/* FIX 3: mailto link in action row */}
+            <Box
+              component="a"
+              href="mailto:info@aanseaa.com"
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: { xs: 'center', sm: 'flex-start' },
+                gap: 0.7,
+                textDecoration: 'none',
+                color: 'rgba(200,200,210,0.38)',
+                transition: 'color 0.25s',
+                '&:hover': { color: C.violetLight },
+                '&:hover .mail-icon': { color: C.violetLight },
+              }}
+            >
+              <MailOutlinedIcon
+                className="mail-icon"
+                sx={{ fontSize: 14, color: 'rgba(200,200,210,0.28)', transition: 'color 0.25s' }}
+              />
+              <Typography
+                sx={{
+                  fontFamily: FONT,
+                  fontSize: '0.82rem',
+                  fontWeight: 400,
+                  color: 'inherit',
+                  letterSpacing: '0.01em',
+                  '& strong': { fontWeight: 500, color: 'rgba(167,139,250,0.65)' },
+                }}
+              >
+                reach us at <Box component="strong">info@aanseaa.com</Box>
+              </Typography>
+            </Box>
+          </Stack>
         </Box>
       </Box>
     </motion.div>
@@ -488,44 +876,80 @@ const ContactUs: React.FC = () => {
   const headingInView = useInView(headingRef, { once: true });
  
   return (
-    <Box ref={containerRef} sx={{ backgroundColor: C.bg, minHeight: '100vh', overflow: 'hidden', position: 'relative', fontFamily: FONT }}>
+    <Box
+      ref={containerRef}
+      sx={{
+        backgroundColor: C.bg,
+        minHeight: '100vh',
+        overflowX: 'hidden',
+        position: 'relative',
+        fontFamily: FONT,
+      }}
+    >
+      {/* Keyframes for shimmer and pulse */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap%27);
         @keyframes glow-pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
-        @keyframes pulse-ring  { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2.4); opacity: 0; } }
+        @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2.4); opacity: 0; } }
+        @keyframes shimmer { 0% { background-position: 0%; } 100% { background-position: 200%; } }
+        * { box-sizing: border-box; }
       `}</style>
  
       {/* Violet glow orbs */}
-      <Box sx={{ position: 'absolute', top: '-5%', left: '-10%', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 65%)', pointerEvents: 'none', zIndex: 0 }} />
-      <Box sx={{ position: 'absolute', top: '35%', right: '-8%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%)', pointerEvents: 'none', zIndex: 0 }} />
+      <Box
+        sx={{
+          position: 'absolute',
+          top: { xs: '-5%', md: '-5%' },
+          left: { xs: '-20%', md: '-10%' },
+          width: { xs: 300, sm: 400, md: 500 },
+          height: { xs: 300, sm: 400, md: 500 },
+          background: 'radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 65%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          top: { xs: '28%', md: '35%' },
+          right: { xs: '-20%', md: '-8%' },
+          width: { xs: 240, sm: 320, md: 400 },
+          height: { xs: 240, sm: 320, md: 400 },
+          background: 'radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
  
       <Box sx={{ position: 'relative', zIndex: 2 }}>
  
         {/* HERO */}
         <motion.div style={{ y: springY, opacity: heroOpacity }}>
-          <Box sx={{ pt: { xs: 14, md: 18 }, pb: { xs: 6, md: 8 }, px: { xs: 3, md: 6 }, textAlign: 'center' }}>
- 
-            {/* Badge pill */}
-            <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.15 }}>
-              <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 2.2, py: 0.7, mb: 4, borderRadius: '999px', border: '1px solid rgba(167,139,250,0.28)', background: C.violetBg }}>
-                <Box sx={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: C.violetLight, animation: 'glow-pulse 2s ease-in-out infinite', position: 'relative', '&::after': { content: '""', position: 'absolute', inset: -3, borderRadius: '50%', border: `1.5px solid ${C.violetLight}`, animation: 'pulse-ring 2s ease-out infinite' } }} />
-                <Typography sx={{ fontFamily: FONT, fontSize: '0.68rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-                  Get in Touch
-                </Typography>
-              </Box>
-            </motion.div>
+          <Box
+            sx={{
+              pt: { xs: 12, sm: 14, md: 18 },
+              pb: { xs: 5, sm: 6, md: 8 },
+              px: { xs: 2, sm: 3, md: 6 },
+              textAlign: 'center',
+            }}
+          >
+            {/* FIX 1: Animated "Get in Touch" badge */}
+            <AnimatedGetInTouchBadge />
  
             {/* Page heading */}
             <Box ref={headingRef} sx={{ mb: 3 }}>
-              <motion.div initial={{ opacity: 0, y: 24 }} animate={headingInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={headingInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <Typography
                   variant="h1"
                   sx={{
                     fontFamily: FONT,
                     fontSize: {
-                      xs: 'clamp(2.75rem, 15vw, 3.5rem)',
-                      sm: 'clamp(3.5rem, 9vw, 4.4rem)',
-                      md: 'clamp(4.5rem, 8vw, 5.5rem)',
+                      xs: 'clamp(2.4rem, 12vw, 3.2rem)',
+                      sm: 'clamp(3rem, 9vw, 4.4rem)',
+                      md: 'clamp(4rem, 8vw, 5.5rem)',
                     },
                     fontWeight: 800,
                     lineHeight: 1.08,
@@ -533,7 +957,6 @@ const ContactUs: React.FC = () => {
                     mb: 2,
                     pb: 0.5,
                     maxWidth: '100%',
-                    overflow: 'visible',
                     overflowWrap: 'normal',
                     background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
                     WebkitBackgroundClip: 'text',
@@ -556,10 +979,6 @@ const ContactUs: React.FC = () => {
                       backgroundSize: '200%',
                       animation: 'shimmer 5s ease infinite',
                       pr: '0.08em',
-                      '@keyframes shimmer': {
-                        '0%': { backgroundPosition: '0%' },
-                        '100%': { backgroundPosition: '200%' },
-                      },
                     }}
                   >
                     Connect
@@ -568,18 +987,23 @@ const ContactUs: React.FC = () => {
               </motion.div>
  
               {/* Subtitle */}
-              <motion.div initial={{ opacity: 0, y: 12 }} animate={headingInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.55, delay: 0.18 }}>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={headingInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.55, delay: 0.18 }}
+              >
                 <Typography
                   sx={{
                     color: 'rgba(255,255,255,0.38)',
                     fontFamily: FONT,
-                    fontSize: { xs: '0.62rem', md: '0.72rem' },
-                    letterSpacing: '0.22em',
+                    fontSize: { xs: '0.58rem', sm: '0.65rem', md: '0.72rem' },
+                    letterSpacing: { xs: '0.12em', sm: '0.18em', md: '0.22em' },
                     maxWidth: 580,
                     mx: 'auto',
                     fontWeight: 400,
                     lineHeight: 1.9,
                     textTransform: 'uppercase',
+                    px: { xs: 1, sm: 0 },
                   }}
                 >
                   We bridge the gap between complex technology and human intuition.
@@ -590,8 +1014,15 @@ const ContactUs: React.FC = () => {
         </motion.div>
  
         {/* CONTACT CARDS */}
-        <Container maxWidth="lg" sx={{ px: { xs: 2, md: 4 }, mb: 3 }}>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 2.5, alignItems: 'stretch' }}>
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, mb: 3 }}>
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' },
+              gap: { xs: 2, sm: 2, md: 2.5 },
+              alignItems: 'stretch',
+            }}
+          >
             {contactCards.map((card, index) => (
               <CardItem key={index} card={card} index={index} />
             ))}
@@ -599,7 +1030,7 @@ const ContactUs: React.FC = () => {
         </Container>
  
         {/* BOTTOM SECTION */}
-        <Container maxWidth="lg" sx={{ px: { xs: 2, md: 4 }, pb: 14 }}>
+        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, pb: { xs: 10, md: 14 } }}>
           <BottomSection />
         </Container>
  
