@@ -143,7 +143,7 @@ const WhyChooseUs: React.FC = () => {
                 </Box>
 
                 <Grid container spacing={3} sx={{ alignItems: 'stretch' }}>
-                    <Grid size={{ xs: 12, md: 7 }}>
+                    <Grid size={{ xs: 12, md: 7 }} sx={{ order: { xs: 2, md: 1 } }}>
                         <Box
                             sx={{
                                 display: 'flex',
@@ -191,7 +191,7 @@ const WhyChooseUs: React.FC = () => {
                         </Box>
                     </Grid>
 
-                    <Grid size={{ xs: 12, md: 5 }} sx={{ display: 'flex' }}>
+                    <Grid size={{ xs: 12, md: 5 }} sx={{ display: 'flex', order: { xs: 1, md: 2 } }}>
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{

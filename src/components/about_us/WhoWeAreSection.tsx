@@ -34,11 +34,13 @@ const WhoWeAreSection: React.FC = () => {
                         alignItems: 'center',
                     }}
                 >
-                    <motion.div
+                    <Box
+                        component={motion.div}
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, margin: '-100px' }}
                         variants={staggerReveal}
+                        sx={{ order: { xs: 2, md: 1 } }}
                     >
                         <Stack spacing={4}>
                             <motion.div variants={revealUp}>
@@ -114,7 +116,7 @@ const WhoWeAreSection: React.FC = () => {
                                 </Typography>
                             </motion.div>
                         </Stack>
-                    </motion.div>
+                    </Box>
 
                     <Box
                         component={motion.div}
@@ -132,6 +134,7 @@ const WhoWeAreSection: React.FC = () => {
                             y: { duration: 2.5, repeat: Infinity, ease: "easeInOut" },
                             rotate: { duration: 3.5, repeat: Infinity, ease: "easeInOut" }
                         }}
+                        sx={{ order: { xs: 1, md: 2 } }}
                     >
                         <Box
                             sx={{

@@ -1,10 +1,10 @@
 import React from 'react';
-import { Box, Typography, Container, Avatar, useTheme } from '@mui/material';
+import { Box, Typography, Container, Avatar } from '@mui/material';
 import { motion } from 'framer-motion';
 import StarIcon from '@mui/icons-material/Star';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
-import { eyebrowSx, gradientTextSx } from '../design';
+import { eyebrowSx } from '../design';
 
 // ── Testimonials Original Data ────────────────────────────────────────────────
 const testimonials = [
@@ -222,7 +222,6 @@ const TestimonialCard: React.FC<{
 
 // ── Main Testimonials Component ──────────────────────────────────────────────
 const Testimonials: React.FC = () => {
-  const theme = useTheme();
   return (
     <Box
       sx={{

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, useTheme, alpha } from '@mui/material';
+import { Box, Typography, useTheme, alpha, useMediaQuery } from '@mui/material';
 import { motion } from 'framer-motion';
 import { glassCardSx } from '../../design';
 
@@ -15,8 +15,10 @@ interface FeatureCardProps {
     isLarge?: boolean;
 }
 
-const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge }) => {
+const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsLarge }) => {
     const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+    const isLarge = originalIsLarge && !isMobile;
 
     return (
         <Box

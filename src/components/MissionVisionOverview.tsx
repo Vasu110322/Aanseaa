@@ -39,7 +39,7 @@ const MissionVisionOverview: React.FC = () => {
         position: 'relative',
       }}
     >
-      
+
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
         <Box
           component={motion.div}
@@ -128,35 +128,35 @@ const MissionVisionOverview: React.FC = () => {
                     borderColor: 'rgba(124,58,237,0.45)',
                     transform: 'translateY(-4px)',
                     '& .icon-wrapper': {
-                        background: 'linear-gradient(135deg, #7c3aed, #c084fc)',
-                        borderColor: 'transparent',
-                        color: '#fff',
-                        transform: 'scale(1.12) rotate(-4deg)',
-                        boxShadow: `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)`,
+                      background: 'linear-gradient(135deg, #7c3aed, #c084fc)',
+                      borderColor: 'transparent',
+                      color: '#fff',
+                      transform: 'scale(1.12) rotate(-4deg)',
+                      boxShadow: `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)`,
                     },
                     '& .icon-wrapper::before': {
-                        animation: 'iconRipple1 1.2s ease-out infinite',
+                      animation: 'iconRipple1 1.2s ease-out infinite',
                     },
                     '& .icon-wrapper::after': {
-                        animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
+                      animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
                     },
                     '& .feature-glow': {
-                        opacity: 1,
+                      opacity: 1,
                     },
                     '& .card-heading': {
-                        color: '#fff',
+                      color: '#fff',
                     },
                     '& .violet-rule': {
-                        width: '100%',
+                      width: '100%',
                     }
                   },
                   '@keyframes iconRipple1': {
-                      '0%': { transform: 'scale(1)', opacity: 0.5 },
-                      '100%': { transform: 'scale(1.55)', opacity: 0 },
+                    '0%': { transform: 'scale(1)', opacity: 0.5 },
+                    '100%': { transform: 'scale(1.55)', opacity: 0 },
                   },
                   '@keyframes iconRipple2': {
-                      '0%': { transform: 'scale(1)', opacity: 0.4 },
-                      '100%': { transform: 'scale(1.7)', opacity: 0 },
+                    '0%': { transform: 'scale(1)', opacity: 0.4 },
+                    '100%': { transform: 'scale(1.7)', opacity: 0 },
                   }
                 }}
               >
@@ -193,44 +193,44 @@ const MissionVisionOverview: React.FC = () => {
                     zIndex: 1,
                     position: 'relative',
                     '&::before, &::after': {
-                        content: '""',
-                        position: 'absolute',
-                        inset: -6,
-                        borderRadius: '20px',
-                        opacity: 0,
-                        pointerEvents: 'none',
+                      content: '""',
+                      position: 'absolute',
+                      inset: -6,
+                      borderRadius: '20px',
+                      opacity: 0,
+                      pointerEvents: 'none',
                     },
                     '&::before': {
-                        border: '1.5px solid #a78bfa',
+                      border: '1.5px solid #a78bfa',
                     },
                     '&::after': {
-                        border: '1.5px solid #7c3aed',
+                      border: '1.5px solid #7c3aed',
                     }
                   }}
                 >
                   <Icon fontSize="medium" />
                 </Box>
-                
+
                 <Box sx={{ zIndex: 1, position: 'relative', display: 'flex', flexDirection: 'column', flexGrow: 1, width: '100%' }}>
                   <Typography variant="h6" sx={{ color: ACCENT, fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', mb: 1 }}>
                     {item.title}
                   </Typography>
-                  
+
                   <Typography className="card-heading" variant="h5" sx={{ color: 'rgba(255,255,255,0.9)', fontWeight: 700, lineHeight: 1.3, mb: 1.5, fontSize: '1.35rem', transition: 'color 0.3s ease' }}>
                     {item.heading}
                   </Typography>
 
                   <Box
-                      className="violet-rule"
-                      sx={{
-                          height: '1px',
-                          width: '32px',
-                          background: 'linear-gradient(to right, #7c3aed, transparent)',
-                          mb: 2.5,
-                          transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
-                      }}
+                    className="violet-rule"
+                    sx={{
+                      height: '1px',
+                      width: '32px',
+                      background: 'linear-gradient(to right, #7c3aed, transparent)',
+                      mb: 2.5,
+                      transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+                    }}
                   />
-                  
+
                   <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.55)', lineHeight: 1.6, flexGrow: 1 }}>
                     {item.description}
                   </Typography>

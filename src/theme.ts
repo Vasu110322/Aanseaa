@@ -181,6 +181,7 @@ const theme = createTheme({
         },
       },
     },
+    // @ts-ignore: MuiTouchRipple is missing from the default MUI component types but valid in runtime
     MuiTouchRipple: {
       styleOverrides: {
         root: {
