@@ -1,10 +1,10 @@
 import React from 'react';
-import { Box, Typography, Container, Avatar } from '@mui/material';
+import { Box, Typography, Container, Avatar, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
 import StarIcon from '@mui/icons-material/Star';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
-import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import { eyebrowSx, gradientTextSx } from '../design';
 
 // ── Testimonials Original Data ────────────────────────────────────────────────
 const testimonials = [
@@ -222,6 +222,7 @@ const TestimonialCard: React.FC<{
 
 // ── Main Testimonials Component ──────────────────────────────────────────────
 const Testimonials: React.FC = () => {
+  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -276,24 +277,8 @@ const Testimonials: React.FC = () => {
           >
             <Typography
               component="span"
-              sx={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 1,
-                px: 2.2,
-                py: 0.7,
-                mb: 2.5,
-                borderRadius: '999px',
-                border: '1px solid rgba(124, 58, 237, 0.3)',
-                background: 'rgba(124, 58, 237, 0.08)',
-                color: '#7C3AED',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-              }}
+              sx={eyebrowSx}
             >
-              <AutoAwesomeOutlinedIcon sx={{ fontSize: '0.85rem' }} />
               Client Reviews
             </Typography>
 
@@ -306,24 +291,28 @@ const Testimonials: React.FC = () => {
                 letterSpacing: '-0.04em',
                 mb: 2.5,
                 textAlign: 'left',
-                background: 'linear-gradient(120deg, #ffffff 40%, #c084fc 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
               }}
             >
-              Voices Behind<br />
+              Voices Behind
+              <br />
               Our{' '}
               <Box
-                component="span"
+                component="em"
                 sx={{
                   display: 'inline',
                   fontStyle: 'italic',
                   fontWeight: 400,
-                  background: 'linear-gradient(120deg, #c084fc, #a78bfa, #7c3aed)',
+                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
+                  backgroundSize: '200%',
+                  animation: 'shimmer 5s ease infinite',
+                  pr: '0.08em',
+                  '@keyframes shimmer': {
+                    '0%': { backgroundPosition: '0%' },
+                    '100%': { backgroundPosition: '200%' },
+                  },
                 }}
               >
                 Success
