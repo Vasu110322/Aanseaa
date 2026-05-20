@@ -70,6 +70,27 @@ const theme = createTheme({
     },
   },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        html: {
+          WebkitTapHighlightColor: 'transparent',
+          touchAction: 'manipulation',
+        },
+        body: {
+          WebkitTapHighlightColor: 'transparent',
+          touchAction: 'manipulation',
+        },
+        '*': {
+          WebkitTapHighlightColor: 'transparent',
+        },
+        'button, a, input, textarea, select, [role="button"], [role="link"]': {
+          WebkitTapHighlightColor: 'transparent',
+        },
+        'button:active, a:active, button:focus-visible, a:focus-visible, [role="button"]:active, [role="link"]:active, [role="button"]:focus-visible, [role="link"]:focus-visible': {
+          outline: 'none',
+        },
+      },
+    },
     MuiAppBar: {
       styleOverrides: {
         root: ({ theme }) => ({
@@ -104,9 +125,77 @@ const theme = createTheme({
     MuiMenuItem: {
       styleOverrides: {
         root: {
+          WebkitTapHighlightColor: 'transparent',
           '&:hover, &:focus-visible': {
             backgroundColor: 'rgba(124, 58, 237, 0.1)',
           },
+        },
+      },
+    },
+    MuiListItemButton: {
+      styleOverrides: {
+        root: {
+          WebkitTapHighlightColor: 'transparent',
+          transition: 'background-color 180ms ease, transform 180ms ease',
+          '&:hover': {
+            backgroundColor: 'rgba(138, 43, 226, 0.1)',
+          },
+          '&:focus-visible': {
+            outline: 'none',
+          },
+          '&:active': {
+            transform: 'scale(0.99)',
+          },
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          WebkitTapHighlightColor: 'transparent',
+          transition: 'background-color 180ms ease, transform 180ms ease',
+          '&:focus-visible': {
+            outline: 'none',
+          },
+          '&:active': {
+            transform: 'scale(0.96)',
+          },
+        },
+      },
+    },
+    MuiButtonBase: {
+      defaultProps: {
+        disableRipple: false,
+      },
+      styleOverrides: {
+        root: {
+          WebkitTapHighlightColor: 'transparent',
+          touchAction: 'manipulation',
+          transition: 'transform 180ms ease, box-shadow 180ms ease',
+          '&:active': {
+            transform: 'scale(0.98)',
+          },
+          '&:focus-visible': {
+            outline: 'none',
+          },
+        },
+      },
+    },
+    MuiTouchRipple: {
+      styleOverrides: {
+        root: {
+          color: '#8A2BE2',
+          opacity: 0.24,
+        },
+        child: {
+          backgroundColor: '#8A2BE2',
+          opacity: 0.18,
+        },
+        childLeaving: {
+          animationDuration: '180ms',
+        },
+        childPulsate: {
+          animationDuration: '180ms',
         },
       },
     },
@@ -117,6 +206,14 @@ const theme = createTheme({
           padding: '12px 28px',
           boxShadow: 'none',
           transition: 'all 0.3s ease',
+          touchAction: 'manipulation',
+          WebkitTapHighlightColor: 'transparent',
+          '&:active': {
+            transform: 'scale(0.98)',
+          },
+          '&:focus-visible': {
+            outline: 'none',
+          },
           '&:hover': {
             boxShadow: '0 0 20px rgba(124, 58, 237, 0.4)',
             transform: 'translateY(-2px)',

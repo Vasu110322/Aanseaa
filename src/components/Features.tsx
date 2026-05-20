@@ -7,7 +7,6 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import AutoGraphIcon from '@mui/icons-material/AutoGraph';
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
-import bespokeDevelopmentImg from '../assets/bespoke_development.png';
 import { eyebrowSx } from '../design';
 
 export interface FeatureItem {
@@ -33,7 +32,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'As the world undergoes a digital shift, it becomes imperative to proactively advance and actively participate in this transformative revolution. Our team is prepared to Facilitate this digital transformation via software development and digital services.',
     icon: <AutoGraphIcon fontSize="medium" />,
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+    image: '/images/features/digital-transformation.jpg',
     badge: 'Trending',
     tags: ['Cloud', 'Strategy', 'DevOps']
   },
@@ -43,7 +42,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'Each organization possesses its distinct business style and uniqueness. To address the evolving requirements of your business, you require an application tailored to accommodate these highly specific needs, especially in situations where no off-the-shelf products are viable. Our team is prepared to elevate your business to new heights.',
     icon: <CodeIcon fontSize="medium" />,
-    image: bespokeDevelopmentImg,
+    image: '/images/features/bespoke-development.png',
     badge: 'Popular',
     tags: ['React', 'Node.js', 'Custom']
   },
@@ -53,7 +52,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'The Internet of Things (IoT) has ascended the ranks, emerging as a highly potent technological solution in contemporary times. Invite our team of IoT experts to seamlessly integrate into your development process and begin generating prompt, tangible outcomes.',
     icon: <DeviceHubIcon fontSize="medium" />,
-    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80',
+    image: '/images/features/iot.jpg',
     badge: 'Advanced',
     tags: ['Smart Hardware', 'Real-time', 'Sensors']
   },
@@ -63,7 +62,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'AI is here. And it is disrupting industries, communities and the world at large. For your business, it’s no longer a “nice to have” but an imperative that should be woven into the core fabric of your enterprise. To do this effectively requires a partner who goes beyond technology implementation.',
     icon: <SmartToyIcon fontSize="medium" />,
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80',
+    image: '/images/features/ai.jpg',
     badge: 'Hot',
     tags: ['ML', 'NLP', 'Data Science']
   },
@@ -73,7 +72,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'We are committed to providing sustained support for your IT team over the long term, addressing everything from end-of-life legacy platforms, such as Microsoft Technologies, to classic technology. Count on us for ongoing assistance, support, and enhancement.',
     icon: <SupportAgentIcon fontSize="medium" />,
-    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
+    image: '/images/features/support.jpg',
     badge: 'Reliable',
     tags: ['24/7 Support', 'Legacy', 'Maintenance']
   },
@@ -83,7 +82,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'Embracing mobile technology can optimize your business operations, fostering increased focus and more engaging communication with customers, vendors, and employees. Our team is dedicated to ensuring the success of your mobile strategy.',
     icon: <PhoneIphoneIcon fontSize="medium" />,
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80',
+    image: '/images/features/mobile-apps.jpg',
     badge: 'Success',
     tags: ['iOS', 'Android', 'Flutter']
   },

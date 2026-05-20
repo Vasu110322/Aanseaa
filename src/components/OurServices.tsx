@@ -105,10 +105,13 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
 
   return (
     <Card
+      component={motion.div}
       role="button"
       tabIndex={isCenter ? 0 : -1}
       onClick={open}
       onKeyDown={keyDown}
+      whileTap={{ scale: 0.97, opacity: 0.9 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 15 }}
       sx={{
         width: { xs: '100%', md: isCenter ? 380 : 340 },
         maxWidth: { xs: '100%', md: 'unset' },

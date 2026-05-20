@@ -362,8 +362,8 @@ const ProductShowcase: React.FC = () => {
             <Box
               sx={{
                 position: 'relative',
-                width: { xs: 'calc(100% + 24px)', sm: '100%' },
-                ml: { xs: '-12px', sm: 0 },
+                width: { xs: '100%', sm: '100%' },
+                ml: { xs: 0, sm: 0 },
                 borderRadius: '24px',
                 overflow: 'hidden',
                 minHeight: { xs: 'auto', md: 350 },
