@@ -457,7 +457,6 @@ const Services: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState(initialSelectedIndex);
   const contentRef = useRef<HTMLDivElement>(null);
   const sidebarRef = useRef<HTMLDivElement>(null);
-  const lastScrollTime = useRef(0);
   const [sidebarHeight, setSidebarHeight] = useState<number | 'auto'>('auto');
 
   useEffect(() => { setSelectedIndex(initialSelectedIndex); }, [initialSelectedIndex]);
@@ -530,8 +529,6 @@ const Services: React.FC = () => {
       }
     }
   };
-
-  const activeService = servicesData[selectedIndex];
 
   return (
     <Box sx={{ backgroundColor: '#050508', minHeight: '100vh', position: 'relative', overflow: 'hidden', fontFamily: FONT }}>
@@ -616,7 +613,7 @@ const Services: React.FC = () => {
                 {servicesData.map((service, index) => (
                   <Box 
                     key={service.key} 
-                    ref={el => { sectionRefs.current[index] = el; }}
+                    ref={el => { sectionRefs.current[index] = el as HTMLDivElement | null; }}
                     data-index={index}
                     sx={{ position: 'relative' }}
                   >

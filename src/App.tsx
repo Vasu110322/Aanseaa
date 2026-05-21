@@ -59,7 +59,6 @@ function AppLayout() {
           <Route path="/services" element={<Services />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/contact" element={<ContactUs />} />
-          <Route path="/hr-portal" element={<PlaceholderPage title="HR Portal" />} />
           <Route path="/employee-login" element={<PlaceholderPage title="Employee Login" />} />
         </Routes>
       </Box>

@@ -25,8 +25,6 @@ import aanseaaLogo from '../assets/aanseaa-logo.png';
 
 export interface NavbarProps {
   logoSrc?: string;
-  /** Absolute or app-relative URL for the HR portal */
-  hrPortalHref?: string;
   /** Absolute or app-relative URL for employee login */
   employeeLoginHref?: string;
 }
@@ -156,7 +154,7 @@ const mobileSubItemSx = {
 
 const Navbar: React.FC<NavbarProps> = ({
   logoSrc = aanseaaLogo,
-  hrPortalHref = '/hr-portal',
+  employeeLoginHref = '/employee-login',
 }) => {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
@@ -522,9 +520,9 @@ const Navbar: React.FC<NavbarProps> = ({
         }}
       >
         <MuiLink
-          {...(isExternalHref(hrPortalHref)
-            ? { href: hrPortalHref, target: '_blank', rel: 'noopener noreferrer' }
-            : { component: Link, to: hrPortalHref })}
+          {...(isExternalHref(employeeLoginHref)
+            ? { href: employeeLoginHref, target: '_blank', rel: 'noopener noreferrer' }
+            : { component: Link, to: employeeLoginHref })}
           underline="none"
           variant="body2"
           onClick={() => setMobileOpen(false)}
@@ -682,9 +680,9 @@ const Navbar: React.FC<NavbarProps> = ({
           }}
         >
           <MuiLink
-            {...(isExternalHref(hrPortalHref)
-              ? { href: hrPortalHref, target: '_blank', rel: 'noopener noreferrer' }
-              : { component: Link, to: hrPortalHref })}
+            {...(isExternalHref(employeeLoginHref)
+              ? { href: employeeLoginHref, target: '_blank', rel: 'noopener noreferrer' }
+              : { component: Link, to: employeeLoginHref })}
             underline="none"
             sx={{
               ...desktopNavItemSx,
