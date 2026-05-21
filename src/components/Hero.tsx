@@ -208,12 +208,25 @@ const Hero: React.FC<HeroProps> = ({
                   cursor: 'default',
                 }}
               >
-                <Box sx={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#7C3AED', boxShadow: '0 0 8px #7C3AED' }} />
+                <Box
+                  sx={{
+                    width: 6,
+                    height: 6,
+                    borderRadius: '50%',
+                    backgroundColor: '#a78bfa',
+                    animation: 'pringRingHero 2s ease-out infinite',
+                    '@keyframes pringRingHero': {
+                      '0%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0.7)' },
+                      '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
+                      '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                    }
+                  }}
+                />
                 <Typography sx={{
                   color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', fontWeight: 600,
                   letterSpacing: '0.06em',
                 }}>
-                  AI-Powered Digital Solutions
+                  AI-POWERED DIGITAL SOLUTIONS
                 </Typography>
               </Box>
             </motion.div>

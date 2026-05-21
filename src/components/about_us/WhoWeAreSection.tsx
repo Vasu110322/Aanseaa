@@ -1,27 +1,18 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { alpha, Box, Container, Stack, Typography, useTheme } from '@mui/material';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import aboutimg from '../../assets/about-img1.jpg';
 import { eyebrowSx, revealUp, sectionBgSx, sectionSx, staggerReveal } from '../../design';
 
 const WhoWeAreSection: React.FC = () => {
     const theme = useTheme();
-    const sectionRef = useRef<HTMLElement | null>(null);
-    const shouldReduceMotion = useReducedMotion();
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ['start end', 'end start'],
-    });
-    const imageY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-30, 30]);
 
     return (
         <Box
-            ref={sectionRef}
             component="section"
             sx={{
                 ...sectionSx,
-                pt: { xs: 4, md: 6 },
-                pb: { xs: 8, md: 10 },
+                py: { xs: 4, md: 6 },
                 ...sectionBgSx(theme),
             }}
         >
@@ -29,7 +20,7 @@ const WhoWeAreSection: React.FC = () => {
                 <Box
                     sx={{
                         display: 'grid',
-                        gridTemplateColumns: { xs: '1fr', md: '1.1fr 0.9fr' }, // Slightly more space for text to balance the tall image
+                        gridTemplateColumns: { xs: '1fr', md: '1.4fr 0.6fr' }, // More space for text to reduce image size
                         gap: { xs: 6, md: 10 },
                         alignItems: 'center',
                     }}
@@ -42,9 +33,9 @@ const WhoWeAreSection: React.FC = () => {
                         variants={staggerReveal}
                         sx={{ order: { xs: 2, md: 1 } }}
                     >
-                        <Stack spacing={4}>
+                        <Stack spacing={2.5}>
                             <motion.div variants={revealUp}>
-                                <Typography component="span" sx={eyebrowSx}>
+                                <Typography component="span" sx={{ ...eyebrowSx, mb: 0 }}>
                                     WHO WE ARE
                                 </Typography>
                             </motion.div>
@@ -53,20 +44,20 @@ const WhoWeAreSection: React.FC = () => {
                                 <Typography
                                     variant="h2"
                                     sx={{
-                                        mt: 1,
+                                        mt: 0,
                                         fontWeight: 800,
                                         letterSpacing: '-0.04em',
                                         lineHeight: 1.08,
                                         pb: 0.5,
-                                        fontSize: { xs: '2.4rem', md: '3.8rem' },
+                                        fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
                                         background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
                                         WebkitBackgroundClip: 'text',
                                         WebkitTextFillColor: 'transparent',
                                         backgroundClip: 'text',
-                                        mb: 1,
+                                        mb: 0,
                                     }}
                                 >
-                                    We Provide{' '}
+                                    Where{' '}
                                     <Box
                                         component="em"
                                         sx={{
@@ -85,7 +76,28 @@ const WhoWeAreSection: React.FC = () => {
                                             }
                                         }}
                                     >
-                                        Technology Solutions
+                                        Innovation
+                                    </Box>{' '}
+                                    Meets{' '}
+                                    <Box
+                                        component="em"
+                                        sx={{
+                                            display: 'inline',
+                                            fontStyle: 'italic',
+                                            fontWeight: 400,
+                                            background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                            WebkitBackgroundClip: 'text',
+                                            WebkitTextFillColor: 'transparent',
+                                            backgroundClip: 'text',
+                                            backgroundSize: '200%',
+                                            animation: 'shimmer 5s ease infinite',
+                                            '@keyframes shimmer': {
+                                                '0%': { backgroundPosition: '0%' },
+                                                '100%': { backgroundPosition: '200%' },
+                                            }
+                                        }}
+                                    >
+                                        Intelligence
                                     </Box>
                                 </Typography>
                             </motion.div>
@@ -99,7 +111,7 @@ const WhoWeAreSection: React.FC = () => {
                                         lineHeight: 1.8,
                                     }}
                                 >
-                                    We are a team of highly seasoned tech enthusiasts, confident in our ability to deliver optimal solutions for our clients. With a wealth of experience and innovative thinking, we position ourselves as the ideal partner for your software requirements.
+                                    We create modern digital solutions that blend creativity, technology, and AI-driven innovation to help businesses grow in an evolving digital world. Our focus is on building smart, scalable, and future-ready experiences that deliver real impact.
                                 </Typography>
                             </motion.div>
 
@@ -112,7 +124,7 @@ const WhoWeAreSection: React.FC = () => {
                                         lineHeight: 1.8,
                                     }}
                                 >
-                                    Central to our ethos is a commitment to continuous improvement and excellence through a dedicated learning agenda. We tackle challenges with unwavering determination, persisting until each problem is effectively resolved.
+                                    As a service-based company, we are committed to innovation, quality, and customer success. Through strategic thinking and modern technologies, we transform ideas into meaningful digital solutions that drive long-term business value.
                                 </Typography>
                             </motion.div>
                         </Stack>
@@ -121,19 +133,9 @@ const WhoWeAreSection: React.FC = () => {
                     <Box
                         component={motion.div}
                         initial={{ opacity: 0, x: 40 }}
-                        whileInView={{
-                            opacity: 1,
-                            x: 0,
-                            y: [0, -15, 0],
-                            rotate: [-1, 1, -1]
-                        }}
+                        whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{
-                            opacity: { duration: 0.8 },
-                            x: { duration: 0.8 },
-                            y: { duration: 2.5, repeat: Infinity, ease: "easeInOut" },
-                            rotate: { duration: 3.5, repeat: Infinity, ease: "easeInOut" }
-                        }}
+                        transition={{ duration: 0.8 }}
                         sx={{ order: { xs: 1, md: 2 } }}
                     >
                         <Box
@@ -152,19 +154,17 @@ const WhoWeAreSection: React.FC = () => {
                             }}
                         >
                             <Box
-                                component={motion.img}
-                                style={{ y: imageY }}
+                                component="img"
                                 src={aboutimg}
                                 alt="Technology Solutions Team"
                                 sx={{
                                     width: '100%',
-                                    height: '130%',
+                                    height: '100%',
                                     objectFit: 'cover',
                                     display: 'block',
                                     position: 'absolute',
-                                    top: '-15%',
+                                    top: 0,
                                     left: 0,
-                                    transition: 'transform 0.6s ease-out',
                                 }}
                             />
                         </Box>

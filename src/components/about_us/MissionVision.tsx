@@ -4,7 +4,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { eyebrowSx } from '../../design';
 
+import ourMissionImg from '../../assets/ourmission (1).png';
+import ourVisionImg from '../../assets/ourvision.png';
+import coreValuesImg from '../../assets/corevalues.jpeg';
+
 type TabKey = 'mission' | 'vision' | 'values';
+
+const tabImages: Record<TabKey, string> = {
+  mission: ourMissionImg,
+  vision: ourVisionImg,
+  values: coreValuesImg,
+};
 
 const tabs: Array<{ key: TabKey; label: string }> = [
   { key: 'mission', label: 'Our Mission' },
@@ -62,14 +72,72 @@ const MissionVision: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('mission');
 
   return (
-    <Box sx={{ py: { xs: 6, md: 9 }, backgroundColor: '#030303', overflow: 'hidden' }}>
+    <Box sx={{ py: { xs: 4, md: 6 }, backgroundColor: '#030303', overflow: 'hidden' }}>
       <Container maxWidth="lg">
+        {/* Section Header */}
+        <Box
+          sx={{
+            textAlign: 'left',
+            mb: { xs: 4, md: 5 },
+            maxWidth: 850,
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <Typography component="span" sx={{ ...eyebrowSx, mb: 2 }}>
+              WHAT DRIVES US
+            </Typography>
+            <Typography
+              variant="h2"
+              sx={{
+                mt: 1,
+                fontWeight: 800,
+                letterSpacing: '-0.04em',
+                lineHeight: 1.08,
+                pb: 0.5,
+                fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
+                background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                mb: 2,
+              }}
+            >
+              Built on{' '}
+              <Box
+                component="em"
+                sx={{
+                  display: 'inline',
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  backgroundSize: '200%',
+                  animation: 'shimmer 5s ease infinite',
+                  '@keyframes shimmer': {
+                    '0%': { backgroundPosition: '0%' },
+                    '100%': { backgroundPosition: '200%' },
+                  }
+                }}
+              >
+                Vision, Innovation & Values
+              </Box>
+            </Typography>
+          </motion.div>
+        </Box>
+
         {/* Accordion Container */}
         <Box
           sx={{
             display: 'flex',
             flexDirection: { xs: 'column', md: 'row' },
-            height: { xs: 'auto', md: '520px' },
+            height: { xs: 'auto', md: '420px' },
             minHeight: { xs: 'unset', md: 'unset' },
             gap: { xs: 2, md: 3 },
           }}
@@ -123,14 +191,24 @@ const MissionVision: React.FC = () => {
                       transition={{ duration: 0.25, delay: 0.1 }}
                       sx={{
                         position: 'absolute',
-                        top: { xs: 16, md: -46 },
+                        top: { xs: 16, md: -30 },
                         left: '50%',
                         zIndex: 10,
                         whiteSpace: 'nowrap',
                         pointerEvents: 'none',
                       }}
                     >
-                      <Box sx={{ ...eyebrowSx }}>{content.eyebrow}</Box>
+                      <Typography
+                        sx={{
+                          color: '#a78bfa',
+                          fontSize: { xs: '0.65rem', md: '0.75rem' },
+                          fontWeight: 700,
+                          letterSpacing: '0.2em',
+                          textTransform: 'uppercase',
+                        }}
+                      >
+                        {content.eyebrow}
+                      </Typography>
                     </Box>
                   )}
                 </AnimatePresence>
@@ -161,7 +239,7 @@ const MissionVision: React.FC = () => {
                     sx={{
                       position: 'absolute',
                       inset: 0,
-                      backgroundImage: `url(/images/mission-vision/${tab.key}-image.png)`,
+                      backgroundImage: `url('${tabImages[tab.key]}')`,
                       backgroundSize: 'cover',
                       backgroundPosition: 'center',
                       zIndex: 0,
@@ -197,7 +275,7 @@ const MissionVision: React.FC = () => {
                       alignItems: 'center',
                       textAlign: isActive ? 'center' : 'left',
                       overflowY: 'hidden',
-                      p: isActive ? { xs: '50px 20px 24px', md: 7 } : 0,
+                      p: isActive ? { xs: '48px 16px 20px', md: 4 } : 0,
                     }}
                   >
                     {/* Inactive State Strip Title */}
@@ -240,12 +318,12 @@ const MissionVision: React.FC = () => {
                             variant="h2"
                             sx={{
                               fontWeight: 800,
-                              fontSize: { xs: '1.8rem', sm: '2.4rem', md: '3.4rem' },
-                              mb: 4,
+                              fontSize: { xs: '1.25rem', sm: '1.6rem', md: '2.4rem' },
+                              mb: 2,
                               background: 'linear-gradient(120deg, #ffffff 40%, #c084fc 100%)',
                               WebkitBackgroundClip: 'text',
                               WebkitTextFillColor: 'transparent',
-                              lineHeight: 1.1,
+                              lineHeight: 1.2,
                               maxWidth: 800,
                               textAlign: 'center',
                             }}
@@ -288,7 +366,7 @@ const MissionVision: React.FC = () => {
                             sx={{
                               display: 'grid',
                               gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-                              gap: { xs: 3, md: 6 },
+                              gap: { xs: 2, md: 4 },
                             }}
                           >
                             {/* Paragraphs */}
@@ -300,9 +378,9 @@ const MissionVision: React.FC = () => {
                                   sx={{
                                     color: 'rgba(255, 255, 255, 0.85)',
                                     fontWeight: 400,
-                                    fontSize: { xs: '1rem', md: '1.1rem' },
-                                    lineHeight: 1.7,
-                                    mb: 3,
+                                    fontSize: { xs: '0.85rem', md: '0.95rem' },
+                                    lineHeight: 1.6,
+                                    mb: 2,
                                     textAlign: 'center',
                                   }}
                                 >
@@ -320,7 +398,7 @@ const MissionVision: React.FC = () => {
                                     sx={{
                                       color: 'rgba(255, 255, 255, 0.8)',
                                       lineHeight: { xs: 1.4, md: 1.7 },
-                                      fontSize: { xs: '0.85rem', md: '1.1rem' },
+                                      fontSize: { xs: '0.8rem', md: '0.9rem' },
                                     }}
                                   >
                                     {bullet}

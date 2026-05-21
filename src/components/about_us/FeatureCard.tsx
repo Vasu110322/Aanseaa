@@ -22,6 +22,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
 
     return (
         <Box
+            className="feature-card-root"
             component={motion.div}
             whileHover={{ y: -8, transition: { duration: 0.3 } }}
             sx={{
@@ -29,8 +30,8 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 flexDirection: isLarge ? { xs: 'column', sm: 'row' } : 'column',
                 alignItems: isLarge ? { xs: 'flex-start', sm: 'center' } : 'flex-start',
                 position: 'relative',
-                gap: isLarge ? 4 : 2,
-                p: { xs: 3, md: isLarge ? 5 : 4 },
+                gap: isLarge ? 3 : 2,
+                p: { xs: 2.5, md: isLarge ? 4 : 3 },
                 borderRadius: '32px',
                 ...glassCardSx(theme),
                 backgroundColor: alpha(theme.palette.background.paper, 0.4),
@@ -38,10 +39,11 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 height: '100%',
                 overflow: 'hidden',
                 cursor: 'pointer',
-                transition: 'border-color 0.3s ease, transform 0.3s ease',
+                transition: 'border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease',
                 '&:hover': {
                     borderColor: 'rgba(124,58,237,0.45)',
-                    transform: 'translateY(-4px)',
+                    boxShadow: '0 20px 40px -15px rgba(124, 58, 237, 0.15)',
+                    backgroundColor: alpha(theme.palette.background.paper, 0.55),
                     '& .feature-icon-container': {
                         background: 'linear-gradient(135deg, #7c3aed, #c084fc)',
                         borderColor: 'transparent',
@@ -96,8 +98,8 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
             <Box
                 className="feature-icon-container"
                 sx={{
-                    width: isLarge ? 72 : 56,
-                    height: isLarge ? 72 : 56,
+                    width: isLarge ? 56 : 48,
+                    height: isLarge ? 56 : 48,
                     borderRadius: isLarge ? '24px' : '16px',
                     display: 'flex',
                     alignItems: 'center',
@@ -139,7 +141,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                         color: 'rgba(255,255,255,0.90)',
                         letterSpacing: '-0.01em',
                         transition: 'color 0.3s ease',
-                        fontSize: isLarge ? { xs: '1.5rem', md: '1.8rem' } : '1.25rem'
+                        fontSize: isLarge ? { xs: '1.25rem', md: '1.4rem' } : '1.1rem'
                     }}
                 >
                     {feature.title}
@@ -161,7 +163,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     sx={{
                         color: 'rgba(255,255,255,0.55)',
                         lineHeight: 1.6,
-                        fontSize: isLarge ? '1.1rem' : '0.95rem',
+                        fontSize: isLarge ? '0.95rem' : '0.85rem',
                         maxWidth: isLarge ? '80%' : '100%'
                     }}
                 >

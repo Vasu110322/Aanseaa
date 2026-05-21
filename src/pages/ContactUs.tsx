@@ -1,4 +1,3 @@
- 
 import React, { useRef, useState } from 'react';
 import { Box, Typography, Container, TextField, Button, Stack } from '@mui/material';
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
@@ -12,10 +11,10 @@ import {
   Send as SendIcon,
   MailOutlined as MailOutlinedIcon,
 } from '@mui/icons-material';
- 
+
 // ── DESIGN TOKENS ─────────────────────────────────────────────────────────────
 const FONT = '"Inter", "Segoe UI", sans-serif';
- 
+
 const C = {
   bg: '#000000',
   cardBg: '#131313',
@@ -30,7 +29,7 @@ const C = {
   textMuted: 'rgba(200,200,210,0.5)',
   divider: 'rgba(255,255,255,0.07)',
 };
- 
+
 // ── FIX 1: "Get in Touch" badge pill with working letter-by-letter animation ──
 function AnimatedGetInTouchBadge() {
   const text = 'Get in Touch';
@@ -46,7 +45,7 @@ function AnimatedGetInTouchBadge() {
       },
     },
   };
- 
+
   return (
     <motion.div
       variants={containerVariants}
@@ -107,7 +106,7 @@ function AnimatedGetInTouchBadge() {
     </motion.div>
   );
 }
- 
+
 // ── BADGE PILL ────────────────────────────────────────────────────────────────
 function BadgePill({ label }: { label: string }) {
   return (
@@ -138,7 +137,7 @@ function BadgePill({ label }: { label: string }) {
     </Box>
   );
 }
- 
+
 // ── FIX 3: Email click handler — opens mailto with Gmail/Outlook choice ───────
 function EmailLink({ email, children, sx }: { email: string; children: React.ReactNode; sx?: object }) {
   return (
@@ -155,7 +154,7 @@ function EmailLink({ email, children, sx }: { email: string; children: React.Rea
     </Box>
   );
 }
- 
+
 // ── CONTACT CARDS DATA ────────────────────────────────────────────────────────
 const contactCards = [
   {
@@ -205,7 +204,7 @@ const contactCards = [
           <br />
           Karnataka – 560102, India
         </Box>
- 
+
         {/* FIX 2: Coimbatore — updated Google Maps URL */}
         <Typography
           sx={{
@@ -247,7 +246,7 @@ const contactCards = [
           <br />
           Tamil Nadu – 642201, India
         </Box>
- 
+
         {/* FIX 2: USA — updated Google Maps URL */}
         <Typography
           sx={{
@@ -453,19 +452,19 @@ const contactCards = [
     ),
   },
 ];
- 
+
 const whyReachOut = [
   'Professional response and clear next steps.',
   'Hiring queries go directly to our HR mailbox.',
   'Partnerships and product discussions welcomed.',
 ];
- 
+
 // ── CARD ITEM ─────────────────────────────────────────────────────────────────
 function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-50px' });
- 
+
   return (
     <motion.div
       ref={ref}
@@ -543,7 +542,7 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
     </motion.div>
   );
 }
- 
+
 // ── BOTTOM SECTION ────────────────────────────────────────────────────────────
 function BottomSection() {
   const ref = useRef(null);
@@ -551,11 +550,11 @@ function BottomSection() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
- 
+
   const emailLooksValid = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email.trim());
   };
- 
+
   const getErrors = () => {
     const errors: { name?: string; email?: string; message?: string } = {};
     if (!formData.name.trim()) errors.name = 'Name is required';
@@ -564,16 +563,16 @@ function BottomSection() {
     if (!formData.message.trim()) errors.message = 'Message is required';
     return errors;
   };
- 
+
   const errors = getErrors();
   const canSubmit = Object.keys(errors).length === 0;
- 
+
   const handleSubmit = () => {
     setAttemptedSubmit(true);
     if (!canSubmit) return;
     setSubmitted(true);
   };
- 
+
   const inputSx = {
     '& .MuiOutlinedInput-root': {
       borderRadius: '10px',
@@ -588,7 +587,7 @@ function BottomSection() {
       '& textarea::placeholder': { color: 'rgba(200,200,210,0.22)', fontFamily: FONT },
     },
   };
- 
+
   const panelStyle = {
     p: { xs: 3, sm: 3.5, md: 4 },
     borderRadius: '16px',
@@ -596,7 +595,7 @@ function BottomSection() {
     border: `1px solid ${C.cardBorder}`,
     boxSizing: 'border-box' as const,
   };
- 
+
   return (
     <motion.div
       ref={ref}
@@ -640,7 +639,7 @@ function BottomSection() {
             ))}
           </Stack>
         </Box>
- 
+
         {/* CONTACT FORM */}
         <Box sx={panelStyle}>
           <BadgePill label="Send a Quick Message" />
@@ -649,7 +648,7 @@ function BottomSection() {
           >
             We'll Respond As Quickly As Possible
           </Typography>
- 
+
           {submitted && (
             <Box
               sx={{
@@ -666,7 +665,7 @@ function BottomSection() {
               </Typography>
             </Box>
           )}
- 
+
           <Box
             sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 2 }}
           >
@@ -677,7 +676,7 @@ function BottomSection() {
               const fieldKey = field.key as keyof typeof formData;
               const fieldError = (errors as Record<string, string | undefined>)[field.key];
               const showError = attemptedSubmit && Boolean(fieldError);
- 
+
               return (
                 <Box key={field.key}>
                   <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
@@ -709,7 +708,7 @@ function BottomSection() {
               );
             })}
           </Box>
- 
+
           <Box sx={{ mb: 3 }}>
             <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
               Message
@@ -731,7 +730,7 @@ function BottomSection() {
               sx={{ ...inputSx, '& .MuiFormHelperText-root': { mt: 0.6, ml: 0, fontFamily: FONT } }}
             />
           </Box>
- 
+
           {/* Action row */}
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
@@ -761,10 +760,10 @@ function BottomSection() {
                   '&:hover': submitted
                     ? undefined
                     : {
-                        background: '#6d28d9',
-                        transform: 'translateY(-1px)',
-                        boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
-                      },
+                      background: '#6d28d9',
+                      transform: 'translateY(-1px)',
+                      boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
+                    },
                   '&.Mui-disabled': {
                     background: submitted ? 'rgba(16,185,129,0.85)' : 'rgba(124,58,237,0.35)',
                     color: 'rgba(255,255,255,0.85)',
@@ -773,7 +772,7 @@ function BottomSection() {
               >
                 {submitted ? <CheckCircleOutlineIcon sx={{ fontSize: 18 }} /> : <SendIcon sx={{ fontSize: 18 }} />}
               </Button>
- 
+
               <Box
                 onClick={() => {
                   if (submitted || !canSubmit) return;
@@ -810,7 +809,7 @@ function BottomSection() {
                 </Typography>
               </Box>
             </Box>
- 
+
             {/* Divider dot (desktop only) */}
             <Typography
               sx={{
@@ -824,7 +823,7 @@ function BottomSection() {
             >
               ·
             </Typography>
- 
+
             {/* FIX 3: mailto link in action row */}
             <Box
               component="a"
@@ -864,7 +863,7 @@ function BottomSection() {
     </motion.div>
   );
 }
- 
+
 // ── MAIN PAGE ─────────────────────────────────────────────────────────────────
 const ContactUs: React.FC = () => {
   const containerRef = useRef(null);
@@ -874,7 +873,7 @@ const ContactUs: React.FC = () => {
   const springY = useSpring(heroY, { stiffness: 60, damping: 20 });
   const headingRef = useRef(null);
   const headingInView = useInView(headingRef, { once: true });
- 
+
   return (
     <Box
       ref={containerRef}
@@ -893,7 +892,7 @@ const ContactUs: React.FC = () => {
         @keyframes shimmer { 0% { background-position: 0%; } 100% { background-position: 200%; } }
         * { box-sizing: border-box; }
       `}</style>
- 
+
       {/* Violet glow orbs */}
       <Box
         sx={{
@@ -919,14 +918,14 @@ const ContactUs: React.FC = () => {
           zIndex: 0,
         }}
       />
- 
+
       <Box sx={{ position: 'relative', zIndex: 2 }}>
- 
+
         {/* HERO */}
         <motion.div style={{ y: springY, opacity: heroOpacity }}>
           <Box
             sx={{
-              pt: { xs: 12, sm: 14, md: 18 },
+              pt: { xs: 2, sm: 3, md: 4 },
               pb: { xs: 5, sm: 6, md: 8 },
               px: { xs: 2, sm: 3, md: 6 },
               textAlign: 'center',
@@ -934,7 +933,7 @@ const ContactUs: React.FC = () => {
           >
             {/* FIX 1: Animated "Get in Touch" badge */}
             <AnimatedGetInTouchBadge />
- 
+
             {/* Page heading */}
             <Box ref={headingRef} sx={{ mb: 3 }}>
               <motion.div
@@ -947,9 +946,9 @@ const ContactUs: React.FC = () => {
                   sx={{
                     fontFamily: FONT,
                     fontSize: {
-                      xs: 'clamp(2.4rem, 12vw, 3.2rem)',
-                      sm: 'clamp(3rem, 9vw, 4.4rem)',
-                      md: 'clamp(4rem, 8vw, 5.5rem)',
+                      xs: 'clamp(1.8rem, 8vw, 2.4rem)',
+                      sm: 'clamp(2.2rem, 6vw, 3rem)',
+                      md: 'clamp(2.8rem, 5vw, 3.5rem)',
                     },
                     fontWeight: 800,
                     lineHeight: 1.08,
@@ -985,7 +984,7 @@ const ContactUs: React.FC = () => {
                   </Box>
                 </Typography>
               </motion.div>
- 
+
               {/* Subtitle */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -1012,7 +1011,7 @@ const ContactUs: React.FC = () => {
             </Box>
           </Box>
         </motion.div>
- 
+
         {/* CONTACT CARDS */}
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, mb: 3 }}>
           <Box
@@ -1028,15 +1027,15 @@ const ContactUs: React.FC = () => {
             ))}
           </Box>
         </Container>
- 
+
         {/* BOTTOM SECTION */}
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 }, pb: { xs: 10, md: 14 } }}>
           <BottomSection />
         </Container>
- 
+
       </Box>
     </Box>
   );
 };
- 
+
 export default ContactUs;

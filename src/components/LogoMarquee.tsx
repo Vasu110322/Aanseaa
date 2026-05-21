@@ -2,52 +2,79 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 
-/**
- * Nubien-style scrolling trust bar with partner/client brand names.
- * Pure CSS marquee — no JS, zero layout shift.
- */
-const brands = [
-  'Agilite Group', 'Snap One', 'Manapuram Finance Ltd', 'AbleLight', '4TEK',
-  'Promantus', 'Appify', 'Yectra', 'PowerSchool', 'Tech Mahindra', 'FindeRec',
-  'Accenture', 'Savic', 'Xactly', 'Solarsys', 'wipro', 'Lorven', 'Lereta', 'paraxel',
-  'Persistent'
+// Import logos
+import accentureLogo from '../assets/clients/Accenture.png';
+import leretaLogo from '../assets/clients/LERETA.png';
+import lorvenLogo from '../assets/clients/Lorven.png';
+import paraxelLogo from '../assets/clients/PARAXEL.png';
+import pslLogo from '../assets/clients/PSL.png';
+import promantusLogo from '../assets/clients/Promantus.png';
+import savicLogo from '../assets/clients/Savic.png';
+import techMahindraLogo from '../assets/clients/Tech_Mahindra.png';
+import xactlyLogo from '../assets/clients/Xactly.png';
+import agilitweLogo from '../assets/clients/agilitwe.png';
+import baxterLogo from '../assets/clients/baxter.png';
+import dexigaLogo from '../assets/clients/dexiga.png';
+import finderecLogo from '../assets/clients/finderec.png';
+import powerschoolLogo from '../assets/clients/powerschool.png';
+import solarsysLogo from '../assets/clients/solarsys.png';
+import wiproTopcoderLogo from '../assets/clients/wipro topcoder.png';
+
+const clients = [
+  { name: 'Accenture', logo: accentureLogo, scale: 1.25 },
+  { name: 'LERETA', logo: leretaLogo, scale: 1.15 }, // slightly taller aspect ratio, needs a small boost
+  { name: 'Lorven', logo: lorvenLogo, scale: 1.0 }, // High vertical transparent padding, needs scale up
+  { name: 'PARAXEL', logo: paraxelLogo, scale: 2.0 },
+  { name: 'PSL', logo: pslLogo, scale: 1.25 }, // PSL is square/compact, needs more height
+  { name: 'Promantus', logo: promantusLogo, scale: 1.75 },
+  { name: 'Savic', logo: savicLogo, scale: 2.0 }, // Square logo, needs scale to match visual weight
+  { name: 'Tech Mahindra', logo: techMahindraLogo, scale: 0.75 }, // Very wide logo, needs reduction to not look huge
+  { name: 'Xactly', logo: xactlyLogo, scale: 0.5 }, // Wide logo, needs slight reduction
+  { name: 'Agilite Group', logo: agilitweLogo, scale: 2.0 }, // agilitwe is compact icon+text (square)
+  { name: 'Baxter', logo: baxterLogo, scale: 1.5 }, // slightly taller aspect ratio
+  { name: 'Dexiga', logo: dexigaLogo, scale: 1.25 }, // Square logo, needs scale to match visual weight
+  { name: 'FindeRec', logo: finderecLogo, scale: 1.3 }, // finderec has high padding, needs scale up
+  { name: 'PowerSchool', logo: powerschoolLogo, scale: 2.0 },
+  { name: 'Solarsys', logo: solarsysLogo, scale: 1.75 }, // solarsys square badge makes it smaller
+  { name: 'Wipro Topcoder', logo: wiproTopcoderLogo, scale: 1.8 } // Round logo, needs more height
 ];
 
-const BrandChip: React.FC<{ name: string }> = ({ name }) => (
+const LogoChip: React.FC<{ logo: string; name: string; scale?: number }> = ({ logo, name, scale = 1.0 }) => (
   <Box
     sx={{
       flexShrink: 0,
-      mx: 3,
-      px: 3.5,
-      py: 1.2,
-      borderRadius: '999px',
-      border: '1px solid rgba(255,255,255,0.07)',
-      backgroundColor: 'rgba(255,255,255,0.02)',
-      whiteSpace: 'nowrap',
-      transition: 'border-color 0.3s ease, background 0.3s ease',
+      mx: { xs: 4, md: 7 },
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: '50px',
+      transition: 'transform 0.3s ease',
       '&:hover': {
-        borderColor: 'rgba(124,58,237,0.3)',
-        backgroundColor: 'rgba(124,58,237,0.05)',
+        transform: 'scale(1.08)',
       },
     }}
   >
-    <Typography
+    <Box
+      component="img"
+      src={logo}
+      alt={name}
       sx={{
-        fontSize: '0.85rem',
-        fontWeight: 600,
-        color: 'rgba(255,255,255,0.4)',
-        letterSpacing: '0.04em',
-        transition: 'color 0.3s ease',
-        '&:hover': { color: 'rgba(255,255,255,0.7)' },
+        maxHeight: { xs: `${28 * scale}px`, md: `${36 * scale}px` },
+        maxWidth: { xs: `${100 * scale}px`, md: `${140 * scale}px` },
+        objectFit: 'contain',
+        opacity: 0.8,
+        transition: 'opacity 0.3s ease',
+        '&:hover': {
+          opacity: 1.0,
+        },
       }}
-    >
-      {name}
-    </Typography>
+    />
   </Box>
 );
 
 const LogoMarquee: React.FC = () => {
-  const doubled = [...brands, ...brands, ...brands];
+  // Double the array to make the marquee transition seamless
+  const doubled = [...clients, ...clients];
 
   return (
     <Box
@@ -70,10 +97,10 @@ const LogoMarquee: React.FC = () => {
           textAlign: 'center',
           fontSize: '0.78rem',
           fontWeight: 600,
-          color: 'rgba(255,255,255,0.2)',
+          color: '#a78bfa',
           letterSpacing: '0.16em',
           textTransform: 'uppercase',
-          mb: 2.5,
+          mb: 3,
         }}
       >
         Our Clients
@@ -83,8 +110,8 @@ const LogoMarquee: React.FC = () => {
       <Box
         sx={{
           position: 'relative',
-          maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
+          maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)',
           '&:hover .track': { animationPlayState: 'paused' },
         }}
       >
@@ -96,13 +123,13 @@ const LogoMarquee: React.FC = () => {
             width: 'max-content',
             '@keyframes marqueeBrands': {
               '0%': { transform: 'translateX(0)' },
-              '100%': { transform: `translateX(-${brands.length * 180}px)` },
+              '100%': { transform: 'translateX(-50%)' },
             },
-            animation: 'marqueeBrands 30s linear infinite',
+            animation: 'marqueeBrands 40s linear infinite',
           }}
         >
-          {doubled.map((brand, i) => (
-            <BrandChip key={`${brand}-${i}`} name={brand} />
+          {doubled.map((client, i) => (
+            <LogoChip key={`${client.name}-${i}`} logo={client.logo} name={client.name} scale={client.scale} />
           ))}
         </Box>
       </Box>

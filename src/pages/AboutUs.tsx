@@ -1,11 +1,39 @@
 import React, { useRef } from 'react';
-import { Box, Container, Typography, alpha } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import WhoWeAreSection from '../components/about_us/WhoWeAreSection';
 import WhyChooseUs from '../components/about_us/WhyChooseUs';
 import MissionVision from '../components/about_us/MissionVision';
 import { revealUp, staggerReveal } from '../design';
 
+/* ─── Noise texture (base64 SVG filter) ──────────────────────────────────── */
+const NoiseSvg = () => (
+  <svg style={{ position: 'absolute', width: 0, height: 0 }}>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feBlend in="SourceGraphic" mode="multiply" />
+    </filter>
+  </svg>
+);
+
+/* ─── Orb component ───────────────────────────────────────────────────────── */
+const GlowOrb: React.FC<{
+  color: string; size: number; top?: string; left?: string; right?: string; bottom?: string; opacity?: number; blur?: number;
+}> = ({ color, size, top, left, right, bottom, opacity = 0.35, blur = 120 }) => (
+  <Box
+    sx={{
+      position: 'absolute',
+      width: size, height: size,
+      top, left, right, bottom,
+      borderRadius: '50%',
+      background: color,
+      filter: `blur(${blur}px)`,
+      opacity,
+      pointerEvents: 'none',
+    }}
+  />
+);
 
 const AboutUs: React.FC = () => {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -18,31 +46,60 @@ const AboutUs: React.FC = () => {
   const heroContentY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, -40]);
 
   return (
-    <Box sx={{ backgroundColor: '#000000', overflow: 'hidden', position: 'relative' }}>
+    <Box sx={{ backgroundColor: '#000000', overflow: 'hidden', position: 'relative', marginTop: '-64px' }}>
 
       <Box sx={{ position: 'relative', zIndex: 1 }}>
         {/* Hero Section */}
         <Box
           ref={heroRef}
           sx={{
-            minHeight: { xs: 400, md: 540 },
+            minHeight: '80vh',
             display: 'flex',
             alignItems: 'center',
-            pt: { xs: 10, md: 16 },
+            pt: { xs: 7, md: 9 },
+            pb: { xs: 5, md: 6 },
             position: 'relative',
             overflow: 'hidden',
           }}
         >
+          {/* SVG noise filter */}
+          <NoiseSvg />
+
+          {/* Grain texture overlay */}
+          <Box
+            sx={{
+              position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
+              opacity: 0.03,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+              backgroundSize: '128px 128px',
+            }}
+          />
+
+          {/* Subtle grid lines */}
+          <Box sx={{
+            position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', opacity: 0.03,
+            backgroundImage: `
+              linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
+            `,
+            backgroundSize: '72px 72px',
+          }} />
+
+          {/* Glowing orbs wrapped in parallax motion container */}
           <Box
             component={motion.div}
-            style={{ y: heroImageY, scale: 1.1 }}
+            style={{ y: heroImageY }}
             sx={{
               position: 'absolute',
               inset: 0,
-              opacity: 0.15,
-              filter: 'brightness(0.4) blur(4px)',
+              pointerEvents: 'none',
+              zIndex: 0,
             }}
-          />
+          >
+            <GlowOrb color="rgba(124, 58, 237, 0.6)" size={700} top="-250px" left="50%" opacity={0.3} blur={160} />
+            <GlowOrb color="rgba(99, 102, 241, 0.5)" size={500} top="0%" left="-150px" opacity={0.2} blur={140} />
+            <GlowOrb color="rgba(139, 92, 246, 0.4)" size={400} top="5%" right="-100px" opacity={0.2} blur={120} />
+          </Box>
 
           <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
             <motion.div
@@ -51,14 +108,14 @@ const AboutUs: React.FC = () => {
               animate="visible"
               variants={staggerReveal}
             >
-              <Box sx={{ maxWidth: 880 }}>
+              <Box sx={{ maxWidth: 880, mx: 'auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <motion.div variants={revealUp}>
                   <Box
                     component={motion.span}
                     whileHover={{ scale: 1.05 }}
                     sx={{
                       display: 'inline-flex', alignItems: 'center', gap: 1,
-                      px: 2.5, py: 0.8, mb: 3.5,
+                      px: 2.5, py: 0.8, mb: 2.5, // Reduced mb from 3.5 to 2.5
                       borderRadius: '999px',
                       border: '1px solid rgba(124, 58, 237, 0.35)',
                       backgroundColor: 'rgba(124, 58, 237, 0.1)',
@@ -66,7 +123,20 @@ const AboutUs: React.FC = () => {
                       cursor: 'default',
                     }}
                   >
-                    <Box sx={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#7C3AED', boxShadow: '0 0 8px #7C3AED' }} />
+                    <Box
+                      sx={{
+                        width: 6,
+                        height: 6,
+                        borderRadius: '50%',
+                        backgroundColor: '#a78bfa',
+                        animation: 'pringRingAboutUs 2s ease-out infinite',
+                        '@keyframes pringRingAboutUs': {
+                          '0%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0.7)' },
+                          '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
+                          '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                        }
+                      }}
+                    />
                     <Typography sx={{
                       color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', fontWeight: 600,
                       letterSpacing: '0.06em',
@@ -86,12 +156,12 @@ const AboutUs: React.FC = () => {
                       letterSpacing: '-0.04em',
                       lineHeight: 1.08,
                       pb: 0.5,
-                      fontSize: { xs: '3rem', sm: '4rem', md: '5.5rem' },
+                      fontSize: { xs: '2.8rem', sm: '3.8rem', md: '4.8rem' },
                       background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
                       backgroundClip: 'text',
-                      mb: 3,
+                      mb: 2.5, // Reduced from 3 to 2.5
                     }}
                   >
                     We build modern{' '}
@@ -123,12 +193,13 @@ const AboutUs: React.FC = () => {
                   <Typography
                     variant="h5"
                     sx={{
-                      color: alpha('#fff', 0.7),
-                      maxWidth: 720,
-                      mb: 5,
-                      lineHeight: 1.6,
+                      color: 'rgba(255, 255, 255, 0.5)', // Aligned with home page subheadline color
+                      maxWidth: 640, // Aligned with home page
+                      mx: 'auto',
+                      mb: 4, // Aligned with home page
+                      lineHeight: 1.7, // Aligned with home page
                       fontWeight: 400,
-                      fontSize: { xs: '1.1rem', md: '1.4rem' },
+                      fontSize: { xs: '1rem', md: '1.2rem' }, // Aligned with home page
                     }}
                   >
                     We combine design, engineering and strategy to deliver scalable products and services that empower businesses globally.
@@ -137,6 +208,13 @@ const AboutUs: React.FC = () => {
               </Box>
             </motion.div>
           </Container>
+
+          {/* Bottom gradient fade to next section */}
+          <Box sx={{
+            position: 'absolute', bottom: 0, left: 0, right: 0, height: '220px', zIndex: 1,
+            background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
+            pointerEvents: 'none',
+          }} />
         </Box>
 
         {/* Content Sections */}

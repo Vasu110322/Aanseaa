@@ -418,7 +418,7 @@ function JobCard({
                   {job.summary}
                 </Typography>
  
-                {/* TASK 2: Apply button redesigned as CopyEmail style */}
+                {/* Apply button */}
                 <ApplyButton />
               </Box>
             </motion.div>
@@ -565,10 +565,10 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
   );
 }
  
-// ── CopyEmail (bottom CTA banner) — updated email ─────────────────────────────
+// ── CopyEmail (bottom CTA banner) ─────────────────────────────────────────────
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
-  const email = 'info@aanseaa.com'; // TASK 1: fixed email
+  const email = 'info@aanseaa.com';
  
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -716,7 +716,7 @@ const Careers: React.FC = () => {
         fontFamily: FONT,
       }}
     >
-      {/* Keyframes for shimmer and wordShimmer */}
+      {/* Keyframes */}
       <style>{`
         @keyframes wordShimmer {
           0% { background-position: 0% center; }
@@ -778,7 +778,7 @@ const Careers: React.FC = () => {
         }}
       />
  
-      <Box sx={{ position: 'relative', zIndex: 2, py: { xs: 10, sm: 12, md: 18 } }}>
+      <Box sx={{ position: 'relative', zIndex: 2, py: { xs: 2, sm: 3, md: 4 } }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
  
           {/* ── HERO ── */}
@@ -834,18 +834,19 @@ const Careers: React.FC = () => {
               Careers
             </Box>
  
+            {/* ── HEADING: now matches ContactUs h1 sizes exactly ── */}
             <Typography
               variant="h1"
               sx={{
                 fontFamily: FONT,
                 fontWeight: 800,
                 fontSize: {
-                  xs: 'clamp(2.4rem, 10vw, 3.2rem)',
-                  sm: 'clamp(3rem, 9vw, 4rem)',
-                  md: 'clamp(4.5rem, 8vw, 5.5rem)',
+                  xs: 'clamp(1.8rem, 8vw, 2.4rem)',
+                  sm: 'clamp(2.2rem, 6vw, 3rem)',
+                  md: 'clamp(2.8rem, 5vw, 3.5rem)',
                 },
                 letterSpacing: '-0.04em',
-                lineHeight: 1,
+                lineHeight: 1.08,
                 mb: 2,
                 background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
                 WebkitBackgroundClip: 'text',
@@ -869,13 +870,19 @@ const Careers: React.FC = () => {
               </Box>
             </Typography>
  
+            {/* ── SUBTITLE: now matches ContactUs subtitle sizes exactly ── */}
             <Typography
               sx={{
-                color: 'rgba(255,255,255,0.4)',
-                fontSize: { xs: '0.8rem', sm: '0.92rem', md: '1rem' },
-                letterSpacing: { xs: '0.12em', sm: '0.2em', md: '0.25em' },
-                textTransform: 'uppercase',
+                color: 'rgba(255,255,255,0.38)',
                 fontFamily: FONT,
+                fontSize: { xs: '0.58rem', sm: '0.65rem', md: '0.72rem' },
+                letterSpacing: { xs: '0.12em', sm: '0.18em', md: '0.22em' },
+                maxWidth: 580,
+                mx: 'auto',
+                fontWeight: 400,
+                lineHeight: 1.9,
+                textTransform: 'uppercase',
+                px: { xs: 1, sm: 0 },
               }}
             >
               Join Our Team
@@ -1027,7 +1034,6 @@ const Careers: React.FC = () => {
               Join Us
             </Typography>
  
-            {/* TASK 1: Animated heading */}
             <Typography
               variant="h4"
               sx={{
