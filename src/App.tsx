@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -25,12 +25,31 @@ function PlaceholderPage({ title }: { title: string }) {
   );
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    // Reset immediately
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    
+    // Ensure scroll resets after React has committed the new layout
+    const timeoutId = setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 50);
+
+    return () => clearTimeout(timeoutId);
+  }, [pathname]);
+  return null;
+}
+
 function AppLayout() {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100vw', overflowX: 'hidden' }}>
+      <ScrollToTop />
       <Navbar />
       <Box component="main" sx={{ flexGrow: 1, pt: isHomePage ? 0 : '64px' }}>
         <Routes>

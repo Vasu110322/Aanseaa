@@ -97,8 +97,8 @@ const fadeUp: Variants = {
 
 const contentReveal: Variants = {
   hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-  exit: { opacity: 0, y: -18, transition: { duration: 0.22 } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease } },
+  exit: { opacity: 0, y: -10, transition: { duration: 0.1 } },
 };
 
 // ── Scroll-to-Top FAB ─────────────────────────────────────────────────────────
@@ -456,13 +456,78 @@ const Services: React.FC = () => {
 
   const [selectedIndex, setSelectedIndex] = useState(initialSelectedIndex);
   const contentRef = useRef<HTMLDivElement>(null);
+  const sidebarRef = useRef<HTMLDivElement>(null);
+  const lastScrollTime = useRef(0);
+  const [sidebarHeight, setSidebarHeight] = useState<number | 'auto'>('auto');
 
   useEffect(() => { setSelectedIndex(initialSelectedIndex); }, [initialSelectedIndex]);
+
+  useEffect(() => {
+    if (!sidebarRef.current) return;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry && window.innerWidth >= 900) {
+        setSidebarHeight(entry.target.getBoundingClientRect().height);
+      } else {
+        setSidebarHeight('auto');
+      }
+    });
+    observer.observe(sidebarRef.current);
+    
+    // Also track window resize just in case
+    const handleResize = () => {
+      if (window.innerWidth < 900) setSidebarHeight('auto');
+      else if (sidebarRef.current) setSidebarHeight(sidebarRef.current.getBoundingClientRect().height);
+    };
+    window.addEventListener('resize', handleResize);
+    
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const root = contentRef.current;
+    if (!root) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = Number(entry.target.getAttribute('data-index'));
+          setSelectedIndex(index);
+        }
+      });
+    }, {
+      root: root,
+      rootMargin: '-20% 0px -70% 0px',
+      threshold: 0
+    });
+
+    // Wait a tick for refs to populate
+    setTimeout(() => {
+      sectionRefs.current.forEach(el => {
+        if (el) observer.observe(el);
+      });
+    }, 100);
+
+    return () => observer.disconnect();
+  }, [sidebarHeight]);
 
   const handleSelect = (index: number) => {
     setSelectedIndex(index);
     if (window.innerWidth < 900 && contentRef.current) {
       setTimeout(() => contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    } else {
+      const targetEl = sectionRefs.current[index];
+      const container = contentRef.current;
+      if (targetEl && container) {
+        // Bulletproof scroll calculation relative to the container's current scroll state
+        const targetRelativeTop = targetEl.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop;
+        container.scrollTo({ top: targetRelativeTop, behavior: 'smooth' });
+      }
     }
   };
 
@@ -512,7 +577,7 @@ const Services: React.FC = () => {
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '260px 1fr' }, gap: { xs: 8, md: 10 }, alignItems: 'start' }}>
 
             {/* Sidebar */}
-            <Box sx={{ position: { md: 'sticky' }, top: 100 }}>
+            <Box ref={sidebarRef} sx={{ position: { md: 'sticky' }, top: 100, height: 'fit-content' }}>
               <SectionHeader subtitle="Explore" title="Navigate" />
               <Box sx={{ borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.07)', background: 'linear-gradient(180deg,rgba(255,255,255,0.03),rgba(124,58,237,0.04))', backdropFilter: 'blur(16px)', boxShadow: `0 8px 40px rgba(0,0,0,0.4)` }}>
                 {servicesData.map((service, index) => {
@@ -531,43 +596,66 @@ const Services: React.FC = () => {
             </Box>
 
             {/* Content */}
-            <Box ref={contentRef} sx={{ scrollMarginTop: '100px' }}>
-              <AnimatePresence mode="wait">
-                <motion.div key={activeService.key} initial="hidden" animate="visible" exit="exit" variants={contentReveal}>
+            <Box 
+              ref={contentRef} 
+              sx={{ 
+                scrollMarginTop: '100px',
+                height: { md: sidebarHeight },
+                overflowY: { md: 'auto' },
+                overscrollBehavior: 'contain',
+                scrollBehavior: 'smooth',
+                pr: { md: 2 },
+                pb: { md: 2 },
+                '&::-webkit-scrollbar': { width: '6px' },
+                '&::-webkit-scrollbar-track': { background: 'transparent' },
+                '&::-webkit-scrollbar-thumb': { background: 'rgba(255,255,255,0.1)', borderRadius: '10px' },
+                '&::-webkit-scrollbar-thumb:hover': { background: 'rgba(255,255,255,0.2)' },
+              }}
+            >
+              <Stack spacing={12} sx={{ pb: 12 }}>
+                {servicesData.map((service, index) => (
+                  <Box 
+                    key={service.key} 
+                    ref={el => { sectionRefs.current[index] = el; }}
+                    data-index={index}
+                    sx={{ position: 'relative' }}
+                  >
+                    <motion.div initial="hidden" animate="visible" variants={contentReveal}>
+                      {/* Hero Card */}
+                      <Box sx={{ p: { xs: '32px 28px', md: '52px 48px' }, borderRadius: '28px', border: `1px solid ${V.tagBd}`, background: 'linear-gradient(145deg,rgba(255,255,255,0.03),rgba(124,58,237,0.07),rgba(0,0,0,0.02))', backdropFilter: 'blur(24px)', position: 'relative', overflow: 'hidden', mb: 7, boxShadow: `0 0 0 1px ${V.tagBd} inset, 0 1px 0 rgba(255,255,255,0.08) inset, 0 32px 80px rgba(0,0,0,0.5)` }}>
+                        <Box sx={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 80% 0%,${V.glowMd},transparent 60%)`, pointerEvents: 'none' }} />
+                        <Box sx={{ position: 'absolute', top: 0, left: '5%', right: '5%', height: '1px', background: `linear-gradient(90deg,transparent,${V.mid}55,transparent)` }} />
+                        <Box sx={{ position: 'relative', zIndex: 1 }}>
+                          <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.8, py: 0.6, mb: 3.5, borderRadius: '8px', border: `1px solid ${V.tagBd}`, background: V.tagBg, color: V.mid, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{service.badge ?? 'Service'}</Box>
+                          <Typography variant="h2" sx={{ fontWeight: 800, color: '#fff', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>{service.title}</Typography>
+                          {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, fontStyle: 'italic', mb: 3.5 }}>{service.tagline}</Typography>}
+                          {service.description.split('\n\n').map((para, i) => (
+                            <Typography key={i} sx={{ color: 'rgba(255,255,255,0.58)', lineHeight: 1.85, fontSize: '0.975rem', mb: 2 }}>{para}</Typography>
+                          ))}
+                        </Box>
+                      </Box>
 
-                  {/* Hero Card */}
-                  <Box sx={{ p: { xs: '32px 28px', md: '52px 48px' }, borderRadius: '28px', border: `1px solid ${V.tagBd}`, background: 'linear-gradient(145deg,rgba(255,255,255,0.03),rgba(124,58,237,0.07),rgba(0,0,0,0.02))', backdropFilter: 'blur(24px)', position: 'relative', overflow: 'hidden', mb: 7, boxShadow: `0 0 0 1px ${V.tagBd} inset, 0 1px 0 rgba(255,255,255,0.08) inset, 0 32px 80px rgba(0,0,0,0.5)` }}>
-                    <Box sx={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 80% 0%,${V.glowMd},transparent 60%)`, pointerEvents: 'none' }} />
-                    <Box sx={{ position: 'absolute', top: 0, left: '5%', right: '5%', height: '1px', background: `linear-gradient(90deg,transparent,${V.mid}55,transparent)` }} />
-                    <Box sx={{ position: 'relative', zIndex: 1 }}>
-                      <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.8, py: 0.6, mb: 3.5, borderRadius: '8px', border: `1px solid ${V.tagBd}`, background: V.tagBg, color: V.mid, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{activeService.badge ?? 'Service'}</Box>
-                      <Typography variant="h2" sx={{ fontWeight: 800, color: '#fff', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>{activeService.title}</Typography>
-                      {activeService.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, fontStyle: 'italic', mb: 3.5 }}>{activeService.tagline}</Typography>}
-                      {activeService.description.split('\n\n').map((para, i) => (
-                        <Typography key={i} sx={{ color: 'rgba(255,255,255,0.58)', lineHeight: 1.85, fontSize: '0.975rem', mb: 2 }}>{para}</Typography>
-                      ))}
-                    </Box>
+                      {/* Highlights */}
+                      <SectionHeader subtitle="Deliverables" title="Key Highlights" />
+                      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 7 }}>
+                        {service.bullets?.map((b, i) => <BulletCard key={i} text={b} index={i} />)}
+                      </Box>
+
+                      {/* Subsections */}
+                      {service.subSections && (
+                        <Box sx={{ mb: 6 }}>
+                          <SectionHeader subtitle="Deep Dive" title="What We Offer" />
+                          <Stack spacing={2.5}>
+                            {service.subSections.map((sub, i) => (
+                              <SubSectionCard key={sub.title} title={sub.title} body={sub.body} bullets={sub.bullets} accent={service.accent} index={i} />
+                            ))}
+                          </Stack>
+                        </Box>
+                      )}
+                    </motion.div>
                   </Box>
-
-                  {/* Highlights */}
-                  <SectionHeader subtitle="Deliverables" title="Key Highlights" />
-                  <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 7 }}>
-                    {activeService.bullets?.map((b, i) => <BulletCard key={i} text={b} index={i} />)}
-                  </Box>
-
-                  {/* Subsections */}
-                  {activeService.subSections && (
-                    <Box sx={{ mb: 6 }}>
-                      <SectionHeader subtitle="Deep Dive" title="What We Offer" />
-                      <Stack spacing={2.5}>
-                        {activeService.subSections.map((sub, i) => (
-                          <SubSectionCard key={sub.title} title={sub.title} body={sub.body} bullets={sub.bullets} accent={activeService.accent} index={i} />
-                        ))}
-                      </Stack>
-                    </Box>
-                  )}
-                </motion.div>
-              </AnimatePresence>
+                ))}
+              </Stack>
             </Box>
           </Box>
 
