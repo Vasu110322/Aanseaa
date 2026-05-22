@@ -35,7 +35,7 @@ const WhoWeAreSection: React.FC = () => {
                     >
                         <Stack spacing={2.5}>
                             <motion.div variants={revealUp}>
-                                <Typography component="span" sx={{ ...eyebrowSx, mb: 0 }}>
+                                <Typography component="span" sx={[eyebrowSx, { mb: 0 }]}>
                                     WHO WE ARE
                                 </Typography>
                             </motion.div>
@@ -50,7 +50,7 @@ const WhoWeAreSection: React.FC = () => {
                                         lineHeight: 1.08,
                                         pb: 0.5,
                                         fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-                                        background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                                        background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
                                         WebkitBackgroundClip: 'text',
                                         WebkitTextFillColor: 'transparent',
                                         backgroundClip: 'text',
@@ -64,7 +64,7 @@ const WhoWeAreSection: React.FC = () => {
                                             display: 'inline',
                                             fontStyle: 'italic',
                                             fontWeight: 400,
-                                            background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                            background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                                             WebkitBackgroundClip: 'text',
                                             WebkitTextFillColor: 'transparent',
                                             backgroundClip: 'text',
@@ -85,7 +85,7 @@ const WhoWeAreSection: React.FC = () => {
                                             display: 'inline',
                                             fontStyle: 'italic',
                                             fontWeight: 400,
-                                            background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                            background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                                             WebkitBackgroundClip: 'text',
                                             WebkitTextFillColor: 'transparent',
                                             backgroundClip: 'text',

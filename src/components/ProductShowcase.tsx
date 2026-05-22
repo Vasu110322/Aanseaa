@@ -106,7 +106,7 @@ const ProductShowcase: React.FC = () => {
     <Box
       sx={{
         py: { xs: 6, md: 9 },
-        backgroundColor: '#000000',
+        backgroundColor: 'background.default',
         position: 'relative',
         overflow: 'hidden',
         '&::before': {
@@ -146,7 +146,7 @@ const ProductShowcase: React.FC = () => {
               maxWidth: 860,
               pb: 0.5,
               fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+              background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -158,7 +158,7 @@ const ProductShowcase: React.FC = () => {
                 display: 'inline',
                 fontStyle: 'italic',
                 fontWeight: 400,
-                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -180,7 +180,7 @@ const ProductShowcase: React.FC = () => {
                 display: 'inline',
                 fontStyle: 'italic',
                 fontWeight: 400,
-                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -207,8 +207,8 @@ const ProductShowcase: React.FC = () => {
           <Box
             sx={{
               borderRadius: '24px',
-              border: '1px solid rgba(255,255,255,0.05)',
-              background: '#111111',
+              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.05)'}`,
+              backgroundColor: 'background.paper',
               overflow: 'hidden',
             }}
           >
@@ -265,7 +265,7 @@ const ProductShowcase: React.FC = () => {
                             color: isActive ? '#7C3AED' : 'text.secondary',
                             background: isActive
                               ? `linear-gradient(135deg, ${p.accent.from}, ${p.accent.to})`
-                              : 'rgba(255,255,255,0.05)',
+                              : (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)',
                             boxShadow: isActive ? '0 10px 24px rgba(0,0,0,0.18)' : 'none',
                             '& svg': { color: isActive ? 'rgba(255,255,255,0.92)' : 'text.secondary' },
                           }}
@@ -312,7 +312,7 @@ const ProductShowcase: React.FC = () => {
                       </Typography>
                     </Box>
 
-                    <Box sx={{ mt: 1.5, height: 2, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.10)' }}>
+                    <Box sx={{ mt: 1.5, height: 2, borderRadius: 999, backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.10)' }}>
                       {isActive ? (
                         <Box
                           key={`${cycleKey}-${activeIdx}`}

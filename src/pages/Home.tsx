@@ -10,7 +10,7 @@ import Testimonials from '../components/Testimonials';
 
 const Home: React.FC = () => {
   return (
-    <Box sx={{ backgroundColor: '#000000' }}>
+    <Box sx={{ backgroundColor: 'background.default' }}>
       <Hero />
       <LogoMarquee />
       <Features />

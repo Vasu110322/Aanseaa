@@ -84,7 +84,7 @@ const LogoMarquee: React.FC = () => {
       transition={{ duration: 1.2, delay: 0.5 }}
       sx={{
         py: { xs: 3, md: 4 },
-        backgroundColor: '#000000',
+        backgroundColor: 'background.default',
         position: 'relative',
         overflow: 'hidden',
         borderTop: '1px solid rgba(255,255,255,0.04)',
@@ -97,7 +97,7 @@ const LogoMarquee: React.FC = () => {
           textAlign: 'center',
           fontSize: '0.78rem',
           fontWeight: 600,
-          color: '#a78bfa',
+          color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
           letterSpacing: '0.16em',
           textTransform: 'uppercase',
           mb: 3,

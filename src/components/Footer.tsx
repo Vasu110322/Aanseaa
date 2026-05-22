@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <Box sx={{ backgroundColor: '#000000', position: 'relative', overflow: 'hidden' }}>
+    <Box sx={{ backgroundColor: 'background.default', position: 'relative', overflow: 'hidden' }}>
       {/* CTA Banner */}
       {!isContactPage && (
         <Container maxWidth="lg">
@@ -44,7 +44,9 @@ const Footer: React.FC = () => {
               px: { xs: 4, md: 8 },
               borderRadius: '32px',
               border: '1px solid rgba(124, 58, 237, 0.2)',
-              background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)',
+              background: (theme) => theme.palette.mode === 'dark'
+                ? 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)'
+                : 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(255, 255, 255, 0.9) 100%)',
               textAlign: 'center',
               position: 'relative',
               overflow: 'hidden',
@@ -71,7 +73,7 @@ const Footer: React.FC = () => {
                 fontWeight: 800,
                 letterSpacing: '-0.03em',
                 mb: 2,
-                color: '#fff',
+                color: 'text.primary',
                 position: 'relative',
                 zIndex: 1,
               }}
@@ -131,20 +133,20 @@ const Footer: React.FC = () => {
               <Box component="img" src={aanseaaLogo} alt="Aanseaa Technologies" sx={{ width: 170, height: 'auto' }} />
             </Box>
 
-            <Typography variant="body2" sx={{ color: '#999999', maxWidth: 420, lineHeight: 1.8 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 420, lineHeight: 1.8 }}>
               We are a team of highly seasoned tech enthusiasts, confident in our ability to deliver optimal solutions
               for our clients. With a wealth of experience and innovative thinking, we position ourselves as the
               ideal partner for your software requirements.
             </Typography>
 
             <Box sx={{ mt: 4, display: 'flex', flexDirection: 'column', gap: 1 }}>
-              <Typography variant="body2" sx={{ color: '#999999' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 +91 96004 74842
               </Typography>
-              <Typography variant="body2" sx={{ color: '#999999' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 +91 97895 98428
               </Typography>
-              <Typography variant="body2" sx={{ color: '#999999' }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 +1(615)502-2132
               </Typography>
               <Typography variant="body2" sx={{ color: '#7C3AED', fontWeight: 600 }}>
@@ -154,7 +156,7 @@ const Footer: React.FC = () => {
           </Box>
 
           <Box>
-            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: '#fff' }}>
+            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: 'text.primary' }}>
               Useful Links
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -165,7 +167,7 @@ const Footer: React.FC = () => {
                   to={l.path}
                   underline="none"
                   sx={{
-                    color: '#999999',
+                    color: 'text.secondary',
                     fontSize: '0.9rem',
                     transition: 'color 0.3s ease, transform 0.3s ease',
                     '&:hover': { color: '#7C3AED', transform: 'translateX(4px)' },
@@ -180,7 +182,7 @@ const Footer: React.FC = () => {
           </Box>
 
           <Box>
-            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: '#fff' }}>
+            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: 'text.primary' }}>
               Our Services
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -191,7 +193,7 @@ const Footer: React.FC = () => {
                   to="/services"
                   underline="none"
                   sx={{
-                    color: '#999999',
+                    color: 'text.secondary',
                     fontSize: '0.9rem',
                     transition: 'color 0.3s ease, transform 0.3s ease',
                     '&:hover': { color: '#7C3AED', transform: 'translateX(4px)' },
@@ -206,7 +208,7 @@ const Footer: React.FC = () => {
           </Box>
         </Box>
 
-        <Divider sx={{ my: { xs: 5, md: 6 }, borderColor: 'rgba(255,255,255,0.06)' }} />
+        <Divider sx={{ my: { xs: 5, md: 6 }, borderColor: 'divider' }} />
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 3, flexWrap: 'wrap' }}>
           <Typography variant="body2" sx={{ color: '#666666', fontSize: '0.85rem' }}>

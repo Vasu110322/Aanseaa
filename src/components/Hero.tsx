@@ -90,10 +90,10 @@ const FloatingPreview: React.FC = () => (
         ].map((stat) => (
           <Box key={stat.label} sx={{
             p: 2.5, borderRadius: '16px', backgroundColor: 'rgba(255,255,255,0.03)',
-            border: '1px solid rgba(255,255,255,0.06)',
+            border: '1px solid rgba(255,255,255,0.08)',
           }}>
-            <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', mb: 1 }}>{stat.label}</Typography>
-            <Typography sx={{ fontSize: '1.8rem', fontWeight: 800, color: '#fff', lineHeight: 1 }}>{stat.value}</Typography>
+            <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.6)', mb: 1 }}>{stat.label}</Typography>
+            <Typography sx={{ fontSize: '1.8rem', fontWeight: 800, color: '#ffffff', lineHeight: 1 }}>{stat.value}</Typography>
             <Typography sx={{ fontSize: '0.75rem', color: stat.color, mt: 0.5, fontWeight: 600 }}>{stat.change} this month</Typography>
           </Box>
         ))}
@@ -101,8 +101,8 @@ const FloatingPreview: React.FC = () => (
 
       {/* Chart area */}
       <Box sx={{ px: { xs: 2.5, md: 4 }, pb: { xs: 2.5, md: 4 } }}>
-        <Box sx={{ borderRadius: '16px', backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', p: 3, height: 140, position: 'relative', overflow: 'hidden' }}>
-          <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', mb: 2 }}>Performance Overview</Typography>
+        <Box sx={{ borderRadius: '16px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', p: 3, height: 140, position: 'relative', overflow: 'hidden' }}>
+          <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.6)', mb: 2 }}>Performance Overview</Typography>
           {/* Simulated chart bars */}
           <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1.5, height: 80, position: 'absolute', bottom: 20, left: 24, right: 24 }}>
             {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
@@ -119,7 +119,7 @@ const FloatingPreview: React.FC = () => (
       {/* Gradient bottom fade */}
       <Box sx={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%',
-        background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
+        background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
         pointerEvents: 'none',
       }} />
     </Box>
@@ -148,7 +148,7 @@ const Hero: React.FC<HeroProps> = ({
       sx={{
         position: 'relative',
         overflow: 'hidden',
-        backgroundColor: '#000000',
+        backgroundColor: 'background.default',
         minHeight: '65vh',
         display: 'flex',
         flexDirection: 'column',
@@ -176,9 +176,9 @@ const Hero: React.FC<HeroProps> = ({
       {/* Subtle grid lines */}
       <Box sx={{
         position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', opacity: 0.03,
-        backgroundImage: `
-          linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
+        backgroundImage: (theme) => `
+          linear-gradient(${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.5)'} 1px, transparent 1px),
+          linear-gradient(90deg, ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.5)'} 1px, transparent 1px)
         `,
         backgroundSize: '72px 72px',
       }} />
@@ -213,17 +213,17 @@ const Hero: React.FC<HeroProps> = ({
                     width: 6,
                     height: 6,
                     borderRadius: '50%',
-                    backgroundColor: '#a78bfa',
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
                     animation: 'pringRingHero 2s ease-out infinite',
                     '@keyframes pringRingHero': {
-                      '0%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0.7)' },
+                      '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
                       '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
                       '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
                     }
                   }}
                 />
                 <Typography sx={{
-                  color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', fontWeight: 600,
+                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa', fontSize: '0.82rem', fontWeight: 600,
                   letterSpacing: '0.06em',
                 }}>
                   AI-POWERED DIGITAL SOLUTIONS
@@ -241,7 +241,7 @@ const Hero: React.FC<HeroProps> = ({
                   lineHeight: 1.0,
                   letterSpacing: '-0.04em',
                   mb: 3,
-                  color: '#fff',
+                  color: 'text.primary',
                 }}
               >
                 Boost your business{' '}
@@ -250,7 +250,7 @@ const Hero: React.FC<HeroProps> = ({
                   sx={{
                     fontStyle: 'italic',
                     fontWeight: 400,
-                    background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                    background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -279,7 +279,7 @@ const Hero: React.FC<HeroProps> = ({
                   mx: 'auto',
                   fontSize: { xs: '1rem', md: '1.2rem' },
                   lineHeight: 1.7,
-                  color: 'rgba(255,255,255,0.5)',
+                  color: 'text.secondary',
                   mb: 4.5,
                 }}
               >
@@ -322,14 +322,14 @@ const Hero: React.FC<HeroProps> = ({
                     borderRadius: '999px',
                     fontSize: '1rem',
                     fontWeight: 600,
-                    borderColor: 'rgba(255,255,255,0.12)',
-                    color: 'rgba(255,255,255,0.75)',
+                    borderColor: 'divider',
+                    color: 'text.secondary',
                     backdropFilter: 'blur(8px)',
-                    backgroundColor: 'rgba(255,255,255,0.04)',
+                    backgroundColor: 'action.hover',
                     '&:hover': {
-                      borderColor: 'rgba(255,255,255,0.3)',
-                      backgroundColor: 'rgba(255,255,255,0.08)',
-                      color: '#fff',
+                      borderColor: 'divider',
+                      backgroundColor: 'action.hover',
+                      color: 'text.primary',
                       transform: 'translateY(-3px)',
                       boxShadow: 'none',
                     },
@@ -350,7 +350,7 @@ const Hero: React.FC<HeroProps> = ({
                     <Box key={i} sx={{
                       width: 32, height: 32, borderRadius: '50%',
                       backgroundColor: c,
-                      border: '2px solid #000',
+                      border: (theme) => `2px solid ${theme.palette.background.default}`,
                       ml: i === 0 ? 0 : -1.2,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}>
@@ -358,8 +358,8 @@ const Hero: React.FC<HeroProps> = ({
                     </Box>
                   ))}
                 </Box>
-                <Typography sx={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)' }}>
-                  Trusted by <Box component="span" sx={{ color: 'rgba(255,255,255,0.8)', fontWeight: 700 }}>50+ businesses</Box> worldwide
+                <Typography sx={{ fontSize: '0.85rem', color: 'text.secondary' }}>
+                  Trusted by <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>50+ businesses</Box> worldwide
                 </Typography>
               </Box>
             </motion.div>
@@ -373,7 +373,7 @@ const Hero: React.FC<HeroProps> = ({
       {/* Bottom gradient fade to next section */}
       <Box sx={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: '200px', zIndex: 1,
-        background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
+        background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
         pointerEvents: 'none',
       }} />
     </Box>

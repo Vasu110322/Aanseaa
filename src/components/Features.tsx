@@ -124,7 +124,7 @@ const Features: React.FC<FeaturesProps> = ({
     <Box
       sx={{
         py: { xs: 6, md: 9 },
-        backgroundColor: '#000000',
+        backgroundColor: 'background.default',
         position: 'relative',
         overflow: 'hidden',
         '&::before': {
@@ -157,7 +157,7 @@ const Features: React.FC<FeaturesProps> = ({
               maxWidth: 860,
               pb: 0.5,
               fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+              background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -172,7 +172,7 @@ const Features: React.FC<FeaturesProps> = ({
                     display: 'inline',
                     fontStyle: 'italic',
                     fontWeight: 400,
-                    background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                    background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -222,7 +222,7 @@ const Features: React.FC<FeaturesProps> = ({
                   sx={{
                     position: 'relative',
                     borderRadius: '16px',
-                    backgroundColor: '#111111',
+                    backgroundColor: 'background.paper',
                     border: '1px solid',
                     borderColor: 'rgba(255, 255, 255, 0.05)',
                     height: 350,
@@ -313,7 +313,7 @@ const Features: React.FC<FeaturesProps> = ({
                     sx={{
                       position: 'absolute',
                       inset: 0,
-                      backgroundColor: '#18181f',
+                      backgroundColor: 'background.paper',
                       zIndex: 2,
                       padding: 3,
                       display: 'flex',
@@ -337,10 +337,10 @@ const Features: React.FC<FeaturesProps> = ({
                           {feature.icon}
                         </Avatar>
                         <Box>
-                          <Typography variant="h6" sx={{ color: '#fff', fontWeight: 700, fontSize: '1rem', lineHeight: 1.2 }}>
+                          <Typography variant="h6" sx={{ color: 'text.primary', fontWeight: 700, fontSize: '1rem', lineHeight: 1.2 }}>
                             {feature.title}
                           </Typography>
-                          <Typography variant="caption" sx={{ color: '#9ca3af', fontSize: '0.75rem' }}>
+                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.75rem' }}>
                             {feature.subtitle || 'Service'}
                           </Typography>
                         </Box>
@@ -355,7 +355,7 @@ const Features: React.FC<FeaturesProps> = ({
                         sx={{
                           fontSize: '14px',
                           lineHeight: 1.75,
-                          color: '#9ca3af',
+                          color: 'text.secondary',
                           display: '-webkit-box',
                           WebkitLineClamp: 8,
                           WebkitBoxOrient: 'vertical',

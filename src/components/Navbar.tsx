@@ -21,7 +21,10 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import LightModeIcon from '@mui/icons-material/LightMode';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
+import { useThemeMode } from '../ThemeContext';
 
 export interface NavbarProps {
   logoSrc?: string;
@@ -92,7 +95,7 @@ const navLinkUnderlineSx = {
   display: 'inline-flex',
   alignItems: 'center',
   gap: 0.25,
-  color: 'text.secondary',
+  color: 'rgba(255,255,255,0.7)',
   textDecoration: 'none',
   transition: 'color 0.2s ease',
   '&::after': {
@@ -108,7 +111,7 @@ const navLinkUnderlineSx = {
     transition: 'transform 0.22s ease',
   },
   '&:hover': {
-    color: 'text.primary',
+    color: 'rgba(255,255,255,1)',
     '&::after': {
       transform: 'scaleX(1)',
     },
@@ -156,6 +159,7 @@ const Navbar: React.FC<NavbarProps> = ({
   logoSrc = aanseaaLogo,
   employeeLoginHref = '/employee-login',
 }) => {
+  const { mode, toggleTheme } = useThemeMode();
   const location = useLocation();
   const isHomePage = location.pathname === '/';
   const [hasScrolled, setHasScrolled] = useState(false);
@@ -421,22 +425,42 @@ const Navbar: React.FC<NavbarProps> = ({
             }}
           />
         </Box>
-        <IconButton
-          aria-label="Close navigation menu"
-          onClick={() => setMobileOpen(false)}
-          sx={{
-            width: 36,
-            height: 36,
-            color: 'rgba(255,255,255,0.9)',
-            border: '1px solid rgba(255,255,255,0.10)',
-            backgroundColor: 'rgba(255,255,255,0.06)',
-            '&:hover': {
-              backgroundColor: 'rgba(255,255,255,0.10)',
-            },
-          }}
-        >
-          <CloseIcon sx={{ fontSize: 18 }} />
-        </IconButton>
+        <Box sx={{ display: 'flex', gap: 1 }}>
+          <IconButton
+            aria-label="Toggle theme"
+            onClick={toggleTheme}
+            sx={{
+              width: 36,
+              height: 36,
+              color: 'rgba(255,255,255,0.92)',
+              border: '1px solid',
+              borderColor: 'rgba(255,255,255,0.08)',
+              backgroundColor: 'rgba(255,255,255,0.04)',
+              '&:hover': {
+                backgroundColor: 'rgba(255,255,255,0.08)',
+              },
+            }}
+          >
+            {mode === 'dark' ? <LightModeIcon sx={{ fontSize: 18 }} /> : <DarkModeIcon sx={{ fontSize: 18 }} />}
+          </IconButton>
+          <IconButton
+            aria-label="Close navigation menu"
+            onClick={() => setMobileOpen(false)}
+            sx={{
+              width: 36,
+              height: 36,
+              color: 'rgba(255,255,255,0.92)',
+              border: '1px solid',
+              borderColor: 'rgba(255,255,255,0.08)',
+              backgroundColor: 'rgba(255,255,255,0.04)',
+              '&:hover': {
+                backgroundColor: 'rgba(255,255,255,0.08)',
+              },
+            }}
+          >
+            <CloseIcon sx={{ fontSize: 18 }} />
+          </IconButton>
+        </Box>
       </Box>
 
       <List component="nav" aria-label="Mobile navigation" sx={{ position: 'relative', zIndex: 1, px: 0, py: 0 }}>
@@ -545,14 +569,14 @@ const Navbar: React.FC<NavbarProps> = ({
           onClick={() => setMobileOpen(false)}
           sx={{
             borderRadius: 999,
-            backgroundColor: '#FFFFFF',
-            color: '#0C0C0C',
-            borderColor: '#FFFFFF',
+            backgroundColor: 'primary.main',
+            color: 'primary.contrastText',
+            borderColor: 'primary.main',
             textTransform: 'none',
             fontWeight: 500,
             '&:hover': {
-              backgroundColor: '#F2F2F2',
-              borderColor: '#F2F2F2',
+              backgroundColor: 'primary.dark',
+              borderColor: 'primary.dark',
             },
           }}
         >
@@ -679,6 +703,9 @@ const Navbar: React.FC<NavbarProps> = ({
             py: 1,
           }}
         >
+          <IconButton onClick={toggleTheme} sx={{ color: 'rgba(255,255,255,0.92)', mr: 1 }}>
+            {mode === 'dark' ? <LightModeIcon fontSize="small" /> : <DarkModeIcon fontSize="small" />}
+          </IconButton>
           <MuiLink
             {...(isExternalHref(employeeLoginHref)
               ? { href: employeeLoginHref, target: '_blank', rel: 'noopener noreferrer' }
@@ -701,13 +728,13 @@ const Navbar: React.FC<NavbarProps> = ({
               py: 1,
               height: 36,
               minWidth: 0,
-              backgroundColor: '#FFFFFF',
-              color: '#0C0C0C',
+              backgroundColor: 'primary.main',
+              color: 'primary.contrastText',
               fontSize: '0.875rem',
               fontWeight: 500,
               lineHeight: 1.2,
               '&:hover': {
-                backgroundColor: '#F2F2F2',
+                backgroundColor: 'primary.dark',
               },
             }}
           >
@@ -748,7 +775,7 @@ const Navbar: React.FC<NavbarProps> = ({
             aria-label="Open navigation menu"
             edge="end"
             onClick={() => setMobileOpen(true)}
-            sx={{ color: 'text.primary' }}
+            sx={{ color: 'rgba(255,255,255,0.92)' }}
           >
             <MenuIcon />
           </IconButton>

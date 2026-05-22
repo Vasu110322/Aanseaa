@@ -72,7 +72,7 @@ const MissionVision: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('mission');
 
   return (
-    <Box sx={{ py: { xs: 4, md: 6 }, backgroundColor: '#030303', overflow: 'hidden' }}>
+    <Box sx={{ py: { xs: 4, md: 6 }, backgroundColor: 'background.default', overflow: 'hidden' }}>
       <Container maxWidth="lg">
         {/* Section Header */}
         <Box
@@ -88,7 +88,7 @@ const MissionVision: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <Typography component="span" sx={{ ...eyebrowSx, mb: 2 }}>
+            <Typography component="span" sx={[eyebrowSx, { mb: 2 }]}>
               WHAT DRIVES US
             </Typography>
             <Typography
@@ -100,7 +100,7 @@ const MissionVision: React.FC = () => {
                 lineHeight: 1.08,
                 pb: 0.5,
                 fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-                background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -114,7 +114,7 @@ const MissionVision: React.FC = () => {
                   display: 'inline',
                   fontStyle: 'italic',
                   fontWeight: 400,
-                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -297,7 +297,7 @@ const MissionVision: React.FC = () => {
                             whiteSpace: 'nowrap',
                             fontSize: { xs: '1rem', md: '1.25rem' },
                             transition: 'color 0.3s',
-                            '&:hover': { color: '#fff' },
+                            '&:hover': { color: 'text.primary' },
                           }}
                         >
                           {tab.label}
@@ -320,7 +320,7 @@ const MissionVision: React.FC = () => {
                               fontWeight: 800,
                               fontSize: { xs: '1.25rem', sm: '1.6rem', md: '2.4rem' },
                               mb: 2,
-                              background: 'linear-gradient(120deg, #ffffff 40%, #c084fc 100%)',
+                              background: (theme) => `linear-gradient(120deg, ${theme.palette.text.primary} 40%, ${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
                               WebkitBackgroundClip: 'text',
                               WebkitTextFillColor: 'transparent',
                               lineHeight: 1.2,
@@ -343,7 +343,7 @@ const MissionVision: React.FC = () => {
                                       display: 'inline',
                                       fontStyle: 'italic',
                                       fontWeight: 400,
-                                      background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                      background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#7c3aed,#8b5cf6,#a78bfa)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                                       WebkitBackgroundClip: 'text',
                                       WebkitTextFillColor: 'transparent',
                                       backgroundClip: 'text',

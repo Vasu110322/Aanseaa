@@ -90,7 +90,7 @@ const CompanyCard: React.FC<{ company: typeof companies[0], index: number }> = (
                                 overflow: 'hidden',
                                 aspectRatio: '16/10',
                                 boxShadow: `0 40px 80px -20px ${alpha(theme.palette.common.black, 0.6)}`,
-                                border: `1px solid ${alpha(theme.palette.common.white, 0.08)}`,
+                                border: '1px solid', borderColor: 'divider',
                                 transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
                                 cursor: 'pointer',
                                 '&:hover': {
@@ -258,7 +258,7 @@ const GroupCompanies: React.FC = () => {
             sx={{
                 ...sectionSx,
                 py: { xs: 8, md: 10 },
-                bgcolor: '#000000',
+                bgcolor: 'background.default',
             }}
         >
             <Container maxWidth="lg">

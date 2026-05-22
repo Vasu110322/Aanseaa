@@ -45,9 +45,9 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     boxShadow: '0 20px 40px -15px rgba(124, 58, 237, 0.15)',
                     backgroundColor: alpha(theme.palette.background.paper, 0.55),
                     '& .feature-icon-container': {
-                        background: 'linear-gradient(135deg, #7c3aed, #c084fc)',
+                        background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(135deg, #6d28d9, #7c3aed)' : 'linear-gradient(135deg, #7c3aed, #c084fc)',
                         borderColor: 'transparent',
-                        color: '#fff',
+                        color: 'text.primary',
                         transform: 'scale(1.12) rotate(-4deg)',
                         boxShadow: `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)`,
                     },
@@ -61,7 +61,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                         opacity: 1,
                     },
                     '& .feature-title': {
-                        color: '#fff',
+                        color: 'text.primary',
                     },
                     '& .violet-rule': {
                         width: '100%',
@@ -138,7 +138,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     sx={{
                         fontWeight: 800,
                         mb: 1.5,
-                        color: 'rgba(255,255,255,0.90)',
+                        color: 'text.primary',
                         letterSpacing: '-0.01em',
                         transition: 'color 0.3s ease',
                         fontSize: isLarge ? { xs: '1.25rem', md: '1.4rem' } : '1.1rem'
@@ -161,7 +161,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 <Typography
                     variant="body1"
                     sx={{
-                        color: 'rgba(255,255,255,0.55)',
+                        color: 'text.secondary',
                         lineHeight: 1.6,
                         fontSize: isLarge ? '0.95rem' : '0.85rem',
                         maxWidth: isLarge ? '80%' : '100%'

@@ -16,18 +16,18 @@ import {
 const FONT = '"Inter", "Segoe UI", sans-serif';
 
 const C = {
-  bg: '#000000',
-  cardBg: '#131313',
-  cardBorder: 'rgba(255,255,255,0.07)',
+  bg: 'background.default',
+  cardBg: 'background.paper',
+  cardBorder: 'divider',
   cardBorderHover: 'rgba(124,58,237,0.45)',
   violet: '#7c3aed',
   violetLight: '#a78bfa',
   violetBg: 'rgba(124,58,237,0.12)',
   violetBadge: 'rgba(124,58,237,0.18)',
-  white: '#ffffff',
-  textPrimary: '#f1f1f1',
-  textMuted: 'rgba(200,200,210,0.5)',
-  divider: 'rgba(255,255,255,0.07)',
+  white: 'text.primary',
+  textPrimary: 'text.primary',
+  textMuted: 'text.secondary',
+  divider: 'divider',
 };
 
 // ── FIX 1: "Get in Touch" badge pill with working letter-by-letter animation ──
@@ -193,8 +193,8 @@ const contactCards = [
             overflowWrap: 'anywhere',
             wordBreak: 'break-word',
             transition: 'color 0.25s',
-            '&:hover': { color: 'rgba(255,255,255,0.72)' },
-            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:hover': { color: 'text.primary' },
+            '&:active': { color: 'text.primary' },
             '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
           }}
         >
@@ -235,8 +235,8 @@ const contactCards = [
             overflowWrap: 'anywhere',
             wordBreak: 'break-word',
             transition: 'color 0.25s',
-            '&:hover': { color: 'rgba(255,255,255,0.72)' },
-            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:hover': { color: 'text.primary' },
+            '&:active': { color: 'text.primary' },
             '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
           }}
         >
@@ -276,8 +276,8 @@ const contactCards = [
             overflowWrap: 'anywhere',
             wordBreak: 'break-word',
             transition: 'color 0.25s',
-            '&:hover': { color: 'rgba(255,255,255,0.72)' },
-            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:hover': { color: 'text.primary' },
+            '&:active': { color: 'text.primary' },
             '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
           }}
         >
@@ -480,7 +480,8 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
           p: { xs: 3, sm: 3.5, md: 4 },
           borderRadius: '16px',
           backgroundColor: C.cardBg,
-          border: `1px solid ${hovered ? C.cardBorderHover : C.cardBorder}`,
+          border: '1px solid',
+          borderColor: hovered ? C.cardBorderHover : C.cardBorder,
           position: 'relative',
           overflow: 'hidden',
           transition: 'border-color 0.3s ease, transform 0.3s ease',
@@ -577,7 +578,7 @@ function BottomSection() {
     '& .MuiOutlinedInput-root': {
       borderRadius: '10px',
       color: C.textPrimary,
-      backgroundColor: '#1a1a1a',
+      backgroundColor: 'action.hover',
       fontSize: '0.87rem',
       fontFamily: FONT,
       '& fieldset': { borderColor: C.cardBorder, transition: 'all 0.25s' },
@@ -766,7 +767,7 @@ function BottomSection() {
                     },
                   '&.Mui-disabled': {
                     background: submitted ? 'rgba(16,185,129,0.85)' : 'rgba(124,58,237,0.35)',
-                    color: 'rgba(255,255,255,0.85)',
+                    color: 'text.secondary',
                   },
                 }}
               >
@@ -957,7 +958,7 @@ const ContactUs: React.FC = () => {
                     pb: 0.5,
                     maxWidth: '100%',
                     overflowWrap: 'normal',
-                    background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                    background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -993,7 +994,7 @@ const ContactUs: React.FC = () => {
               >
                 <Typography
                   sx={{
-                    color: 'rgba(255,255,255,0.38)',
+                    color: 'text.secondary',
                     fontFamily: FONT,
                     fontSize: { xs: '0.58rem', sm: '0.65rem', md: '0.72rem' },
                     letterSpacing: { xs: '0.12em', sm: '0.18em', md: '0.22em' },

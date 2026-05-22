@@ -20,7 +20,7 @@ const V = {
   tagBg: "rgba(167,139,250,0.12)",
   tagBd: "rgba(167,139,250,0.28)",
   overlayWash: "rgba(0,0,0,0.9)",
-  titleGrad: "linear-gradient(120deg,#fff 30%,#c084fc 100%)",
+  titleGrad: "linear-gradient(120deg,#fff 30%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)",
 };
 
 type Product = {
@@ -225,7 +225,7 @@ const Products: React.FC = () => {
 
   return (
     <Box sx={{
-      minHeight: '100vh', backgroundColor: '#000000',
+      minHeight: '100vh', backgroundColor: 'background.default',
       pt: { xs: 4, md: 5 }, pb: { xs: 4, md: 6 },
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'
     }}>
@@ -240,10 +240,10 @@ const Products: React.FC = () => {
             <Box sx={{ width: 6, height: 6, borderRadius: '50%', background: V.mid, position: 'relative', '&::after': { content: '""', position: 'absolute', inset: -3, borderRadius: '50%', border: `1.5px solid ${V.mid}`, animation: 'pulse-ring 2s ease-out infinite' }, '@keyframes pulse-ring': { '0%': { transform: 'scale(0.8)', opacity: 0.8 }, '100%': { transform: 'scale(2.4)', opacity: 0 } } }} />
             Our Products
           </Box>
-          <Typography variant="h1" sx={{ fontWeight: 800, fontSize: { xs: '1.8rem', sm: '2.8rem', md: '4.2rem' }, whiteSpace: 'nowrap', letterSpacing: '-0.04em', lineHeight: 1, mb: 2, background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <Typography variant="h1" sx={{ fontWeight: 800, fontSize: { xs: '1.8rem', sm: '2.8rem', md: '4.2rem' }, whiteSpace: 'nowrap', letterSpacing: '-0.04em', lineHeight: 1, mb: 2, background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             Solutions for the <Box component="em" sx={{ fontStyle: 'italic', fontWeight: 400, background: `linear-gradient(120deg,${V.light},${V.mid},${V.deep})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>Future</Box>
           </Typography>
-          <Typography sx={{ color: 'rgba(255,255,255,0.4)', fontSize: '1rem', letterSpacing: '0.25em', textTransform: 'uppercase' }}>Platforms built for real industries</Typography>
+          <Typography sx={{ color: 'text.secondary', fontSize: '1rem', letterSpacing: '0.25em', textTransform: 'uppercase' }}>Platforms built for real industries</Typography>
         </Box>
 
         {/* 3D Scene */}
@@ -271,28 +271,28 @@ const Products: React.FC = () => {
                 onClick={() => flipTo(i, i > cur ? "next" : "prev")}
                 sx={{
                   width: i === cur ? 20 : 6, height: 6, borderRadius: i === cur ? 3 : '50%',
-                  backgroundColor: i === cur ? V.mid : 'rgba(255,255,255,0.18)', cursor: 'pointer', transition: 'all .35s'
+                  backgroundColor: i === cur ? V.mid : 'divider', cursor: 'pointer', transition: 'all .35s'
                 }}
               />
             ))}
           </Stack>
 
-          <Box sx={{ flex: 1, height: 3, background: 'rgba(255,255,255,.08)', mx: 2, borderRadius: 2, overflow: 'hidden' }}>
-            <Box sx={{ width: `${progress}%`, height: '100%', background: 'linear-gradient(90deg,#7c3aed,#c084fc)', transition: 'width 0.05s linear' }} />
+          <Box sx={{ flex: 1, height: 3, backgroundColor: 'divider', mx: 2, borderRadius: 2, overflow: 'hidden' }}>
+            <Box sx={{ width: `${progress}%`, height: '100%', background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(90deg,#5b21b6,#7c3aed)' : 'linear-gradient(90deg,#7c3aed,#c084fc)', transition: 'width 0.05s linear' }} />
           </Box>
 
           <Stack direction="row" spacing={1}>
-            <Button onClick={goPrev} sx={{ minWidth: 38, width: 38, height: 38, borderRadius: '50%', background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.1)', color: '#fff', p: 0, '&:hover': { background: 'rgba(124,58,237,.22)', borderColor: 'rgba(167,139,250,.38)' } }}>‹</Button>
-            <Button onClick={goNext} sx={{ minWidth: 38, width: 38, height: 38, borderRadius: '50%', background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.1)', color: '#fff', p: 0, '&:hover': { background: 'rgba(124,58,237,.22)', borderColor: 'rgba(167,139,250,.38)' } }}>›</Button>
+            <Button onClick={goPrev} sx={{ minWidth: 38, width: 38, height: 38, borderRadius: '50%', backgroundColor: 'action.hover', border: '1px solid', borderColor: 'divider', color: 'text.primary', p: 0, '&:hover': { background: 'rgba(124,58,237,.22)', borderColor: 'rgba(167,139,250,.38)' } }}>‹</Button>
+            <Button onClick={goNext} sx={{ minWidth: 38, width: 38, height: 38, borderRadius: '50%', backgroundColor: 'action.hover', border: '1px solid', borderColor: 'divider', color: 'text.primary', p: 0, '&:hover': { background: 'rgba(124,58,237,.22)', borderColor: 'rgba(167,139,250,.38)' } }}>›</Button>
           </Stack>
-          <Typography sx={{ color: 'rgba(255,255,255,0.28)', fontSize: 10, fontWeight: 500, minWidth: 40, textAlign: 'right', ml: 1, fontFamily: FONT }}>
+          <Typography sx={{ color: 'text.disabled', fontSize: 10, fontWeight: 500, minWidth: 40, textAlign: 'right', ml: 1, fontFamily: FONT }}>
             {cur + 1}/{PRODUCTS.length}
           </Typography>
         </Box>
 
         {/* Footer */}
         <Box sx={{ textAlign: 'center', mt: 4 }}>
-          <Typography sx={{ fontSize: 12, color: 'rgba(240,236,255,.38)', mb: 0.5, fontFamily: FONT }}>Need a demo or custom build? Reach out.</Typography>
+          <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 0.5, fontFamily: FONT }}>Need a demo or custom build? Reach out.</Typography>
           <Typography sx={{ fontFamily: FONT, fontSize: '0.9rem', fontStyle: 'italic', color: V.mid }}>info@aanseaa.com</Typography>
         </Box>
       </Container>
