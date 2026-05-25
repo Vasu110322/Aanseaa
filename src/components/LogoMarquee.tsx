@@ -18,10 +18,12 @@ import dexigaLogo from '../assets/clients/dexiga.png';
 import finderecLogo from '../assets/clients/finderec.png';
 import powerschoolLogo from '../assets/clients/powerschool.png';
 import solarsysLogo from '../assets/clients/solarsys.png';
-import wiproTopcoderLogo from '../assets/clients/wipro topcoder.png';
+import wiproLogo from '../assets/clients/wipro.png';
+import topcoderLogo from '../assets/clients/topcoder.png';
+
 
 const clients = [
-  { name: 'Accenture', logo: accentureLogo, scale: 1.25 },
+  { name: 'Accenture', logo: accentureLogo, scale: 1.25, filter: 'brightness(0) invert(1)' },
   { name: 'LERETA', logo: leretaLogo, scale: 1.15 }, // slightly taller aspect ratio, needs a small boost
   { name: 'Lorven', logo: lorvenLogo, scale: 1.0 }, // High vertical transparent padding, needs scale up
   { name: 'PARAXEL', logo: paraxelLogo, scale: 2.0 },
@@ -36,10 +38,11 @@ const clients = [
   { name: 'FindeRec', logo: finderecLogo, scale: 1.3 }, // finderec has high padding, needs scale up
   { name: 'PowerSchool', logo: powerschoolLogo, scale: 2.0 },
   { name: 'Solarsys', logo: solarsysLogo, scale: 1.75 }, // solarsys square badge makes it smaller
-  { name: 'Wipro Topcoder', logo: wiproTopcoderLogo, scale: 1.8 } // Round logo, needs more height
+  { name: 'Wipro', logo: wiproLogo, scale: 1.8 }, // Round logo, needs more height
+  { name: 'Topcoder', logo: topcoderLogo, scale: 1.5 }
 ];
 
-const LogoChip: React.FC<{ logo: string; name: string; scale?: number }> = ({ logo, name, scale = 1.0 }) => (
+const LogoChip: React.FC<{ logo: string; name: string; scale?: number; filter?: string }> = ({ logo, name, scale = 1.0, filter }) => (
   <Box
     sx={{
       flexShrink: 0,
@@ -63,7 +66,8 @@ const LogoChip: React.FC<{ logo: string; name: string; scale?: number }> = ({ lo
         maxWidth: { xs: `${100 * scale}px`, md: `${140 * scale}px` },
         objectFit: 'contain',
         opacity: 0.8,
-        transition: 'opacity 0.3s ease',
+        filter: filter || 'none',
+        transition: 'opacity 0.3s ease, filter 0.3s ease',
         '&:hover': {
           opacity: 1.0,
         },
@@ -129,7 +133,7 @@ const LogoMarquee: React.FC = () => {
           }}
         >
           {doubled.map((client, i) => (
-            <LogoChip key={`${client.name}-${i}`} logo={client.logo} name={client.name} scale={client.scale} />
+            <LogoChip key={`${client.name}-${i}`} logo={client.logo} name={client.name} scale={client.scale} filter={client.filter} />
           ))}
         </Box>
       </Box>

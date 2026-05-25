@@ -53,11 +53,11 @@ const AboutUs: React.FC = () => {
         <Box
           ref={heroRef}
           sx={{
-            minHeight: '80vh',
+            minHeight: { xs: 'auto', md: '70vh' },
             display: 'flex',
             alignItems: 'center',
-            pt: { xs: 7, md: 9 },
-            pb: { xs: 5, md: 6 },
+            pt: { xs: 14, md: 18 },
+            pb: { xs: 8, md: 10 },
             position: 'relative',
             overflow: 'hidden',
           }}
@@ -94,6 +94,7 @@ const AboutUs: React.FC = () => {
               inset: 0,
               pointerEvents: 'none',
               zIndex: 0,
+              overflow: 'hidden',
             }}
           >
             <GlowOrb color="rgba(124, 58, 237, 0.6)" size={700} top="-250px" left="50%" opacity={0.3} blur={160} />

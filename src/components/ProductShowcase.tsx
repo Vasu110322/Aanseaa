@@ -146,10 +146,7 @@ const ProductShowcase: React.FC = () => {
               maxWidth: 860,
               pb: 0.5,
               fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
+              color: '#ffffff',
             }}
           >
             <Box
@@ -401,9 +398,9 @@ const ProductShowcase: React.FC = () => {
                   inset: 0,
                   display: { xs: 'none', md: 'block' },
                   background:
-                    {
-                      md: 'linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02))',
-                    },
+                  {
+                    md: 'linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02))',
+                  },
                   pointerEvents: 'none',
                   zIndex: 1,
                 }}
