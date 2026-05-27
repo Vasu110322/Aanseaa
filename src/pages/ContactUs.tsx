@@ -16,18 +16,18 @@ import {
 const FONT = '"Inter", "Segoe UI", sans-serif';
 
 const C = {
-  bg: '#000000',
-  cardBg: '#131313',
-  cardBorder: 'rgba(255,255,255,0.07)',
+  bg: 'background.default',
+  cardBg: 'background.paper',
+  cardBorder: 'divider',
   cardBorderHover: 'rgba(124,58,237,0.45)',
   violet: '#7c3aed',
   violetLight: '#a78bfa',
   violetBg: 'rgba(124,58,237,0.12)',
   violetBadge: 'rgba(124,58,237,0.18)',
-  white: '#ffffff',
-  textPrimary: '#f1f1f1',
-  textMuted: 'rgba(200,200,210,0.5)',
-  divider: 'rgba(255,255,255,0.07)',
+  white: 'text.primary',
+  textPrimary: 'text.primary',
+  textMuted: 'text.secondary',
+  divider: 'divider',
 };
 
 // ── FIX 1: "Get in Touch" badge pill with working letter-by-letter animation ──
@@ -58,12 +58,14 @@ function AnimatedGetInTouchBadge() {
           display: 'inline-flex',
           alignItems: 'center',
           gap: 1,
-          px: 2.2,
-          py: 0.7,
+          px: 2.5,
+          py: 0.8,
           mb: 4,
           borderRadius: '999px',
-          border: '1px solid rgba(167,139,250,0.28)',
-          background: C.violetBg,
+          border: '1px solid rgba(124, 58, 237, 0.35)',
+          backgroundColor: 'rgba(124, 58, 237, 0.1)',
+          backdropFilter: 'blur(8px)',
+          cursor: 'default',
         }}
       >
         {/* Pulsing dot */}
@@ -72,36 +74,27 @@ function AnimatedGetInTouchBadge() {
             width: 6,
             height: 6,
             borderRadius: '50%',
-            backgroundColor: C.violetLight,
-            animation: 'glow-pulse 2s ease-in-out infinite',
-            flexShrink: 0,
-            position: 'relative',
-            '&::after': {
-              content: '""',
-              position: 'absolute',
-              inset: -3,
-              borderRadius: '50%',
-              border: `1.5px solid ${C.violetLight}`,
-              animation: 'pulse-ring 2s ease-out infinite',
-            },
+            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+            animation: 'pringRingContact 2s ease-out infinite',
+            '@keyframes pringRingContact': {
+              '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
+              '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
+              '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+            }
           }}
         />
-        {/* Full text at once */}
-        <Box sx={{ display: 'flex', overflow: 'hidden' }}>
-          <span
-            style={{
-              fontFamily: FONT,
-              fontSize: '0.68rem',
-              fontWeight: 600,
-              color: C.violetLight,
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              display: 'inline-block',
-            }}
-          >
-            {text}
-          </span>
-        </Box>
+        <Typography
+          sx={{
+            color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+            fontSize: '0.82rem',
+            fontWeight: 600,
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            fontFamily: FONT,
+          }}
+        >
+          {text}
+        </Typography>
       </Box>
     </motion.div>
   );
@@ -193,8 +186,8 @@ const contactCards = [
             overflowWrap: 'anywhere',
             wordBreak: 'break-word',
             transition: 'color 0.25s',
-            '&:hover': { color: 'rgba(255,255,255,0.72)' },
-            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:hover': { color: 'text.primary' },
+            '&:active': { color: 'text.primary' },
             '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
           }}
         >
@@ -235,8 +228,8 @@ const contactCards = [
             overflowWrap: 'anywhere',
             wordBreak: 'break-word',
             transition: 'color 0.25s',
-            '&:hover': { color: 'rgba(255,255,255,0.72)' },
-            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:hover': { color: 'text.primary' },
+            '&:active': { color: 'text.primary' },
             '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
           }}
         >
@@ -276,8 +269,8 @@ const contactCards = [
             overflowWrap: 'anywhere',
             wordBreak: 'break-word',
             transition: 'color 0.25s',
-            '&:hover': { color: 'rgba(255,255,255,0.72)' },
-            '&:active': { color: 'rgba(255,255,255,0.9)' },
+            '&:hover': { color: 'text.primary' },
+            '&:active': { color: 'text.primary' },
             '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
           }}
         >
@@ -480,7 +473,8 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
           p: { xs: 3, sm: 3.5, md: 4 },
           borderRadius: '16px',
           backgroundColor: C.cardBg,
-          border: `1px solid ${hovered ? C.cardBorderHover : C.cardBorder}`,
+          border: '1px solid',
+          borderColor: hovered ? C.cardBorderHover : C.cardBorder,
           position: 'relative',
           overflow: 'hidden',
           transition: 'border-color 0.3s ease, transform 0.3s ease',
@@ -577,7 +571,7 @@ function BottomSection() {
     '& .MuiOutlinedInput-root': {
       borderRadius: '10px',
       color: C.textPrimary,
-      backgroundColor: '#1a1a1a',
+      backgroundColor: 'action.hover',
       fontSize: '0.87rem',
       fontFamily: FONT,
       '& fieldset': { borderColor: C.cardBorder, transition: 'all 0.25s' },
@@ -766,7 +760,7 @@ function BottomSection() {
                     },
                   '&.Mui-disabled': {
                     background: submitted ? 'rgba(16,185,129,0.85)' : 'rgba(124,58,237,0.35)',
-                    color: 'rgba(255,255,255,0.85)',
+                    color: 'text.secondary',
                   },
                 }}
               >
@@ -945,19 +939,15 @@ const ContactUs: React.FC = () => {
                   variant="h1"
                   sx={{
                     fontFamily: FONT,
-                    fontSize: {
-                      xs: 'clamp(1.8rem, 8vw, 2.4rem)',
-                      sm: 'clamp(2.2rem, 6vw, 3rem)',
-                      md: 'clamp(2.8rem, 5vw, 3.5rem)',
-                    },
-                    fontWeight: 800,
+                    fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
+                    fontWeight: 700,
                     lineHeight: 1.08,
                     letterSpacing: '-0.04em',
                     mb: 2,
                     pb: 0.5,
                     maxWidth: '100%',
                     overflowWrap: 'normal',
-                    background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                    background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -993,15 +983,13 @@ const ContactUs: React.FC = () => {
               >
                 <Typography
                   sx={{
-                    color: 'rgba(255,255,255,0.38)',
+                    color: 'text.secondary',
                     fontFamily: FONT,
-                    fontSize: { xs: '0.58rem', sm: '0.65rem', md: '0.72rem' },
-                    letterSpacing: { xs: '0.12em', sm: '0.18em', md: '0.22em' },
-                    maxWidth: 580,
+                    fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
+                    maxWidth: 640,
                     mx: 'auto',
                     fontWeight: 400,
-                    lineHeight: 1.9,
-                    textTransform: 'uppercase',
+                    lineHeight: 1.6,
                     px: { xs: 1, sm: 0 },
                   }}
                 >

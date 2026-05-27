@@ -1,8 +1,15 @@
 import React, { useRef } from 'react';
-import { Box, Typography, Button, Container } from '@mui/material';
+import { Box, Typography, Button, Container, useTheme } from '@mui/material';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Link as RouterLink } from 'react-router-dom';
+
+// Client logos for social proof stack
+import accentureLogo from '../assets/clients/Accenture.png';
+import wiproLogo from '../assets/clients/wipro.png';
+import techMahindraLogo from '../assets/clients/Tech_Mahindra.png';
+import paraxelLogo from '../assets/clients/PARAXEL.png';
+import powerschoolLogo from '../assets/clients/powerschool.png';
 
 /* ─── Framer variants ─────────────────────────────────────────────────────── */
 const containerVariants = {
@@ -29,102 +36,221 @@ const NoiseSvg = () => (
   </svg>
 );
 
-/* ─── Orb component ───────────────────────────────────────────────────────── */
-const GlowOrb: React.FC<{
-  color: string; size: number; top?: string; left?: string; right?: string; bottom?: string; opacity?: number; blur?: number;
-}> = ({ color, size, top, left, right, bottom, opacity = 0.35, blur = 120 }) => (
-  <Box
-    sx={{
-      position: 'absolute',
-      width: size, height: size,
-      top, left, right, bottom,
-      borderRadius: '50%',
-      background: color,
-      filter: `blur(${blur}px)`,
-      opacity,
-      pointerEvents: 'none',
-    }}
-  />
-);
+
 
 /* ─── Floating dashboard card preview ────────────────────────────────────── */
-const FloatingPreview: React.FC = () => (
-  <motion.div
-    initial={{ opacity: 0, y: 60, scale: 0.9 }}
-    animate={{ opacity: 1, y: 0, scale: 1 }}
-    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
-    style={{ width: '100%' }}
-  >
+const FloatingPreview: React.FC = () => {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+
+  // Dynamic Theme Colors for premium glassmorphic dashboard
+  const panelBg = isLight ? 'rgba(255, 255, 255, 0.72)' : 'rgba(15, 23, 42, 0.80)';
+  const panelBorder = isLight ? 'rgba(124, 58, 237, 0.14)' : 'rgba(255, 255, 255, 0.08)';
+  const panelShadow = isLight 
+    ? '0 40px 120px rgba(124, 58, 237, 0.08), 0 0 0 1px rgba(124, 58, 237, 0.04)'
+    : '0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04)';
+  
+  const chromeBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+  const addressBg = isLight ? 'rgba(124, 58, 237, 0.05)' : 'rgba(255, 255, 255, 0.04)';
+  const addressBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+  const addressText = isLight ? 'rgba(124, 58, 237, 0.6)' : 'rgba(255, 255, 255, 0.3)';
+
+  const cardBg = isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.03)';
+  const cardBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+  const labelColor = isLight ? '#666666' : 'rgba(255, 255, 255, 0.6)';
+  const valueColor = isLight ? '#111827' : '#ffffff';
+  
+  const chartBarDim = isLight ? 'rgba(124, 58, 237, 0.18)' : 'rgba(124, 58, 237, 0.2)';
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 60, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.7 }}
+      style={{ width: '100%' }}
+    >
+      <Box
+        sx={{
+          width: '100%',
+          maxWidth: 900,
+          mx: 'auto',
+          mt: { xs: 4, md: 7 },
+          borderRadius: '24px',
+          border: `1px solid ${panelBorder}`,
+          backgroundColor: panelBg,
+          backdropFilter: 'blur(20px)',
+          overflow: 'hidden',
+          boxShadow: panelShadow,
+          position: 'relative',
+        }}
+      >
+        {/* Window chrome */}
+        <Box sx={{ px: 3, py: 2, display: 'flex', alignItems: 'center', gap: 1, borderBottom: `1px solid ${chromeBorder}` }}>
+          {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
+            <Box key={c} sx={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: c }} />
+          ))}
+          <Box sx={{ flex: 1, mx: 2, height: 28, borderRadius: 99, backgroundColor: addressBg, border: `1px solid ${addressBorder}`, display: 'flex', alignItems: 'center', px: 2 }}>
+            <Typography sx={{ fontSize: '0.72rem', color: addressText }}>aanseaa.com/dashboard</Typography>
+          </Box>
+        </Box>
+
+        {/* Dashboard content */}
+        <Box sx={{ p: { xs: 2.5, md: 4 }, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 2 }}>
+          {/* Stat cards */}
+          {[
+            { label: 'Active Projects', value: '112', change: '+25%', color: '#7C3AED' },
+            { label: 'Industries Covered', value: '15+', change: '+10%', color: '#6366F1' },
+            { label: 'Expert', value: '150', change: '+17%', color: '#8B5CF6' },
+          ].map((stat) => (
+            <Box key={stat.label} sx={{
+              p: 2.5, borderRadius: '16px', backgroundColor: cardBg,
+              border: `1px solid ${cardBorder}`,
+            }}>
+              <Typography sx={{ fontSize: '0.75rem', color: labelColor, mb: 1 }}>{stat.label}</Typography>
+              <Typography sx={{ fontSize: '1.8rem', fontWeight: 800, color: valueColor, lineHeight: 1 }}>{stat.value}</Typography>
+              <Typography sx={{ fontSize: '0.75rem', color: stat.color, mt: 0.5, fontWeight: 600 }}>{stat.change} this month</Typography>
+            </Box>
+          ))}
+        </Box>
+
+        {/* Chart area */}
+        <Box sx={{ px: { xs: 2.5, md: 4 }, pb: { xs: 2.5, md: 4 } }}>
+          <Box sx={{ borderRadius: '16px', backgroundColor: cardBg, border: `1px solid ${cardBorder}`, p: 3, height: 140, position: 'relative', overflow: 'hidden' }}>
+            <Typography sx={{ fontSize: '0.75rem', color: labelColor, mb: 2 }}>Performance Overview</Typography>
+            {/* Simulated chart bars */}
+            <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1.5, height: 80, position: 'absolute', bottom: 20, left: 24, right: 24 }}>
+              {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
+                <Box key={i} sx={{
+                  flex: 1, height: `${h}%`, borderRadius: '4px 4px 0 0',
+                  background: i === 10 ? 'linear-gradient(to top, #7C3AED, #a78bfa)' : chartBarDim,
+                  transition: 'all 0.3s ease',
+                }} />
+              ))}
+            </Box>
+          </Box>
+        </Box>
+
+        {/* Gradient bottom fade */}
+        <Box sx={{
+          position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%',
+          background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
+          pointerEvents: 'none',
+        }} />
+      </Box>
+    </motion.div>
+  );
+};
+
+const AnimatedHeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => {
+  const gridLine = isLightMode ? 'rgba(15,23,42,0.09)' : 'rgba(255,255,255,0.08)';
+  const veil = isLightMode
+    ? 'linear-gradient(180deg, rgba(255,255,255,0.48), rgba(255,255,255,0.18) 46%, rgba(255,255,255,0.45))'
+    : 'linear-gradient(180deg, rgba(0,0,0,0.62), rgba(0,0,0,0.34) 48%, rgba(0,0,0,0.76))';
+
+  return (
     <Box
+      aria-hidden="true"
       sx={{
-        width: '100%',
-        maxWidth: 900,
-        mx: 'auto',
-        mt: { xs: 4, md: 7 },
-        borderRadius: '24px',
-        border: '1px solid rgba(255,255,255,0.08)',
-        backgroundColor: 'rgba(17,17,17,0.8)',
-        backdropFilter: 'blur(20px)',
+        position: 'absolute',
+        inset: 0,
+        zIndex: 0,
         overflow: 'hidden',
-        boxShadow: '0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04)',
-        position: 'relative',
+        pointerEvents: 'none',
+        backgroundImage: `
+          linear-gradient(${gridLine} 1px, transparent 1px),
+          linear-gradient(90deg, ${gridLine} 1px, transparent 1px)
+        `,
+        backgroundSize: { xs: '44px 44px', md: '64px 64px' },
+        animation: 'heroGridDrift 22s linear infinite',
+        '@keyframes heroGridDrift': {
+          '0%': { backgroundPosition: '0 0, 0 0' },
+          '100%': { backgroundPosition: '64px 64px, 64px 64px' },
+        },
+        '@keyframes heroRibbonFlow': {
+          '0%': { transform: 'translate3d(-6%, 0, 0) scaleX(1.04)' },
+          '50%': { transform: 'translate3d(6%, -2%, 0) scaleX(1.08)' },
+          '100%': { transform: 'translate3d(-6%, 0, 0) scaleX(1.04)' },
+        },
+        '@keyframes heroRibbonFlowAlt': {
+          '0%': { transform: 'translate3d(5%, 1%, 0) scaleX(1.06)' },
+          '50%': { transform: 'translate3d(-7%, -1%, 0) scaleX(1.1)' },
+          '100%': { transform: 'translate3d(5%, 1%, 0) scaleX(1.06)' },
+        },
       }}
     >
-      {/* Window chrome */}
-      <Box sx={{ px: 3, py: 2, display: 'flex', alignItems: 'center', gap: 1, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-        {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
-          <Box key={c} sx={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: c }} />
-        ))}
-        <Box sx={{ flex: 1, mx: 2, height: 28, borderRadius: 99, backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', px: 2 }}>
-          <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.3)' }}>aanseaa.com/dashboard</Typography>
-        </Box>
+      <Box
+        component="svg"
+        viewBox="0 0 1440 760"
+        preserveAspectRatio="none"
+        sx={{
+          position: 'absolute',
+          inset: { xs: '-6% -44%', md: '-8% -18%' },
+          width: { xs: '190%', md: '136%' },
+          height: '108%',
+          opacity: isLightMode ? 0.85 : 0.44,
+        }}
+      >
+        <defs>
+          <linearGradient id="heroRibbonPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.08" />
+            <stop offset="35%" stopColor="#A855F7" stopOpacity="0.9" />
+            <stop offset="72%" stopColor="#5B7CFA" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.12" />
+          </linearGradient>
+
+          <linearGradient id="heroRibbonBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.1" />
+            <stop offset="34%" stopColor="#6D28D9" stopOpacity="0.82" />
+            <stop offset="72%" stopColor="#8B5CF6" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.12" />
+          </linearGradient>
+
+          <filter id="heroRibbonBlur" x="-20%" y="-80%" width="140%" height="260%">
+            <feGaussianBlur stdDeviation="18" />
+          </filter>
+        </defs>
+
+        <g className="hero-ribbon" style={{ animation: 'heroRibbonFlow 13s ease-in-out infinite' }}>
+          <path
+            d="M -150 470 C 135 610 360 650 610 420 C 845 205 1030 175 1240 305 C 1385 395 1495 445 1600 430"
+            fill="none"
+            stroke="url(#heroRibbonPurple)"
+            strokeWidth="76"
+            strokeLinecap="round"
+            filter="url(#heroRibbonBlur)"
+          />
+          <path
+            d="M -150 470 C 135 610 360 650 610 420 C 845 205 1030 175 1240 305 C 1385 395 1495 445 1600 430"
+            fill="none"
+            stroke="url(#heroRibbonPurple)"
+            strokeWidth="42"
+            strokeLinecap="round"
+          />
+        </g>
+
+        <g className="hero-ribbon" style={{ animation: 'heroRibbonFlowAlt 15s ease-in-out infinite' }}>
+          <path
+            d="M -155 285 C 155 175 375 125 620 345 C 855 555 1035 610 1250 470 C 1400 372 1505 320 1605 330"
+            fill="none"
+            stroke="url(#heroRibbonBlue)"
+            strokeWidth="76"
+            strokeLinecap="round"
+            filter="url(#heroRibbonBlur)"
+          />
+          <path
+            d="M -155 285 C 155 175 375 125 620 345 C 855 555 1035 610 1250 470 C 1400 372 1505 320 1605 330"
+            fill="none"
+            stroke="url(#heroRibbonBlue)"
+            strokeWidth="42"
+            strokeLinecap="round"
+          />
+        </g>
       </Box>
 
-      {/* Dashboard content */}
-      <Box sx={{ p: { xs: 2.5, md: 4 }, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 2 }}>
-        {/* Stat cards */}
-        {[
-          { label: 'Active Projects', value: '112', change: '+25%', color: '#7C3AED' },
-          { label: 'Industries Covered', value: '15+', change: '+10%', color: '#6366F1' },
-          { label: 'Expert', value: '150', change: '+17%', color: '#8B5CF6' },
-        ].map((stat) => (
-          <Box key={stat.label} sx={{
-            p: 2.5, borderRadius: '16px', backgroundColor: 'rgba(255,255,255,0.03)',
-            border: '1px solid rgba(255,255,255,0.06)',
-          }}>
-            <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', mb: 1 }}>{stat.label}</Typography>
-            <Typography sx={{ fontSize: '1.8rem', fontWeight: 800, color: '#fff', lineHeight: 1 }}>{stat.value}</Typography>
-            <Typography sx={{ fontSize: '0.75rem', color: stat.color, mt: 0.5, fontWeight: 600 }}>{stat.change} this month</Typography>
-          </Box>
-        ))}
-      </Box>
-
-      {/* Chart area */}
-      <Box sx={{ px: { xs: 2.5, md: 4 }, pb: { xs: 2.5, md: 4 } }}>
-        <Box sx={{ borderRadius: '16px', backgroundColor: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', p: 3, height: 140, position: 'relative', overflow: 'hidden' }}>
-          <Typography sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', mb: 2 }}>Performance Overview</Typography>
-          {/* Simulated chart bars */}
-          <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 1.5, height: 80, position: 'absolute', bottom: 20, left: 24, right: 24 }}>
-            {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
-              <Box key={i} sx={{
-                flex: 1, height: `${h}%`, borderRadius: '4px 4px 0 0',
-                background: i === 10 ? 'linear-gradient(to top, #7C3AED, #a78bfa)' : 'rgba(124,58,237,0.2)',
-                transition: 'all 0.3s ease',
-              }} />
-            ))}
-          </Box>
-        </Box>
-      </Box>
-
-      {/* Gradient bottom fade */}
-      <Box sx={{
-        position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%',
-        background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
-        pointerEvents: 'none',
-      }} />
+      <Box sx={{ position: 'absolute', inset: 0, background: veil }} />
     </Box>
-  </motion.div>
-);
+  );
+};
 
 /* ─── Main Hero component ─────────────────────────────────────────────────── */
 export interface HeroProps {
@@ -141,6 +267,8 @@ const Hero: React.FC<HeroProps> = ({
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const theme = useTheme();
+  const isLightMode = theme.palette.mode === 'light';
 
   return (
     <Box
@@ -148,7 +276,7 @@ const Hero: React.FC<HeroProps> = ({
       sx={{
         position: 'relative',
         overflow: 'hidden',
-        backgroundColor: '#000000',
+        backgroundColor: 'transparent',
         minHeight: '65vh',
         display: 'flex',
         flexDirection: 'column',
@@ -168,20 +296,8 @@ const Hero: React.FC<HeroProps> = ({
         }}
       />
 
-      {/* Glowing orbs */}
-      <GlowOrb color="rgba(124, 58, 237, 0.6)" size={700} top="-200px" left="50%" opacity={0.3} blur={160} />
-      <GlowOrb color="rgba(99, 102, 241, 0.5)" size={500} top="10%" left="-100px" opacity={0.2} blur={140} />
-      <GlowOrb color="rgba(139, 92, 246, 0.4)" size={400} top="15%" right="-80px" opacity={0.2} blur={120} />
-
-      {/* Subtle grid lines */}
-      <Box sx={{
-        position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', opacity: 0.03,
-        backgroundImage: `
-          linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
-        `,
-        backgroundSize: '72px 72px',
-      }} />
+      {/* Animated Hero Background */}
+      <AnimatedHeroBackground isLightMode={isLightMode} />
 
       {/* Parallax wrapper */}
       <motion.div style={{ y, opacity, width: '100%' }}>
@@ -213,20 +329,21 @@ const Hero: React.FC<HeroProps> = ({
                     width: 6,
                     height: 6,
                     borderRadius: '50%',
-                    backgroundColor: '#a78bfa',
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
                     animation: 'pringRingHero 2s ease-out infinite',
                     '@keyframes pringRingHero': {
-                      '0%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0.7)' },
+                      '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
                       '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
                       '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
                     }
                   }}
                 />
                 <Typography sx={{
-                  color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', fontWeight: 600,
+                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa', fontSize: '0.82rem', fontWeight: 600,
                   letterSpacing: '0.06em',
                 }}>
                   AI-POWERED DIGITAL SOLUTIONS
+
                 </Typography>
               </Box>
             </motion.div>
@@ -236,38 +353,38 @@ const Hero: React.FC<HeroProps> = ({
               <Typography
                 component="h1"
                 sx={{
-                  fontSize: { xs: '2.8rem', sm: '3.8rem', md: '5.5rem', lg: '6.5rem' },
-                  fontWeight: 800,
-                  lineHeight: 1.0,
+                  fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
+                  fontWeight: 700,
+                  lineHeight: 1.15,
                   letterSpacing: '-0.04em',
                   mb: 3,
-                  color: '#fff',
+                  color: 'text.primary',
                 }}
               >
-                Boost your business{' '}
+                Boost your business with
+                <br />
+
                 <Box
                   component="em"
                   sx={{
                     fontStyle: 'italic',
                     fontWeight: 400,
-                    background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                    background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
                     backgroundSize: '200%',
                     animation: 'shimmer 5s ease infinite',
                     display: 'inline',
-                    pr: '0.08em',
+                    pr: '0.25em',
                     '@keyframes shimmer': {
                       '0%': { backgroundPosition: '0%' },
                       '100%': { backgroundPosition: '200%' },
                     },
                   }}
                 >
-                  with smart minds
+                  smart minds today!
                 </Box>
-                <br />
-                today!
               </Typography>
             </motion.div>
 
@@ -277,9 +394,9 @@ const Hero: React.FC<HeroProps> = ({
                 sx={{
                   maxWidth: '640px',
                   mx: 'auto',
-                  fontSize: { xs: '1rem', md: '1.2rem' },
-                  lineHeight: 1.7,
-                  color: 'rgba(255,255,255,0.5)',
+                  fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
+                  lineHeight: 1.6,
+                  color: 'text.secondary',
                   mb: 4.5,
                 }}
               >
@@ -322,14 +439,14 @@ const Hero: React.FC<HeroProps> = ({
                     borderRadius: '999px',
                     fontSize: '1rem',
                     fontWeight: 600,
-                    borderColor: 'rgba(255,255,255,0.12)',
-                    color: 'rgba(255,255,255,0.75)',
+                    borderColor: 'divider',
+                    color: 'text.secondary',
                     backdropFilter: 'blur(8px)',
-                    backgroundColor: 'rgba(255,255,255,0.04)',
+                    backgroundColor: 'action.hover',
                     '&:hover': {
-                      borderColor: 'rgba(255,255,255,0.3)',
-                      backgroundColor: 'rgba(255,255,255,0.08)',
-                      color: '#fff',
+                      borderColor: 'divider',
+                      backgroundColor: 'action.hover',
+                      color: 'text.primary',
                       transform: 'translateY(-3px)',
                       boxShadow: 'none',
                     },
@@ -345,21 +462,51 @@ const Hero: React.FC<HeroProps> = ({
             <motion.div variants={itemUpFast}>
               <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
                 {/* Avatar stack */}
-                <Box sx={{ display: 'flex' }}>
-                  {['#7C3AED', '#6366F1', '#8B5CF6', '#A855F7', '#9B59B6'].map((c, i) => (
-                    <Box key={i} sx={{
-                      width: 32, height: 32, borderRadius: '50%',
-                      backgroundColor: c,
-                      border: '2px solid #000',
-                      ml: i === 0 ? 0 : -1.2,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    }}>
-                      <Typography sx={{ fontSize: '0.6rem', fontWeight: 700, color: '#fff' }}>{String.fromCharCode(65 + i)}</Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                  {[
+                    { logo: accentureLogo, scale: 1.25, name: 'Accenture' },
+                    { logo: wiproLogo, scale: 1.8, name: 'Wipro' },
+                    { logo: techMahindraLogo, scale: 0.75, name: 'Tech Mahindra' },
+                    { logo: paraxelLogo, scale: 2.0, name: 'PARAXEL' },
+                    { logo: powerschoolLogo, scale: 2.0, name: 'PowerSchool' },
+                  ].map((client, i) => (
+                    <Box
+                      key={i}
+                      sx={{
+                        width: 42,
+                        height: 42,
+                        borderRadius: '50%',
+                        backgroundColor: '#FFFFFF',
+                        border: (theme) => `2px solid ${theme.palette.background.default}`,
+                        ml: i === 0 ? 0 : -1.8,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        overflow: 'hidden',
+                        boxShadow: '0 4px 8px rgba(0,0,0,0.12)',
+                        position: 'relative',
+                        transition: 'transform 0.2s ease, z-index 0.2s ease',
+                        '&:hover': {
+                          transform: 'scale(1.15) translateY(-2px)',
+                          zIndex: 10,
+                        }
+                      }}
+                    >
+                      <Box
+                        component="img"
+                        src={client.logo}
+                        alt={client.name}
+                        sx={{
+                          width: `${68 * (client.scale > 1.5 ? 1.1 : client.scale < 1.0 ? 1.3 : 1.0)}%`,
+                          height: `${68 * (client.scale > 1.5 ? 1.1 : client.scale < 1.0 ? 1.3 : 1.0)}%`,
+                          objectFit: 'contain',
+                        }}
+                      />
                     </Box>
                   ))}
                 </Box>
-                <Typography sx={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.45)' }}>
-                  Trusted by <Box component="span" sx={{ color: 'rgba(255,255,255,0.8)', fontWeight: 700 }}>50+ businesses</Box> worldwide
+                <Typography sx={{ fontSize: '0.88rem', color: 'text.secondary', fontWeight: 500 }}>
+                  Trusted by <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>50+ businesses</Box> worldwide
                 </Typography>
               </Box>
             </motion.div>
@@ -373,7 +520,7 @@ const Hero: React.FC<HeroProps> = ({
       {/* Bottom gradient fade to next section */}
       <Box sx={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: '200px', zIndex: 1,
-        background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
+        background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
         pointerEvents: 'none',
       }} />
     </Box>

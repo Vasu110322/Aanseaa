@@ -1,67 +1,68 @@
 import { alpha, createTheme } from '@mui/material/styles';
+import type { PaletteMode } from '@mui/material';
 
-const theme = createTheme({
+export const getTheme = (mode: PaletteMode) => createTheme({
   palette: {
-    mode: 'dark',
+    mode,
     primary: {
       main: '#7C3AED', // Nubien Violet Accent
       contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#FFFFFF',
-      contrastText: '#000000',
+      main: mode === 'dark' ? '#FFFFFF' : '#000000',
+      contrastText: mode === 'dark' ? '#000000' : '#FFFFFF',
     },
     background: {
-      default: '#000000', // Pure black background
-      paper: '#111111',   // Elevated dark gray for cards
+      default: mode === 'dark' ? '#000000' : '#FFFFFF',
+      paper: mode === 'dark' ? '#111111' : '#F5F5F5',
     },
     text: {
-      primary: '#FFFFFF',
-      secondary: '#999999', // Muted Gray
+      primary: mode === 'dark' ? '#ffffffff' : '#111827',
+      secondary: mode === 'dark' ? '#999999' : '#666666',
     },
-    divider: 'rgba(255, 255, 255, 0.08)',
+    divider: mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
   },
   typography: {
     fontFamily: '"Inter", "Plus Jakarta Sans", "Roboto", sans-serif',
     h1: {
-      fontWeight: 700,
+      fontWeight: 600,
       fontSize: '4.5rem',
       lineHeight: 1.1,
       letterSpacing: '-0.04em',
     },
     h2: {
-      fontWeight: 700,
+      fontWeight: 600,
       fontSize: '3.5rem',
       lineHeight: 1.2,
       letterSpacing: '-0.03em',
     },
     h3: {
-      fontWeight: 600,
+      fontWeight: 500,
       fontSize: '2.5rem',
       lineHeight: 1.2,
       letterSpacing: '-0.02em',
     },
     h4: {
-      fontWeight: 600,
+      fontWeight: 500,
       fontSize: '1.5rem',
       letterSpacing: '-0.01em',
     },
     subtitle1: {
       fontSize: '1.25rem',
-      color: '#999999',
+      color: mode === 'dark' ? '#999999' : '#666666',
       lineHeight: 1.6,
       fontWeight: 400,
     },
     body1: {
       fontSize: '1rem',
       lineHeight: 1.6,
-      color: '#999999',
+      color: mode === 'dark' ? '#999999' : '#666666',
     },
     body2: {
       fontSize: '0.875rem',
       lineHeight: 1.5,
       fontWeight: 500,
-      color: 'rgba(255, 255, 255, 0.72)',
+      color: mode === 'dark' ? 'rgba(255, 255, 255, 0.72)' : 'rgba(0, 0, 0, 0.72)',
     },
     button: {
       textTransform: 'none',
@@ -79,6 +80,7 @@ const theme = createTheme({
         body: {
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'manipulation',
+          backgroundColor: mode === 'dark' ? '#000000' : '#FFFFFF',
         },
         '*': {
           WebkitTapHighlightColor: 'transparent',
@@ -115,11 +117,11 @@ const theme = createTheme({
     },
     MuiMenu: {
       styleOverrides: {
-        paper: {
+        paper: ({ theme }) => ({
           backgroundImage: 'none',
-          backgroundColor: '#111111',
-          border: '1px solid rgba(255,255,255,0.08)',
-        },
+          backgroundColor: theme.palette.background.paper,
+          border: `1px solid ${theme.palette.divider}`,
+        }),
       },
     },
     MuiMenuItem: {
@@ -224,46 +226,44 @@ const theme = createTheme({
       variants: [
         {
           props: { variant: 'contained', color: 'secondary' },
-          style: {
-            backgroundColor: '#FFFFFF',
-            color: '#000000',
+          style: ({ theme }) => ({
+            backgroundColor: theme.palette.mode === 'dark' ? '#FFFFFF' : '#0F172A',
+            color: theme.palette.mode === 'dark' ? '#000000' : '#FFFFFF',
             '&:hover': {
-              backgroundColor: '#E5E5E5',
-              boxShadow: '0 0 20px rgba(255, 255, 255, 0.2)',
+              backgroundColor: theme.palette.mode === 'dark' ? '#E5E5E5' : '#1E293B',
+              boxShadow: theme.palette.mode === 'dark' ? '0 0 20px rgba(255, 255, 255, 0.2)' : '0 0 20px rgba(0, 0, 0, 0.2)',
             },
-          },
+          }),
         },
         {
           props: { variant: 'outlined' },
-          style: {
-            borderColor: 'rgba(255, 255, 255, 0.1)',
-            color: '#FFFFFF',
+          style: ({ theme }) => ({
+            borderColor: theme.palette.divider,
+            color: theme.palette.text.primary,
             '&:hover': {
-              borderColor: 'rgba(255, 255, 255, 0.3)',
-              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+              borderColor: alpha(theme.palette.text.primary, 0.3),
+              backgroundColor: alpha(theme.palette.text.primary, 0.05),
               boxShadow: 'none',
             },
-          },
+          }),
         },
       ],
     },
     MuiCard: {
       styleOverrides: {
-        root: {
+        root: ({ theme }) => ({
           backgroundImage: 'none',
-          backgroundColor: '#111111',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
+          backgroundColor: theme.palette.background.paper,
+          border: `1px solid ${theme.palette.divider}`,
           borderRadius: '24px',
           transition: 'transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease',
           '&:hover': {
             transform: 'translateY(-8px)',
-            borderColor: 'rgba(124, 58, 237, 0.3)',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
+            borderColor: alpha(theme.palette.primary.main, 0.3),
+            boxShadow: theme.palette.mode === 'dark' ? '0 20px 40px rgba(0,0,0,0.5)' : '0 20px 40px rgba(0,0,0,0.1)',
           }
-        },
+        }),
       },
     },
   },
 });
-
-export default theme;

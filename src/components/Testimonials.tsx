@@ -143,8 +143,9 @@ const TestimonialCard: React.FC<{
     sx={{
       p: 2.6,
       borderRadius: '20px',
-      border: '1px solid rgba(255, 255, 255, 0.05)',
-      backgroundColor: 'rgba(15, 15, 15, 0.52)',
+      border: '1px solid',
+      borderColor: 'divider',
+      backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(15, 15, 15, 0.52)',
       backdropFilter: 'blur(16px)',
       position: 'relative',
       transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -157,7 +158,7 @@ const TestimonialCard: React.FC<{
         transform: 'translateY(-5px)',
         borderColor: 'rgba(124, 58, 237, 0.4)',
         boxShadow: '0 16px 40px rgba(124, 58, 237, 0.12)',
-        backgroundColor: 'rgba(20, 20, 20, 0.72)',
+        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.85)' : 'rgba(20, 20, 20, 0.72)',
         '& .card-glow': { opacity: 0.12 }
       },
     }}
@@ -195,10 +196,10 @@ const TestimonialCard: React.FC<{
             {avatar}
           </Avatar>
           <Box>
-            <Typography sx={{ fontWeight: 700, fontSize: '0.92rem', color: '#fff', lineHeight: 1.2 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: '0.92rem', color: 'text.primary', lineHeight: 1.2 }}>
               {name}
             </Typography>
-            <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)' }}>
+            <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary' }}>
               {role}
             </Typography>
           </Box>
@@ -210,7 +211,7 @@ const TestimonialCard: React.FC<{
       <Typography
         sx={{
           fontSize: '0.86rem',
-          color: 'rgba(255,255,255,0.7)',
+          color: 'text.primary',
           lineHeight: 1.6,
         }}
       >
@@ -226,7 +227,7 @@ const Testimonials: React.FC = () => {
     <Box
       sx={{
         py: { xs: 8, md: 14 },
-        backgroundColor: '#000000',
+        backgroundColor: 'transparent',
         overflow: 'hidden',
         position: 'relative',
       }}
@@ -284,10 +285,16 @@ const Testimonials: React.FC = () => {
             <Typography
               variant="h2"
               sx={{
-                fontWeight: 900,
-                fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-                lineHeight: 1.08,
+                mt: 1,
+                fontWeight: 700,
                 letterSpacing: '-0.04em',
+                lineHeight: 1.08,
+                pb: 0.5,
+                fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
+                background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
                 mb: 2.5,
                 textAlign: 'left',
               }}
@@ -301,7 +308,7 @@ const Testimonials: React.FC = () => {
                   display: 'inline',
                   fontStyle: 'italic',
                   fontWeight: 400,
-                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -321,7 +328,7 @@ const Testimonials: React.FC = () => {
             <Typography
               sx={{
                 fontSize: '1.02rem',
-                color: 'rgba(255,255,255,0.6)',
+                color: 'text.secondary',
                 lineHeight: 1.7,
                 textAlign: 'left',
                 mb: 4
@@ -338,14 +345,14 @@ const Testimonials: React.FC = () => {
               width: '100%',
               maxWidth: '280px',
               mb: 5,
-              borderTop: '1px solid rgba(255,255,255,0.06)',
+              borderTop: '1px solid divider',
               pt: 4
             }}>
               <Box>
                 <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
                   99.8%
                 </Typography>
-                <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
+                <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
                   Satisfaction
                 </Typography>
               </Box>
@@ -353,7 +360,7 @@ const Testimonials: React.FC = () => {
                 <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
                   150+
                 </Typography>
-                <Typography sx={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
+                <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
                   Deployments
                 </Typography>
               </Box>

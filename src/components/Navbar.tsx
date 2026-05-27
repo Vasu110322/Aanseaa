@@ -13,15 +13,19 @@ import {
   ListItemButton,
   ListItemText,
   Collapse,
+  Tooltip,
 } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
+import { useThemeMode } from '../ThemeContext';
 
 export interface NavbarProps {
   logoSrc?: string;
@@ -42,6 +46,7 @@ export interface NavDropdownGroup {
 }
 
 const NAV_SINGLE: NavPath[] = [
+  { label: 'Home', path: '/' },
 ];
 
 const NAV_CORPORATE: NavDropdownGroup = {
@@ -157,6 +162,7 @@ const Navbar: React.FC<NavbarProps> = ({
   employeeLoginHref = '/employee-login',
 }) => {
   const location = useLocation();
+  const { mode, toggleTheme } = useThemeMode();
   const isHomePage = location.pathname === '/';
   const [hasScrolled, setHasScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -167,7 +173,6 @@ const Navbar: React.FC<NavbarProps> = ({
   const [solutionsAnchor, setSolutionsAnchor] = useState<null | HTMLElement>(null);
   const [isPersistent, setIsPersistent] = useState(false);
   const navRef = useRef<HTMLElement>(null);
-  const capsuleRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearCloseTimer = useCallback(() => {
@@ -188,20 +193,16 @@ const Navbar: React.FC<NavbarProps> = ({
     }
   }, [clearCloseTimer, isPersistent]);
 
-  const openCorporate = () => {
+  const openCorporate = (anchorEl: HTMLElement) => {
     clearCloseTimer();
     setSolutionsAnchor(null);
-    if (capsuleRef.current) {
-      setCorporateAnchor(capsuleRef.current);
-    }
+    setCorporateAnchor(anchorEl);
   };
 
-  const openSolutions = () => {
+  const openSolutions = (anchorEl: HTMLElement) => {
     clearCloseTimer();
     setCorporateAnchor(null);
-    if (capsuleRef.current) {
-      setSolutionsAnchor(capsuleRef.current);
-    }
+    setSolutionsAnchor(anchorEl);
   };
 
   const closeAllMenus = () => {
@@ -256,27 +257,43 @@ const Navbar: React.FC<NavbarProps> = ({
     fontWeight: 500,
     color: 'rgba(255,255,255,0.92)',
     lineHeight: 1.2,
-    py: 1,
+    minHeight: 36,
+    px: 0.75,
+    py: 0,
+  } as const;
+  const colorModeLabel = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const ColorModeIcon = mode === 'dark' ? LightModeIcon : DarkModeIcon;
+  const colorModeButtonSx = {
+    width: 36,
+    height: 36,
+    color: 'rgba(255,255,255,0.9)',
+    border: '1px solid rgba(255,255,255,0.10)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
+    '&:hover': {
+      backgroundColor: 'rgba(255,255,255,0.10)',
+      boxShadow: 'none',
+      transform: 'none',
+    },
   } as const;
 
   const renderDropdownTrigger = (
     group: NavDropdownGroup,
     anchor: HTMLElement | null,
-    openFromHover: () => void,
+    openFromHover: (anchorEl: HTMLElement) => void,
     which: 'corporate' | 'solutions',
   ) => {
     const menuOpen = Boolean(anchor);
-    const handleMouseEnter = () => {
-      openFromHover();
+    const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
+      openFromHover(e.currentTarget);
     };
 
-    const handleClick = (e: React.MouseEvent) => {
+    const handleClick = (e: React.MouseEvent<HTMLElement>) => {
       e.stopPropagation(); // Prevent global click from firing immediately
       if (menuOpen && isPersistent) {
         closeAllMenus();
       } else {
         setIsPersistent(true);
-        openFromHover();
+        openFromHover(e.currentTarget);
       }
     };
 
@@ -284,7 +301,11 @@ const Navbar: React.FC<NavbarProps> = ({
       <Box
         onMouseEnter={handleMouseEnter}
         onMouseLeave={scheduleCloseMenus}
-        sx={{ display: 'inline-flex' }}
+        sx={{
+          display: 'inline-flex',
+          justifyContent: 'center',
+          minWidth: 88,
+        }}
       >
         <MuiLink
           component="button"
@@ -300,7 +321,11 @@ const Navbar: React.FC<NavbarProps> = ({
             cursor: 'pointer',
             background: 'none',
             border: 'none',
-            font: 'inherit',
+            fontFamily: 'inherit',
+            fontSize: '0.875rem',
+            fontWeight: 500,
+            justifyContent: 'center',
+            width: '100%',
             p: 0,
             m: 0,
           }}
@@ -331,8 +356,8 @@ const Navbar: React.FC<NavbarProps> = ({
               dense: true,
             },
           }}
-          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'center' }}
           disableAutoFocusItem
           transitionDuration={150}
           disableEnforceFocus
@@ -594,15 +619,10 @@ const Navbar: React.FC<NavbarProps> = ({
         }}
       >
         <Box
-          ref={capsuleRef}
           sx={{
-            ...glassCapsuleSx,
             display: { xs: 'none', md: 'inline-flex' },
             alignItems: 'center',
-            gap: 2.25,
-            pl: 1.5,
-            pr: 2.5,
-            py: 1,
+            flexShrink: 0,
           }}
         >
           <Box
@@ -620,14 +640,27 @@ const Navbar: React.FC<NavbarProps> = ({
               src={logoSrc}
               alt="Aanseaa Technologies"
               sx={{
-                width: 160,
+                width: 180,
                 height: 'auto',
                 display: 'block',
                 mixBlendMode: 'screen',
               }}
             />
           </Box>
+        </Box>
 
+        <Box
+          sx={{
+            ...glassCapsuleSx,
+            display: { xs: 'none', md: 'inline-flex' },
+            alignItems: 'center',
+            gap: 1.25,
+            ml: 'auto',
+            pl: 1.75,
+            pr: 1.25,
+            py: 1,
+          }}
+        >
           <Box
             ref={navRef}
             component="nav"
@@ -635,7 +668,7 @@ const Navbar: React.FC<NavbarProps> = ({
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: 2.5,
+              gap: 1.25,
               flexWrap: 'nowrap',
             }}
           >
@@ -666,19 +699,6 @@ const Navbar: React.FC<NavbarProps> = ({
               'solutions',
             )}
           </Box>
-        </Box>
-
-        <Box
-          sx={{
-            ...glassCapsuleSx,
-            display: { xs: 'none', md: 'inline-flex' },
-            alignItems: 'center',
-            gap: 0.75,
-            pl: 1.25,
-            pr: 1.25,
-            py: 1,
-          }}
-        >
           <MuiLink
             {...(isExternalHref(employeeLoginHref)
               ? { href: employeeLoginHref, target: '_blank', rel: 'noopener noreferrer' }
@@ -686,11 +706,19 @@ const Navbar: React.FC<NavbarProps> = ({
             underline="none"
             sx={{
               ...desktopNavItemSx,
-              px: 1.5,
             }}
           >
             Sign in
           </MuiLink>
+          <Tooltip title={colorModeLabel}>
+            <IconButton
+              aria-label={colorModeLabel}
+              onClick={toggleTheme}
+              sx={colorModeButtonSx}
+            >
+              <ColorModeIcon sx={{ fontSize: 18 }} />
+            </IconButton>
+          </Tooltip>
           <Button
             component={Link}
             to="/contact"
@@ -743,15 +771,24 @@ const Navbar: React.FC<NavbarProps> = ({
               }}
             />
           </Box>
-          <IconButton
-            color="inherit"
-            aria-label="Open navigation menu"
-            edge="end"
-            onClick={() => setMobileOpen(true)}
-            sx={{ color: 'text.primary' }}
-          >
-            <MenuIcon />
-          </IconButton>
+          <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+            <IconButton
+              aria-label={colorModeLabel}
+              onClick={toggleTheme}
+              sx={{ ...colorModeButtonSx, color: 'text.primary' }}
+            >
+              <ColorModeIcon sx={{ fontSize: 18 }} />
+            </IconButton>
+            <IconButton
+              color="inherit"
+              aria-label="Open navigation menu"
+              edge="end"
+              onClick={() => setMobileOpen(true)}
+              sx={{ color: 'text.primary' }}
+            >
+              <MenuIcon />
+            </IconButton>
+          </Box>
         </Box>
 
         <Box

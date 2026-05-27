@@ -46,7 +46,7 @@ const AboutUs: React.FC = () => {
   const heroContentY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, -40]);
 
   return (
-    <Box sx={{ backgroundColor: '#000000', overflow: 'hidden', position: 'relative', marginTop: '-64px' }}>
+    <Box sx={{ backgroundColor: 'background.default', overflow: 'hidden', position: 'relative', marginTop: '-64px' }}>
 
       <Box sx={{ position: 'relative', zIndex: 1 }}>
         {/* Hero Section */}
@@ -78,9 +78,9 @@ const AboutUs: React.FC = () => {
           {/* Subtle grid lines */}
           <Box sx={{
             position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', opacity: 0.03,
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
+            backgroundImage: (theme) => `
+              linear-gradient(${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.5)'} 1px, transparent 1px),
+              linear-gradient(90deg, ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.5)'} 1px, transparent 1px)
             `,
             backgroundSize: '72px 72px',
           }} />
@@ -129,17 +129,17 @@ const AboutUs: React.FC = () => {
                         width: 6,
                         height: 6,
                         borderRadius: '50%',
-                        backgroundColor: '#a78bfa',
+                        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
                         animation: 'pringRingAboutUs 2s ease-out infinite',
                         '@keyframes pringRingAboutUs': {
-                          '0%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0.7)' },
+                          '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
                           '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
                           '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
                         }
                       }}
                     />
                     <Typography sx={{
-                      color: 'rgba(255,255,255,0.85)', fontSize: '0.82rem', fontWeight: 600,
+                      color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa', fontSize: '0.82rem', fontWeight: 600,
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                     }}>
@@ -153,12 +153,12 @@ const AboutUs: React.FC = () => {
                     variant="h1"
                     sx={{
                       mt: 1,
-                      fontWeight: 800,
+                      fontWeight: 700,
                       letterSpacing: '-0.04em',
                       lineHeight: 1.08,
                       pb: 0.5,
-                      fontSize: { xs: '2.8rem', sm: '3.8rem', md: '4.8rem' },
-                      background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                      fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
+                      background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
                       backgroundClip: 'text',
@@ -172,7 +172,7 @@ const AboutUs: React.FC = () => {
                         display: 'inline',
                         fontStyle: 'italic',
                         fontWeight: 400,
-                        background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                        background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
                         backgroundClip: 'text',
@@ -192,15 +192,14 @@ const AboutUs: React.FC = () => {
 
                 <motion.div variants={revealUp}>
                   <Typography
-                    variant="h5"
                     sx={{
-                      color: 'rgba(255, 255, 255, 0.5)', // Aligned with home page subheadline color
-                      maxWidth: 640, // Aligned with home page
+                      color: 'text.secondary',
+                      maxWidth: 640,
                       mx: 'auto',
-                      mb: 4, // Aligned with home page
-                      lineHeight: 1.7, // Aligned with home page
+                      mb: 4,
+                      lineHeight: 1.6,
                       fontWeight: 400,
-                      fontSize: { xs: '1rem', md: '1.2rem' }, // Aligned with home page
+                      fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
                     }}
                   >
                     We combine design, engineering and strategy to deliver scalable products and services that empower businesses globally.
@@ -213,7 +212,7 @@ const AboutUs: React.FC = () => {
           {/* Bottom gradient fade to next section */}
           <Box sx={{
             position: 'absolute', bottom: 0, left: 0, right: 0, height: '220px', zIndex: 1,
-            background: 'linear-gradient(to top, #000000 0%, transparent 100%)',
+            background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
             pointerEvents: 'none',
           }} />
         </Box>

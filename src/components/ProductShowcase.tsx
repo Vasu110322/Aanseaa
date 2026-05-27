@@ -106,7 +106,7 @@ const ProductShowcase: React.FC = () => {
     <Box
       sx={{
         py: { xs: 6, md: 9 },
-        backgroundColor: '#000000',
+        backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',
         '&::before': {
@@ -140,13 +140,13 @@ const ProductShowcase: React.FC = () => {
             variant="h2"
             sx={{
               mt: 1,
-              fontWeight: 800,
+              fontWeight: 700,
               letterSpacing: '-0.04em',
               lineHeight: 1.08,
               maxWidth: 860,
               pb: 0.5,
               fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-              color: '#ffffff',
+              color: 'text.primary',
             }}
           >
             <Box
@@ -155,7 +155,7 @@ const ProductShowcase: React.FC = () => {
                 display: 'inline',
                 fontStyle: 'italic',
                 fontWeight: 400,
-                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -177,7 +177,7 @@ const ProductShowcase: React.FC = () => {
                 display: 'inline',
                 fontStyle: 'italic',
                 fontWeight: 400,
-                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -204,8 +204,12 @@ const ProductShowcase: React.FC = () => {
           <Box
             sx={{
               borderRadius: '24px',
-              border: '1px solid rgba(255,255,255,0.05)',
-              background: '#111111',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+              backdropFilter: 'blur(20px)',
+              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.05)'}`,
+              boxShadow: (theme) => theme.palette.mode === 'light' 
+                ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)' 
+                : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
               overflow: 'hidden',
             }}
           >
@@ -262,7 +266,7 @@ const ProductShowcase: React.FC = () => {
                             color: isActive ? '#7C3AED' : 'text.secondary',
                             background: isActive
                               ? `linear-gradient(135deg, ${p.accent.from}, ${p.accent.to})`
-                              : 'rgba(255,255,255,0.05)',
+                              : (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.05)' : 'rgba(255,255,255,0.05)',
                             boxShadow: isActive ? '0 10px 24px rgba(0,0,0,0.18)' : 'none',
                             '& svg': { color: isActive ? 'rgba(255,255,255,0.92)' : 'text.secondary' },
                           }}
@@ -309,7 +313,7 @@ const ProductShowcase: React.FC = () => {
                       </Typography>
                     </Box>
 
-                    <Box sx={{ mt: 1.5, height: 2, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.10)' }}>
+                    <Box sx={{ mt: 1.5, height: 2, borderRadius: 999, backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.10)' }}>
                       {isActive ? (
                         <Box
                           key={`${cycleKey}-${activeIdx}`}
@@ -343,15 +347,15 @@ const ProductShowcase: React.FC = () => {
                 px: 1.5,
                 py: 0.75,
                 borderRadius: 999,
-                border: '1px solid rgba(255,255,255,0.18)',
-                backgroundColor: 'rgba(0,0,0,0.28)',
+                border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.15)' : 'rgba(255,255,255,0.18)'}`,
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(0,0,0,0.28)',
                 backdropFilter: 'blur(10px)',
                 WebkitBackdropFilter: 'blur(10px)',
                 alignSelf: 'flex-start',
               }}
             >
-              <ActiveIcon sx={{ color: 'rgba(255,255,255,0.85)' }} fontSize="small" />
-              <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)', fontWeight: 650 }}>
+              <ActiveIcon sx={{ color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255,255,255,0.85)' }} fontSize="small" />
+              <Typography variant="body2" sx={{ color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255,255,255,0.85)', fontWeight: 650 }}>
                 {active.eyebrow}
               </Typography>
             </Box>

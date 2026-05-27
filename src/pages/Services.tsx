@@ -76,14 +76,26 @@ const getTechIcon = (category: string): React.ReactElement => {
 };
 
 // ── Gradient backgrounds per card index ──────────────────────────────────────
-const cardGradients = [
-  'linear-gradient(160deg, #1a0533 0%, #3b0764 50%, #6d28d9 100%)',
-  'linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%)',
-  'linear-gradient(160deg, #0c0a1e 0%, #1e1035 50%, #7c3aed 100%)',
-  'linear-gradient(160deg, #0a0f1e 0%, #0f2040 50%, #1d4ed8 100%)',
-  'linear-gradient(160deg, #130a2a 0%, #2e1065 50%, #7c3aed 100%)',
-  'linear-gradient(160deg, #07101a 0%, #0c1f38 50%, #0369a1 100%)',
-];
+const getCardGradients = (mode: 'light' | 'dark') => {
+  if (mode === 'light') {
+    return [
+      'linear-gradient(160deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%)',
+      'linear-gradient(160deg, #e0e7ff 0%, #c7d2fe 50%, #a5b4fc 100%)',
+      'linear-gradient(160deg, #faf5ff 0%, #f3e8ff 50%, #d8b4fe 100%)',
+      'linear-gradient(160deg, #eff6ff 0%, #dbeafe 50%, #93c5fd 100%)',
+      'linear-gradient(160deg, #f5f3ff 0%, #ede9fe 50%, #c4b5fd 100%)',
+      'linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 50%, #7dd3fc 100%)',
+    ];
+  }
+  return [
+    'linear-gradient(160deg, #1a0533 0%, #3b0764 50%, #6d28d9 100%)',
+    'linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%)',
+    'linear-gradient(160deg, #0c0a1e 0%, #1e1035 50%, #7c3aed 100%)',
+    'linear-gradient(160deg, #0a0f1e 0%, #0f2040 50%, #1d4ed8 100%)',
+    'linear-gradient(160deg, #130a2a 0%, #2e1065 50%, #7c3aed 100%)',
+    'linear-gradient(160deg, #07101a 0%, #0c1f38 50%, #0369a1 100%)',
+  ];
+};
 
 const cardAccents = [
   '#c084fc', '#818cf8', '#a78bfa', '#60a5fa', '#c084fc', '#38bdf8',
@@ -145,7 +157,7 @@ const ScrollToTopFab: React.FC = () => {
                 '&:active': { transform: 'scale(0.92)' },
               }}
             >
-              <KeyboardArrowUpIcon sx={{ color: '#fff', fontSize: '1.5rem' }} />
+              <KeyboardArrowUpIcon sx={{ color: 'text.primary', fontSize: '1.5rem' }} />
             </Box>
           </Tooltip>
         </motion.div>
@@ -160,7 +172,7 @@ const SectionHeader: React.FC<{ subtitle: string; title: string }> = ({ subtitle
     <Typography sx={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: V.mid, mb: 1.5 }}>
       {subtitle}
     </Typography>
-    <Typography variant="h4" sx={{ fontWeight: 800, color: '#fff', letterSpacing: '-0.025em', fontSize: { xs: '1.6rem', md: '2rem' } }}>
+    <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.025em', fontSize: { xs: '1.6rem', md: '2rem' } }}>
       {title}
     </Typography>
     <Box sx={{ width: 48, height: 2.5, mt: 2, background: `linear-gradient(90deg,${V.deep},${V.mid},transparent)`, borderRadius: 4 }} />
@@ -185,8 +197,8 @@ const SubSectionCard: React.FC<{
         gap: { xs: 1.5, sm: 3 },
         p: { xs: '20px', md: '28px 32px' },
         borderRadius: '20px',
-        border: '1px solid rgba(255,255,255,0.07)',
-        background: 'linear-gradient(135deg, rgba(255,255,255,0.03), rgba(124,58,237,0.03))',
+        border: '1px solid', borderColor: 'divider',
+        backgroundColor: 'background.paper',
         backdropFilter: 'blur(16px)',
         overflow: 'hidden',
         transition: 'all 0.4s ease',
@@ -196,18 +208,18 @@ const SubSectionCard: React.FC<{
           '& .sub-num': { color: V.mid, textShadow: `0 0 20px ${V.mid}` },
         },
       }}>
-        <Typography className="sub-num" sx={{ fontFamily: FONT, fontSize: '1.5rem', fontWeight: 900, color: 'rgba(255,255,255,0.08)', lineHeight: 1, transition: 'all 0.3s', pt: '2px' }}>
+        <Typography className="sub-num" sx={{ fontFamily: FONT, fontSize: '1.5rem', fontWeight: 900, color: 'text.disabled', lineHeight: 1, transition: 'all 0.3s', pt: '2px' }}>
           {num}
         </Typography>
         <Box>
-          <Typography variant="h6" sx={{ fontFamily: FONT, fontWeight: 700, fontSize: '1rem', mb: 1.5, color: '#fff' }}>{title}</Typography>
-          <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.85, fontSize: '0.875rem', mb: bullets?.length ? 2 : 0 }}>{body}</Typography>
+          <Typography variant="h6" sx={{ fontFamily: FONT, fontWeight: 700, fontSize: '1rem', mb: 1.5, color: 'text.primary' }}>{title}</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.875rem', mb: bullets?.length ? 2 : 0 }}>{body}</Typography>
           {bullets && bullets.length > 0 && (
             <Stack spacing={1} sx={{ mt: 2 }}>
               {bullets.map((b) => (
                 <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
                   <Box sx={{ width: 5, height: 5, borderRadius: '50%', mt: '7px', flexShrink: 0, background: V.mid, boxShadow: `0 0 8px ${V.mid}` }} />
-                  <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.6)', lineHeight: 1.7, fontSize: '0.85rem' }}>{b}</Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, fontSize: '0.85rem' }}>{b}</Typography>
                 </Box>
               ))}
             </Stack>
@@ -256,7 +268,7 @@ const AccordionTechCards: React.FC = () => {
                 position: 'relative',
                 flex: isHovered ? '0 0 36%' : isAnyHovered ? '0 0 11%' : '1 1 0%',
                 transition: 'flex 0.6s cubic-bezier(0.16,1,0.3,1)',
-                background: cardGradients[i % cardGradients.length],
+                background: (theme) => getCardGradients(theme.palette.mode)[i % 6],
                 borderRadius: i === 0 ? '24px 0 0 24px' : i === technologiesData.length - 1 ? '0 24px 24px 0' : '0',
                 cursor: 'pointer',
                 overflow: 'hidden',
@@ -290,7 +302,7 @@ const AccordionTechCards: React.FC = () => {
               }}>
                 <Box sx={{ '& svg': { fontSize: '1.4rem', color: accent, opacity: 0.9 } }}>{Icon}</Box>
                 <Typography sx={{
-                  fontSize: '0.68rem', fontWeight: 700, color: 'rgba(255,255,255,0.5)',
+                  fontSize: '0.68rem', fontWeight: 700, color: 'text.secondary',
                   textTransform: 'uppercase', letterSpacing: '0.12em',
                   writingMode: 'vertical-rl', transform: 'rotate(180deg)',
                   whiteSpace: 'nowrap',
@@ -330,7 +342,7 @@ const AccordionTechCards: React.FC = () => {
                 </Box>
 
                 <Typography sx={{
-                  fontSize: '1.25rem', fontWeight: 800, color: '#fff',
+                  fontSize: '1.25rem', fontWeight: 700, color: 'text.primary',
                   letterSpacing: '-0.02em', lineHeight: 1.2, mb: 2,
                   whiteSpace: 'normal',
                 }}>
@@ -338,7 +350,7 @@ const AccordionTechCards: React.FC = () => {
                 </Typography>
 
                 <Typography sx={{
-                  fontSize: '0.85rem', color: 'rgba(255,255,255,0.55)',
+                  fontSize: '0.85rem', color: 'text.secondary',
                   lineHeight: 1.75, mb: 'auto',
                   display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden',
                 }}>
@@ -369,7 +381,7 @@ const AccordionTechCards: React.FC = () => {
               }}>
                 <Box sx={{ '& svg': { fontSize: '1.6rem', color: accent, mb: 2, display: 'block', opacity: 0.9 } }}>{Icon}</Box>
                 <Typography sx={{
-                  fontSize: '0.95rem', fontWeight: 700, color: '#fff',
+                  fontSize: '0.95rem', fontWeight: 700, color: 'text.primary',
                   lineHeight: 1.3, letterSpacing: '-0.01em',
                 }}>
                   {tech.category}
@@ -399,7 +411,7 @@ const AccordionTechCards: React.FC = () => {
               <Box sx={{
                 p: '22px 20px',
                 borderRadius: '20px',
-                background: cardGradients[i % cardGradients.length],
+                background: (theme) => getCardGradients(theme.palette.mode)[i % 6],
                 border: `1px solid ${accent}22`,
                 position: 'relative', overflow: 'hidden',
                 minHeight: 160,
@@ -408,7 +420,7 @@ const AccordionTechCards: React.FC = () => {
                 <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: `linear-gradient(90deg,transparent,${accent},transparent)`, opacity: 0.6 }} />
                 <Box sx={{ '& svg': { fontSize: '1.5rem', color: accent, mb: 1.5, display: 'block' } }}>{Icon}</Box>
 
-                <Typography sx={{ fontSize: '0.9rem', fontWeight: 700, color: '#fff', lineHeight: 1.3 }}>{tech.category}</Typography>
+                <Typography sx={{ fontSize: '0.9rem', fontWeight: 700, color: 'text.primary', lineHeight: 1.3 }}>{tech.category}</Typography>
               </Box>
             </motion.div>
           );
@@ -426,8 +438,8 @@ const BulletCard: React.FC<{ text: string; index: number }> = ({ text, index }) 
     <motion.div ref={ref} initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.55, delay: index * 0.07, ease }}>
       <Box sx={{
         p: '18px 22px', borderRadius: '16px',
-        border: '1px solid rgba(255,255,255,0.06)',
-        background: 'linear-gradient(135deg, rgba(255,255,255,0.03), rgba(124,58,237,0.04))',
+        border: '1px solid', borderColor: 'divider',
+        backgroundColor: 'background.paper',
         display: 'flex', gap: 2, alignItems: 'center',
         transition: 'all 0.3s ease',
         '&:hover': {
@@ -438,7 +450,7 @@ const BulletCard: React.FC<{ text: string; index: number }> = ({ text, index }) 
         },
       }}>
         <Box className="bullet-dot" sx={{ width: 7, height: 7, borderRadius: '50%', flexShrink: 0, background: `linear-gradient(135deg,${V.mid},${V.light})`, boxShadow: `0 0 8px ${V.mid}`, transition: 'box-shadow 0.3s' }} />
-        <Typography sx={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.88rem', fontWeight: 500, lineHeight: 1.5 }}>{text}</Typography>
+        <Typography sx={{ color: 'text.secondary', fontSize: '0.88rem', fontWeight: 500, lineHeight: 1.5 }}>{text}</Typography>
       </Box>
     </motion.div>
   );
@@ -472,14 +484,14 @@ const Services: React.FC = () => {
       }
     });
     observer.observe(sidebarRef.current);
-    
+
     // Also track window resize just in case
     const handleResize = () => {
       if (window.innerWidth < 900) setSidebarHeight('auto');
       else if (sidebarRef.current) setSidebarHeight(sidebarRef.current.getBoundingClientRect().height);
     };
     window.addEventListener('resize', handleResize);
-    
+
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', handleResize);
@@ -531,7 +543,7 @@ const Services: React.FC = () => {
   };
 
   return (
-    <Box sx={{ backgroundColor: '#050508', minHeight: '100vh', position: 'relative', overflow: 'hidden', fontFamily: FONT }}>
+    <Box sx={{ backgroundColor: 'background.default', minHeight: '100vh', position: 'relative', overflow: 'hidden', fontFamily: FONT }}>
 
       {/* ── Background ── */}
       <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(124,58,237,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
@@ -553,19 +565,57 @@ const Services: React.FC = () => {
             transition={{ duration: 0.9, ease }}
             sx={{ textAlign: 'center', mb: { xs: 12, md: 16 }, pt: { xs: 4, md: 6 } }}
           >
-            <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 2.5, py: 0.8, mb: 5, borderRadius: '999px', border: `1px solid ${V.tagBd}`, background: V.tagBg, color: V.mid, fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' }}>
-              <Box sx={{ width: 6, height: 6, borderRadius: '50%', background: V.mid, position: 'relative', '&::after': { content: '""', position: 'absolute', inset: -3, borderRadius: '50%', border: `1.5px solid ${V.mid}`, animation: 'pring 2s ease-out infinite' }, '@keyframes pring': { '0%': { transform: 'scale(1)', opacity: 0.7 }, '70%': { transform: 'scale(2.4)', opacity: 0 }, '100%': { opacity: 0 } } }} />
-              Our Services
+            <Box
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 1,
+                px: 2.5,
+                py: 0.8,
+                mb: 5,
+                borderRadius: '999px',
+                border: '1px solid rgba(124, 58, 237, 0.35)',
+                backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                backdropFilter: 'blur(8px)',
+                cursor: 'default',
+              }}
+            >
+              <Box
+                sx={{
+                  width: 6,
+                  height: 6,
+                  borderRadius: '50%',
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                  animation: 'pringRingServices 2s ease-out infinite',
+                  '@keyframes pringRingServices': {
+                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
+                    '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
+                    '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                  }
+                }}
+              />
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  fontFamily: FONT,
+                }}
+              >
+                Our Services
+              </Typography>
             </Box>
 
-            <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: 'clamp(2rem,9vw,2.6rem)', sm: 'clamp(2.4rem,7vw,3.4rem)', md: 'clamp(3rem,5.5vw,4rem)' }, fontWeight: 800, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: '#fff' }}>
+            <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
               What We{' '}
               <Box component="em" sx={{ fontStyle: 'italic', fontWeight: 400, background: `linear-gradient(120deg,${V.light},${V.mid},${V.deep})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
                 Deliver
               </Box>
             </Typography>
 
-            <Typography sx={{ color: 'rgba(255,255,255,0.35)', fontFamily: FONT, fontSize: { xs: '0.62rem', sm: '0.68rem', md: '0.74rem' }, letterSpacing: { xs: '0.14em', sm: '0.2em', md: '0.24em' }, maxWidth: 560, mx: 'auto', fontWeight: 400, lineHeight: 2, textTransform: 'uppercase' }}>
+            <Typography sx={{ color: 'text.secondary', fontFamily: FONT, fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' }, maxWidth: 640, mx: 'auto', fontWeight: 400, lineHeight: 1.6 }}>
               Precision Engineered Solutions
             </Typography>
           </Box>
@@ -576,14 +626,14 @@ const Services: React.FC = () => {
             {/* Sidebar */}
             <Box ref={sidebarRef} sx={{ position: { md: 'sticky' }, top: 100, height: 'fit-content' }}>
               <SectionHeader subtitle="Explore" title="Navigate" />
-              <Box sx={{ borderRadius: '22px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.07)', background: 'linear-gradient(180deg,rgba(255,255,255,0.03),rgba(124,58,237,0.04))', backdropFilter: 'blur(16px)', boxShadow: `0 8px 40px rgba(0,0,0,0.4)` }}>
+              <Box sx={{ borderRadius: '22px', overflow: 'hidden', border: '1px solid', borderColor: 'divider', backgroundColor: 'background.paper', backdropFilter: 'blur(16px)', boxShadow: `0 8px 40px rgba(0,0,0,0.4)` }}>
                 {servicesData.map((service, index) => {
                   const isActive = selectedIndex === index;
                   return (
                     <Box key={service.key} onClick={() => handleSelect(index)} sx={{ position: 'relative', px: 2.5, py: 2.2, cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.04)', background: isActive ? 'linear-gradient(90deg,rgba(124,58,237,0.14),rgba(124,58,237,0.04))' : 'transparent', transition: 'all 0.3s', '&:last-child': { borderBottom: 'none' }, '&:hover': { background: isActive ? 'linear-gradient(90deg,rgba(124,58,237,0.14),rgba(124,58,237,0.04))' : 'rgba(255,255,255,0.04)' } }}>
                       {isActive && <Box component={motion.div} layoutId="sidebar-bar" sx={{ position: 'absolute', left: 0, top: '15%', bottom: '15%', width: 3, background: `linear-gradient(180deg,${V.mid},${V.deep})`, borderRadius: '0 3px 3px 0', boxShadow: `0 0 12px ${V.mid}` }} />}
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <Typography sx={{ fontSize: '0.855rem', fontWeight: isActive ? 700 : 400, color: isActive ? '#fff' : 'rgba(255,255,255,0.45)', transition: 'color 0.2s', lineHeight: 1.4 }}>{service.title}</Typography>
+                        <Typography sx={{ fontSize: '0.855rem', fontWeight: isActive ? 700 : 400, color: isActive ? 'text.primary' : 'text.secondary', transition: 'color 0.2s', lineHeight: 1.4 }}>{service.title}</Typography>
                         {isActive && <ArrowForwardIosIcon sx={{ fontSize: 9, color: V.mid }} />}
                       </Box>
                     </Box>
@@ -593,9 +643,9 @@ const Services: React.FC = () => {
             </Box>
 
             {/* Content */}
-            <Box 
-              ref={contentRef} 
-              sx={{ 
+            <Box
+              ref={contentRef}
+              sx={{
                 scrollMarginTop: '100px',
                 height: { md: sidebarHeight },
                 overflowY: { md: 'auto' },
@@ -605,29 +655,29 @@ const Services: React.FC = () => {
                 pb: { md: 2 },
                 '&::-webkit-scrollbar': { width: '6px' },
                 '&::-webkit-scrollbar-track': { background: 'transparent' },
-                '&::-webkit-scrollbar-thumb': { background: 'rgba(255,255,255,0.1)', borderRadius: '10px' },
-                '&::-webkit-scrollbar-thumb:hover': { background: 'rgba(255,255,255,0.2)' },
+                '&::-webkit-scrollbar-thumb': { backgroundColor: 'divider', borderRadius: '10px' },
+                '&::-webkit-scrollbar-thumb:hover': { backgroundColor: 'action.hover' },
               }}
             >
               <Stack spacing={12} sx={{ pb: 12 }}>
                 {servicesData.map((service, index) => (
-                  <Box 
-                    key={service.key} 
+                  <Box
+                    key={service.key}
                     ref={el => { sectionRefs.current[index] = el as HTMLDivElement | null; }}
                     data-index={index}
                     sx={{ position: 'relative' }}
                   >
                     <motion.div initial="hidden" animate="visible" variants={contentReveal}>
                       {/* Hero Card */}
-                      <Box sx={{ p: { xs: '32px 28px', md: '52px 48px' }, borderRadius: '28px', border: `1px solid ${V.tagBd}`, background: 'linear-gradient(145deg,rgba(255,255,255,0.03),rgba(124,58,237,0.07),rgba(0,0,0,0.02))', backdropFilter: 'blur(24px)', position: 'relative', overflow: 'hidden', mb: 7, boxShadow: `0 0 0 1px ${V.tagBd} inset, 0 1px 0 rgba(255,255,255,0.08) inset, 0 32px 80px rgba(0,0,0,0.5)` }}>
+                      <Box sx={{ p: { xs: '32px 28px', md: '52px 48px' }, borderRadius: '28px', border: `1px solid ${V.tagBd}`, backgroundColor: 'background.paper', backdropFilter: 'blur(24px)', position: 'relative', overflow: 'hidden', mb: 7, boxShadow: `0 0 0 1px ${V.tagBd} inset, 0 1px 0 rgba(255,255,255,0.08) inset, 0 32px 80px rgba(0,0,0,0.5)` }}>
                         <Box sx={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 80% 0%,${V.glowMd},transparent 60%)`, pointerEvents: 'none' }} />
                         <Box sx={{ position: 'absolute', top: 0, left: '5%', right: '5%', height: '1px', background: `linear-gradient(90deg,transparent,${V.mid}55,transparent)` }} />
                         <Box sx={{ position: 'relative', zIndex: 1 }}>
                           <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.8, py: 0.6, mb: 3.5, borderRadius: '8px', border: `1px solid ${V.tagBd}`, background: V.tagBg, color: V.mid, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{service.badge ?? 'Service'}</Box>
-                          <Typography variant="h2" sx={{ fontWeight: 800, color: '#fff', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>{service.title}</Typography>
+                          <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>{service.title}</Typography>
                           {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, fontStyle: 'italic', mb: 3.5 }}>{service.tagline}</Typography>}
                           {service.description.split('\n\n').map((para, i) => (
-                            <Typography key={i} sx={{ color: 'rgba(255,255,255,0.58)', lineHeight: 1.85, fontSize: '0.975rem', mb: 2 }}>{para}</Typography>
+                            <Typography key={i} sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.975rem', mb: 2 }}>{para}</Typography>
                           ))}
                         </Box>
                       </Box>

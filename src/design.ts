@@ -7,35 +7,42 @@ import type { Variants } from 'framer-motion';
  */
 
 // Small uppercase label above headings
-export const eyebrowSx = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-    px: 2.2,
-    py: 0.7,
-    mb: 3,
-    borderRadius: '999px',
-    border: '1px solid rgba(167,139,250,0.28)',
-    backgroundColor: 'rgba(124,58,237,0.10)',
-    color: '#a78bfa',
-    fontSize: '0.72rem',
-    fontWeight: 700,
-    letterSpacing: '0.2em',
-    textTransform: 'uppercase' as const,
-    '&::before': {
-        content: '""',
-        display: 'block',
-        width: '6px',
-        height: '6px',
-        borderRadius: '50%',
-        backgroundColor: '#a78bfa',
-        animation: 'pringRing 2s ease-out infinite',
-    },
-    '@keyframes pringRing': {
-        '0%': { boxShadow: '0 0 0 0px rgba(167,139,250,0.7)' },
-        '70%': { boxShadow: '0 0 0 8px rgba(167,139,250,0)' },
-        '100%': { boxShadow: '0 0 0 0px rgba(167,139,250,0)' },
-    }
+export const eyebrowSx = (theme: Theme) => {
+    const isLight = theme.palette.mode === 'light';
+    const mainColor = isLight ? '#5b21b6' : '#a78bfa'; // Darker violet for light mode
+    const mainAlpha28 = isLight ? 'rgba(91, 33, 182, 0.28)' : 'rgba(167,139,250,0.28)';
+    const bgAlpha10 = isLight ? 'rgba(91, 33, 182, 0.10)' : 'rgba(124,58,237,0.10)';
+
+    return {
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '8px',
+        px: 2.2,
+        py: 0.7,
+        mb: 3,
+        borderRadius: '999px',
+        border: `1px solid ${mainAlpha28}`,
+        backgroundColor: bgAlpha10,
+        color: mainColor,
+        fontSize: '0.72rem',
+        fontWeight: 700,
+        letterSpacing: '0.2em',
+        textTransform: 'uppercase' as const,
+        '&::before': {
+            content: '""',
+            display: 'block',
+            width: '6px',
+            height: '6px',
+            borderRadius: '50%',
+            backgroundColor: mainColor,
+            animation: 'pringRing 2s ease-out infinite',
+        },
+        '@keyframes pringRing': {
+            '0%': { boxShadow: `0 0 0 0px ${isLight ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167,139,250,0.7)'}` },
+            '70%': { boxShadow: '0 0 0 8px rgba(167,139,250,0)' },
+            '100%': { boxShadow: '0 0 0 0px rgba(167,139,250,0)' },
+        }
+    };
 };
 
 // Gradient text effect using theme colors
@@ -73,12 +80,12 @@ export const sectionBgSx = (theme: Theme) => ({
 export const glassCardSx = (theme: Theme) => ({
     backgroundColor: alpha(theme.palette.background.paper, 0.6),
     backdropFilter: 'blur(16px)',
-    border: `1px solid ${alpha(theme.palette.common.white, 0.06)}`,
+    border: `1px solid ${alpha(theme.palette.text.primary, 0.06)}`,
     transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
     '&:hover': {
         backgroundColor: alpha(theme.palette.background.paper, 0.8),
         borderColor: alpha(theme.palette.primary.main, 0.24),
-        boxShadow: `0 24px 64px -12px ${alpha('#000', 0.6)}`,
+        boxShadow: theme.palette.mode === 'dark' ? `0 24px 64px -12px ${alpha('#000', 0.6)}` : `0 24px 64px -12px ${alpha('#000', 0.1)}`,
     },
 });
 

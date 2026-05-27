@@ -118,9 +118,9 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
         borderRadius: { xs: 3, md: 5 },
         overflow: 'hidden',
         position: 'relative',
-        background: isCenter ? 'rgba(15, 15, 15, 0.82)' : 'rgba(10, 10, 10, 0.52)',
+        backgroundColor: isCenter ? 'background.paper' : 'background.default',
         border: '1px solid',
-        borderColor: isCenter ? 'rgba(124, 58, 237, 0.35)' : 'rgba(255, 255, 255, 0.08)',
+        borderColor: isCenter ? 'rgba(124, 58, 237, 0.35)' : 'divider',
         boxShadow: isCenter ? '0 40px 100px rgba(124, 58, 237, 0.15)' : '0 20px 50px rgba(0, 0, 0, 0.3)',
         backdropFilter: 'blur(24px)',
         WebkitBackdropFilter: 'blur(24px)',
@@ -176,7 +176,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
 
             <Typography variant="overline" sx={{
               color: '#7C3AED',
-              fontWeight: 800,
+              fontWeight: 700,
               letterSpacing: 2,
               textTransform: 'uppercase',
               backgroundColor: 'rgba(124, 58, 237, 0.12)',
@@ -190,11 +190,11 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
           </Box>
 
           <Typography variant="h4" sx={{
-            fontWeight: 800,
+            fontWeight: 700,
             letterSpacing: '-0.02em',
             lineHeight: 1.2,
             mb: 2,
-            color: '#fff',
+            color: 'text.primary',
             fontSize: { xs: '1.12rem', sm: '1.2rem', md: '1.4rem' },
             minHeight: { xs: '3.12rem', md: '3.36rem' },
             display: '-webkit-box',
@@ -209,7 +209,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
             {(service.bullets ?? []).slice(0, 4).map((b) => (
               <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
                 <CheckCircleIcon sx={{ mt: 0.25, color: '#7C3AED', fontSize: { xs: '1rem', md: '1.1rem' }, filter: 'drop-shadow(0 0 4px rgba(124, 58, 237, 0.4))' }} />
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.78)', lineHeight: 1.5, fontSize: { xs: '0.8rem', sm: '0.88rem', md: '0.9rem' }, fontWeight: 500 }}>{b}</Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5, fontSize: { xs: '0.8rem', sm: '0.88rem', md: '0.9rem' }, fontWeight: 500 }}>{b}</Typography>
               </Box>
             ))}
           </Box>
@@ -225,14 +225,14 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
             width: { xs: 'min(100%, 260px)', md: '100%' },
             alignSelf: { xs: 'center', md: 'stretch' },
             borderRadius: 2.5,
-            background: isCenter ? 'linear-gradient(135deg, #7C3AED, #4F46E5)' : 'rgba(255,255,255,0.06)',
-            color: '#fff',
+            background: isCenter ? 'linear-gradient(135deg, #7C3AED, #4F46E5)' : 'action.hover',
+            color: isCenter ? '#ffffff' : 'text.primary',
             py: 1.2,
-            border: isCenter ? 'none' : '1px solid rgba(255,255,255,0.1)',
+            border: isCenter ? 'none' : (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)'}`,
             boxShadow: isCenter ? '0 10px 25px rgba(124, 58, 237, 0.25)' : 'none',
             '&:hover': {
-              background: isCenter ? 'linear-gradient(135deg, #8B5CF6, #6366F1)' : 'rgba(255,255,255,0.12)',
-              border: isCenter ? 'none' : '1px solid rgba(255,255,255,0.18)',
+              background: isCenter ? 'linear-gradient(135deg, #8B5CF6, #6366F1)' : 'action.focus',
+              border: isCenter ? 'none' : (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)'}`,
               '& .MuiButton-endIcon': { transform: 'translateX(4px)' }
             },
             '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
@@ -374,7 +374,7 @@ const OurServices: React.FC = () => {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       sx={{
         py: { xs: 8, md: 13 },
-        backgroundColor: '#000000',
+        backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',
         '&::before': {
@@ -412,13 +412,13 @@ const OurServices: React.FC = () => {
               OUR SERVICES
             </Typography>
             <Typography variant="h2" sx={{
-              fontWeight: 900,
+              fontWeight: 700,
               letterSpacing: '-0.04em',
               lineHeight: 1.08,
               maxWidth: 800,
               fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
               pb: 0.5,
-              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+              background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -430,7 +430,7 @@ const OurServices: React.FC = () => {
                   display: 'inline',
                   fontStyle: 'italic',
                   fontWeight: 400,
-                  background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -533,8 +533,9 @@ const OurServices: React.FC = () => {
               cursor: isDragging ? 'grabbing' : 'grab',
               userSelect: 'none',
               borderRadius: { xs: '24px', md: '40px' },
-              border: '1px solid rgba(255,255,255,0.05)',
-              background: 'rgba(10, 10, 10, 0.5)',
+              border: '1px solid',
+              borderColor: 'divider',
+              background: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.4)' : 'rgba(10, 10, 10, 0.5)',
               backdropFilter: 'blur(10px)',
             }}
             onPointerDown={onPointerDown}

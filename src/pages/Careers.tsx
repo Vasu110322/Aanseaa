@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Box, Typography, Container } from '@mui/material';
+import { Box, Typography, Container, useTheme } from '@mui/material';
 import { motion, AnimatePresence, type Variants, useInView } from 'framer-motion';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
@@ -12,20 +12,24 @@ import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 import GroupsIcon from '@mui/icons-material/Groups';
 import BalanceIcon from '@mui/icons-material/Balance';
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
- 
+
 // ── Design Tokens ────────────────────────────────────────────────────────────
-const V = {
-  deep: '#7c3aed',
-  mid: '#a78bfa',
-  light: '#c084fc',
-  tagBg: 'rgba(124,58,237,0.10)',
-  tagBd: 'rgba(167,139,250,0.28)',
-  glow: 'rgba(124,58,237,0.18)',
-  glowMd: 'rgba(124,58,237,0.30)',
+const useV = () => {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  return {
+    deep: '#7c3aed',
+    mid: isLight ? '#5b21b6' : '#a78bfa',
+    light: '#c084fc',
+    tagBg: isLight ? 'rgba(91, 33, 182, 0.1)' : 'rgba(124,58,237,0.10)',
+    tagBd: isLight ? 'rgba(91, 33, 182, 0.3)' : 'rgba(167,139,250,0.28)',
+    glow: isLight ? 'rgba(91, 33, 182, 0.12)' : 'rgba(124,58,237,0.18)',
+    glowMd: isLight ? 'rgba(91, 33, 182, 0.20)' : 'rgba(124,58,237,0.30)',
+  };
 };
- 
+
 const FONT = '"Inter", "Segoe UI", sans-serif';
- 
+
 // ── Data ─────────────────────────────────────────────────────────────────────
 type Opening = {
   title: string;
@@ -37,7 +41,7 @@ type Opening = {
   icon: React.ReactNode;
   summary: string;
 };
- 
+
 const openings: Opening[] = [
   {
     title: 'UI/UX Developer',
@@ -71,7 +75,7 @@ const openings: Opening[] = [
       'Join our infrastructure team to build, automate, and maintain robust deployment pipelines. You will own CI/CD processes, cloud infrastructure, container orchestration, and observability tooling that powers our global product suite.',
   },
 ];
- 
+
 const offers = [
   {
     title: 'Exciting Projects',
@@ -94,9 +98,9 @@ const offers = [
     icon: <CardGiftcardIcon sx={{ fontSize: 24 }} />,
   },
 ];
- 
+
 const easeOutQuint = [0.16, 1, 0.3, 1] as const;
- 
+
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 32 },
   show: (i = 0) => ({
@@ -105,14 +109,15 @@ const fadeUp: Variants = {
     transition: { duration: 0.7, delay: i * 0.1, ease: easeOutQuint },
   }),
 };
- 
+
 // ── TASK 1: Animated words for "Robust & Growing Team" ───────────────────────
 const animatedWords = ['Robust', '&', 'Growing', 'Team'];
- 
+
 function AnimatedHeadlineWords() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
- 
+  const V = useV();
+
   return (
     <Box
       ref={ref}
@@ -135,7 +140,7 @@ function AnimatedHeadlineWords() {
             component="span"
             sx={{
               fontFamily: FONT,
-              fontWeight: 800,
+              fontWeight: 700,
               background: `linear-gradient(120deg, ${V.mid} 0%, ${V.light} 50%, #e879f9 100%)`,
               backgroundSize: '200% auto',
               WebkitBackgroundClip: 'text',
@@ -153,9 +158,10 @@ function AnimatedHeadlineWords() {
     </Box>
   );
 }
- 
+
 // ── Apply button — simple "Apply →" pill ─────────────────────────────────────
 function ApplyButton() {
+  const V = useV();
   return (
     <Box
       component="a"
@@ -182,7 +188,7 @@ function ApplyButton() {
         '&:hover': {
           borderColor: V.mid,
           background: 'rgba(124,58,237,0.18)',
-          color: '#fff',
+          color: 'text.primary',
           transform: 'translateY(-2px)',
           boxShadow: `0 6px 24px rgba(124,58,237,0.28)`,
         },
@@ -194,7 +200,7 @@ function ApplyButton() {
     </Box>
   );
 }
- 
+
 // ── JobCard with redesigned Apply button ─────────────────────────────────────
 function JobCard({
   job,
@@ -207,6 +213,7 @@ function JobCard({
   open: boolean;
   onToggle: () => void;
 }) {
+  const V = useV();
   return (
     <motion.div variants={fadeUp} custom={index} initial="hidden" whileInView="show" viewport={{ once: true }}>
       <Box
@@ -214,10 +221,11 @@ function JobCard({
         sx={{
           mb: 2.5,
           borderRadius: '18px',
-          border: `1px solid ${open ? V.tagBd : 'rgba(255,255,255,0.06)'}`,
+          border: '1px solid',
+          borderColor: open ? V.tagBd : 'divider',
           background: open
-            ? 'linear-gradient(135deg,rgba(124,58,237,0.09) 0%,rgba(18,18,28,1) 100%)'
-            : 'rgba(255,255,255,0.03)',
+            ? `linear-gradient(145deg, ${V.tagBd}, rgba(124,58,237,0.02))`
+            : 'background.paper',
           backdropFilter: 'blur(12px)',
           cursor: 'pointer',
           overflow: 'hidden',
@@ -259,7 +267,7 @@ function JobCard({
               <Typography
                 sx={{
                   fontWeight: 700,
-                  color: '#fff',
+                  color: 'text.primary',
                   fontSize: { xs: '0.9rem', sm: '1rem' },
                   lineHeight: 1.2,
                   fontFamily: FONT,
@@ -269,7 +277,7 @@ function JobCard({
               </Typography>
               {job.subtitle && (
                 <Typography
-                  sx={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.45)', mt: 0.3, fontFamily: FONT }}
+                  sx={{ fontSize: '0.75rem', color: 'text.secondary', mt: 0.3, fontFamily: FONT }}
                 >
                   {job.subtitle}
                 </Typography>
@@ -298,7 +306,7 @@ function JobCard({
               </Box>
             </Box>
           </Box>
- 
+
           {/* Expand toggle */}
           <Box
             sx={{
@@ -306,19 +314,19 @@ function JobCard({
               height: 32,
               borderRadius: '50%',
               flexShrink: 0,
-              background: open ? V.tagBg : 'rgba(255,255,255,0.05)',
-              border: `1px solid ${open ? V.tagBd : 'rgba(255,255,255,0.08)'}`,
+              background: open ? V.tagBg : 'background.paper',
+              border: '1px solid', borderColor: open ? V.tagBd : 'divider',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: open ? V.mid : 'rgba(255,255,255,0.5)',
+              color: open ? V.mid : 'text.secondary',
               transition: 'all 0.3s',
             }}
           >
             {open ? <RemoveIcon sx={{ fontSize: 16 }} /> : <AddIcon sx={{ fontSize: 16 }} />}
           </Box>
         </Box>
- 
+
         {/* Expanded body */}
         <AnimatePresence initial={false}>
           {open && (
@@ -332,7 +340,7 @@ function JobCard({
             >
               <Box
                 onClick={(e) => e.stopPropagation()}
-                sx={{ px: { xs: 2, sm: 3 }, pb: { xs: 2.5, sm: 3 }, pt: 0, borderTop: '1px solid rgba(255,255,255,0.06)' }}
+                sx={{ px: { xs: 2, sm: 3 }, pb: { xs: 2.5, sm: 3 }, pt: 0, borderTop: '1px solid', borderColor: 'divider' }}
               >
                 <Box
                   sx={{
@@ -343,7 +351,7 @@ function JobCard({
                     opacity: 0.5,
                   }}
                 />
- 
+
                 {/* Skills + Exp grid */}
                 <Box
                   sx={{
@@ -362,8 +370,8 @@ function JobCard({
                       sx={{
                         p: 2,
                         borderRadius: '12px',
-                        background: 'rgba(255,255,255,0.03)',
-                        border: '1px solid rgba(255,255,255,0.05)',
+                        background: 'background.paper',
+                        border: '1px solid', borderColor: 'divider',
                       }}
                     >
                       <Typography
@@ -382,7 +390,7 @@ function JobCard({
                       <Typography
                         sx={{
                           fontSize: '0.85rem',
-                          color: 'rgba(255,255,255,0.75)',
+                          color: 'text.secondary',
                           fontWeight: 400,
                           fontFamily: FONT,
                         }}
@@ -392,7 +400,7 @@ function JobCard({
                     </Box>
                   ))}
                 </Box>
- 
+
                 <Typography
                   sx={{
                     fontSize: '0.7rem',
@@ -409,7 +417,7 @@ function JobCard({
                 <Typography
                   sx={{
                     fontSize: '0.88rem',
-                    color: 'rgba(255,255,255,0.6)',
+                    color: 'text.secondary',
                     lineHeight: 1.8,
                     fontFamily: FONT,
                     mb: 0.5,
@@ -417,7 +425,7 @@ function JobCard({
                 >
                   {job.summary}
                 </Typography>
- 
+
                 {/* Apply button */}
                 <ApplyButton />
               </Box>
@@ -428,13 +436,14 @@ function JobCard({
     </motion.div>
   );
 }
- 
+
 // ── OfferCard ────────────────────────────────────────────────────────────────
 function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number }) {
   const [hovered, setHovered] = useState(false);
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-50px' });
- 
+  const V = useV();
+
   return (
     <motion.div
       ref={ref}
@@ -449,8 +458,9 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
         sx={{
           p: { xs: 3, md: 3.5 },
           borderRadius: '16px',
-          backgroundColor: '#131313',
-          border: `1px solid ${hovered ? 'rgba(124,58,237,0.45)' : 'rgba(255,255,255,0.07)'}`,
+          backgroundColor: 'background.paper',
+          border: '1px solid',
+          borderColor: hovered ? 'rgba(124,58,237,0.45)' : 'divider',
           position: 'relative',
           overflow: 'hidden',
           transition: 'border-color 0.3s ease, transform 0.3s ease',
@@ -524,7 +534,7 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
             <Box
               sx={{
                 display: 'flex',
-                color: hovered ? '#fff' : V.mid,
+                color: hovered ? 'text.primary' : V.mid,
                 transition: 'color 0.3s ease',
                 '& svg': { fontSize: '24px !important' },
               }}
@@ -533,20 +543,20 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
             </Box>
           </Box>
         </Box>
- 
+
         <Typography
           sx={{
             fontFamily: FONT,
             fontSize: '1.05rem',
             fontWeight: 600,
-            color: hovered ? '#fff' : 'rgba(255,255,255,0.90)',
+            color: hovered ? 'text.primary' : 'text.secondary',
             mb: 1.5,
             transition: 'color 0.3s ease',
           }}
         >
           {offer.title}
         </Typography>
- 
+
         <Box
           sx={{
             height: '1px',
@@ -556,20 +566,21 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
             transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
           }}
         />
- 
-        <Typography sx={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.7, fontFamily: FONT }}>
+
+        <Typography sx={{ fontSize: '0.875rem', color: 'text.secondary', lineHeight: 1.7, fontFamily: FONT }}>
           {offer.desc}
         </Typography>
       </Box>
     </motion.div>
   );
 }
- 
+
 // ── CopyEmail (bottom CTA banner) ─────────────────────────────────────────────
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
   const email = 'info@aanseaa.com';
- 
+  const V = useV();
+
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -602,7 +613,7 @@ function CopyEmail() {
       setTimeout(() => setCopied(false), 2200);
     });
   };
- 
+
   return (
     <Box
       onClick={handleCopy}
@@ -659,7 +670,7 @@ function CopyEmail() {
           <polyline points="2,4 12,13 22,4" />
         </svg>
       </Box>
- 
+
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2px', textAlign: 'left' }}>
         <Typography
           sx={{
@@ -675,7 +686,7 @@ function CopyEmail() {
           {email}
         </Typography>
       </Box>
- 
+
       <Box
         sx={{
           width: 32,
@@ -701,15 +712,16 @@ function CopyEmail() {
     </Box>
   );
 }
- 
+
 // ── Main Page ─────────────────────────────────────────────────────────────────
 const Careers: React.FC = () => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
- 
+  const V = useV();
+
   return (
     <Box
       sx={{
-        backgroundColor: '#000000',
+        backgroundColor: 'background.default',
         minHeight: '100vh',
         position: 'relative',
         overflowX: 'hidden',
@@ -728,7 +740,7 @@ const Careers: React.FC = () => {
         }
         * { box-sizing: border-box; }
       `}</style>
- 
+
       {/* BG orbs */}
       <Box
         sx={{
@@ -777,10 +789,10 @@ const Careers: React.FC = () => {
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
         }}
       />
- 
+
       <Box sx={{ position: 'relative', zIndex: 2, py: { xs: 2, sm: 3, md: 4 } }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
- 
+
           {/* ── HERO ── */}
           <Box
             component={motion.div}
@@ -795,18 +807,14 @@ const Careers: React.FC = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 1,
-                px: 2.2,
-                py: 0.7,
+                px: 2.5,
+                py: 0.8,
                 mb: 4,
                 borderRadius: '999px',
-                border: `1px solid ${V.tagBd}`,
-                background: V.tagBg,
-                color: V.mid,
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                fontFamily: FONT,
+                border: '1px solid rgba(124, 58, 237, 0.35)',
+                backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                backdropFilter: 'blur(8px)',
+                cursor: 'default',
               }}
             >
               <Box
@@ -814,41 +822,40 @@ const Careers: React.FC = () => {
                   width: 6,
                   height: 6,
                   borderRadius: '50%',
-                  background: V.mid,
-                  position: 'relative',
-                  '&::after': {
-                    content: '""',
-                    position: 'absolute',
-                    inset: -3,
-                    borderRadius: '50%',
-                    border: `1.5px solid ${V.mid}`,
-                    animation: 'pring 2s ease-out infinite',
-                  },
-                  '@keyframes pring': {
-                    '0%': { transform: 'scale(1)', opacity: 0.7 },
-                    '70%': { transform: 'scale(2.4)', opacity: 0 },
-                    '100%': { opacity: 0 },
-                  },
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                  animation: 'pringRingCareers 2s ease-out infinite',
+                  '@keyframes pringRingCareers': {
+                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
+                    '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
+                    '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                  }
                 }}
               />
-              Careers
+              <Typography
+                sx={{
+                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  fontFamily: FONT,
+                }}
+              >
+                Careers
+              </Typography>
             </Box>
- 
+
             {/* ── HEADING: now matches ContactUs h1 sizes exactly ── */}
             <Typography
               variant="h1"
               sx={{
                 fontFamily: FONT,
-                fontWeight: 800,
-                fontSize: {
-                  xs: 'clamp(1.8rem, 8vw, 2.4rem)',
-                  sm: 'clamp(2.2rem, 6vw, 3rem)',
-                  md: 'clamp(2.8rem, 5vw, 3.5rem)',
-                },
+                fontWeight: 700,
+                fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
                 letterSpacing: '-0.04em',
                 lineHeight: 1.08,
                 mb: 2,
-                background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+                background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}
@@ -869,26 +876,24 @@ const Careers: React.FC = () => {
                 Hiring
               </Box>
             </Typography>
- 
-            {/* ── SUBTITLE: now matches ContactUs subtitle sizes exactly ── */}
+
+            {/* ── SUBTITLE ── */}
             <Typography
               sx={{
-                color: 'rgba(255,255,255,0.38)',
+                color: 'text.secondary',
                 fontFamily: FONT,
-                fontSize: { xs: '0.58rem', sm: '0.65rem', md: '0.72rem' },
-                letterSpacing: { xs: '0.12em', sm: '0.18em', md: '0.22em' },
-                maxWidth: 580,
+                fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
+                maxWidth: 640,
                 mx: 'auto',
                 fontWeight: 400,
-                lineHeight: 1.9,
-                textTransform: 'uppercase',
+                lineHeight: 1.6,
                 px: { xs: 1, sm: 0 },
               }}
             >
               Join Our Team
             </Typography>
           </Box>
- 
+
           {/* ── TWO-COLUMN CONTENT ── */}
           <Box
             sx={{
@@ -946,7 +951,7 @@ const Careers: React.FC = () => {
                 />
               ))}
             </Box>
- 
+
             {/* What We Offer */}
             <Box>
               <Box sx={{ mb: 4 }}>
@@ -998,7 +1003,7 @@ const Careers: React.FC = () => {
               </Box>
             </Box>
           </Box>
- 
+
           {/* ── CTA BANNER ── */}
           <Box
             sx={{
@@ -1018,7 +1023,7 @@ const Careers: React.FC = () => {
                 background: `radial-gradient(ellipse at center, rgba(124,58,237,0.12) 0%, transparent 70%)`,
               }}
             />
- 
+
             <Typography
               sx={{
                 fontSize: '0.7rem',
@@ -1033,13 +1038,13 @@ const Careers: React.FC = () => {
             >
               Join Us
             </Typography>
- 
+
             <Typography
               variant="h4"
               sx={{
                 fontFamily: FONT,
-                fontWeight: 800,
-                color: '#fff',
+                fontWeight: 700,
+                color: 'text.primary',
                 mb: 2,
                 position: 'relative',
                 fontSize: { xs: '1.35rem', sm: '1.6rem', md: '2rem' },
@@ -1050,10 +1055,10 @@ const Careers: React.FC = () => {
               Be Part of Aanseaa's{' '}
               <AnimatedHeadlineWords />
             </Typography>
- 
+
             <Typography
               sx={{
-                color: 'rgba(255,255,255,0.45)',
+                color: 'text.secondary',
                 fontSize: { xs: '0.88rem', sm: '0.95rem' },
                 mb: 1,
                 position: 'relative',
@@ -1062,16 +1067,16 @@ const Careers: React.FC = () => {
             >
               If you are interested in applying, please forward your resume to the email below.
             </Typography>
- 
+
             <Box sx={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
               <CopyEmail />
             </Box>
           </Box>
- 
+
         </Container>
       </Box>
     </Box>
   );
 };
- 
+
 export default Careers;

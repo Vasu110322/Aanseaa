@@ -32,7 +32,7 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-    
+
     // Ensure scroll resets after React has committed the new layout
     const timeoutId = setTimeout(() => {
       window.scrollTo(0, 0);

@@ -35,7 +35,7 @@ const MissionVisionOverview: React.FC = () => {
     <Box
       sx={{
         py: { xs: 6, md: 9 },
-        backgroundColor: '#000000',
+        backgroundColor: 'transparent',
         position: 'relative',
       }}
     >
@@ -59,12 +59,12 @@ const MissionVisionOverview: React.FC = () => {
             variant="h2"
             sx={{
               mt: 1,
-              fontWeight: 800,
+              fontWeight: 700,
               letterSpacing: '-0.04em',
               lineHeight: 1.08,
               pb: 0.5,
               fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-              background: 'linear-gradient(120deg,#ffffff 40%,#c084fc 100%)',
+              background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -77,7 +77,7 @@ const MissionVisionOverview: React.FC = () => {
                 display: 'inline',
                 fontStyle: 'italic',
                 fontWeight: 400,
-                background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -117,22 +117,31 @@ const MissionVisionOverview: React.FC = () => {
                   position: 'relative',
                   p: 4,
                   borderRadius: '24px',
-                  background: 'linear-gradient(145deg, rgba(20,20,20,0.6), rgba(10,10,10,0.8))',
-                  border: '1px solid rgba(255,255,255,0.05)',
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+                  backdropFilter: 'blur(20px)',
+                  border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
+                  boxShadow: (theme) => theme.palette.mode === 'light' 
+                    ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)' 
+                    : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  transition: 'border-color 0.3s ease, transform 0.3s ease',
+                  transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                   cursor: 'pointer',
                   '&:hover': {
                     borderColor: 'rgba(124,58,237,0.45)',
-                    transform: 'translateY(-4px)',
+                    transform: 'translateY(-6px)',
+                    boxShadow: (theme) => theme.palette.mode === 'light'
+                      ? '0 20px 40px -10px rgba(124, 58, 237, 0.18)'
+                      : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(124, 58, 237, 0.15)',
                     '& .icon-wrapper': {
-                      background: 'linear-gradient(135deg, #7c3aed, #c084fc)',
+                      background: (theme) => theme.palette.mode === 'light' 
+                        ? 'linear-gradient(135deg, #6d28d9, #7c3aed)' 
+                        : 'linear-gradient(135deg, #7c3aed, #c084fc)',
                       borderColor: 'transparent',
-                      color: '#fff',
+                      color: '#FFFFFF',
                       transform: 'scale(1.12) rotate(-4deg)',
-                      boxShadow: `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)`,
+                      boxShadow: `0 0 20px rgba(124,58,237,0.45)`,
                     },
                     '& .icon-wrapper::before': {
                       animation: 'iconRipple1 1.2s ease-out infinite',
@@ -144,7 +153,7 @@ const MissionVisionOverview: React.FC = () => {
                       opacity: 1,
                     },
                     '& .card-heading': {
-                      color: '#fff',
+                      color: 'text.primary',
                     },
                     '& .violet-rule': {
                       width: '100%',
@@ -185,9 +194,9 @@ const MissionVisionOverview: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    backgroundColor: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.05)',
-                    color: 'rgba(255,255,255,0.6)',
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.03)',
+                    border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.18)' : 'rgba(255, 255, 255, 0.05)'}`,
+                    color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255, 255, 255, 0.7)',
                     mb: 3,
                     transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                     zIndex: 1,
@@ -216,7 +225,7 @@ const MissionVisionOverview: React.FC = () => {
                     {item.title}
                   </Typography>
 
-                  <Typography className="card-heading" variant="h5" sx={{ color: 'rgba(255,255,255,0.9)', fontWeight: 700, lineHeight: 1.3, mb: 1.5, fontSize: '1.35rem', transition: 'color 0.3s ease' }}>
+                  <Typography className="card-heading" variant="h5" sx={{ color: 'text.primary', fontWeight: 700, lineHeight: 1.3, mb: 1.5, fontSize: '1.35rem', transition: 'color 0.3s ease' }}>
                     {item.heading}
                   </Typography>
 
@@ -231,7 +240,7 @@ const MissionVisionOverview: React.FC = () => {
                     }}
                   />
 
-                  <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.55)', lineHeight: 1.6, flexGrow: 1 }}>
+                  <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.6, flexGrow: 1 }}>
                     {item.description}
                   </Typography>
                 </Box>
