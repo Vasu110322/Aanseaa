@@ -165,7 +165,6 @@ const Navbar: React.FC<NavbarProps> = ({
   const { mode, toggleTheme } = useThemeMode();
   const isHomePage = location.pathname === '/';
   const [hasScrolled, setHasScrolled] = useState(false);
-  const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileCorporateOpen, setMobileCorporateOpen] = useState(false);
@@ -223,18 +222,13 @@ const Navbar: React.FC<NavbarProps> = ({
         return;
       }
 
-      if (currentScrollY < 10) {
-        setVisible(true);
-      } else {
+      if (currentScrollY >= 10) {
         const diff = currentScrollY - lastScrollY.current;
-        // Scroll down threshold: 5px, scroll up threshold: -5px
+        // Scroll down threshold: 5px
         if (diff > 5) {
-          setVisible(false); // scrolling down
           // Close menus on scroll down
           closeAllMenus();
           setMobileOpen(false);
-        } else if (diff < -5) {
-          setVisible(true); // scrolling up
         }
       }
 

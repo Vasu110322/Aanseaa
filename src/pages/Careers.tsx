@@ -1,6 +1,6 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { Box, Typography, Container, useTheme } from '@mui/material';
-import { motion, AnimatePresence, type Variants, useInView } from 'framer-motion';
+import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import WorkOutlinedIcon from '@mui/icons-material/WorkOutlined';
