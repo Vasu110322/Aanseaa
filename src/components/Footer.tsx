@@ -130,7 +130,18 @@ const Footer: React.FC = () => {
         >
           <Box>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
-              <Box component="img" src={aanseaaLogo} alt="Aanseaa Technologies" sx={{ width: 170, height: 'auto' }} />
+              <Box
+                component="img"
+                src={aanseaaLogo}
+                alt="Aanseaa Technologies"
+                sx={{
+                  width: 170,
+                  height: 'auto',
+                  filter: (theme) => theme.palette.mode === 'light'
+                    ? 'brightness(0) invert(8%) sepia(21%) saturate(2320%) hue-rotate(182deg) brightness(96%) contrast(97%)'
+                    : 'none',
+                }}
+              />
             </Box>
 
             <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 420, lineHeight: 1.8 }}>
@@ -212,7 +223,7 @@ const Footer: React.FC = () => {
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 3, flexWrap: 'wrap' }}>
           <Typography variant="body2" sx={{ color: '#666666', fontSize: '0.85rem' }}>
-          Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
+            Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
           </Typography>
           <Typography variant="body2" sx={{ color: '#666666', fontSize: '0.85rem' }}>
             CIN: U72900KA2022PTC156344

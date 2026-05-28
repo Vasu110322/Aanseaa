@@ -291,10 +291,7 @@ const Testimonials: React.FC = () => {
                 lineHeight: 1.08,
                 pb: 0.5,
                 fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-                background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
+                color: 'text.primary',
                 mb: 2.5,
                 textAlign: 'left',
               }}

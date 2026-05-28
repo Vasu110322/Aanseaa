@@ -418,10 +418,7 @@ const OurServices: React.FC = () => {
               maxWidth: 800,
               fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
               pb: 0.5,
-              background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
+              color: 'text.primary',
             }}>
               Solutions Designed for the{' '}
               <Box

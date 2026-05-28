@@ -1,7 +1,6 @@
 import React from 'react';
-import { Box, Typography, useTheme, alpha, useMediaQuery } from '@mui/material';
+import { Box, Typography, useTheme, useMediaQuery } from '@mui/material';
 import { motion } from 'framer-motion';
-import { glassCardSx } from '../../design';
 
 type Feature = {
     number: string;
@@ -33,23 +32,27 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 gap: isLarge ? 3 : 2,
                 p: { xs: 2.5, md: isLarge ? 4 : 3 },
                 borderRadius: '32px',
-                ...glassCardSx(theme),
-                backgroundColor: alpha(theme.palette.background.paper, 0.4),
-                border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+                backdropFilter: 'blur(20px)',
+                border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
+                boxShadow: (theme) => theme.palette.mode === 'light' 
+                  ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)' 
+                  : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
                 height: '100%',
                 overflow: 'hidden',
                 cursor: 'pointer',
-                transition: 'border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease',
+                transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                 '&:hover': {
                     borderColor: 'rgba(124,58,237,0.45)',
-                    boxShadow: '0 20px 40px -15px rgba(124, 58, 237, 0.15)',
-                    backgroundColor: alpha(theme.palette.background.paper, 0.55),
+                    boxShadow: (theme) => theme.palette.mode === 'light'
+                      ? '0 20px 40px -10px rgba(124, 58, 237, 0.18)'
+                      : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(124, 58, 237, 0.15)',
                     '& .feature-icon-container': {
                         background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(135deg, #6d28d9, #7c3aed)' : 'linear-gradient(135deg, #7c3aed, #c084fc)',
                         borderColor: 'transparent',
-                        color: 'text.primary',
+                        color: '#FFFFFF',
                         transform: 'scale(1.12) rotate(-4deg)',
-                        boxShadow: `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)`,
+                        boxShadow: `0 0 20px rgba(124,58,237,0.45)`,
                     },
                     '& .feature-icon-container::before': {
                         animation: 'iconRipple1 1.2s ease-out infinite',
@@ -105,9 +108,9 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    background: alpha(theme.palette.primary.main, 0.1),
-                    border: `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
-                    color: theme.palette.primary.main,
+                    background: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.03)',
+                    border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.18)' : 'rgba(255, 255, 255, 0.05)'}`,
+                    color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255, 255, 255, 0.7)',
                     transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                     zIndex: 1,
                     position: 'relative',

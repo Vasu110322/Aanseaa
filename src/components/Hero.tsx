@@ -46,10 +46,10 @@ const FloatingPreview: React.FC = () => {
   // Dynamic Theme Colors for premium glassmorphic dashboard
   const panelBg = isLight ? 'rgba(255, 255, 255, 0.72)' : 'rgba(15, 23, 42, 0.80)';
   const panelBorder = isLight ? 'rgba(124, 58, 237, 0.14)' : 'rgba(255, 255, 255, 0.08)';
-  const panelShadow = isLight 
+  const panelShadow = isLight
     ? '0 40px 120px rgba(124, 58, 237, 0.08), 0 0 0 1px rgba(124, 58, 237, 0.04)'
     : '0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04)';
-  
+
   const chromeBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.06)';
   const addressBg = isLight ? 'rgba(124, 58, 237, 0.05)' : 'rgba(255, 255, 255, 0.04)';
   const addressBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.06)';
@@ -59,7 +59,7 @@ const FloatingPreview: React.FC = () => {
   const cardBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.08)';
   const labelColor = isLight ? '#666666' : 'rgba(255, 255, 255, 0.6)';
   const valueColor = isLight ? '#111827' : '#ffffff';
-  
+
   const chartBarDim = isLight ? 'rgba(124, 58, 237, 0.18)' : 'rgba(124, 58, 237, 0.2)';
 
   return (
@@ -500,6 +500,7 @@ const Hero: React.FC<HeroProps> = ({
                           width: `${68 * (client.scale > 1.5 ? 1.1 : client.scale < 1.0 ? 1.3 : 1.0)}%`,
                           height: `${68 * (client.scale > 1.5 ? 1.1 : client.scale < 1.0 ? 1.3 : 1.0)}%`,
                           objectFit: 'contain',
+                          filter: client.name === 'Accenture' ? 'brightness(0) saturate(100%) invert(26%) sepia(85%) saturate(2250%) hue-rotate(248deg) brightness(97%) contrast(98%)' : 'none',
                         }}
                       />
                     </Box>

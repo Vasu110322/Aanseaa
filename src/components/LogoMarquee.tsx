@@ -23,7 +23,7 @@ import topcoderLogo from '../assets/clients/topcoder.png';
 
 
 const clients = [
-  { name: 'Accenture', logo: accentureLogo, scale: 1.25, filter: 'brightness(0) invert(1)' },
+  { name: 'Accenture', logo: accentureLogo, scale: 1.25, filter: 'brightness(0) saturate(100%) invert(26%) sepia(85%) saturate(2250%) hue-rotate(248deg) brightness(97%) contrast(98%)' },
   { name: 'LERETA', logo: leretaLogo, scale: 1.15 }, // slightly taller aspect ratio, needs a small boost
   { name: 'Lorven', logo: lorvenLogo, scale: 1.0 }, // High vertical transparent padding, needs scale up
   { name: 'PARAXEL', logo: paraxelLogo, scale: 2.0 },
@@ -32,17 +32,17 @@ const clients = [
   { name: 'Savic', logo: savicLogo, scale: 2.0 }, // Square logo, needs scale to match visual weight
   { name: 'Tech Mahindra', logo: techMahindraLogo, scale: 0.75 }, // Very wide logo, needs reduction to not look huge
   { name: 'Xactly', logo: xactlyLogo, scale: 0.5 }, // Wide logo, needs slight reduction
-  { name: 'Agilite Group', logo: agilitweLogo, scale: 2.0 }, // agilitwe is compact icon+text (square)
+  { name: 'Agilite Group', logo: agilitweLogo, scale: 2.0, filter: (theme: any) => theme.palette.mode === 'dark' ? 'brightness(0) invert(1)' : 'none' }, // agilitwe is compact icon+text (square)
   { name: 'Baxter', logo: baxterLogo, scale: 1.5 }, // slightly taller aspect ratio
   { name: 'Dexiga', logo: dexigaLogo, scale: 1.25 }, // Square logo, needs scale to match visual weight
   { name: 'FindeRec', logo: finderecLogo, scale: 1.3 }, // finderec has high padding, needs scale up
   { name: 'PowerSchool', logo: powerschoolLogo, scale: 2.0 },
-  { name: 'Solarsys', logo: solarsysLogo, scale: 1.75 }, // solarsys square badge makes it smaller
+  { name: 'Solarsys', logo: solarsysLogo, scale: 1.75, filter: (theme: any) => theme.palette.mode === 'light' ? 'brightness(0)' : 'brightness(0) invert(1)' }, // solarsys square badge makes it smaller
   { name: 'Wipro', logo: wiproLogo, scale: 1.8 }, // Round logo, needs more height
   { name: 'Topcoder', logo: topcoderLogo, scale: 1.5 }
 ];
 
-const LogoChip: React.FC<{ logo: string; name: string; scale?: number; filter?: string }> = ({ logo, name, scale = 1.0, filter }) => (
+const LogoChip: React.FC<{ logo: string; name: string; scale?: number; filter?: any }> = ({ logo, name, scale = 1.0, filter }) => (
   <Box
     sx={{
       flexShrink: 0,

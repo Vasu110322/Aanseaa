@@ -225,7 +225,12 @@ const Products: React.FC = () => {
 
   return (
     <Box sx={{
-      minHeight: '100vh', backgroundColor: 'background.default',
+      minHeight: '100vh',
+      background: (theme) => `
+        radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+        ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+      `,
       pt: { xs: 4, md: 5 }, pb: { xs: 4, md: 6 },
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'
     }}>
@@ -278,7 +283,15 @@ const Products: React.FC = () => {
               Our Products
             </Typography>
           </Box>
-          <Typography variant="h1" sx={{ fontWeight: 700, fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' }, whiteSpace: 'normal', letterSpacing: '-0.04em', lineHeight: 1.08, mb: 2, background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+          <Typography variant="h1" sx={{
+            fontWeight: 700,
+            fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
+            whiteSpace: 'normal',
+            letterSpacing: '-0.04em',
+            lineHeight: 1.08,
+            mb: 2,
+            color: 'text.primary',
+          }}>
             Solutions for the <Box component="em" sx={{ fontStyle: 'italic', fontWeight: 400, background: `linear-gradient(120deg,${V.light},${V.mid},${V.deep})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>Future</Box>
           </Typography>
           <Typography sx={{ color: 'text.secondary', fontFamily: FONT, fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' }, lineHeight: 1.6, maxWidth: 640, mx: 'auto' }}>Platforms built for real industries</Typography>

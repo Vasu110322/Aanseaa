@@ -110,51 +110,31 @@ const fadeUp: Variants = {
   }),
 };
 
-// ── TASK 1: Animated words for "Robust & Growing Team" ───────────────────────
-const animatedWords = ['Robust', '&', 'Growing', 'Team'];
-
 function AnimatedHeadlineWords() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-  const V = useV();
-
   return (
     <Box
-      ref={ref}
-      component="span"
-      sx={{ display: 'inline', fontFamily: FONT }}
+      component="em"
+      sx={{
+        display: 'inline',
+        fontStyle: 'italic',
+        fontWeight: 400,
+        background: (theme) => theme.palette.mode === 'light'
+          ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
+          : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
+        backgroundClip: 'text',
+        backgroundSize: '200%',
+        animation: 'shimmer 5s ease infinite',
+        fontFamily: FONT,
+        pr: '0.08em',
+        '@keyframes shimmer': {
+          '0%': { backgroundPosition: '0%' },
+          '100%': { backgroundPosition: '200%' },
+        }
+      }}
     >
-      {animatedWords.map((word, i) => (
-        <motion.span
-          key={word + i}
-          initial={{ opacity: 0, y: 22, filter: 'blur(8px)' }}
-          animate={inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-          transition={{
-            duration: 0.65,
-            delay: 0.1 + i * 0.13,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          style={{ display: 'inline-block', marginRight: word === '&' ? '0.3em' : '0.22em' }}
-        >
-          <Box
-            component="span"
-            sx={{
-              fontFamily: FONT,
-              fontWeight: 700,
-              background: `linear-gradient(120deg, ${V.mid} 0%, ${V.light} 50%, #e879f9 100%)`,
-              backgroundSize: '200% auto',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              animation: `wordShimmer 4s linear ${i * 0.4}s infinite`,
-              display: 'inline',
-              letterSpacing: '-0.03em',
-            }}
-          >
-            {word}
-          </Box>
-        </motion.span>
-      ))}
+      Robust & Growing Team
     </Box>
   );
 }
@@ -439,139 +419,159 @@ function JobCard({
 
 // ── OfferCard ────────────────────────────────────────────────────────────────
 function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number }) {
-  const [hovered, setHovered] = useState(false);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
   const V = useV();
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 36 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      style={{ height: '100%' }}
+    <Box
+      component={motion.div}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -8, transition: { duration: 0.3 } }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+      sx={{
+        p: { xs: 3, md: 3.5 },
+        borderRadius: '24px',
+        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+        backdropFilter: 'blur(20px)',
+        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
+        boxShadow: (theme) => theme.palette.mode === 'light'
+          ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)'
+          : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        cursor: 'pointer',
+        height: '100%',
+        '&:hover': {
+          borderColor: 'rgba(124,58,237,0.45)',
+          transform: 'translateY(-6px)',
+          boxShadow: (theme) => theme.palette.mode === 'light'
+            ? '0 20px 40px -10px rgba(124, 58, 237, 0.18)'
+            : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(124, 58, 237, 0.15)',
+          '& .icon-wrapper': {
+            background: (theme) => theme.palette.mode === 'light'
+              ? 'linear-gradient(135deg, #6d28d9, #7c3aed)'
+              : 'linear-gradient(135deg, #7c3aed, #c084fc)',
+            borderColor: 'transparent',
+            color: '#FFFFFF',
+            transform: 'scale(1.12) rotate(-4deg)',
+            boxShadow: `0 0 20px rgba(124,58,237,0.45)`,
+          },
+          '& .icon-wrapper::before': {
+            animation: 'iconRipple1 1.2s ease-out infinite',
+          },
+          '& .icon-wrapper::after': {
+            animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
+          },
+          '& .feature-glow': {
+            opacity: 1,
+          },
+          '& .card-heading': {
+            color: 'text.primary',
+          },
+          '& .violet-rule': {
+            width: '100%',
+          }
+        },
+        '@keyframes iconRipple1': {
+          '0%': { transform: 'scale(1)', opacity: 0.5 },
+          '100%': { transform: 'scale(1.55)', opacity: 0 },
+        },
+        '@keyframes iconRipple2': {
+          '0%': { transform: 'scale(1)', opacity: 0.4 },
+          '100%': { transform: 'scale(1.7)', opacity: 0 },
+        }
+      }}
     >
       <Box
+        className="feature-glow"
         sx={{
-          p: { xs: 3, md: 3.5 },
-          borderRadius: '16px',
-          backgroundColor: 'background.paper',
-          border: '1px solid',
-          borderColor: hovered ? 'rgba(124,58,237,0.45)' : 'divider',
-          position: 'relative',
-          overflow: 'hidden',
-          transition: 'border-color 0.3s ease, transform 0.3s ease',
-          transform: hovered ? 'translateY(-4px)' : 'translateY(0)',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
           height: '100%',
-          '&::before': {
+          background: `radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.13) 0%, transparent 60%)`,
+          opacity: 0,
+          transition: 'opacity 0.4s ease',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+      <Box
+        className="icon-wrapper"
+        sx={{
+          width: 48,
+          height: 48,
+          borderRadius: '12px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: V.tagBg,
+          border: `1px solid ${V.tagBd}`,
+          color: V.mid,
+          mb: 2.5,
+          transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+          zIndex: 1,
+          position: 'relative',
+          '&::before, &::after': {
             content: '""',
             position: 'absolute',
-            inset: 0,
-            background: `radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.13) 0%, transparent 60%)`,
-            opacity: hovered ? 1 : 0,
-            transition: 'opacity 0.4s ease',
+            inset: -6,
+            borderRadius: '16px',
+            opacity: 0,
             pointerEvents: 'none',
           },
+          '&::before': {
+            border: `1.5px solid ${V.mid}`,
+          },
+          '&::after': {
+            border: `1.5px solid ${V.deep}`,
+          }
         }}
       >
-        {/* Icon badge */}
-        <Box sx={{ position: 'relative', width: 48, height: 48, mb: 2.5 }}>
-          {hovered && (
-            <>
-              <Box
-                sx={{
-                  position: 'absolute',
-                  inset: -6,
-                  borderRadius: '18px',
-                  border: `1.5px solid ${V.mid}`,
-                  opacity: 0,
-                  animation: 'iconRipple1 1.2s ease-out infinite',
-                  '@keyframes iconRipple1': {
-                    '0%': { transform: 'scale(1)', opacity: 0.5 },
-                    '100%': { transform: 'scale(1.55)', opacity: 0 },
-                  },
-                  pointerEvents: 'none',
-                }}
-              />
-              <Box
-                sx={{
-                  position: 'absolute',
-                  inset: -6,
-                  borderRadius: '18px',
-                  border: `1.5px solid ${V.deep}`,
-                  opacity: 0,
-                  animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
-                  '@keyframes iconRipple2': {
-                    '0%': { transform: 'scale(1)', opacity: 0.4 },
-                    '100%': { transform: 'scale(1.7)', opacity: 0 },
-                  },
-                  pointerEvents: 'none',
-                }}
-              />
-            </>
-          )}
-          <Box
-            sx={{
-              width: 48,
-              height: 48,
-              borderRadius: '12px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: hovered ? `linear-gradient(135deg, ${V.deep}, ${V.light})` : V.tagBg,
-              border: `1px solid ${hovered ? 'transparent' : V.tagBd}`,
-              color: '#fff',
-              transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease',
-              boxShadow: hovered ? `0 0 20px rgba(124,58,237,0.55), 0 0 40px rgba(124,58,237,0.25)` : 'none',
-              transform: hovered ? 'scale(1.12) rotate(-4deg)' : 'scale(1) rotate(0deg)',
-              position: 'relative',
-              zIndex: 1,
-            }}
-          >
-            <Box
-              sx={{
-                display: 'flex',
-                color: hovered ? 'text.primary' : V.mid,
-                transition: 'color 0.3s ease',
-                '& svg': { fontSize: '24px !important' },
-              }}
-            >
-              {offer.icon}
-            </Box>
-          </Box>
-        </Box>
-
-        <Typography
-          sx={{
-            fontFamily: FONT,
-            fontSize: '1.05rem',
-            fontWeight: 600,
-            color: hovered ? 'text.primary' : 'text.secondary',
-            mb: 1.5,
-            transition: 'color 0.3s ease',
-          }}
-        >
-          {offer.title}
-        </Typography>
-
         <Box
           sx={{
-            height: '1px',
-            width: hovered ? '100%' : '32px',
-            background: `linear-gradient(to right, ${V.deep}, transparent)`,
-            mb: 2.5,
-            transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+            display: 'flex',
+            color: 'inherit',
+            '& svg': { fontSize: '24px !important' },
           }}
-        />
-
-        <Typography sx={{ fontSize: '0.875rem', color: 'text.secondary', lineHeight: 1.7, fontFamily: FONT }}>
-          {offer.desc}
-        </Typography>
+        >
+          {offer.icon}
+        </Box>
       </Box>
-    </motion.div>
+      <Typography
+        className="card-heading"
+        sx={{
+          fontFamily: FONT,
+          fontSize: '1.05rem',
+          fontWeight: 600,
+          color: 'text.secondary',
+          mb: 1.5,
+          transition: 'color 0.3s ease',
+          zIndex: 1,
+        }}
+      >
+        {offer.title}
+      </Typography>
+      <Box
+        className="violet-rule"
+        sx={{
+          height: '1px',
+          width: '32px',
+          background: `linear-gradient(to right, ${V.deep}, transparent)`,
+          mb: 2.5,
+          transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
+          zIndex: 1,
+        }}
+      />
+      <Typography sx={{ fontSize: '0.875rem', color: 'text.secondary', lineHeight: 1.7, fontFamily: FONT, zIndex: 1 }}>
+        {offer.desc}
+      </Typography>
+    </Box>
   );
 }
 
@@ -721,7 +721,11 @@ const Careers: React.FC = () => {
   return (
     <Box
       sx={{
-        backgroundColor: 'background.default',
+        background: (theme) => `
+          radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
+          radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+          ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+        `,
         minHeight: '100vh',
         position: 'relative',
         overflowX: 'hidden',
@@ -855,9 +859,7 @@ const Careers: React.FC = () => {
                 letterSpacing: '-0.04em',
                 lineHeight: 1.08,
                 mb: 2,
-                background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
+                color: 'text.primary',
               }}
             >
               We're{' '}
@@ -924,7 +926,7 @@ const Careers: React.FC = () => {
                   sx={{
                     fontFamily: FONT,
                     fontWeight: 700,
-                    color: '#fff',
+                    color: 'text.primary',
                     letterSpacing: '-0.02em',
                     fontSize: { xs: '1.4rem', sm: '1.6rem', md: '1.75rem' },
                   }}
@@ -973,7 +975,7 @@ const Careers: React.FC = () => {
                   sx={{
                     fontFamily: FONT,
                     fontWeight: 700,
-                    color: '#fff',
+                    color: 'text.primary',
                     letterSpacing: '-0.02em',
                     fontSize: { xs: '1.4rem', sm: '1.6rem', md: '1.75rem' },
                   }}

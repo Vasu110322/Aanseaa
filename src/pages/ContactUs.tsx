@@ -872,7 +872,11 @@ const ContactUs: React.FC = () => {
     <Box
       ref={containerRef}
       sx={{
-        backgroundColor: C.bg,
+        background: (theme) => `
+          radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
+          radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+          ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+        `,
         minHeight: '100vh',
         overflowX: 'hidden',
         position: 'relative',
@@ -947,10 +951,7 @@ const ContactUs: React.FC = () => {
                     pb: 0.5,
                     maxWidth: '100%',
                     overflowWrap: 'normal',
-                    background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
+                    color: 'text.primary',
                     display: 'inline-block',
                   }}
                 >

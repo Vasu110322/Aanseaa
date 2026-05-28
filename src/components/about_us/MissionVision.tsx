@@ -100,10 +100,7 @@ const MissionVision: React.FC = () => {
                 lineHeight: 1.08,
                 pb: 0.5,
                 fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
-                background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
+                color: 'text.primary',
                 mb: 2,
               }}
             >
@@ -297,7 +294,7 @@ const MissionVision: React.FC = () => {
                             whiteSpace: 'nowrap',
                             fontSize: { xs: '1rem', md: '1.25rem' },
                             transition: 'color 0.3s',
-                            '&:hover': { color: 'text.primary' },
+                            '&:hover': { color: '#FFFFFF' },
                           }}
                         >
                           {tab.label}
@@ -320,9 +317,7 @@ const MissionVision: React.FC = () => {
                               fontWeight: 700,
                               fontSize: { xs: '1.25rem', sm: '1.6rem', md: '2.4rem' },
                               mb: 2,
-                              background: (theme) => `linear-gradient(120deg, ${theme.palette.text.primary} 40%, ${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
-                              WebkitBackgroundClip: 'text',
-                              WebkitTextFillColor: 'transparent',
+                              color: '#FFFFFF',
                               lineHeight: 1.2,
                               maxWidth: 800,
                               textAlign: 'center',
@@ -343,7 +338,7 @@ const MissionVision: React.FC = () => {
                                       display: 'inline',
                                       fontStyle: 'italic',
                                       fontWeight: 400,
-                                      background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                      background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                                       WebkitBackgroundClip: 'text',
                                       WebkitTextFillColor: 'transparent',
                                       backgroundClip: 'text',
@@ -393,7 +388,7 @@ const MissionVision: React.FC = () => {
                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'flex-start', width: '100%', maxWidth: '400px', mx: 'auto' }}>
                               {content.bullets.map((bullet, i) => (
                                 <Box key={i} sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, width: '100%', textAlign: 'left' }}>
-                                  <CheckCircleIcon sx={{ color: '#7C3AED', mt: 0.3, fontSize: 20 }} />
+                                  <CheckCircleIcon sx={{ color: '#a78bfa', mt: 0.3, fontSize: 20 }} />
                                   <Typography
                                     sx={{
                                       color: 'rgba(255, 255, 255, 0.8)',

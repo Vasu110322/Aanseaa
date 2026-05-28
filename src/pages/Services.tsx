@@ -543,7 +543,17 @@ const Services: React.FC = () => {
   };
 
   return (
-    <Box sx={{ backgroundColor: 'background.default', minHeight: '100vh', position: 'relative', overflow: 'hidden', fontFamily: FONT }}>
+    <Box sx={{
+      background: (theme) => `
+        radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+        ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+      `,
+      minHeight: '100vh',
+      position: 'relative',
+      overflow: 'hidden',
+      fontFamily: FONT
+    }}>
 
       {/* ── Background ── */}
       <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(124,58,237,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
@@ -626,7 +636,17 @@ const Services: React.FC = () => {
             {/* Sidebar */}
             <Box ref={sidebarRef} sx={{ position: { md: 'sticky' }, top: 100, height: 'fit-content' }}>
               <SectionHeader subtitle="Explore" title="Navigate" />
-              <Box sx={{ borderRadius: '22px', overflow: 'hidden', border: '1px solid', borderColor: 'divider', backgroundColor: 'background.paper', backdropFilter: 'blur(16px)', boxShadow: `0 8px 40px rgba(0,0,0,0.4)` }}>
+              <Box sx={{
+                borderRadius: '22px',
+                overflow: 'hidden',
+                border: '1px solid',
+                borderColor: 'divider',
+                backgroundColor: 'background.paper',
+                backdropFilter: 'blur(16px)',
+                boxShadow: (theme) => theme.palette.mode === 'light'
+                  ? '0 12px 32px -12px rgba(124, 58, 237, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
+                  : '0 16px 40px rgba(0, 0, 0, 0.4)'
+              }}>
                 {servicesData.map((service, index) => {
                   const isActive = selectedIndex === index;
                   return (
@@ -669,11 +689,40 @@ const Services: React.FC = () => {
                   >
                     <motion.div initial="hidden" animate="visible" variants={contentReveal}>
                       {/* Hero Card */}
-                      <Box sx={{ p: { xs: '32px 28px', md: '52px 48px' }, borderRadius: '28px', border: `1px solid ${V.tagBd}`, backgroundColor: 'background.paper', backdropFilter: 'blur(24px)', position: 'relative', overflow: 'hidden', mb: 7, boxShadow: `0 0 0 1px ${V.tagBd} inset, 0 1px 0 rgba(255,255,255,0.08) inset, 0 32px 80px rgba(0,0,0,0.5)` }}>
+                      <Box sx={{
+                        p: { xs: '32px 28px', md: '52px 48px' },
+                        borderRadius: '28px',
+                        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.16)' : 'rgba(167, 139, 250, 0.24)'}`,
+                        backgroundColor: 'background.paper',
+                        backdropFilter: 'blur(24px)',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        mb: 7,
+                        boxShadow: (theme) => theme.palette.mode === 'light'
+                          ? `0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 16px 48px -12px rgba(124, 58, 237, 0.12), 0 8px 24px -16px rgba(0, 0, 0, 0.08)`
+                          : `0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 24px 64px -12px rgba(0, 0, 0, 0.5)`
+                      }}>
                         <Box sx={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 80% 0%,${V.glowMd},transparent 60%)`, pointerEvents: 'none' }} />
                         <Box sx={{ position: 'absolute', top: 0, left: '5%', right: '5%', height: '1px', background: `linear-gradient(90deg,transparent,${V.mid}55,transparent)` }} />
                         <Box sx={{ position: 'relative', zIndex: 1 }}>
-                          <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.8, py: 0.6, mb: 3.5, borderRadius: '8px', border: `1px solid ${V.tagBd}`, background: V.tagBg, color: V.mid, fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{service.badge ?? 'Service'}</Box>
+                          <Box sx={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 1,
+                            px: 1.8,
+                            py: 0.6,
+                            mb: 3.5,
+                            borderRadius: '8px',
+                            border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.22)' : 'rgba(167, 139, 250, 0.28)'}`,
+                            background: (theme) => theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.06)' : V.tagBg,
+                            color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : V.mid,
+                            fontSize: '0.68rem',
+                            fontWeight: 700,
+                            letterSpacing: '0.14em',
+                            textTransform: 'uppercase'
+                          }}>
+                            {service.badge ?? 'Service'}
+                          </Box>
                           <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>{service.title}</Typography>
                           {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, fontStyle: 'italic', mb: 3.5 }}>{service.tagline}</Typography>}
                           {service.description.split('\n\n').map((para, i) => (

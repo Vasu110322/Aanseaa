@@ -46,7 +46,16 @@ const AboutUs: React.FC = () => {
   const heroContentY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, -40]);
 
   return (
-    <Box sx={{ backgroundColor: 'background.default', overflow: 'hidden', position: 'relative', marginTop: '-64px' }}>
+    <Box sx={{
+      background: (theme) => `
+        radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+        ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+      `,
+      overflow: 'hidden',
+      position: 'relative',
+      marginTop: '-64px'
+    }}>
 
       <Box sx={{ position: 'relative', zIndex: 1 }}>
         {/* Hero Section */}
@@ -158,10 +167,7 @@ const AboutUs: React.FC = () => {
                       lineHeight: 1.08,
                       pb: 0.5,
                       fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
-                      background: (theme) => `linear-gradient(120deg,${theme.palette.text.primary} 40%,${theme.palette.mode === 'light' ? '#7c3aed' : '#c084fc'} 100%)`,
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
+                      color: 'text.primary',
                       mb: 2.5, // Reduced from 3 to 2.5
                     }}
                   >

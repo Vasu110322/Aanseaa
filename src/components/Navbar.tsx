@@ -165,6 +165,8 @@ const Navbar: React.FC<NavbarProps> = ({
   const { mode, toggleTheme } = useThemeMode();
   const isHomePage = location.pathname === '/';
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const lastScrollY = useRef(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileCorporateOpen, setMobileCorporateOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
@@ -205,25 +207,48 @@ const Navbar: React.FC<NavbarProps> = ({
     setSolutionsAnchor(anchorEl);
   };
 
-  const closeAllMenus = () => {
+  const closeAllMenus = useCallback(() => {
     clearCloseTimer();
     setCorporateAnchor(null);
     setSolutionsAnchor(null);
     setIsPersistent(false);
-  };
+  }, [clearCloseTimer]);
 
   useEffect(() => {
-    const onScroll = () => {
-      setHasScrolled(window.scrollY > 0);
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Avoid running if scroll position hasn't changed
+      if (currentScrollY === lastScrollY.current) {
+        return;
+      }
+
+      if (currentScrollY < 10) {
+        setVisible(true);
+      } else {
+        const diff = currentScrollY - lastScrollY.current;
+        // Scroll down threshold: 5px, scroll up threshold: -5px
+        if (diff > 5) {
+          setVisible(false); // scrolling down
+          // Close menus on scroll down
+          closeAllMenus();
+          setMobileOpen(false);
+        } else if (diff < -5) {
+          setVisible(true); // scrolling up
+        }
+      }
+
+      lastScrollY.current = currentScrollY;
+      setHasScrolled(currentScrollY > 0);
     };
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [closeAllMenus]);
 
   // Global click listener to close menus when clicking anywhere
   useEffect(() => {
@@ -643,7 +668,10 @@ const Navbar: React.FC<NavbarProps> = ({
                 width: 180,
                 height: 'auto',
                 display: 'block',
-                mixBlendMode: 'screen',
+                mixBlendMode: (theme) => theme.palette.mode === 'light' ? 'normal' : 'screen',
+                filter: (theme) => theme.palette.mode === 'light'
+                  ? 'brightness(0) invert(8%) sepia(21%) saturate(2320%) hue-rotate(182deg) brightness(96%) contrast(97%)'
+                  : 'none',
               }}
             />
           </Box>
@@ -768,6 +796,9 @@ const Navbar: React.FC<NavbarProps> = ({
                 width: 120,
                 height: 'auto',
                 display: 'block',
+                filter: (theme) => theme.palette.mode === 'light'
+                  ? 'brightness(0) invert(8%) sepia(21%) saturate(2320%) hue-rotate(182deg) brightness(96%) contrast(97%)'
+                  : 'none',
               }}
             />
           </Box>
