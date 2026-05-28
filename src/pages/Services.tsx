@@ -411,7 +411,7 @@ const AccordionTechCards: React.FC = () => {
                 }}
               >
                 <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: `linear-gradient(90deg,transparent,${accent},transparent)`, opacity: 0.6 }} />
-                
+
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, width: '100%' }}>
                   <Box sx={{
                     display: 'inline-flex',
@@ -650,7 +650,7 @@ const Services: React.FC = () => {
 
             <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
               What We{' '}
-              <Box component="em" sx={{ fontStyle: 'italic', fontWeight: 400, background: `linear-gradient(120deg,${V.light},${V.mid},${V.deep})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
+              <Box component="em" sx={{ fontStyle: 'italic', fontWeight: 400, background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
                 Deliver
               </Box>
             </Typography>

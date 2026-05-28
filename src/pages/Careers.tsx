@@ -867,7 +867,7 @@ const Careers: React.FC = () => {
                 component="em"
                 sx={{
                   fontWeight: 400,
-                  background: `linear-gradient(120deg,${V.light},${V.mid},${V.deep})`,
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundSize: '200%',

@@ -66,16 +66,20 @@ const NAV_SOLUTIONS: NavDropdownGroup = {
   ],
 };
 
+const NAVBAR_GLASS_BACKGROUND = 'rgba(20, 26, 33, 0.62)';
+const NAVBAR_GLASS_BACKGROUND_IDLE = 'rgba(20, 26, 33, 0.5)';
+
 const MENU_PAPER_SX = {
-  mt: 2.25,
+  mt: 1.6,
   overflow: 'visible',
   filter: 'drop-shadow(0px 8px 24px rgba(0,0,0,0.45))',
-  backgroundColor: 'rgba(20, 26, 33, 0.62)',
+  backgroundColor: `${NAVBAR_GLASS_BACKGROUND} !important`,
+  backgroundImage: 'none !important',
   backdropFilter: 'blur(16px)',
   WebkitBackdropFilter: 'blur(16px)',
   border: '1px solid rgba(255,255,255,0.08)',
   borderRadius: 2,
-  width: 240,
+  width: 208,
   '& .MuiMenuItem-root': {
     typography: 'body2',
     py: 1.25,
@@ -97,7 +101,7 @@ const navLinkUnderlineSx = {
   display: 'inline-flex',
   alignItems: 'center',
   gap: 0.25,
-  color: 'text.secondary',
+  color: 'rgba(255,255,255,0.92) !important',
   textDecoration: 'none',
   transition: 'color 0.2s ease',
   '&::after': {
@@ -113,7 +117,7 @@ const navLinkUnderlineSx = {
     transition: 'transform 0.22s ease',
   },
   '&:hover': {
-    color: 'text.primary',
+    color: '#FFFFFF !important',
     '&::after': {
       transform: 'scaleX(1)',
     },
@@ -264,7 +268,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const glassCapsuleSx = {
     borderRadius: 2,
     border: '1px solid rgba(255,255,255,0.08)',
-    backgroundColor: showNavbarBackground ? 'rgba(20, 26, 33, 0.62)' : 'rgba(20, 26, 33, 0.5)',
+    backgroundColor: showNavbarBackground ? NAVBAR_GLASS_BACKGROUND : NAVBAR_GLASS_BACKGROUND_IDLE,
     backdropFilter: 'blur(10px)',
     WebkitBackdropFilter: 'blur(10px)',
     minHeight: 52,
@@ -274,7 +278,7 @@ const Navbar: React.FC<NavbarProps> = ({
     typography: 'body2',
     fontSize: '0.875rem',
     fontWeight: 500,
-    color: 'rgba(255,255,255,0.92)',
+    color: 'rgba(255,255,255,0.92) !important',
     lineHeight: 1.2,
     minHeight: 36,
     px: 0.75,
@@ -616,15 +620,20 @@ const Navbar: React.FC<NavbarProps> = ({
       elevation={0}
       sx={{
         backgroundImage: 'none',
-        backgroundColor: (theme) =>
-          showNavbarBackground ? `${theme.palette.background.default}EA` : 'transparent !important',
-        borderBottom: (theme) => (showNavbarBackground ? `1px solid ${theme.palette.divider}` : 'none'),
+        backgroundColor: showNavbarBackground ? 'rgba(0, 0, 0, 0.92)' : 'transparent !important',
+        borderBottom: showNavbarBackground ? '1px solid rgba(255,255,255,0.08)' : 'none',
         backdropFilter: showNavbarBackground ? 'blur(16px)' : 'none',
         WebkitBackdropFilter: showNavbarBackground ? 'blur(16px)' : 'none',
         boxShadow: 'none',
-        top: { xs: 6, md: 10 },
+        top: { xs: 4, md: 6 },
         transition:
           'background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease',
+        '& .MuiLink-root:not(.MuiButton-root)': {
+          color: 'rgba(255,255,255,0.92) !important',
+        },
+        '& .MuiLink-root:not(.MuiButton-root):hover': {
+          color: '#FFFFFF !important',
+        },
       }}
     >
       <Toolbar
@@ -632,7 +641,7 @@ const Navbar: React.FC<NavbarProps> = ({
         sx={{
           justifyContent: 'space-between',
           alignItems: 'center',
-          minHeight: { xs: 64, md: 72 },
+          minHeight: { xs: 58, md: 66 },
           px: { xs: 1.5, md: 3 },
           gap: { xs: 1, md: 2 },
         }}
@@ -795,7 +804,7 @@ const Navbar: React.FC<NavbarProps> = ({
             <IconButton
               aria-label={colorModeLabel}
               onClick={toggleTheme}
-              sx={{ ...colorModeButtonSx, color: 'text.primary' }}
+              sx={colorModeButtonSx}
             >
               <ColorModeIcon sx={{ fontSize: 18 }} />
             </IconButton>
@@ -804,7 +813,16 @@ const Navbar: React.FC<NavbarProps> = ({
               aria-label="Open navigation menu"
               edge="end"
               onClick={() => setMobileOpen(true)}
-              sx={{ color: 'text.primary' }}
+              sx={{
+                width: 36,
+                height: 36,
+                color: 'rgba(255,255,255,0.9)',
+                border: '1px solid rgba(255,255,255,0.10)',
+                backgroundColor: 'rgba(255,255,255,0.06)',
+                '&:hover': {
+                  backgroundColor: 'rgba(255,255,255,0.10)',
+                },
+              }}
             >
               <MenuIcon />
             </IconButton>

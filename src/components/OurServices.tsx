@@ -1,13 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Box, Button, Card, Container, IconButton, Typography,
+  Box, Button, Card, Container, Typography,
   useMediaQuery, useTheme,
 } from '@mui/material';
 import { keyframes } from '@mui/system';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { eyebrowSx } from '../design';
@@ -121,7 +119,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
         backgroundColor: isCenter ? 'background.paper' : 'background.default',
         border: '1px solid',
         borderColor: isCenter ? 'rgba(124, 58, 237, 0.35)' : 'divider',
-        boxShadow: isCenter ? '0 40px 100px rgba(124, 58, 237, 0.15)' : '0 20px 50px rgba(0, 0, 0, 0.3)',
+        boxShadow: 'none',
         backdropFilter: 'blur(24px)',
         WebkitBackdropFilter: 'blur(24px)',
         cursor: isSide ? 'default' : 'pointer',
@@ -134,7 +132,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
         '&:hover': isCenter ? {
           borderColor: 'rgba(124, 58, 237, 0.6)',
           transform: 'translateY(-8px)',
-          boxShadow: '0 50px 120px rgba(124, 58, 237, 0.22)',
+          boxShadow: 'none',
         } : {},
       }}
     >
@@ -257,6 +255,8 @@ const OurServices: React.FC = () => {
   const cardCount = servicesData.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [domIndex, setDomIndex] = useState(1);
+  const [useTransition, setUseTransition] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -272,7 +272,29 @@ const OurServices: React.FC = () => {
   const dragCurX = useRef<number | null>(null);
   const centerWrapRef = useRef<HTMLDivElement>(null);
 
+  const performTransition = useCallback((targetActiveIndex: number, animate: boolean = true) => {
+    setUseTransition(animate);
+    if (targetActiveIndex === -1) {
+      setDomIndex(0);
+      setActiveIndex(cardCount - 1);
+    } else if (targetActiveIndex === cardCount) {
+      setDomIndex(cardCount + 1);
+      setActiveIndex(0);
+    } else {
+      setDomIndex(targetActiveIndex + 1);
+      setActiveIndex(targetActiveIndex);
+    }
+  }, [cardCount]);
 
+  const handleTransitionEnd = useCallback(() => {
+    if (domIndex === 0) {
+      setUseTransition(false);
+      setDomIndex(cardCount);
+    } else if (domIndex === cardCount + 1) {
+      setUseTransition(false);
+      setDomIndex(1);
+    }
+  }, [domIndex, cardCount]);
 
   const onOpenService = useCallback(
     (key: string) => navigate(`/services?service=${encodeURIComponent(key)}`),
@@ -283,8 +305,8 @@ const OurServices: React.FC = () => {
     setNavDir(dir);
     setNavKey((k) => k + 1);
     setProgressKey((k) => k + 1);
-    setActiveIndex(wrapIndex(idx, cardCount));
-  }, [cardCount]);
+    performTransition(idx);
+  }, [performTransition]);
 
   const next = useCallback(() => goTo(activeIndexRef.current + 1, 1), [goTo]);
   const prev = useCallback(() => goTo(activeIndexRef.current - 1, -1), [goTo]);
@@ -292,13 +314,17 @@ const OurServices: React.FC = () => {
   useEffect(() => {
     if (cardCount <= 1 || isPaused) return;
     const id = window.setInterval(() => {
-      setNavDir(1);
-      setNavKey((k) => k + 1);
-      setProgressKey((k) => k + 1);
-      setActiveIndex((i) => wrapIndex(i + 1, cardCount));
+      if (!isMdUp) {
+        next();
+      } else {
+        setNavDir(1);
+        setNavKey((k) => k + 1);
+        setProgressKey((k) => k + 1);
+        setActiveIndex((i) => wrapIndex(i + 1, cardCount));
+      }
     }, INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [cardCount, isPaused]);
+  }, [cardCount, isPaused, isMdUp, next]);
 
   useEffect(() => {
     if (navKey === 0) return;
@@ -346,24 +372,6 @@ const OurServices: React.FC = () => {
     setIsPaused(false);
   }, []);
 
-
-
-  const navBtnSx = {
-    backgroundColor: 'rgba(20, 20, 20, 0.6)',
-    backdropFilter: 'blur(10px)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
-    color: 'white',
-    width: 48,
-    height: 48,
-    transition: 'all 300ms cubic-bezier(0.16, 1, 0.3, 1)',
-    '&:hover': {
-      backgroundColor: '#7C3AED',
-      borderColor: '#7C3AED',
-      transform: 'scale(1.1)',
-      boxShadow: '0 10px 20px rgba(124, 58, 237, 0.3)'
-    },
-    '&:active': { transform: 'scale(0.95)' },
-  };
 
   return (
     <Box
@@ -445,7 +453,7 @@ const OurServices: React.FC = () => {
             </Typography>
 
             <Box sx={{ mt: 2.5, display: 'flex', justifyContent: 'flex-start' }}>
-              <Box sx={{ height: 3, width: 240, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.08)' }}>
+              <Box sx={{ height: 3, width: 240, borderRadius: 999, overflow: 'hidden', backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.15)' : 'rgba(255, 255, 255, 0.08)' }}>
                 <Box
                   key={progressKey}
                   sx={{
@@ -475,65 +483,13 @@ const OurServices: React.FC = () => {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Left Arrow Button Overlay (Centered Vertically) */}
-          {cardCount > 1 && isMdUp && (
-            <IconButton
-              onClick={prev}
-              sx={{
-                ...navBtnSx,
-                position: 'absolute',
-                left: { md: -28, lg: -42 },
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 20,
-                width: 52,
-                height: 52,
-                '&:hover': {
-                  ...navBtnSx['&:hover'],
-                  transform: 'translateY(-50%) scale(1.1)',
-                },
-                '&:active': { transform: 'translateY(-50%) scale(0.95)' },
-              }}
-            >
-              <ChevronLeftIcon sx={{ fontSize: '1.8rem' }} />
-            </IconButton>
-          )}
-
-          {/* Right Arrow Button Overlay (Centered Vertically) */}
-          {cardCount > 1 && isMdUp && (
-            <IconButton
-              onClick={next}
-              sx={{
-                ...navBtnSx,
-                position: 'absolute',
-                right: { md: -28, lg: -42 },
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 20,
-                width: 52,
-                height: 52,
-                '&:hover': {
-                  ...navBtnSx['&:hover'],
-                  transform: 'translateY(-50%) scale(1.1)',
-                },
-                '&:active': { transform: 'translateY(-50%) scale(0.95)' },
-              }}
-            >
-              <ChevronRightIcon sx={{ fontSize: '1.8rem' }} />
-            </IconButton>
-          )}
           {/* ── Stage ── */}
           <Box
             sx={{
-              position: 'relative', height: { xs: 'auto', md: 500 },
+              position: 'relative', height: { xs: 'auto', md: 540 },
               overflow: 'hidden', touchAction: 'pan-y',
               cursor: isDragging ? 'grabbing' : 'grab',
               userSelect: 'none',
-              borderRadius: { xs: '24px', md: '40px' },
-              border: '1px solid',
-              borderColor: 'divider',
-              background: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.4)' : 'rgba(10, 10, 10, 0.5)',
-              backdropFilter: 'blur(10px)',
             }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -589,64 +545,69 @@ const OurServices: React.FC = () => {
             )}
 
             {!isMdUp && (
-              <Box sx={{ position: 'relative' }}>
-                <Box sx={{
-                  display: 'flex',
-                  transform: `translateX(calc(-${activeIndex * 100}% + ${dragOffset}px))`,
-                  transition: isDragging ? 'none' : `transform ${SLIDE_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`,
-                  willChange: 'transform',
-                }}>
+              <Box sx={{ position: 'relative', overflow: 'hidden' }}>
+                <Box
+                  onTransitionEnd={handleTransitionEnd}
+                  sx={{
+                    display: 'flex',
+                    transform: `translateX(calc(-${domIndex * 100}% + ${dragOffset}px))`,
+                    transition: (isDragging || !useTransition) ? 'none' : `transform ${SLIDE_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`,
+                    willChange: 'transform',
+                  }}
+                >
+                  {/* Clone of the last card at the beginning */}
+                  {cardCount > 0 && (
+                    <Box
+                      key="clone-last"
+                      sx={{
+                        flex: '0 0 100%',
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        justifyContent: 'center',
+                        px: { xs: 1.5, sm: 2 },
+                        pt: 2,
+                        pb: 1.5,
+                      }}
+                    >
+                      <ServiceCard
+                        service={servicesData[cardCount - 1]}
+                        isCenter={activeIndex === cardCount - 1}
+                        isSide={false}
+                        onOpen={onOpenService}
+                      />
+                    </Box>
+                  )}
+
+                  {/* Original cards */}
                   {servicesData.map((service, i) => (
                     <Box key={service.key} sx={{ flex: '0 0 100%', display: 'flex', alignItems: 'stretch', justifyContent: 'center', px: { xs: 1.5, sm: 2 }, pt: 2, pb: 1.5 }}>
                       <ServiceCard service={service} isCenter={i === activeIndex} isSide={false} onOpen={onOpenService} />
                     </Box>
                   ))}
-                </Box>
 
-                {cardCount > 1 && (
-                  <>
-                    <IconButton
-                      onClick={prev}
+                  {/* Clone of the first card at the end */}
+                  {cardCount > 0 && (
+                    <Box
+                      key="clone-first"
                       sx={{
-                        ...navBtnSx,
-                        position: 'absolute',
-                        left: { xs: 4, sm: 8 },
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        zIndex: 20,
-                        width: 40,
-                        height: 40,
-                        '&:hover': {
-                          ...navBtnSx['&:hover'],
-                          transform: 'translateY(-50%) scale(1.08)',
-                        },
-                        '&:active': { transform: 'translateY(-50%) scale(0.95)' },
+                        flex: '0 0 100%',
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        justifyContent: 'center',
+                        px: { xs: 1.5, sm: 2 },
+                        pt: 2,
+                        pb: 1.5,
                       }}
                     >
-                      <ChevronLeftIcon sx={{ fontSize: '1.2rem' }} />
-                    </IconButton>
-                    <IconButton
-                      onClick={next}
-                      sx={{
-                        ...navBtnSx,
-                        position: 'absolute',
-                        right: { xs: 4, sm: 8 },
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        zIndex: 20,
-                        width: 40,
-                        height: 40,
-                        '&:hover': {
-                          ...navBtnSx['&:hover'],
-                          transform: 'translateY(-50%) scale(1.08)',
-                        },
-                        '&:active': { transform: 'translateY(-50%) scale(0.95)' },
-                      }}
-                    >
-                      <ChevronRightIcon sx={{ fontSize: '1.2rem' }} />
-                    </IconButton>
-                  </>
-                )}
+                      <ServiceCard
+                        service={servicesData[0]}
+                        isCenter={activeIndex === 0}
+                        isSide={false}
+                        onOpen={onOpenService}
+                      />
+                    </Box>
+                  )}
+                </Box>
               </Box>
             )}
 
@@ -655,7 +616,8 @@ const OurServices: React.FC = () => {
               position: { xs: 'relative', md: 'absolute' },
               left: { md: 0 },
               right: { md: 0 },
-              bottom: { md: 25 },
+              bottom: { md: 10 },
+              mt: { xs: 3.5, md: 0 },
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
@@ -673,10 +635,16 @@ const OurServices: React.FC = () => {
                       width: { xs: i === activeIndex ? 18 : 6, md: i === activeIndex ? 24 : 8 },
                       height: { xs: 6, md: 8 },
                       borderRadius: 999,
-                      backgroundColor: i === activeIndex ? '#7C3AED' : 'rgba(255,255,255,0.2)',
+                      backgroundColor: i === activeIndex
+                        ? '#7C3AED'
+                        : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.22)' : 'rgba(255, 255, 255, 0.2)',
                       transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
                       cursor: 'pointer',
-                      '&:hover': { backgroundColor: i === activeIndex ? '#7C3AED' : 'rgba(255,255,255,0.4)' }
+                      '&:hover': {
+                        backgroundColor: i === activeIndex
+                          ? '#7C3AED'
+                          : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.45)' : 'rgba(255, 255, 255, 0.4)'
+                      }
                     }}
                   />
                 ))}
