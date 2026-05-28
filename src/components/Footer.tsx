@@ -155,9 +155,7 @@ const Footer: React.FC = () => {
                 sx={{
                   width: 170,
                   height: 'auto',
-                  filter: (theme) => theme.palette.mode === 'light'
-                    ? 'brightness(0) invert(8%) sepia(21%) saturate(2320%) hue-rotate(182deg) brightness(96%) contrast(97%)'
-                    : 'none',
+                  filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
                 }}
               />
             </Box>

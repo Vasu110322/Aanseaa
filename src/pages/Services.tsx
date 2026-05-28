@@ -27,7 +27,6 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import TransformIcon from '@mui/icons-material/Transform';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
-import NorthEastIcon from '@mui/icons-material/NorthEast';
 
 const FONT = '"Inter", "Segoe UI", sans-serif';
 
@@ -248,7 +247,7 @@ const AccordionTechCards: React.FC = () => {
         sx={{
           display: { xs: 'none', md: 'flex' },
           gap: '4px',
-          height: 420,
+          height: 310,
           borderRadius: '24px',
           overflow: 'hidden',
         }}
@@ -264,6 +263,7 @@ const AccordionTechCards: React.FC = () => {
             <Box
               key={tech.category}
               onMouseEnter={() => setHoveredIndex(i)}
+              onClick={() => setHoveredIndex(hoveredIndex === i ? null : i)}
               sx={{
                 position: 'relative',
                 flex: isHovered ? '0 0 36%' : isAnyHovered ? '0 0 11%' : '1 1 0%',
@@ -294,13 +294,13 @@ const AccordionTechCards: React.FC = () => {
               {/* Collapsed state: rotated label */}
               <Box sx={{
                 position: 'absolute',
-                bottom: 32, left: 0, right: 0,
-                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2,
+                bottom: 24, left: 0, right: 0,
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5,
                 opacity: isHovered ? 0 : isAnyHovered ? 1 : 0,
                 transition: 'opacity 0.3s ease',
                 pointerEvents: 'none',
               }}>
-                <Box sx={{ '& svg': { fontSize: '1.4rem', color: accent, opacity: 0.9 } }}>{Icon}</Box>
+                <Box sx={{ '& svg': { fontSize: '1.3rem', color: accent, opacity: 0.9 } }}>{Icon}</Box>
                 <Typography sx={{
                   fontSize: '0.68rem', fontWeight: 700, color: 'text.secondary',
                   textTransform: 'uppercase', letterSpacing: '0.12em',
@@ -311,10 +311,10 @@ const AccordionTechCards: React.FC = () => {
                 </Typography>
               </Box>
 
-              {/* Expanded content — Technology label only visible on hover */}
+              {/* Expanded content */}
               <Box sx={{
                 position: 'absolute', inset: 0,
-                p: '36px 32px',
+                p: '24px 20px',
                 display: 'flex', flexDirection: 'column',
                 opacity: isHovered ? 1 : 0,
                 transform: isHovered ? 'translateX(0)' : 'translateX(-16px)',
@@ -322,67 +322,47 @@ const AccordionTechCards: React.FC = () => {
                 pointerEvents: isHovered ? 'auto' : 'none',
                 overflow: 'hidden',
               }}>
-                {/* "TECHNOLOGY" label — only shown on hover/expand */}
-                <Typography sx={{
-                  fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em',
-                  textTransform: 'uppercase', color: accent, mb: 2.5, opacity: 0.85,
-                }}>
-                  Technology
-                </Typography>
-
                 {/* Icon chip */}
                 <Box sx={{
                   display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                  width: 52, height: 52, borderRadius: '14px', mb: 3,
+                  width: 44, height: 44, borderRadius: '10px', mb: 2,
                   background: `${accent}18`,
                   border: `1px solid ${accent}44`,
-                  '& svg': { fontSize: '1.5rem', color: accent },
+                  '& svg': { fontSize: '1.25rem', color: accent },
                 }}>
                   {Icon}
                 </Box>
 
                 <Typography sx={{
-                  fontSize: '1.25rem', fontWeight: 700, color: 'text.primary',
-                  letterSpacing: '-0.02em', lineHeight: 1.2, mb: 2,
+                  fontSize: '1.1rem', fontWeight: 700, color: 'text.primary',
+                  letterSpacing: '-0.02em', lineHeight: 1.2, mb: 1,
                   whiteSpace: 'normal',
                 }}>
                   {tech.category}
                 </Typography>
 
                 <Typography sx={{
-                  fontSize: '0.85rem', color: 'text.secondary',
-                  lineHeight: 1.75, mb: 'auto',
-                  display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+                  fontSize: '0.82rem', color: 'text.secondary',
+                  lineHeight: 1.65, mb: 'auto',
+                  display: '-webkit-box', WebkitLineClamp: 5, WebkitBoxOrient: 'vertical', overflow: 'hidden',
                 }}>
                   {tech.description}
                 </Typography>
-
-                {/* Arrow CTA */}
-                <Box sx={{
-                  display: 'flex', alignItems: 'center', gap: 1, mt: 3,
-                  color: accent, fontSize: '0.78rem', fontWeight: 700,
-                  letterSpacing: '0.08em', textTransform: 'uppercase',
-                }}>
-                  <Typography sx={{ fontSize: 'inherit', fontWeight: 'inherit', letterSpacing: 'inherit', textTransform: 'inherit', color: 'inherit' }}>
-                    Explore
-                  </Typography>
-                  <NorthEastIcon sx={{ fontSize: '0.9rem' }} />
-                </Box>
               </Box>
 
               {/* Default state (no hover at all) */}
               <Box sx={{
                 position: 'absolute', inset: 0,
-                p: '28px 24px',
+                p: '24px 20px',
                 display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
                 opacity: isAnyHovered ? 0 : 1,
                 transition: 'opacity 0.3s ease',
                 pointerEvents: 'none',
               }}>
-                <Box sx={{ '& svg': { fontSize: '1.6rem', color: accent, mb: 2, display: 'block', opacity: 0.9 } }}>{Icon}</Box>
+                <Box sx={{ '& svg': { fontSize: '1.45rem', color: accent, mb: 1.5, display: 'block', opacity: 0.9 } }}>{Icon}</Box>
                 <Typography sx={{
-                  fontSize: '0.95rem', fontWeight: 700, color: 'text.primary',
-                  lineHeight: 1.3, letterSpacing: '-0.01em',
+                  fontSize: '0.9rem', fontWeight: 700, color: 'text.primary',
+                  lineHeight: 1.25, letterSpacing: '-0.01em',
                 }}>
                   {tech.category}
                 </Typography>
@@ -395,12 +375,14 @@ const AccordionTechCards: React.FC = () => {
       {/* Mobile: vertical stack grid */}
       <Box sx={{
         display: { xs: 'grid', md: 'none' },
-        gridTemplateColumns: '1fr 1fr',
+        gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
         gap: 2,
       }}>
         {technologiesData.map((tech, i) => {
           const accent = cardAccents[i % cardAccents.length];
           const Icon = getTechIcon(tech.category);
+          const isOpen = hoveredIndex === i;
+
           return (
             <motion.div
               key={tech.category}
@@ -408,19 +390,67 @@ const AccordionTechCards: React.FC = () => {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.08, ease }}
             >
-              <Box sx={{
-                p: '22px 20px',
-                borderRadius: '20px',
-                background: (theme) => getCardGradients(theme.palette.mode)[i % 6],
-                border: `1px solid ${accent}22`,
-                position: 'relative', overflow: 'hidden',
-                minHeight: 160,
-                display: 'flex', flexDirection: 'column', justifyContent: 'flex-end',
-              }}>
+              <Box
+                onClick={() => setHoveredIndex(isOpen ? null : i)}
+                sx={{
+                  p: { xs: '16px 14px', sm: '20px 18px' },
+                  borderRadius: '16px',
+                  background: (theme) => getCardGradients(theme.palette.mode)[i % 6],
+                  border: `1px solid ${isOpen ? accent : `${accent}22`}`,
+                  position: 'relative',
+                  overflow: 'hidden',
+                  minHeight: isOpen ? 'auto' : { xs: 72, sm: 84 },
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                  cursor: 'pointer',
+                  '&:active': {
+                    transform: 'scale(0.98)',
+                  },
+                }}
+              >
                 <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: `linear-gradient(90deg,transparent,${accent},transparent)`, opacity: 0.6 }} />
-                <Box sx={{ '& svg': { fontSize: '1.5rem', color: accent, mb: 1.5, display: 'block' } }}>{Icon}</Box>
+                
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, width: '100%' }}>
+                  <Box sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: 36,
+                    height: 36,
+                    borderRadius: '8px',
+                    background: `${accent}18`,
+                    border: `1px solid ${accent}44`,
+                    flexShrink: 0,
+                    '& svg': { fontSize: '1.15rem', color: accent },
+                  }}>
+                    {Icon}
+                  </Box>
+                  <Typography sx={{ fontSize: '0.88rem', fontWeight: 700, color: 'text.primary', lineHeight: 1.25 }}>
+                    {tech.category}
+                  </Typography>
+                </Box>
 
-                <Typography sx={{ fontSize: '0.9rem', fontWeight: 700, color: 'text.primary', lineHeight: 1.3 }}>{tech.category}</Typography>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                      animate={{ height: 'auto', opacity: 1, marginTop: 12 }}
+                      exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                      transition={{ duration: 0.3, ease }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <Typography sx={{
+                        fontSize: '0.8rem',
+                        color: 'text.secondary',
+                        lineHeight: 1.6,
+                      }}>
+                        {tech.description}
+                      </Typography>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </Box>
             </motion.div>
           );

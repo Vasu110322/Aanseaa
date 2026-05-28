@@ -504,16 +504,16 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
       <Box
         className="icon-wrapper"
         sx={{
-          width: 48,
-          height: 48,
-          borderRadius: '12px',
+          width: 54,
+          height: 54,
+          borderRadius: '16px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: V.tagBg,
-          border: `1px solid ${V.tagBd}`,
-          color: V.mid,
-          mb: 2.5,
+          backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.03)',
+          border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.18)' : 'rgba(255, 255, 255, 0.05)'}`,
+          color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255, 255, 255, 0.7)',
+          mb: 3,
           transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
           zIndex: 1,
           position: 'relative',
@@ -521,15 +521,15 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
             content: '""',
             position: 'absolute',
             inset: -6,
-            borderRadius: '16px',
+            borderRadius: '20px',
             opacity: 0,
             pointerEvents: 'none',
           },
           '&::before': {
-            border: `1.5px solid ${V.mid}`,
+            border: '1.5px solid #a78bfa',
           },
           '&::after': {
-            border: `1.5px solid ${V.deep}`,
+            border: '1.5px solid #7c3aed',
           }
         }}
       >
@@ -547,9 +547,9 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
         className="card-heading"
         sx={{
           fontFamily: FONT,
-          fontSize: '1.05rem',
-          fontWeight: 600,
-          color: 'text.secondary',
+          fontSize: '1.25rem',
+          fontWeight: 700,
+          color: 'text.primary',
           mb: 1.5,
           transition: 'color 0.3s ease',
           zIndex: 1,
