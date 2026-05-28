@@ -55,12 +55,12 @@ const FloatingPreview: React.FC = () => {
   const addressBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.06)';
   const addressText = isLight ? 'rgba(124, 58, 237, 0.6)' : 'rgba(255, 255, 255, 0.3)';
 
-  const cardBg = isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.03)';
+  const cardBg = isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.05)';
   const cardBorder = isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.08)';
   const labelColor = isLight ? '#666666' : 'rgba(255, 255, 255, 0.6)';
   const valueColor = isLight ? '#111827' : '#ffffff';
 
-  const chartBarDim = isLight ? 'rgba(124, 58, 237, 0.18)' : 'rgba(124, 58, 237, 0.2)';
+  const chartBarDim = isLight ? 'rgba(124, 58, 237, 0.18)' : 'rgba(167, 139, 250, 0.35)';
 
   return (
     <motion.div

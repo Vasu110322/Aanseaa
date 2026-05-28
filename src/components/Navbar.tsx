@@ -461,7 +461,7 @@ const Navbar: React.FC<NavbarProps> = ({
               width: 132,
               height: 'auto',
               display: 'block',
-              mixBlendMode: 'screen',
+              filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
             }}
           />
         </Box>
@@ -662,10 +662,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 width: 180,
                 height: 'auto',
                 display: 'block',
-                mixBlendMode: (theme) => theme.palette.mode === 'light' ? 'normal' : 'screen',
-                filter: (theme) => theme.palette.mode === 'light'
-                  ? 'brightness(0) invert(8%) sepia(21%) saturate(2320%) hue-rotate(182deg) brightness(96%) contrast(97%)'
-                  : 'none',
+                filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
               }}
             />
           </Box>
@@ -790,9 +787,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 width: 120,
                 height: 'auto',
                 display: 'block',
-                filter: (theme) => theme.palette.mode === 'light'
-                  ? 'brightness(0) invert(8%) sepia(21%) saturate(2320%) hue-rotate(182deg) brightness(96%) contrast(97%)'
-                  : 'none',
+                filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
               }}
             />
           </Box>
