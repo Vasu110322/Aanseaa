@@ -54,7 +54,6 @@ const AboutUs: React.FC = () => {
       `,
       overflow: 'hidden',
       position: 'relative',
-      marginTop: '-64px'
     }}>
 
       <Box sx={{ position: 'relative', zIndex: 1 }}>
@@ -65,7 +64,7 @@ const AboutUs: React.FC = () => {
             minHeight: { xs: 'auto', md: '70vh' },
             display: 'flex',
             alignItems: 'center',
-            pt: { xs: 14, md: 18 },
+            pt: { xs: 12, md: 15 },
             pb: { xs: 8, md: 10 },
             position: 'relative',
             overflow: 'hidden',

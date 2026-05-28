@@ -923,7 +923,7 @@ const ContactUs: React.FC = () => {
         <motion.div style={{ y: springY, opacity: heroOpacity }}>
           <Box
             sx={{
-              pt: { xs: 2, sm: 3, md: 4 },
+              pt: { xs: 12, md: 15 },
               pb: { xs: 5, sm: 6, md: 8 },
               px: { xs: 2, sm: 3, md: 6 },
               textAlign: 'center',

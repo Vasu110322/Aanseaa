@@ -1,7 +1,7 @@
 //services
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Box, Container, Typography, Stack, Tooltip,
+  Box, Container, Typography, Stack, Tooltip, useTheme,
 } from '@mui/material';
 import { motion, useInView, AnimatePresence, type Variants } from 'framer-motion';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
@@ -96,9 +96,15 @@ const getCardGradients = (mode: 'light' | 'dark') => {
   ];
 };
 
-const cardAccents = [
-  '#c084fc', '#818cf8', '#a78bfa', '#60a5fa', '#c084fc', '#38bdf8',
-];
+const getCardAccent = (index: number, mode: 'light' | 'dark') => {
+  const darkAccents = [
+    '#c084fc', '#818cf8', '#a78bfa', '#60a5fa', '#c084fc', '#38bdf8',
+  ];
+  const lightAccents = [
+    '#7c3aed', '#4f46e5', '#8b5cf6', '#2563eb', '#7c3aed', '#0284c7',
+  ];
+  return mode === 'light' ? lightAccents[index % 6] : darkAccents[index % 6];
+};
 
 // ── Animation Variants ────────────────────────────────────────────────────────
 const fadeUp: Variants = {
@@ -162,6 +168,42 @@ const ScrollToTopFab: React.FC = () => {
         </motion.div>
       )}
     </AnimatePresence>
+  );
+};
+
+const RenderTitleWithGradient: React.FC<{ title: string }> = ({ title }) => {
+  const theme = useTheme();
+  const mode = theme.palette.mode;
+  const words = title.split(' ');
+  if (words.length <= 1) return <>{title}</>;
+  const lastWord = words[words.length - 1];
+  const firstPart = words.slice(0, words.length - 1).join(' ');
+  return (
+    <>
+      {firstPart}{' '}
+      <Box
+        component="em"
+        sx={{
+          fontStyle: 'italic',
+          fontWeight: 400,
+          background: mode === 'light'
+            ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
+            : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text',
+          backgroundSize: '200%',
+          animation: 'shimmer 5s ease infinite',
+          pr: '0.08em',
+          '@keyframes shimmer': {
+            '0%': { backgroundPosition: '0%' },
+            '100%': { backgroundPosition: '200%' }
+          }
+        }}
+      >
+        {lastWord}
+      </Box>
+    </>
   );
 };
 
@@ -234,6 +276,8 @@ const AccordionTechCards: React.FC = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px 0px' });
+  const theme = useTheme();
+  const mode = theme.palette.mode;
 
   return (
     <motion.div
@@ -256,7 +300,7 @@ const AccordionTechCards: React.FC = () => {
         {technologiesData.map((tech, i) => {
           const isHovered = hoveredIndex === i;
           const isAnyHovered = hoveredIndex !== null;
-          const accent = cardAccents[i % cardAccents.length];
+          const accent = getCardAccent(i, mode);
           const Icon = getTechIcon(tech.category);
 
           return (
@@ -294,18 +338,44 @@ const AccordionTechCards: React.FC = () => {
               {/* Collapsed state: rotated label */}
               <Box sx={{
                 position: 'absolute',
-                bottom: 24, left: 0, right: 0,
-                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5,
+                top: 20,
+                left: '50%',
+                transform: 'translateX(-50%)',
+                zIndex: 2,
                 opacity: isHovered ? 0 : isAnyHovered ? 1 : 0,
                 transition: 'opacity 0.3s ease',
                 pointerEvents: 'none',
+                '& svg': { fontSize: '1.45rem', color: accent }
               }}>
-                <Box sx={{ '& svg': { fontSize: '1.3rem', color: accent, opacity: 0.9 } }}>{Icon}</Box>
+                {Icon}
+              </Box>
+              <Box sx={{
+                position: 'absolute',
+                top: 56,
+                bottom: 20,
+                left: 0,
+                right: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: isHovered ? 0 : isAnyHovered ? 1 : 0,
+                transition: 'opacity 0.3s ease',
+                pointerEvents: 'none',
+                overflow: 'hidden',
+              }}>
                 <Typography sx={{
-                  fontSize: '0.68rem', fontWeight: 700, color: 'text.secondary',
-                  textTransform: 'uppercase', letterSpacing: '0.12em',
-                  writingMode: 'vertical-rl', transform: 'rotate(180deg)',
+                  fontSize: '0.72rem',
+                  fontWeight: 700,
+                  color: mode === 'light' ? '#1F2937' : 'text.secondary',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.12em',
+                  writingMode: 'vertical-rl',
+                  transform: 'rotate(180deg)',
                   whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  maxHeight: '100%',
                 }}>
                   {tech.category}
                 </Typography>
@@ -334,15 +404,20 @@ const AccordionTechCards: React.FC = () => {
                 </Box>
 
                 <Typography sx={{
-                  fontSize: '1.1rem', fontWeight: 700, color: 'text.primary',
-                  letterSpacing: '-0.02em', lineHeight: 1.2, mb: 1,
+                  fontSize: '1.1rem',
+                  fontWeight: 700,
+                  color: mode === 'light' ? '#111827' : 'text.primary',
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1.2,
+                  mb: 1,
                   whiteSpace: 'normal',
                 }}>
                   {tech.category}
                 </Typography>
 
                 <Typography sx={{
-                  fontSize: '0.82rem', color: 'text.secondary',
+                  fontSize: '0.82rem',
+                  color: mode === 'light' ? '#374151' : 'text.secondary',
                   lineHeight: 1.65, mb: 'auto',
                   display: '-webkit-box', WebkitLineClamp: 5, WebkitBoxOrient: 'vertical', overflow: 'hidden',
                 }}>
@@ -361,8 +436,11 @@ const AccordionTechCards: React.FC = () => {
               }}>
                 <Box sx={{ '& svg': { fontSize: '1.45rem', color: accent, mb: 1.5, display: 'block', opacity: 0.9 } }}>{Icon}</Box>
                 <Typography sx={{
-                  fontSize: '0.9rem', fontWeight: 700, color: 'text.primary',
-                  lineHeight: 1.25, letterSpacing: '-0.01em',
+                  fontSize: '0.9rem',
+                  fontWeight: 700,
+                  color: mode === 'light' ? '#111827' : 'text.primary',
+                  lineHeight: 1.25,
+                  letterSpacing: '-0.01em',
                 }}>
                   {tech.category}
                 </Typography>
@@ -379,7 +457,7 @@ const AccordionTechCards: React.FC = () => {
         gap: 2,
       }}>
         {technologiesData.map((tech, i) => {
-          const accent = cardAccents[i % cardAccents.length];
+          const accent = getCardAccent(i, mode);
           const Icon = getTechIcon(tech.category);
           const isOpen = hoveredIndex === i;
 
@@ -427,7 +505,12 @@ const AccordionTechCards: React.FC = () => {
                   }}>
                     {Icon}
                   </Box>
-                  <Typography sx={{ fontSize: '0.88rem', fontWeight: 700, color: 'text.primary', lineHeight: 1.25 }}>
+                  <Typography sx={{
+                    fontSize: '0.88rem',
+                    fontWeight: 700,
+                    color: mode === 'light' ? '#111827' : 'text.primary',
+                    lineHeight: 1.25,
+                  }}>
                     {tech.category}
                   </Typography>
                 </Box>
@@ -443,7 +526,7 @@ const AccordionTechCards: React.FC = () => {
                     >
                       <Typography sx={{
                         fontSize: '0.8rem',
-                        color: 'text.secondary',
+                        color: mode === 'light' ? '#374151' : 'text.secondary',
                         lineHeight: 1.6,
                       }}>
                         {tech.description}
@@ -594,7 +677,7 @@ const Services: React.FC = () => {
       {/* ── Scroll to Top FAB ── */}
       <ScrollToTopFab />
 
-      <Box sx={{ position: 'relative', zIndex: 2, py: { xs: 4, md: 6 } }}>
+      <Box sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
         <Container maxWidth="lg">
 
           {/* ── HERO ── */}
@@ -603,7 +686,7 @@ const Services: React.FC = () => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease }}
-            sx={{ textAlign: 'center', mb: { xs: 12, md: 16 }, pt: { xs: 4, md: 6 } }}
+            sx={{ textAlign: 'center', mb: { xs: 12, md: 16 } }}
           >
             <Box
               sx={{
@@ -753,7 +836,9 @@ const Services: React.FC = () => {
                           }}>
                             {service.badge ?? 'Service'}
                           </Box>
-                          <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>{service.title}</Typography>
+                          <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>
+                            <RenderTitleWithGradient title={service.title} />
+                          </Typography>
                           {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, fontStyle: 'italic', mb: 3.5 }}>{service.tagline}</Typography>}
                           {service.description.split('\n\n').map((para, i) => (
                             <Typography key={i} sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.975rem', mb: 2 }}>{para}</Typography>

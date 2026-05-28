@@ -29,7 +29,16 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <Box sx={{ backgroundColor: 'background.default', position: 'relative', overflow: 'hidden' }}>
+    <Box
+      sx={{
+        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#F5F3FF' : '#0B0A16',
+        borderTop: '1px solid',
+        borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+        position: 'relative',
+        overflow: 'hidden',
+        pt: isContactPage ? { xs: 8, md: 10 } : { xs: 8, md: 12 },
+      }}
+    >
       {/* CTA Banner */}
       {!isContactPage && (
         <Container maxWidth="lg">

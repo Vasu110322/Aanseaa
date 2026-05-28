@@ -231,7 +231,7 @@ const Products: React.FC = () => {
         radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
         ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
       `,
-      pt: { xs: 4, md: 5 }, pb: { xs: 4, md: 6 },
+      pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 },
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'
     }}>
       <style>{`

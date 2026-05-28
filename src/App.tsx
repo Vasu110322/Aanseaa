@@ -44,14 +44,13 @@ function ScrollToTop() {
 }
 
 function AppLayout() {
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
+
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%', overflowX: 'hidden' }}>
       <ScrollToTop />
       <Navbar />
-      <Box component="main" sx={{ flexGrow: 1, pt: isHomePage ? 0 : '64px' }}>
+      <Box component="main" sx={{ flexGrow: 1, pt: 0 }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<AboutUs />} />

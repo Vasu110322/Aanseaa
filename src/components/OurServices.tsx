@@ -255,8 +255,6 @@ const OurServices: React.FC = () => {
   const cardCount = servicesData.length;
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [domIndex, setDomIndex] = useState(1);
-  const [useTransition, setUseTransition] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -271,30 +269,7 @@ const OurServices: React.FC = () => {
   const dragStartX = useRef<number | null>(null);
   const dragCurX = useRef<number | null>(null);
   const centerWrapRef = useRef<HTMLDivElement>(null);
-
-  const performTransition = useCallback((targetActiveIndex: number, animate: boolean = true) => {
-    setUseTransition(animate);
-    if (targetActiveIndex === -1) {
-      setDomIndex(0);
-      setActiveIndex(cardCount - 1);
-    } else if (targetActiveIndex === cardCount) {
-      setDomIndex(cardCount + 1);
-      setActiveIndex(0);
-    } else {
-      setDomIndex(targetActiveIndex + 1);
-      setActiveIndex(targetActiveIndex);
-    }
-  }, [cardCount]);
-
-  const handleTransitionEnd = useCallback(() => {
-    if (domIndex === 0) {
-      setUseTransition(false);
-      setDomIndex(cardCount);
-    } else if (domIndex === cardCount + 1) {
-      setUseTransition(false);
-      setDomIndex(1);
-    }
-  }, [domIndex, cardCount]);
+  const mobileContainerRef = useRef<HTMLDivElement>(null);
 
   const onOpenService = useCallback(
     (key: string) => navigate(`/services?service=${encodeURIComponent(key)}`),
@@ -305,11 +280,61 @@ const OurServices: React.FC = () => {
     setNavDir(dir);
     setNavKey((k) => k + 1);
     setProgressKey((k) => k + 1);
-    performTransition(idx);
-  }, [performTransition]);
+    setActiveIndex(idx);
+  }, []);
 
-  const next = useCallback(() => goTo(activeIndexRef.current + 1, 1), [goTo]);
-  const prev = useCallback(() => goTo(activeIndexRef.current - 1, -1), [goTo]);
+  const next = useCallback(() => {
+    if (isMdUp) {
+      goTo(wrapIndex(activeIndexRef.current + 1, cardCount), 1);
+    } else {
+      const el = mobileContainerRef.current;
+      if (el) {
+        const cardWidth = el.scrollWidth / cardCount;
+        const nextIdx = (activeIndexRef.current + 1) % cardCount;
+        setActiveIndex(nextIdx);
+        el.scrollTo({ left: nextIdx * cardWidth, behavior: 'smooth' });
+      }
+    }
+  }, [goTo, cardCount, isMdUp]);
+
+  const prev = useCallback(() => {
+    if (isMdUp) {
+      goTo(wrapIndex(activeIndexRef.current - 1, cardCount), -1);
+    } else {
+      const el = mobileContainerRef.current;
+      if (el) {
+        const cardWidth = el.scrollWidth / cardCount;
+        const prevIdx = (activeIndexRef.current - 1 + cardCount) % cardCount;
+        setActiveIndex(prevIdx);
+        el.scrollTo({ left: prevIdx * cardWidth, behavior: 'smooth' });
+      }
+    }
+  }, [goTo, cardCount, isMdUp]);
+
+  const handleMobileScroll = useCallback(() => {
+    const el = mobileContainerRef.current;
+    if (!el) return;
+    const scrollLeft = el.scrollLeft;
+    const cardWidth = el.scrollWidth / cardCount;
+    if (cardWidth <= 0) return;
+    const index = Math.round(scrollLeft / cardWidth);
+    if (index >= 0 && index < cardCount && index !== activeIndexRef.current) {
+      setActiveIndex(index);
+    }
+  }, [cardCount]);
+
+  const handleDotClick = useCallback((idx: number) => {
+    if (isMdUp) {
+      goTo(idx, idx > activeIndex ? 1 : -1);
+    } else {
+      setActiveIndex(idx);
+      const el = mobileContainerRef.current;
+      if (el) {
+        const cardWidth = el.scrollWidth / cardCount;
+        el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+      }
+    }
+  }, [isMdUp, activeIndex, goTo, cardCount]);
 
   useEffect(() => {
     if (cardCount <= 1 || isPaused) return;
@@ -543,71 +568,42 @@ const OurServices: React.FC = () => {
                 })}
               </Box>
             )}
-
             {!isMdUp && (
-              <Box sx={{ position: 'relative', overflow: 'hidden' }}>
-                <Box
-                  onTransitionEnd={handleTransitionEnd}
-                  sx={{
-                    display: 'flex',
-                    transform: `translateX(calc(-${domIndex * 100}% + ${dragOffset}px))`,
-                    transition: (isDragging || !useTransition) ? 'none' : `transform ${SLIDE_MS}ms cubic-bezier(0.16, 1, 0.3, 1)`,
-                    willChange: 'transform',
-                  }}
-                >
-                  {/* Clone of the last card at the beginning */}
-                  {cardCount > 0 && (
-                    <Box
-                      key="clone-last"
-                      sx={{
-                        flex: '0 0 100%',
-                        display: 'flex',
-                        alignItems: 'stretch',
-                        justifyContent: 'center',
-                        px: { xs: 1.5, sm: 2 },
-                        pt: 2,
-                        pb: 1.5,
-                      }}
-                    >
-                      <ServiceCard
-                        service={servicesData[cardCount - 1]}
-                        isCenter={activeIndex === cardCount - 1}
-                        isSide={false}
-                        onOpen={onOpenService}
-                      />
-                    </Box>
-                  )}
-
-                  {/* Original cards */}
-                  {servicesData.map((service, i) => (
-                    <Box key={service.key} sx={{ flex: '0 0 100%', display: 'flex', alignItems: 'stretch', justifyContent: 'center', px: { xs: 1.5, sm: 2 }, pt: 2, pb: 1.5 }}>
-                      <ServiceCard service={service} isCenter={i === activeIndex} isSide={false} onOpen={onOpenService} />
-                    </Box>
-                  ))}
-
-                  {/* Clone of the first card at the end */}
-                  {cardCount > 0 && (
-                    <Box
-                      key="clone-first"
-                      sx={{
-                        flex: '0 0 100%',
-                        display: 'flex',
-                        alignItems: 'stretch',
-                        justifyContent: 'center',
-                        px: { xs: 1.5, sm: 2 },
-                        pt: 2,
-                        pb: 1.5,
-                      }}
-                    >
-                      <ServiceCard
-                        service={servicesData[0]}
-                        isCenter={activeIndex === 0}
-                        isSide={false}
-                        onOpen={onOpenService}
-                      />
-                    </Box>
-                  )}
-                </Box>
+              <Box
+                ref={mobileContainerRef}
+                onScroll={handleMobileScroll}
+                sx={{
+                  display: 'flex',
+                  overflowX: 'auto',
+                  gap: '20px',
+                  px: '24px',
+                  pb: 3,
+                  pt: 1,
+                  scrollbarWidth: 'none',
+                  '&::-webkit-scrollbar': { display: 'none' },
+                  scrollSnapType: 'x mandatory',
+                  scrollBehavior: 'smooth',
+                  WebkitOverflowScrolling: 'touch',
+                }}
+              >
+                {servicesData.map((service, i) => (
+                  <Box
+                    key={service.key}
+                    sx={{
+                      flex: '0 0 85%',
+                      scrollSnapAlign: 'center',
+                      display: 'flex',
+                      alignItems: 'stretch',
+                    }}
+                  >
+                    <ServiceCard
+                      service={service}
+                      isCenter={i === activeIndex}
+                      isSide={false}
+                      onOpen={onOpenService}
+                    />
+                  </Box>
+                ))}
               </Box>
             )}
 
@@ -630,7 +626,7 @@ const OurServices: React.FC = () => {
                 {servicesData.map((s, i) => (
                   <Box
                     key={s.key}
-                    onClick={() => goTo(i, i > activeIndex ? 1 : -1)}
+                    onClick={() => handleDotClick(i)}
                     sx={{
                       width: { xs: i === activeIndex ? 18 : 6, md: i === activeIndex ? 24 : 8 },
                       height: { xs: 6, md: 8 },

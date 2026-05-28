@@ -794,7 +794,7 @@ const Careers: React.FC = () => {
         }}
       />
 
-      <Box sx={{ position: 'relative', zIndex: 2, py: { xs: 2, sm: 3, md: 4 } }}>
+      <Box sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 15 }, pb: { xs: 2, sm: 3, md: 4 } }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
 
           {/* ── HERO ── */}

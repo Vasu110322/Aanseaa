@@ -289,15 +289,15 @@ const Navbar: React.FC<NavbarProps> = ({
   const colorModeButtonSx = {
     width: 36,
     height: 36,
-    color: 'rgba(255,255,255,0.9)',
-    border: '1px solid rgba(255,255,255,0.10)',
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    color: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)',
+    border: (theme: any) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.10)'}`,
+    backgroundColor: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)',
     '&:hover': {
-      backgroundColor: 'rgba(255,255,255,0.10)',
+      backgroundColor: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)',
       boxShadow: 'none',
       transform: 'none',
     },
-  } as const;
+  };
 
   const renderDropdownTrigger = (
     group: NavDropdownGroup,
@@ -816,11 +816,11 @@ const Navbar: React.FC<NavbarProps> = ({
               sx={{
                 width: 36,
                 height: 36,
-                color: 'rgba(255,255,255,0.9)',
-                border: '1px solid rgba(255,255,255,0.10)',
-                backgroundColor: 'rgba(255,255,255,0.06)',
+                color: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)',
+                border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.10)'}`,
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)',
                 '&:hover': {
-                  backgroundColor: 'rgba(255,255,255,0.10)',
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)',
                 },
               }}
             >
