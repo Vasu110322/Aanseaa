@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Box, Typography, Button, Container, useTheme } from '@mui/material';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import { Link as RouterLink } from 'react-router-dom';
 
 // Client logos for social proof stack
@@ -38,6 +39,45 @@ const NoiseSvg = () => (
 
 
 
+/* --- Animated Counter for Stats --- */
+const AnimatedCounter: React.FC<{ valueStr: string; color: string }> = ({ valueStr, color }) => {
+  const numericMatch = valueStr.match(/\d+/);
+  const targetNumber = numericMatch ? parseInt(numericMatch[0], 10) : 0;
+  const suffix = valueStr.replace(/\d+/g, '');
+
+  const [count, setCount] = useState(0);
+  const nodeRef = useRef(null);
+  const inView = useInView(nodeRef, { once: true, margin: '-20px' });
+
+  useEffect(() => {
+    if (inView && targetNumber > 0) {
+      let startTime: number;
+      const duration = 2000;
+      
+      const step = (timestamp: number) => {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+        setCount(Math.floor(easeOutQuart * targetNumber));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          setCount(targetNumber);
+        }
+      };
+      requestAnimationFrame(step);
+    } else if (targetNumber === 0) {
+      setCount(0);
+    }
+  }, [inView, targetNumber]);
+
+  return (
+    <Typography ref={nodeRef} sx={{ fontSize: '1.8rem', fontWeight: 800, color, lineHeight: 1 }}>
+      {count}{suffix}
+    </Typography>
+  );
+};
+
 /* ─── Floating dashboard card preview ────────────────────────────────────── */
 const FloatingPreview: React.FC = () => {
   const theme = useTheme();
@@ -60,7 +100,12 @@ const FloatingPreview: React.FC = () => {
   const labelColor = isLight ? '#666666' : 'rgba(255, 255, 255, 0.6)';
   const valueColor = isLight ? '#111827' : '#ffffff';
 
-  const chartBarDim = isLight ? 'rgba(124, 58, 237, 0.18)' : 'rgba(167, 139, 250, 0.35)';
+  // Use a darker, high-contrast bar color in light mode so chart bars remain visible
+  // and keep a softer purple tint for dark mode.
+  // For light mode we use a subtle gray-purple gradient to match the brand while ensuring contrast.
+  const chartBarBg = isLight
+    ? 'linear-gradient(to top, rgba(17,24,39,0.88), rgba(55,65,81,0.78))'
+    : 'rgba(167, 139, 250, 0.35)';
 
   return (
     <motion.div
@@ -107,7 +152,7 @@ const FloatingPreview: React.FC = () => {
               border: `1px solid ${cardBorder}`,
             }}>
               <Typography sx={{ fontSize: '0.75rem', color: labelColor, mb: 1 }}>{stat.label}</Typography>
-              <Typography sx={{ fontSize: '1.8rem', fontWeight: 800, color: valueColor, lineHeight: 1 }}>{stat.value}</Typography>
+              <AnimatedCounter valueStr={stat.value} color={valueColor} />
               <Typography sx={{ fontSize: '0.75rem', color: stat.color, mt: 0.5, fontWeight: 600 }}>{stat.change} this month</Typography>
             </Box>
           ))}
@@ -122,7 +167,7 @@ const FloatingPreview: React.FC = () => {
               {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
                 <Box key={i} sx={{
                   flex: 1, height: `${h}%`, borderRadius: '4px 4px 0 0',
-                  background: i === 10 ? 'linear-gradient(to top, #7C3AED, #a78bfa)' : chartBarDim,
+                  background: i === 10 ? 'linear-gradient(to top, #7C3AED, #a78bfa)' : chartBarBg,
                   transition: 'all 0.3s ease',
                 }} />
               ))}
@@ -324,17 +369,14 @@ const Hero: React.FC<HeroProps> = ({
                   cursor: 'default',
                 }}
               >
-                <Box
+                <AutoAwesomeIcon
                   sx={{
-                    width: 6,
-                    height: 6,
-                    borderRadius: '50%',
-                    backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
-                    animation: 'pringRingHero 2s ease-out infinite',
-                    '@keyframes pringRingHero': {
-                      '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
-                      '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
-                      '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                    fontSize: '1.1rem',
+                    color: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                    animation: 'pulseGlow 2s ease-in-out infinite',
+                    '@keyframes pulseGlow': {
+                      '0%, 100%': { opacity: 1, transform: 'scale(1)', filter: 'drop-shadow(0 0 4px rgba(167,139,250,0.4))' },
+                      '50%': { opacity: 0.6, transform: 'scale(0.95)', filter: 'drop-shadow(0 0 0px rgba(167,139,250,0))' },
                     }
                   }}
                 />

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { Box, Typography, Container, TextField, Button, Stack } from '@mui/material';
-import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
+import { Box, Typography, Container, TextField, Button, Stack, CircularProgress } from '@mui/material';
+import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence } from 'framer-motion';
 import {
   LocationOn as LocationOnIcon,
   Phone as PhoneIcon,
@@ -544,6 +544,8 @@ function BottomSection() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [attemptedSubmit, setAttemptedSubmit] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const emailLooksValid = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email.trim());
@@ -561,10 +563,40 @@ function BottomSection() {
   const errors = getErrors();
   const canSubmit = Object.keys(errors).length === 0;
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setAttemptedSubmit(true);
     if (!canSubmit) return;
-    setSubmitted(true);
+    
+    setIsSubmitting(true);
+    setSubmitError('');
+    
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: 'd9d9ec33-c880-45cb-b064-dc76008ff718',
+          subject: `New Contact Form Submission from ${formData.name}`,
+          from_name: formData.name,
+          ...formData
+        })
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        throw new Error(result.message || 'Something went wrong');
+      }
+    } catch (error: any) {
+      console.error('Email submission error:', error);
+      setSubmitError(error.message || 'Failed to send message. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputSx = {
@@ -643,215 +675,226 @@ function BottomSection() {
             We'll Respond As Quickly As Possible
           </Typography>
 
-          {submitted && (
-            <Box
-              sx={{
-                mb: 2.2,
-                px: 2,
-                py: 1.4,
-                borderRadius: '12px',
-                background: 'rgba(16,185,129,0.12)',
-                border: '1px solid rgba(110,231,183,0.28)',
-              }}
-            >
-              <Typography sx={{ fontFamily: FONT, fontSize: '0.88rem', color: 'rgba(110,231,183,0.9)', fontWeight: 600 }}>
-                Sent — we'll get back to you soon.
-              </Typography>
-            </Box>
-          )}
+          <AnimatePresence mode="wait">
+            {submitted ? (
+              <Box
+                component={motion.div}
+                key="success"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, textAlign: 'center', py: 4, minHeight: 300 }}
+              >
+                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, delay: 0.2 }}>
+                  <CheckCircleOutlineIcon sx={{ fontSize: 80, color: '#10B981', mb: 3 }} />
+                </motion.div>
+                <Typography variant="h5" sx={{ fontFamily: FONT, fontWeight: 700, color: C.textPrimary, mb: 2 }}>
+                  Message Sent!
+                </Typography>
+                <Typography sx={{ fontFamily: FONT, color: C.textMuted, fontSize: '1rem', mb: 5, lineHeight: 1.6, maxWidth: 300, mx: 'auto' }}>
+                  Thank you for reaching out. Our experts will get back to you shortly.
+                </Typography>
+              </Box>
+            ) : (
+              <Box
+                component={motion.div}
+                key="form"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              >
+                {submitError && (
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, p: 2, mb: 2.2, borderRadius: '12px', backgroundColor: 'rgba(244, 67, 54, 0.1)', border: '1px solid rgba(244, 67, 54, 0.25)', color: '#ef4444' }}>
+                    <Typography sx={{ fontFamily: FONT, fontSize: '0.85rem' }}>{submitError}</Typography>
+                  </Box>
+                )}
 
-          <Box
-            sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 2 }}
-          >
-            {[
-              { label: 'Your name', key: 'name', placeholder: 'Enter your name', type: 'text' },
-              { label: 'Email', key: 'email', placeholder: 'you@example.com', type: 'email' },
-            ].map((field) => {
-              const fieldKey = field.key as keyof typeof formData;
-              const fieldError = (errors as Record<string, string | undefined>)[field.key];
-              const showError = attemptedSubmit && Boolean(fieldError);
+                <Box
+                  sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 2 }}
+                >
+                  {[
+                    { label: 'Your name', key: 'name', placeholder: 'Enter your name', type: 'text' },
+                    { label: 'Email', key: 'email', placeholder: 'you@example.com', type: 'email' },
+                  ].map((field) => {
+                    const fieldKey = field.key as keyof typeof formData;
+                    const fieldError = (errors as Record<string, string | undefined>)[field.key];
+                    const showError = attemptedSubmit && Boolean(fieldError);
 
-              return (
-                <Box key={field.key}>
+                    return (
+                      <Box key={field.key}>
+                        <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
+                          {field.label}
+                        </Typography>
+                        <TextField
+                          fullWidth
+                          type={field.type}
+                          placeholder={field.placeholder}
+                          value={formData[fieldKey]}
+                          disabled={isSubmitting}
+                          onChange={(e) => setFormData((p) => ({ ...p, [field.key]: e.target.value }))}
+                          variant="outlined"
+                          error={showError}
+                          helperText={showError ? fieldError : ' '}
+                          sx={{
+                            ...inputSx,
+                            '& .MuiOutlinedInput-root': {
+                              ...inputSx['& .MuiOutlinedInput-root'],
+                              height: '46px',
+                            },
+                            '& .MuiFormHelperText-root': { mt: 0.6, ml: 0, fontFamily: FONT },
+                          }}
+                        />
+                      </Box>
+                    );
+                  })}
+                </Box>
+
+                <Box sx={{ mb: 3 }}>
                   <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
-                    {field.label}
+                    Message
                   </Typography>
                   <TextField
                     fullWidth
-                    type={field.type}
-                    placeholder={field.placeholder}
-                    value={formData[fieldKey]}
-                    disabled={submitted}
-                    onChange={(e) => {
-                      if (submitted) return;
-                      setFormData((p) => ({ ...p, [field.key]: e.target.value }));
-                    }}
+                    multiline
+                    rows={4}
+                    placeholder="Tell us what you need..."
+                    value={formData.message}
+                    disabled={isSubmitting}
+                    onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
                     variant="outlined"
-                    error={showError}
-                    helperText={showError ? fieldError : ' '}
-                    sx={{
-                      ...inputSx,
-                      '& .MuiOutlinedInput-root': {
-                        ...inputSx['& .MuiOutlinedInput-root'],
-                        height: '46px',
-                      },
-                      '& .MuiFormHelperText-root': { mt: 0.6, ml: 0, fontFamily: FONT },
-                    }}
+                    error={attemptedSubmit && Boolean(errors.message)}
+                    helperText={attemptedSubmit && errors.message ? errors.message : ' '}
+                    sx={{ ...inputSx, '& .MuiFormHelperText-root': { mt: 0.6, ml: 0, fontFamily: FONT } }}
                   />
                 </Box>
-              );
-            })}
-          </Box>
 
-          <Box sx={{ mb: 3 }}>
-            <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
-              Message
-            </Typography>
-            <TextField
-              fullWidth
-              multiline
-              rows={4}
-              placeholder="Tell us what you need..."
-              value={formData.message}
-              disabled={submitted}
-              onChange={(e) => {
-                if (submitted) return;
-                setFormData((p) => ({ ...p, message: e.target.value }));
-              }}
-              variant="outlined"
-              error={attemptedSubmit && Boolean(errors.message)}
-              helperText={attemptedSubmit && errors.message ? errors.message : ' '}
-              sx={{ ...inputSx, '& .MuiFormHelperText-root': { mt: 0.6, ml: 0, fontFamily: FONT } }}
-            />
-          </Box>
-
-          {/* Action row */}
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={{ xs: 1.6, sm: 0 }}
-            sx={{ alignItems: { xs: 'stretch', sm: 'center' }, gap: 0 }}
-          >
-            {/* Send button group */}
-            <Box sx={{ display: 'flex', width: { xs: '100%', sm: 'auto' }, flexShrink: 0 }}>
-              <Button
-                onClick={handleSubmit}
-                variant="contained"
-                disabled={submitted || !canSubmit}
-                sx={{
-                  minWidth: 'unset',
-                  width: 46,
-                  height: 46,
-                  borderRadius: '10px 0 0 10px',
-                  background: submitted ? 'rgba(16,185,129,0.9)' : C.violet,
-                  color: C.white,
-                  p: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: 'none',
-                  flexShrink: 0,
-                  transition: 'background 0.25s, transform 0.2s',
-                  '&:hover': submitted
-                    ? undefined
-                    : {
-                      background: '#6d28d9',
-                      transform: 'translateY(-1px)',
-                      boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
-                    },
-                  '&.Mui-disabled': {
-                    background: submitted ? 'rgba(16,185,129,0.85)' : 'rgba(124,58,237,0.35)',
-                    color: 'text.secondary',
-                  },
-                }}
-              >
-                {submitted ? <CheckCircleOutlineIcon sx={{ fontSize: 18 }} /> : <SendIcon sx={{ fontSize: 18 }} />}
-              </Button>
-
-              <Box
-                onClick={() => {
-                  if (submitted || !canSubmit) return;
-                  handleSubmit();
-                }}
-                sx={{
-                  height: 46,
-                  px: 2.2,
-                  flex: { xs: 1, sm: 'unset' },
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: { xs: 'center', sm: 'flex-start' },
-                  borderRadius: '0 10px 10px 0',
-                  background: submitted ? 'rgba(16,185,129,0.18)' : 'rgba(124,58,237,0.14)',
-                  border: `1px solid ${submitted ? 'rgba(110,231,183,0.28)' : 'rgba(124,58,237,0.22)'}`,
-                  borderLeft: 'none',
-                  cursor: submitted || !canSubmit ? 'not-allowed' : 'pointer',
-                  opacity: submitted || !canSubmit ? 0.75 : 1,
-                  transition: 'background 0.25s',
-                  '&:hover':
-                    submitted || !canSubmit ? undefined : { background: 'rgba(124,58,237,0.22)' },
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: FONT,
-                    fontSize: '0.88rem',
-                    fontWeight: 600,
-                    color: submitted ? 'rgba(110,231,183,0.95)' : C.violetLight,
-                    letterSpacing: '0.01em',
-                  }}
+                {/* Action row */}
+                <Stack
+                  direction={{ xs: 'column', sm: 'row' }}
+                  spacing={{ xs: 1.6, sm: 0 }}
+                  sx={{ alignItems: { xs: 'stretch', sm: 'center' }, gap: 0 }}
                 >
-                  {submitted ? 'Sent' : 'Send Message'}
-                </Typography>
+                  {/* Send button group */}
+                  <Box sx={{ display: 'flex', width: { xs: '100%', sm: 'auto' }, flexShrink: 0 }}>
+                    <Button
+                      onClick={handleSubmit}
+                      variant="contained"
+                      disabled={!canSubmit || isSubmitting}
+                      sx={{
+                        minWidth: 'unset',
+                        width: 46,
+                        height: 46,
+                        borderRadius: '10px 0 0 10px',
+                        background: C.violet,
+                        color: C.white,
+                        p: 0,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: 'none',
+                        flexShrink: 0,
+                        transition: 'background 0.25s, transform 0.2s',
+                        '&:hover': {
+                            background: '#6d28d9',
+                            transform: 'translateY(-1px)',
+                            boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
+                          },
+                        '&.Mui-disabled': {
+                          background: 'rgba(124,58,237,0.35)',
+                          color: 'text.secondary',
+                        },
+                      }}
+                    >
+                      {isSubmitting ? <CircularProgress size={18} color="inherit" /> : <SendIcon sx={{ fontSize: 18 }} />}
+                    </Button>
+
+                    <Box
+                      onClick={() => {
+                        if (!canSubmit || isSubmitting) return;
+                        handleSubmit();
+                      }}
+                      sx={{
+                        height: 46,
+                        px: 2.2,
+                        flex: { xs: 1, sm: 'unset' },
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: { xs: 'center', sm: 'flex-start' },
+                        borderRadius: '0 10px 10px 0',
+                        background: 'rgba(124,58,237,0.14)',
+                        border: '1px solid rgba(124,58,237,0.22)',
+                        borderLeft: 'none',
+                        cursor: !canSubmit || isSubmitting ? 'not-allowed' : 'pointer',
+                        opacity: !canSubmit || isSubmitting ? 0.75 : 1,
+                        transition: 'background 0.25s',
+                        '&:hover':
+                          !canSubmit || isSubmitting ? undefined : { background: 'rgba(124,58,237,0.22)' },
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: FONT,
+                          fontSize: '0.88rem',
+                          fontWeight: 600,
+                          color: C.violetLight,
+                          letterSpacing: '0.01em',
+                        }}
+                      >
+                        {isSubmitting ? 'Sending...' : 'Send Message'}
+                      </Typography>
+                    </Box>
+                  </Box>
+                  {/* Divider dot (desktop only) */}
+                  <Typography
+                    sx={{
+                      display: { xs: 'none', sm: 'inline' },
+                      color: 'rgba(255,255,255,0.12)',
+                      fontFamily: FONT,
+                      fontSize: '1rem',
+                      mx: 2,
+                      userSelect: 'none',
+                    }}
+                  >
+                    ·
+                  </Typography>
+
+                  {/* FIX 3: mailto link in action row */}
+                  <Box
+                    component="a"
+                    href="mailto:info@aanseaa.com"
+                    sx={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: { xs: 'center', sm: 'flex-start' },
+                      gap: 0.7,
+                      textDecoration: 'none',
+                      color: 'rgba(200,200,210,0.38)',
+                      transition: 'color 0.25s',
+                      '&:hover': { color: C.violetLight },
+                      '&:hover .mail-icon': { color: C.violetLight },
+                    }}
+                  >
+                    <MailOutlinedIcon
+                      className="mail-icon"
+                      sx={{ fontSize: 14, color: 'rgba(200,200,210,0.28)', transition: 'color 0.25s' }}
+                    />
+                    <Typography
+                      sx={{
+                        fontFamily: FONT,
+                        fontSize: '0.82rem',
+                        fontWeight: 400,
+                        color: 'inherit',
+                        letterSpacing: '0.01em',
+                        '& strong': { fontWeight: 500, color: 'rgba(167,139,250,0.65)' },
+                      }}
+                    >
+                      reach us at <Box component="strong">info@aanseaa.com</Box>
+                    </Typography>
+                  </Box>
+                </Stack>
               </Box>
-            </Box>
-
-            {/* Divider dot (desktop only) */}
-            <Typography
-              sx={{
-                display: { xs: 'none', sm: 'inline' },
-                color: 'rgba(255,255,255,0.12)',
-                fontFamily: FONT,
-                fontSize: '1rem',
-                mx: 2,
-                userSelect: 'none',
-              }}
-            >
-              ·
-            </Typography>
-
-            {/* FIX 3: mailto link in action row */}
-            <Box
-              component="a"
-              href="mailto:info@aanseaa.com"
-              sx={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: { xs: 'center', sm: 'flex-start' },
-                gap: 0.7,
-                textDecoration: 'none',
-                color: 'rgba(200,200,210,0.38)',
-                transition: 'color 0.25s',
-                '&:hover': { color: C.violetLight },
-                '&:hover .mail-icon': { color: C.violetLight },
-              }}
-            >
-              <MailOutlinedIcon
-                className="mail-icon"
-                sx={{ fontSize: 14, color: 'rgba(200,200,210,0.28)', transition: 'color 0.25s' }}
-              />
-              <Typography
-                sx={{
-                  fontFamily: FONT,
-                  fontSize: '0.82rem',
-                  fontWeight: 400,
-                  color: 'inherit',
-                  letterSpacing: '0.01em',
-                  '& strong': { fontWeight: 500, color: 'rgba(167,139,250,0.65)' },
-                }}
-              >
-                reach us at <Box component="strong">info@aanseaa.com</Box>
-              </Typography>
-            </Box>
-          </Stack>
+            )}
+          </AnimatePresence>
         </Box>
       </Box>
     </motion.div>

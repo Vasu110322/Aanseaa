@@ -26,6 +26,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
 import { useThemeMode } from '../ThemeContext';
+import TalkToUsDialog from './TalkToUsDialog';
 
 export interface NavbarProps {
   logoSrc?: string;
@@ -59,7 +60,7 @@ const NAV_CORPORATE: NavDropdownGroup = {
 };
 
 const NAV_SOLUTIONS: NavDropdownGroup = {
-  label: 'Product',
+  label: 'Solutions',
   items: [
     { label: 'Products', path: '/products' },
     { label: 'Services', path: '/services' },
@@ -173,6 +174,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileCorporateOpen, setMobileCorporateOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [isTalkToUsOpen, setIsTalkToUsOpen] = useState(false);
 
   const [corporateAnchor, setCorporateAnchor] = useState<null | HTMLElement>(null);
   const [solutionsAnchor, setSolutionsAnchor] = useState<null | HTMLElement>(null);
@@ -265,14 +267,6 @@ const Navbar: React.FC<NavbarProps> = ({
   }, [corporateAnchor, solutionsAnchor]);
 
   const showNavbarBackground = isHomePage && hasScrolled;
-  const glassCapsuleSx = {
-    borderRadius: 2,
-    border: '1px solid rgba(255,255,255,0.08)',
-    backgroundColor: showNavbarBackground ? NAVBAR_GLASS_BACKGROUND : NAVBAR_GLASS_BACKGROUND_IDLE,
-    backdropFilter: 'blur(10px)',
-    WebkitBackdropFilter: 'blur(10px)',
-    minHeight: 52,
-  } as const;
   const desktopNavItemSx = {
     ...navLinkUnderlineSx,
     typography: 'body2',
@@ -371,7 +365,10 @@ const Navbar: React.FC<NavbarProps> = ({
           slotProps={{
             paper: {
               elevation: 0,
-              sx: MENU_PAPER_SX,
+              sx: {
+                ...MENU_PAPER_SX,
+                backgroundColor: showNavbarBackground ? 'rgba(0, 0, 0, 0.92) !important' : `${NAVBAR_GLASS_BACKGROUND_IDLE} !important`,
+              },
             },
             list: {
               'aria-labelledby': `${which}-trigger`,
@@ -586,11 +583,12 @@ const Navbar: React.FC<NavbarProps> = ({
           Sign in
         </MuiLink>
         <Button
-          component={Link}
-          to="/contact"
+          onClick={() => {
+            setMobileOpen(false);
+            setIsTalkToUsOpen(true);
+          }}
           variant="outlined"
           fullWidth
-          onClick={() => setMobileOpen(false)}
           sx={{
             borderRadius: 999,
             backgroundColor: '#FFFFFF',
@@ -620,12 +618,12 @@ const Navbar: React.FC<NavbarProps> = ({
       elevation={0}
       sx={{
         backgroundImage: 'none',
-        backgroundColor: showNavbarBackground ? 'rgba(0, 0, 0, 0.92)' : 'transparent !important',
-        borderBottom: showNavbarBackground ? '1px solid rgba(255,255,255,0.08)' : 'none',
-        backdropFilter: showNavbarBackground ? 'blur(16px)' : 'none',
-        WebkitBackdropFilter: showNavbarBackground ? 'blur(16px)' : 'none',
+        backgroundColor: showNavbarBackground ? 'rgba(0, 0, 0, 0.92)' : NAVBAR_GLASS_BACKGROUND_IDLE,
+        borderBottom: '1px solid rgba(255,255,255,0.08)',
+        backdropFilter: showNavbarBackground ? 'blur(16px)' : 'blur(10px)',
+        WebkitBackdropFilter: showNavbarBackground ? 'blur(16px)' : 'blur(10px)',
         boxShadow: 'none',
-        top: { xs: 4, md: 6 },
+        top: 0,
         transition:
           'background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease',
         '& .MuiLink-root:not(.MuiButton-root)': {
@@ -641,16 +639,19 @@ const Navbar: React.FC<NavbarProps> = ({
         sx={{
           justifyContent: 'space-between',
           alignItems: 'center',
-          minHeight: { xs: 58, md: 66 },
+          minHeight: { xs: 52, md: 56 },
           px: { xs: 1.5, md: 3 },
           gap: { xs: 1, md: 2 },
+          width: '100%',
+          maxWidth: 1200,
+          mx: 'auto',
         }}
       >
         <Box
           sx={{
-            display: { xs: 'none', md: 'inline-flex' },
+            display: { xs: 'none', md: 'flex' },
             alignItems: 'center',
-            flexShrink: 0,
+            flex: 1,
           }}
         >
           <Box
@@ -660,7 +661,6 @@ const Navbar: React.FC<NavbarProps> = ({
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
-              flexShrink: 0,
             }}
           >
             <Box
@@ -678,55 +678,42 @@ const Navbar: React.FC<NavbarProps> = ({
         </Box>
 
         <Box
+          ref={navRef}
+          component="nav"
+          aria-label="Primary"
           sx={{
-            ...glassCapsuleSx,
-            display: { xs: 'none', md: 'inline-flex' },
+            display: { xs: 'none', md: 'flex' },
             alignItems: 'center',
-            gap: 1.25,
-            ml: 'auto',
-            pl: 1.75,
-            pr: 1.25,
-            py: 1,
+            gap: 2.5,
+            justifyContent: 'center',
           }}
         >
-          <Box
-            ref={navRef}
-            component="nav"
-            aria-label="Primary"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1.25,
-              flexWrap: 'nowrap',
-            }}
-          >
-            {NAV_SINGLE.map((item) => (
-              <MuiLink
-                key={item.path}
-                component={Link}
-                to={item.path}
-                underline="none"
-                sx={{
-                  ...desktopNavItemSx,
-                  py: 1,
-                }}
-              >
-                {item.label}
-              </MuiLink>
-            ))}
-            {renderDropdownTrigger(
-              NAV_CORPORATE,
-              corporateAnchor,
-              openCorporate,
-              'corporate',
-            )}
-            {renderDropdownTrigger(
-              NAV_SOLUTIONS,
-              solutionsAnchor,
-              openSolutions,
-              'solutions',
-            )}
-          </Box>
+          {NAV_SINGLE.map((item) => (
+            <MuiLink
+              key={item.path}
+              component={Link}
+              to={item.path}
+              underline="none"
+              sx={{
+                ...desktopNavItemSx,
+                py: 1,
+              }}
+            >
+              {item.label}
+            </MuiLink>
+          ))}
+          {renderDropdownTrigger(
+            NAV_CORPORATE,
+            corporateAnchor,
+            openCorporate,
+            'corporate',
+          )}
+          {renderDropdownTrigger(
+            NAV_SOLUTIONS,
+            solutionsAnchor,
+            openSolutions,
+            'solutions',
+          )}
           <MuiLink
             {...(isExternalHref(employeeLoginHref)
               ? { href: employeeLoginHref, target: '_blank', rel: 'noopener noreferrer' }
@@ -738,6 +725,17 @@ const Navbar: React.FC<NavbarProps> = ({
           >
             Sign in
           </MuiLink>
+        </Box>
+
+        <Box
+          sx={{
+            display: { xs: 'none', md: 'flex' },
+            alignItems: 'center',
+            gap: 1.25,
+            flex: 1,
+            justifyContent: 'flex-end',
+          }}
+        >
           <Tooltip title={colorModeLabel}>
             <IconButton
               aria-label={colorModeLabel}
@@ -748,8 +746,7 @@ const Navbar: React.FC<NavbarProps> = ({
             </IconButton>
           </Tooltip>
           <Button
-            component={Link}
-            to="/contact"
+            onClick={() => setIsTalkToUsOpen(true)}
             size="small"
             sx={{
               borderRadius: 999,
@@ -881,6 +878,7 @@ const Navbar: React.FC<NavbarProps> = ({
       >
         {drawer}
       </Drawer>
+      <TalkToUsDialog open={isTalkToUsOpen} onClose={() => setIsTalkToUsOpen(false)} />
     </AppBar>
   );
 };

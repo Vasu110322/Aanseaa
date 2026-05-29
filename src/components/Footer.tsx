@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Container, Typography, Divider, Link as MuiLink, Button } from '@mui/material';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import TalkToUsDialog from './TalkToUsDialog';
 
 const Footer: React.FC = () => {
   const location = useLocation();
   const isContactPage = location.pathname === '/contact';
+  const [isTalkToUsOpen, setIsTalkToUsOpen] = useState(false);
 
   const usefulLinks = [
     { label: 'Home', path: '/' },
@@ -116,8 +118,7 @@ const Footer: React.FC = () => {
               Ready to transform your business with cutting-edge technology? Get in touch with our team.
             </Typography>
             <Button
-              component={RouterLink}
-              to="/contact"
+              onClick={() => setIsTalkToUsOpen(true)}
               variant="contained"
               color="primary"
               size="large"
@@ -246,6 +247,7 @@ const Footer: React.FC = () => {
           </Typography>
         </Box>
       </Container>
+      <TalkToUsDialog open={isTalkToUsOpen} onClose={() => setIsTalkToUsOpen(false)} />
     </Box>
   );
 };
