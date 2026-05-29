@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Dialog,
-  DialogContent,
   TextField,
   Button,
   IconButton,
@@ -16,6 +15,7 @@ import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import ErrorOutlinedIcon from '@mui/icons-material/ErrorOutlined';
 import SendIcon from '@mui/icons-material/Send';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 
 export interface TalkToUsDialogProps {
   open: boolean;
@@ -46,7 +46,7 @@ const C = {
 };
 
 // Animation Variants
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -54,7 +54,7 @@ const containerVariants = {
   }
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 15 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }
 };
@@ -171,18 +171,20 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
       onClose={handleClose}
       maxWidth="sm"
       fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: { xs: '20px', md: '24px' },
-          backgroundColor: bgColor,
-          backgroundImage: 'none',
-          boxShadow: isLight 
-            ? '0 32px 64px rgba(124,58,237,0.15)' 
-            : '0 32px 64px rgba(0,0,0,0.6)',
-          m: { xs: 2, sm: 3 },
-          width: { xs: 'calc(100% - 32px)', sm: 'auto' },
-          overflow: 'hidden',
-          border: isLight ? 'none' : '1px solid rgba(255,255,255,0.08)'
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: { xs: '20px', md: '24px' },
+            backgroundColor: bgColor,
+            backgroundImage: 'none',
+            boxShadow: isLight 
+              ? '0 32px 64px rgba(124,58,237,0.15)' 
+              : '0 32px 64px rgba(0,0,0,0.6)',
+            m: { xs: 2, sm: 3 },
+            width: { xs: 'calc(100% - 32px)', sm: 'auto' },
+            overflow: 'hidden',
+            border: isLight ? 'none' : '1px solid rgba(255,255,255,0.08)'
+          }
         }
       }}
     >
@@ -316,20 +318,24 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                       onChange={handleChange}
                       variant="outlined"
                       sx={inputSx}
-                      SelectProps={{
-                        MenuProps: {
-                          PaperProps: {
-                            sx: {
-                              backgroundColor: C.cardBg,
-                              backgroundImage: 'none',
-                              border: `1px solid ${C.cardBorder}`,
-                              borderRadius: '12px',
-                              boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
-                              '& .MuiMenuItem-root': {
-                                fontFamily: FONT,
-                                fontSize: '0.9rem',
-                                color: C.textPrimary,
-                                py: 1.5,
+                      slotProps={{
+                        select: {
+                          MenuProps: {
+                            slotProps: {
+                              paper: {
+                                sx: {
+                                  backgroundColor: C.cardBg,
+                                  backgroundImage: 'none',
+                                  border: `1px solid ${C.cardBorder}`,
+                                  borderRadius: '12px',
+                                  boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+                                  '& .MuiMenuItem-root': {
+                                    fontFamily: FONT,
+                                    fontSize: '0.9rem',
+                                    color: C.textPrimary,
+                                    py: 1.5,
+                                  }
+                                }
                               }
                             }
                           }
