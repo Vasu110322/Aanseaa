@@ -24,7 +24,7 @@ import HomeWorkOutlinedIcon from '@mui/icons-material/HomeWorkOutlined';
 import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
 import LocalGroceryStoreOutlinedIcon from '@mui/icons-material/LocalGroceryStoreOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
-import { eyebrowSx } from '../design';
+const FONT = '"Inter", "Segoe UI", sans-serif';
 
 import healthcareImg from '/images/Product_Images/healthcare.jpg';
 import rentalCarImg from '/images/Product_Images/rental-car.jpg';
@@ -165,83 +165,135 @@ const Products: React.FC = () => {
   return (
     <Box
       sx={{
+        background: (theme) => `
+          radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
+          radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+          ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+        `,
         minHeight: '100vh',
-        bgcolor: 'background.default',
         position: 'relative',
         overflow: 'hidden',
-        py: { xs: 3, md: 3.5 },
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          inset: 0,
-          background: `
-            radial-gradient(800px 560px at 16% 12%, ${alpha(theme.palette.primary.main, 0.12)}, transparent 68%),
-            radial-gradient(700px 460px at 88% 58%, ${alpha(theme.palette.primary.main, 0.07)}, transparent 70%)
-          `,
-          pointerEvents: 'none',
-        },
+        fontFamily: FONT,
       }}
     >
-      <Container maxWidth="lg" sx={{ position: 'relative' }}>
+      {/* ── Background layers ── */}
+      <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(124,58,237,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
+      <Box sx={{ position: 'fixed', width: 600, height: 600, bottom: -150, right: -180, borderRadius: '50%', background: 'radial-gradient(circle,rgba(192,132,252,.08) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift2 28s ease-in-out infinite', '@keyframes drift2': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(-60px,-70px)' } } }} />
+      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.018, pointerEvents: 'none', zIndex: 0, backgroundImage: 'linear-gradient(rgba(167,139,250,1) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,1) 1px,transparent 1px)', backgroundSize: '80px 80px' }} />
+      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.03, pointerEvents: 'none', zIndex: 0, backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
+
+      <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
+        {/* ── HERO ── */}
         <Box
           component={motion.div}
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          sx={{
-            display: 'flex',
-            flexDirection: { xs: 'column', md: 'row' },
-            alignItems: { xs: 'flex-start', md: 'flex-end' },
-            justifyContent: 'space-between',
-            gap: { xs: 1.5, md: 3 },
-            mb: { xs: 2.5, md: 2.75 },
-          }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          sx={{ textAlign: 'center', mb: { xs: 8, md: 12 } }}
         >
-          <Box>
-            <Typography component="span" sx={[eyebrowSx, { mb: { xs: 1.25, md: 1.5 } }]}>
-              Our Products
-            </Typography>
-            <Typography
-              variant="h1"
+          {/* Badge */}
+          <Box
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 1,
+              px: 2.5,
+              py: 0.8,
+              mb: 4,
+              borderRadius: '999px',
+              border: '1px solid rgba(124, 58, 237, 0.35)',
+              backgroundColor: 'rgba(124, 58, 237, 0.1)',
+              backdropFilter: 'blur(8px)',
+              cursor: 'default',
+            }}
+          >
+            <Box
               sx={{
-                maxWidth: 720,
-                fontWeight: 700,
-                letterSpacing: '-0.04em',
-                lineHeight: 1.16,
-                fontSize: { xs: '1.85rem', sm: '2.2rem', md: '2.75rem' },
-                color: 'text.primary',
-                pb: 0.35,
+                width: 6,
+                height: 6,
+                borderRadius: '50%',
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                animation: 'pringRingProducts 2s ease-out infinite',
+                '@keyframes pringRingProducts': {
+                  '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
+                  '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
+                  '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                }
+              }}
+            />
+            <Typography
+              sx={{
+                color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                fontFamily: FONT,
               }}
             >
-              Industry products built for{' '}
-              <Box
-                component="em"
-                sx={{
-                  display: 'inline',
-                  fontStyle: 'italic',
-                  fontWeight: 400,
-                  lineHeight: 1.18,
-                  pr: '0.08em',
-                  background: theme.palette.mode === 'light'
-                    ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
-                    : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                real operations
-              </Box>
+              Our Products
             </Typography>
           </Box>
 
           <Typography
-            variant="body1"
+            variant="h1"
             sx={{
-              maxWidth: 360,
+              fontFamily: FONT,
+              fontSize: { xs: '2.5rem', sm: '3.2rem', md: '4rem', lg: '4.5rem' },
+              fontWeight: 700,
+              lineHeight: 1.08,
+              letterSpacing: '-0.04em',
+              mb: 3,
+              color: 'text.primary',
+            }}
+          >
+            Industry products built for{' '}
+            <Box
+              component="em"
+              sx={{
+                display: 'inline',
+                fontStyle: 'italic',
+                fontWeight: 400,
+                pr: '0.22em',
+                background: (theme) => theme.palette.mode === 'light'
+                  ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
+                  : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              real
+            </Box>{' '}
+            <Box
+              component="em"
+              sx={{
+                display: 'inline',
+                fontStyle: 'italic',
+                fontWeight: 400,
+                pr: '0.22em',
+                background: (theme) => theme.palette.mode === 'light'
+                  ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
+                  : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              operations
+            </Box>
+          </Typography>
+
+          <Typography
+            sx={{
               color: 'text.secondary',
-              lineHeight: 1.58,
-              fontSize: { xs: '0.88rem', md: '0.94rem' },
+              fontFamily: FONT,
+              fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
+              maxWidth: 640,
+              mx: 'auto',
+              fontWeight: 400,
+              lineHeight: 1.6,
+              px: { xs: 1, sm: 0 },
             }}
           >
             Browse ready-to-customize platforms for healthcare, commerce, logistics, rentals, and AI-enabled customer journeys.

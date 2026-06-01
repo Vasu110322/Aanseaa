@@ -53,7 +53,7 @@ const AnimatedCounter: React.FC<{ valueStr: string; color: string }> = ({ valueS
     if (inView && targetNumber > 0) {
       let startTime: number;
       const duration = 2000;
-      
+
       const step = (timestamp: number) => {
         if (!startTime) startTime = timestamp;
         const progress = Math.min((timestamp - startTime) / duration, 1);

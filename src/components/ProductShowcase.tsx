@@ -207,8 +207,8 @@ const ProductShowcase: React.FC = () => {
               backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
               backdropFilter: 'blur(20px)',
               border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.05)'}`,
-              boxShadow: (theme) => theme.palette.mode === 'light' 
-                ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)' 
+              boxShadow: (theme) => theme.palette.mode === 'light'
+                ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)'
                 : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
               overflow: 'hidden',
             }}
@@ -369,7 +369,7 @@ const ProductShowcase: React.FC = () => {
                 overflow: 'hidden',
                 minHeight: { xs: 'auto', md: 350 },
                 border: `1px solid ${active.name === 'ShiftLeft' ? 'rgba(253, 119, 3, 0.3)' : active.accent.from}`,
-                boxShadow: '0 22px 70px rgba(0,0,0,0.4)',
+                boxShadow: 'none',
                 background: (active.name === 'ShiftLeft' || active.name === 'LangOrch')
                   ? 'rgba(10, 10, 10, 0.95)'
                   : `

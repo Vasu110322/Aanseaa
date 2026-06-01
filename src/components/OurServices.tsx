@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box, Button, Card, Container, Typography,
   useMediaQuery, useTheme,
@@ -264,7 +264,46 @@ const OurServices: React.FC = () => {
   const [navDir, setNavDir] = useState<1 | -1>(1);
 
   const activeIndexRef = useRef(0);
+  const isResettingRef = useRef(false);
   useEffect(() => { activeIndexRef.current = activeIndex; }, [activeIndex]);
+
+  const elapsedRef = useRef(0);
+  const startTimeRef = useRef<number | null>(null);
+  const timerIdRef = useRef<any>(null);
+
+  const clearTimer = useCallback(() => {
+    if (timerIdRef.current) {
+      window.clearTimeout(timerIdRef.current);
+      timerIdRef.current = null;
+    }
+  }, []);
+
+  const scrollToCard = useCallback((targetIndex: number, smooth: boolean) => {
+    const el = mobileContainerRef.current;
+    if (!el) return;
+    const cardEl = el.children[targetIndex] as HTMLElement;
+    if (cardEl) {
+      const containerRect = el.getBoundingClientRect();
+      const cardRect = cardEl.getBoundingClientRect();
+      const targetLeft = el.scrollLeft + (cardRect.left - containerRect.left) - (containerRect.width - cardRect.width) / 2;
+      if (!smooth) {
+        isResettingRef.current = true;
+        const originalSnap = el.style.scrollSnapType;
+        el.style.scrollSnapType = 'none';
+        el.scrollTo({ left: targetLeft, behavior: 'auto' });
+        requestAnimationFrame(() => {
+          if (el) {
+            el.style.scrollSnapType = originalSnap;
+          }
+          setTimeout(() => {
+            isResettingRef.current = false;
+          }, 50);
+        });
+      } else {
+        el.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
+    }
+  }, []);
 
   const dragStartX = useRef<number | null>(null);
   const dragCurX = useRef<number | null>(null);
@@ -287,69 +326,140 @@ const OurServices: React.FC = () => {
     if (isMdUp) {
       goTo(wrapIndex(activeIndexRef.current + 1, cardCount), 1);
     } else {
-      const el = mobileContainerRef.current;
-      if (el) {
-        const cardWidth = el.scrollWidth / cardCount;
-        const nextIdx = (activeIndexRef.current + 1) % cardCount;
-        setActiveIndex(nextIdx);
-        el.scrollTo({ left: nextIdx * cardWidth, behavior: 'smooth' });
-      }
+      scrollToCard(activeIndexRef.current + 2, true);
     }
-  }, [goTo, cardCount, isMdUp]);
+  }, [goTo, cardCount, isMdUp, scrollToCard]);
 
   const prev = useCallback(() => {
     if (isMdUp) {
       goTo(wrapIndex(activeIndexRef.current - 1, cardCount), -1);
     } else {
-      const el = mobileContainerRef.current;
-      if (el) {
-        const cardWidth = el.scrollWidth / cardCount;
-        const prevIdx = (activeIndexRef.current - 1 + cardCount) % cardCount;
-        setActiveIndex(prevIdx);
-        el.scrollTo({ left: prevIdx * cardWidth, behavior: 'smooth' });
-      }
+      scrollToCard(activeIndexRef.current, true);
     }
-  }, [goTo, cardCount, isMdUp]);
+  }, [goTo, cardCount, isMdUp, scrollToCard]);
+
+  const triggerNext = useCallback(() => {
+    if (!isMdUp) {
+      next();
+    } else {
+      setNavDir(1);
+      setNavKey((k) => k + 1);
+      setActiveIndex((i) => wrapIndex(i + 1, cardCount));
+    }
+  }, [cardCount, isMdUp, next]);
+
+  const startTimer = useCallback((delay: number) => {
+    clearTimer();
+    startTimeRef.current = Date.now();
+    timerIdRef.current = window.setTimeout(() => {
+      elapsedRef.current = 0;
+      startTimeRef.current = null;
+      triggerNext();
+      startTimer(INTERVAL_MS);
+    }, delay);
+  }, [clearTimer, triggerNext]);
 
   const handleMobileScroll = useCallback(() => {
+    if (isResettingRef.current) return;
     const el = mobileContainerRef.current;
     if (!el) return;
-    const scrollLeft = el.scrollLeft;
-    const cardWidth = el.scrollWidth / cardCount;
-    if (cardWidth <= 0) return;
-    const index = Math.round(scrollLeft / cardWidth);
-    if (index >= 0 && index < cardCount && index !== activeIndexRef.current) {
-      setActiveIndex(index);
+    
+    const containerRect = el.getBoundingClientRect();
+    const containerCenter = containerRect.left + containerRect.width / 2;
+    
+    let closestIndex = 1;
+    let minDistance = Infinity;
+    
+    for (let i = 0; i < el.children.length; i++) {
+      const cardEl = el.children[i] as HTMLElement;
+      const cardRect = cardEl.getBoundingClientRect();
+      const cardCenter = cardRect.left + cardRect.width / 2;
+      const distance = Math.abs(cardCenter - containerCenter);
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIndex = i;
+      }
     }
-  }, [cardCount]);
+    
+    if (closestIndex === 0) {
+      scrollToCard(cardCount, false);
+      setActiveIndex(cardCount - 1);
+    } else if (closestIndex === cardCount + 1) {
+      scrollToCard(1, false);
+      setActiveIndex(0);
+    } else {
+      const realIndex = closestIndex - 1;
+      if (realIndex >= 0 && realIndex < cardCount && realIndex !== activeIndexRef.current) {
+        setActiveIndex(realIndex);
+      }
+    }
+  }, [cardCount, scrollToCard]);
 
   const handleDotClick = useCallback((idx: number) => {
     if (isMdUp) {
       goTo(idx, idx > activeIndex ? 1 : -1);
     } else {
       setActiveIndex(idx);
-      const el = mobileContainerRef.current;
-      if (el) {
-        const cardWidth = el.scrollWidth / cardCount;
-        el.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
+      scrollToCard(idx + 1, true);
+    }
+  }, [isMdUp, activeIndex, goTo, scrollToCard]);
+
+  const mobileRef = useCallback((node: HTMLDivElement | null) => {
+    if (node) {
+      mobileContainerRef.current = node;
+      requestAnimationFrame(() => {
+        scrollToCard(1, false);
+      });
+    }
+  }, [scrollToCard]);
+
+  const mobileServices = useMemo(() => {
+    if (cardCount === 0) return [];
+    return [
+      servicesData[cardCount - 1],
+      ...servicesData,
+      servicesData[0]
+    ];
+  }, [cardCount]);
+
+  // Handle activeIndex changes (including manual ones)
+  useEffect(() => {
+    setProgressKey((k) => k + 1);
+    elapsedRef.current = 0;
+    
+    if (!isPaused && cardCount > 1) {
+      startTimer(INTERVAL_MS);
+    } else {
+      clearTimer();
+      startTimeRef.current = null;
+    }
+
+    return () => clearTimer();
+  }, [activeIndex, cardCount, isPaused, startTimer, clearTimer]);
+
+  // Handle play/pause transitions reactively without restarting the slide progress from 0%
+  useEffect(() => {
+    if (cardCount <= 1) return;
+
+    if (isPaused) {
+      clearTimer();
+      if (startTimeRef.current !== null) {
+        elapsedRef.current += Date.now() - startTimeRef.current;
+        startTimeRef.current = null;
+      }
+    } else {
+      const remaining = INTERVAL_MS - elapsedRef.current;
+      if (remaining > 0) {
+        startTimer(remaining);
+      } else {
+        elapsedRef.current = 0;
+        triggerNext();
+        startTimer(INTERVAL_MS);
       }
     }
-  }, [isMdUp, activeIndex, goTo, cardCount]);
 
-  useEffect(() => {
-    if (cardCount <= 1 || isPaused) return;
-    const id = window.setInterval(() => {
-      if (!isMdUp) {
-        next();
-      } else {
-        setNavDir(1);
-        setNavKey((k) => k + 1);
-        setProgressKey((k) => k + 1);
-        setActiveIndex((i) => wrapIndex(i + 1, cardCount));
-      }
-    }, INTERVAL_MS);
-    return () => window.clearInterval(id);
-  }, [cardCount, isPaused, isMdUp, next]);
+    return () => clearTimer();
+  }, [isPaused, cardCount, startTimer, clearTimer, triggerNext]);
 
   useEffect(() => {
     if (navKey === 0) return;
@@ -414,7 +524,7 @@ const OurServices: React.FC = () => {
           content: '""', position: 'absolute', inset: 0, pointerEvents: 'none',
           background: `
             radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.08), transparent 40%),
-            radial-gradient(circle at 85% 80%, rgba(33, 150, 243, 0.05), transparent 40%)
+            radia l-gradient(circle at 85% 80%, rgba(33, 150, 243, 0.05), transparent 40%)
           `,
         },
       }}
@@ -568,9 +678,10 @@ const OurServices: React.FC = () => {
                 })}
               </Box>
             )}
+
             {!isMdUp && (
               <Box
-                ref={mobileContainerRef}
+                ref={mobileRef}
                 onScroll={handleMobileScroll}
                 sx={{
                   display: 'flex',
@@ -582,13 +693,12 @@ const OurServices: React.FC = () => {
                   scrollbarWidth: 'none',
                   '&::-webkit-scrollbar': { display: 'none' },
                   scrollSnapType: 'x mandatory',
-                  scrollBehavior: 'smooth',
                   WebkitOverflowScrolling: 'touch',
                 }}
               >
-                {servicesData.map((service, i) => (
+                {mobileServices.map((service: (typeof servicesData)[number], i: number) => (
                   <Box
-                    key={service.key}
+                    key={i === 0 ? 'cloned-last' : i === cardCount + 1 ? 'cloned-first' : service.key}
                     sx={{
                       flex: '0 0 85%',
                       scrollSnapAlign: 'center',
@@ -598,7 +708,11 @@ const OurServices: React.FC = () => {
                   >
                     <ServiceCard
                       service={service}
-                      isCenter={i === activeIndex}
+                      isCenter={
+                        (i === 0 && activeIndex === cardCount - 1) ||
+                        (i === cardCount + 1 && activeIndex === 0) ||
+                        (i > 0 && i <= cardCount && i - 1 === activeIndex)
+                      }
                       isSide={false}
                       onOpen={onOpenService}
                     />

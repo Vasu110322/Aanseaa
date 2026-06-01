@@ -40,7 +40,7 @@ const C = {
   cardBg: 'background.paper',
   cardBorder: 'divider',
   violet: '#7c3aed',
-  violetLight: '#a78bfa',
+  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
   textPrimary: 'text.primary',
   textMuted: 'text.secondary',
 };
@@ -260,7 +260,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                     borderRadius: '20px', border: '1px solid rgba(124,58,237,0.35)',
                     background: isLight ? 'rgba(124,58,237,0.08)' : 'rgba(124,58,237,0.18)', mb: 2 
                   }}>
-                    <Typography sx={{ fontFamily: FONT, fontSize: '0.65rem', fontWeight: 600, color: isLight ? '#6d28d9' : C.violetLight, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                    <Typography sx={{ fontFamily: FONT, fontSize: '0.65rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
                       LET'S CONNECT
                     </Typography>
                   </Box>

@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Box, Typography, Container, Avatar } from '@mui/material';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import StarIcon from '@mui/icons-material/Star';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
@@ -221,6 +221,54 @@ const TestimonialCard: React.FC<{
   </Box>
 );
 
+// ── Animated Counter Component ───────────────────────────────────────────────
+interface AnimatedCounterProps {
+  value: number;
+  decimals?: number;
+  suffix?: string;
+  duration?: number;
+}
+
+const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value, decimals = 0, suffix = '', duration = 1.5 }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { margin: "-50px 0px" });
+  const countRef = useRef(0);
+  countRef.current = count;
+
+  useEffect(() => {
+    let startTime: number | null = null;
+    let animationFrameId: number;
+
+    const startValue = countRef.current;
+    const targetValue = isInView ? value : 0;
+    const valueDifference = targetValue - startValue;
+
+    const animate = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = (timestamp - startTime) / 1000;
+      const progressPercentage = Math.min(progress / duration, 1);
+      const easedProgress = progressPercentage * (2 - progressPercentage);
+      const currentValue = startValue + easedProgress * valueDifference;
+      setCount(currentValue);
+
+      if (progress < duration) {
+        animationFrameId = requestAnimationFrame(animate);
+      } else {
+        setCount(targetValue);
+      }
+    };
+
+    animationFrameId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [isInView, value, duration]);
+
+  return <span ref={ref}>{count.toFixed(decimals)}{suffix}</span>;
+};
+
 // ── Main Testimonials Component ──────────────────────────────────────────────
 const Testimonials: React.FC = () => {
   return (
@@ -347,7 +395,7 @@ const Testimonials: React.FC = () => {
             }}>
               <Box>
                 <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
-                  99.8%
+                  <AnimatedCounter value={99.8} decimals={1} suffix="%" />
                 </Typography>
                 <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
                   Satisfaction
@@ -355,7 +403,7 @@ const Testimonials: React.FC = () => {
               </Box>
               <Box>
                 <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
-                  150+
+                  <AnimatedCounter value={150} decimals={0} suffix="+" />
                 </Typography>
                 <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
                   Deployments

@@ -3,6 +3,7 @@ import { Box, Typography } from '@mui/material';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Chatbot from './components/Chatbot';
 
 // Pages
 import Home from './pages/Home';
@@ -62,6 +63,7 @@ function AppLayout() {
         </Routes>
       </Box>
       <Footer />
+      <Chatbot />
     </Box>
   );
 }

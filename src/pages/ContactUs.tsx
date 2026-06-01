@@ -21,7 +21,7 @@ const C = {
   cardBorder: 'divider',
   cardBorderHover: 'rgba(124,58,237,0.45)',
   violet: '#7c3aed',
-  violetLight: '#a78bfa',
+  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
   violetBg: 'rgba(124,58,237,0.12)',
   violetBadge: 'rgba(124,58,237,0.18)',
   white: 'text.primary',
@@ -609,8 +609,8 @@ function BottomSection() {
       '& fieldset': { borderColor: C.cardBorder, transition: 'all 0.25s' },
       '&:hover fieldset': { borderColor: 'rgba(124,58,237,0.35)' },
       '&.Mui-focused fieldset': { borderColor: C.violet, borderWidth: '1px' },
-      '& input::placeholder': { color: 'rgba(200,200,210,0.22)', fontFamily: FONT },
-      '& textarea::placeholder': { color: 'rgba(200,200,210,0.22)', fontFamily: FONT },
+      '& input::placeholder': { color: 'text.disabled', fontFamily: FONT },
+      '& textarea::placeholder': { color: 'text.disabled', fontFamily: FONT },
     },
   };
 
@@ -722,7 +722,7 @@ function BottomSection() {
 
                     return (
                       <Box key={field.key}>
-                        <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
+                        <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'text.secondary', mb: 0.8 }}>
                           {field.label}
                         </Typography>
                         <TextField
@@ -750,7 +750,7 @@ function BottomSection() {
                 </Box>
 
                 <Box sx={{ mb: 3 }}>
-                  <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'rgba(200,200,210,0.38)', mb: 0.8 }}>
+                  <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'text.secondary', mb: 0.8 }}>
                     Message
                   </Typography>
                   <TextField
@@ -868,7 +868,7 @@ function BottomSection() {
                       justifyContent: { xs: 'center', sm: 'flex-start' },
                       gap: 0.7,
                       textDecoration: 'none',
-                      color: 'rgba(200,200,210,0.38)',
+                      color: 'text.secondary',
                       transition: 'color 0.25s',
                       '&:hover': { color: C.violetLight },
                       '&:hover .mail-icon': { color: C.violetLight },
@@ -876,7 +876,7 @@ function BottomSection() {
                   >
                     <MailOutlinedIcon
                       className="mail-icon"
-                      sx={{ fontSize: 14, color: 'rgba(200,200,210,0.28)', transition: 'color 0.25s' }}
+                      sx={{ fontSize: 14, color: 'text.secondary', transition: 'color 0.25s' }}
                     />
                     <Typography
                       sx={{
@@ -885,7 +885,7 @@ function BottomSection() {
                         fontWeight: 400,
                         color: 'inherit',
                         letterSpacing: '0.01em',
-                        '& strong': { fontWeight: 500, color: 'rgba(167,139,250,0.65)' },
+                        '& strong': { fontWeight: 500, color: (theme: any) => theme.palette.mode === 'light' ? '#6d28d9' : 'rgba(167,139,250,0.85)' },
                       }}
                     >
                       reach us at <Box component="strong">info@aanseaa.com</Box>

@@ -580,6 +580,8 @@ function CopyEmail() {
   const [copied, setCopied] = useState(false);
   const email = 'info@aanseaa.com';
   const V = useV();
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
 
   const handleCopy = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -628,15 +630,27 @@ function CopyEmail() {
         px: { xs: 1.5, sm: 2 },
         py: 1.4,
         borderRadius: '14px',
-        background: 'transparent',
-        border: `1.5px solid ${copied ? 'rgba(110,231,183,0.5)' : 'rgba(167,139,250,0.45)'}`,
+        background: copied
+          ? (isLight ? 'rgba(16, 185, 129, 0.05)' : 'rgba(16, 185, 129, 0.08)')
+          : (isLight ? 'rgba(124, 58, 237, 0.05)' : 'rgba(124, 58, 237, 0.08)'),
+        border: `1.5px solid ${
+          copied
+            ? (isLight ? 'rgba(16, 185, 129, 0.4)' : 'rgba(110, 231, 183, 0.5)')
+            : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.45)')
+        }`,
         transition: 'all 0.3s',
         userSelect: 'none',
         '&:hover': {
-          borderColor: copied ? 'rgba(110,231,183,0.7)' : V.mid,
+          borderColor: copied
+            ? (isLight ? '#059669' : 'rgba(110,231,183,0.7)')
+            : V.mid,
           boxShadow: copied
-            ? '0 0 28px rgba(16,185,129,0.25), inset 0 0 20px rgba(16,185,129,0.05)'
-            : `0 0 28px rgba(124,58,237,0.35), inset 0 0 20px rgba(124,58,237,0.07)`,
+            ? (isLight
+                ? '0 0 28px rgba(16,185,129,0.15), inset 0 0 20px rgba(16,185,129,0.02)'
+                : '0 0 28px rgba(16,185,129,0.25), inset 0 0 20px rgba(16,185,129,0.05)')
+            : (isLight
+                ? '0 0 28px rgba(124,58,237,0.15), inset 0 0 20px rgba(124,58,237,0.02)'
+                : `0 0 28px rgba(124,58,237,0.35), inset 0 0 20px rgba(124,58,237,0.07)`),
           transform: 'translateY(-2px)',
         },
         '&:active': { transform: 'translateY(0px)' },
@@ -648,8 +662,14 @@ function CopyEmail() {
           height: 36,
           borderRadius: '9px',
           flexShrink: 0,
-          background: copied ? 'rgba(16,185,129,0.12)' : 'rgba(124,58,237,0.15)',
-          border: `1px solid ${copied ? 'rgba(110,231,183,0.3)' : 'rgba(167,139,250,0.3)'}`,
+          background: copied
+            ? (isLight ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.12)')
+            : (isLight ? 'rgba(124, 58, 237, 0.15)' : 'rgba(124, 58, 237, 0.15)'),
+          border: `1px solid ${
+            copied
+              ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
+              : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.3)')
+          }`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -661,7 +681,11 @@ function CopyEmail() {
           height="16"
           viewBox="0 0 24 24"
           fill="none"
-          stroke={copied ? '#6ee7b7' : '#a78bfa'}
+          stroke={
+            copied
+              ? (isLight ? '#059669' : '#6ee7b7')
+              : (isLight ? '#6d28d9' : '#a78bfa')
+          }
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -678,7 +702,9 @@ function CopyEmail() {
             fontWeight: 600,
             letterSpacing: '-0.01em',
             lineHeight: 1.3,
-            color: copied ? '#6ee7b7' : '#e2d9ff',
+            color: copied
+              ? (isLight ? '#059669' : '#6ee7b7')
+              : (isLight ? '#1f2937' : '#e2d9ff'),
             transition: 'color 0.3s',
             fontFamily: FONT,
           }}
@@ -694,8 +720,14 @@ function CopyEmail() {
           borderRadius: '8px',
           flexShrink: 0,
           ml: 0.5,
-          background: copied ? 'rgba(16,185,129,0.15)' : 'rgba(124,58,237,0.12)',
-          border: `1px solid ${copied ? 'rgba(110,231,183,0.3)' : 'rgba(167,139,250,0.2)'}`,
+          background: copied
+            ? (isLight ? 'rgba(16, 185, 129, 0.15)' : 'rgba(16, 185, 129, 0.15)')
+            : (isLight ? 'rgba(124, 58, 237, 0.12)' : 'rgba(124, 58, 237, 0.12)'),
+          border: `1px solid ${
+            copied
+              ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
+              : (isLight ? 'rgba(124, 58, 237, 0.2)' : 'rgba(167, 139, 250, 0.2)')
+          }`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -704,7 +736,7 @@ function CopyEmail() {
         }}
       >
         {copied ? (
-          <CheckIcon sx={{ fontSize: 15, color: '#6ee7b7' }} />
+          <CheckIcon sx={{ fontSize: 15, color: isLight ? '#059669' : '#6ee7b7' }} />
         ) : (
           <ContentCopyIcon sx={{ fontSize: 15, color: V.mid }} />
         )}

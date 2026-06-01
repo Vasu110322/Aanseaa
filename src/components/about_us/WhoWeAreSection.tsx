@@ -141,17 +141,21 @@ const WhoWeAreSection: React.FC = () => {
                                 borderRadius: '32px',
                                 overflow: 'hidden',
                                 aspectRatio: { xs: '4/3', md: '10/13' }, // Tall portrait aspect ratio
-                                boxShadow: `0 40px 80px ${alpha(theme.palette.common.black, 0.5)}`,
+                                boxShadow: 'none',
                                 border: `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
                                 transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
                                 '&:hover': {
-                                    boxShadow: `0 0 60px ${alpha(theme.palette.primary.main, 0.4)}, 0 50px 100px ${alpha(theme.palette.common.black, 0.6)}`,
+                                    boxShadow: 'none',
                                     borderColor: alpha(theme.palette.primary.main, 0.5),
+                                    '& .about-team-img': {
+                                        transform: 'scale(1.06)',
+                                    }
                                 }
                             }}
                         >
                             <Box
                                 component="img"
+                                className="about-team-img"
                                 src={aboutimg}
                                 alt="Technology Solutions Team"
                                 sx={{
@@ -162,6 +166,7 @@ const WhoWeAreSection: React.FC = () => {
                                     position: 'absolute',
                                     top: 0,
                                     left: 0,
+                                    transition: 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
                                 }}
                             />
                         </Box>
