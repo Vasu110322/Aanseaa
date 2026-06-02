@@ -71,7 +71,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  
+
   // Validation
   const emailLooksValid = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email.trim());
   const isValid = formData.name.trim() && emailLooksValid(formData.email) && formData.message.trim() && formData.service;
@@ -84,7 +84,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
     e.preventDefault();
     if (!isValid) return;
     setStatus('loading');
-    
+
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -131,24 +131,24 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
       fontSize: '0.9rem',
       fontFamily: FONT,
       transition: 'all 0.3s ease',
-      '& fieldset': { 
-        borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)', 
+      '& fieldset': {
+        borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)',
         borderWidth: '1px',
         transition: 'all 0.3s ease'
       },
       '&:hover': {
         backgroundColor: isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)',
       },
-      '&:hover fieldset': { 
-        borderColor: isLight ? 'rgba(124,58,237,0.3)' : 'rgba(167,139,250,0.3)' 
+      '&:hover fieldset': {
+        borderColor: isLight ? 'rgba(124,58,237,0.3)' : 'rgba(167,139,250,0.3)'
       },
       '&.Mui-focused': {
         backgroundColor: isLight ? '#fff' : 'rgba(20,26,33,0.8)',
         boxShadow: isLight ? '0 4px 20px rgba(124,58,237,0.08)' : '0 4px 20px rgba(167,139,250,0.1)',
       },
-      '&.Mui-focused fieldset': { 
-        borderColor: C.violet, 
-        borderWidth: '2px' 
+      '&.Mui-focused fieldset': {
+        borderColor: C.violet,
+        borderWidth: '2px'
       },
       '& input::placeholder': { color: 'rgba(150,150,150,0.6)', fontFamily: FONT, opacity: 1 },
       '& textarea::placeholder': { color: 'rgba(150,150,150,0.6)', fontFamily: FONT, opacity: 1 },
@@ -166,8 +166,8 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
   const bgColor = isLight ? '#ffffff' : '#111827';
 
   return (
-    <Dialog 
-      open={open} 
+    <Dialog
+      open={open}
       onClose={handleClose}
       maxWidth="sm"
       fullWidth
@@ -177,23 +177,26 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
             borderRadius: { xs: '20px', md: '24px' },
             backgroundColor: bgColor,
             backgroundImage: 'none',
-            boxShadow: isLight 
-              ? '0 32px 64px rgba(124,58,237,0.15)' 
+            boxShadow: isLight
+              ? '0 32px 64px rgba(124,58,237,0.15)'
               : '0 32px 64px rgba(0,0,0,0.6)',
             m: { xs: 2, sm: 3 },
             width: { xs: 'calc(100% - 32px)', sm: 'auto' },
+            maxHeight: 'calc(100vh - 48px)',
+            display: 'flex',
+            flexDirection: 'column',
             overflow: 'hidden',
             border: isLight ? 'none' : '1px solid rgba(255,255,255,0.08)'
           }
         }
       }}
     >
-      <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', overflowY: 'auto', maxHeight: '100%' }}>
         {/* FORM PANEL */}
         <Box
           sx={{
             flex: 1,
-            p: { xs: 4, sm: 5 },
+            p: { xs: 2.5, sm: 3.5 },
             position: 'relative',
             display: 'flex',
             flexDirection: 'column'
@@ -201,7 +204,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
         >
           <IconButton
             onClick={handleClose}
-            sx={{ position: 'absolute', top: 16, right: 16, color: C.textMuted, '&:hover': { background: isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' } }}
+            sx={{ position: 'absolute', top: 12, right: 12, color: C.textMuted, '&:hover': { background: isLight ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)' } }}
           >
             <CloseIcon />
           </IconButton>
@@ -225,8 +228,8 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                 <Typography sx={{ fontFamily: FONT, color: C.textMuted, fontSize: '1rem', mb: 5, lineHeight: 1.6, maxWidth: 300 }}>
                   Thank you for reaching out. Our experts will get back to you shortly.
                 </Typography>
-                <Button 
-                  variant="outlined" 
+                <Button
+                  variant="outlined"
                   onClick={handleClose}
                   sx={{
                     borderRadius: 999,
@@ -255,19 +258,19 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                 sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}
               >
                 <motion.div variants={itemVariants}>
-                  <Box sx={{ 
-                    display: 'inline-flex', alignItems: 'center', px: 1.5, py: 0.5, 
+                  <Box sx={{
+                    display: 'inline-flex', alignItems: 'center', px: 1.5, py: 0.5,
                     borderRadius: '20px', border: '1px solid rgba(124,58,237,0.35)',
-                    background: isLight ? 'rgba(124,58,237,0.08)' : 'rgba(124,58,237,0.18)', mb: 2 
+                    background: isLight ? 'rgba(124,58,237,0.08)' : 'rgba(124,58,237,0.18)', mb: 1.5
                   }}>
-                    <Typography sx={{ fontFamily: FONT, fontSize: '0.65rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                    <Typography sx={{ fontFamily: FONT, fontSize: '0.62rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                       LET'S CONNECT
                     </Typography>
                   </Box>
-                  <Typography sx={{ fontFamily: FONT, fontSize: '1.4rem', fontWeight: 700, color: C.textPrimary, mb: 1 }}>
+                  <Typography sx={{ fontFamily: FONT, fontSize: '1.25rem', fontWeight: 700, color: C.textPrimary, mb: 0.5 }}>
                     Send a Quick Message
                   </Typography>
-                  <Typography sx={{ fontFamily: FONT, fontSize: '0.9rem', color: C.textMuted, mb: 4 }}>
+                  <Typography sx={{ fontFamily: FONT, fontSize: '0.82rem', color: C.textMuted, mb: 2.5 }}>
                     Fill out the form below and we'll route it to the right team right away.
                   </Typography>
                 </motion.div>
@@ -281,37 +284,44 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                   </motion.div>
                 )}
 
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, mb: 4 }}>
-                  <motion.div variants={itemVariants}>
-                    <TextField
-                      required
-                      fullWidth
-                      label="Full Name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      variant="outlined"
-                      sx={inputSx}
-                    />
-                  </motion.div>
-                  <motion.div variants={itemVariants}>
-                    <TextField
-                      required
-                      fullWidth
-                      label="Email Address"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      variant="outlined"
-                      sx={inputSx}
-                    />
-                  </motion.div>
+                {/* Grid container for input fields to save vertical space */}
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mb: 3 }}>
+                  <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+                    <motion.div variants={itemVariants}>
+                      <TextField
+                        required
+                        fullWidth
+                        size="small"
+                        label="Full Name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        variant="outlined"
+                        sx={inputSx}
+                      />
+                    </motion.div>
+                    <motion.div variants={itemVariants}>
+                      <TextField
+                        required
+                        fullWidth
+                        size="small"
+                        label="Email Address"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        variant="outlined"
+                        sx={inputSx}
+                      />
+                    </motion.div>
+                  </Box>
+
                   <motion.div variants={itemVariants}>
                     <TextField
                       required
                       fullWidth
                       select
+                      size="small"
                       label="Interested Product/Service"
                       name="service"
                       value={formData.service}
@@ -333,7 +343,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                                     fontFamily: FONT,
                                     fontSize: '0.9rem',
                                     color: C.textPrimary,
-                                    py: 1.5,
+                                    py: 1,
                                   }
                                 }
                               }
@@ -347,12 +357,14 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                       ))}
                     </TextField>
                   </motion.div>
+
                   <motion.div variants={itemVariants}>
                     <TextField
                       required
                       fullWidth
                       multiline
-                      rows={3}
+                      size="small"
+                      rows={2.5}
                       label="Message"
                       name="message"
                       value={formData.message}
@@ -365,25 +377,25 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
 
                 <Box sx={{ mt: 'auto' }}>
                   <motion.div variants={itemVariants}>
-                    <Button 
+                    <Button
                       type="submit"
                       form="talk-to-us-form"
-                      variant="contained" 
+                      variant="contained"
                       fullWidth
                       disabled={status === 'loading' || !isValid}
                       endIcon={status === 'loading' ? <CircularProgress size={18} color="inherit" /> : <SendIcon sx={{ fontSize: 16 }} />}
                       sx={{
                         borderRadius: '12px',
-                        py: 1.4,
+                        py: 1.2,
                         fontFamily: FONT,
                         fontWeight: 600,
-                        fontSize: '1rem',
+                        fontSize: '0.95rem',
                         backgroundColor: C.violet,
                         color: '#fff',
                         textTransform: 'none',
                         boxShadow: '0 4px 14px rgba(124,58,237,0.3)',
                         transition: 'all 0.3s ease',
-                        '&:hover': { 
+                        '&:hover': {
                           backgroundColor: '#6D28D9',
                           transform: 'translateY(-2px)',
                           boxShadow: '0 8px 24px rgba(124,58,237,0.4)',
