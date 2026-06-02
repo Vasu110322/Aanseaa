@@ -363,13 +363,13 @@ const OurServices: React.FC = () => {
     if (isResettingRef.current) return;
     const el = mobileContainerRef.current;
     if (!el) return;
-    
+
     const containerRect = el.getBoundingClientRect();
     const containerCenter = containerRect.left + containerRect.width / 2;
-    
+
     let closestIndex = 1;
     let minDistance = Infinity;
-    
+
     for (let i = 0; i < el.children.length; i++) {
       const cardEl = el.children[i] as HTMLElement;
       const cardRect = cardEl.getBoundingClientRect();
@@ -380,7 +380,7 @@ const OurServices: React.FC = () => {
         closestIndex = i;
       }
     }
-    
+
     if (closestIndex === 0) {
       scrollToCard(cardCount, false);
       setActiveIndex(cardCount - 1);
@@ -426,7 +426,7 @@ const OurServices: React.FC = () => {
   useEffect(() => {
     setProgressKey((k) => k + 1);
     elapsedRef.current = 0;
-    
+
     if (!isPaused && cardCount > 1) {
       startTimer(INTERVAL_MS);
     } else {
@@ -516,7 +516,7 @@ const OurServices: React.FC = () => {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       sx={{
-        py: { xs: 8, md: 13 },
+        py: { xs: 4, md: 6 },
         backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',

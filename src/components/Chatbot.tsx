@@ -22,11 +22,18 @@ interface Message {
   timestamp: Date;
 }
 
-const Chatbot: React.FC = () => {
+interface ChatbotProps {
+  isOpen?: boolean;
+  setIsOpen?: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSetIsOpen }) => {
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [localIsOpen, setLocalIsOpen] = useState(false);
+  const isOpen = propIsOpen !== undefined ? propIsOpen : localIsOpen;
+  const setIsOpen = propSetIsOpen !== undefined ? propSetIsOpen : setLocalIsOpen;
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'welcome',
@@ -37,7 +44,6 @@ const Chatbot: React.FC = () => {
   ]);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -130,107 +136,16 @@ const Chatbot: React.FC = () => {
     }, 1200);
   };
 
-  // Pulse ring animation variables
-  const pulseVariants = {
-    animate: {
-      boxShadow: [
-        '0 0 0 0 rgba(124, 58, 237, 0.4)',
-        '0 0 0 14px rgba(124, 58, 237, 0)',
-      ],
-      transition: {
-        duration: 2,
-        repeat: Infinity,
-        ease: 'easeOut' as any,
-      },
-    },
-  };
-
   return (
     <Box sx={{ position: 'fixed', bottom: 24, right: 24, zIndex: 1000, fontFamily: 'inherit' }}>
       {/* Styles for bouncing animation */}
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         @keyframes chatbot-bounce {
           0%, 80%, 100% { transform: scale(0); }
           40% { transform: scale(1.0); }
         }
       `}} />
-
-      {/* Floating Chat Bubble Toggle Button */}
-      <AnimatePresence>
-        {!isOpen && (
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-            style={{ position: 'relative' }}
-          >
-            {/* Greeting tooltip popup */}
-            {showTooltip && (
-              <Box
-                component={motion.div}
-                initial={{ opacity: 0, x: 20, scale: 0.8 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                sx={{
-                  position: 'absolute',
-                  right: 70,
-                  top: 10,
-                  whiteSpace: 'nowrap',
-                  backgroundColor: isLight ? 'rgba(255, 255, 255, 0.92)' : 'rgba(15, 23, 42, 0.92)',
-                  backdropFilter: 'blur(8px)',
-                  border: `1px solid ${isLight ? 'rgba(124, 58, 237, 0.15)' : 'rgba(255,255,255,0.08)'}`,
-                  borderRadius: '12px',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
-                  px: 2,
-                  py: 1,
-                  color: 'text.primary',
-                  pointerEvents: 'none',
-                }}
-              >
-                <Typography sx={{ fontSize: '0.8rem', fontWeight: 650 }}>Ask Aanseaa AI! 👋</Typography>
-              </Box>
-            )}
-
-            {/* Main Circle Trigger */}
-            <motion.div
-              variants={pulseVariants}
-              animate="animate"
-              style={{ borderRadius: '50%' }}
-            >
-              <IconButton
-                onClick={() => setIsOpen(true)}
-                onMouseEnter={() => setShowTooltip(true)}
-                onMouseLeave={() => setShowTooltip(false)}
-                sx={{
-                  width: 58,
-                  height: 58,
-                  p: 0,
-                  backgroundColor: isLight ? '#FFFFFF' : '#111115',
-                  border: `2px solid ${isLight ? 'rgba(124, 58, 237, 0.2)' : 'rgba(255, 255, 255, 0.1)'}`,
-                  boxShadow: '0 8px 32px rgba(124, 58, 237, 0.2)',
-                  transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                  '&:hover': {
-                    backgroundColor: isLight ? '#F5F3FF' : '#171721',
-                    borderColor: '#7C3AED',
-                  },
-                }}
-              >
-                <Box
-                  component="img"
-                  src={aiAvatar}
-                  alt="Aanseaa AI Mascot"
-                  sx={{
-                    width: '100%',
-                    height: '100%',
-                    borderRadius: '50%',
-                    objectFit: 'cover',
-                  }}
-                />
-              </IconButton>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Chat Window Panel */}
       <AnimatePresence>
@@ -332,9 +247,9 @@ const Chatbot: React.FC = () => {
                       sx={{
                         p: 1.75,
                         borderRadius: isAI ? '16px 16px 16px 4px' : '16px 16px 4px 16px',
-                        backgroundColor: isAI
+                        background: isAI
                           ? (isLight ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.05)')
-                          : '#7C3AED',
+                          : 'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',
                         color: isAI ? 'text.primary' : '#FFFFFF',
                         border: isAI
                           ? `1px solid ${isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)'}`
@@ -342,7 +257,7 @@ const Chatbot: React.FC = () => {
                         boxShadow: isAI ? 'none' : '0 4px 12px rgba(124, 58, 237, 0.15)',
                       }}
                     >
-                      <Typography sx={{ fontSize: '0.84rem', lineHeight: 1.5, whiteSpace: 'pre-line' }}>
+                      <Typography sx={{ fontSize: '0.84rem', lineHeight: 1.5, whiteSpace: 'pre-line', color: 'inherit' }}>
                         {msg.text}
                       </Typography>
                     </Box>

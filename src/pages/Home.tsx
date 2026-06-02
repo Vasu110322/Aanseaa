@@ -15,7 +15,7 @@ const Home: React.FC = () => {
         background: (theme) => `
           radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
           radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
-          ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+          ${theme.palette.background.default}
         `,
       }}
     >

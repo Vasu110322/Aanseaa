@@ -87,7 +87,7 @@ const LogoMarquee: React.FC = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 1.2, delay: 0.5 }}
       sx={{
-        py: { xs: 3, md: 4 },
+        py: { xs: 3, md: 5 },
         backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',

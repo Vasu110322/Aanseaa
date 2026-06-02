@@ -9,32 +9,40 @@ import type { Variants } from 'framer-motion';
 // Small uppercase label above headings
 export const eyebrowSx = (theme: Theme) => {
     const isLight = theme.palette.mode === 'light';
-    const mainColor = isLight ? '#5b21b6' : '#a78bfa'; // Darker violet for light mode
-    const mainAlpha28 = isLight ? 'rgba(91, 33, 182, 0.28)' : 'rgba(167,139,250,0.28)';
-    const bgAlpha10 = isLight ? 'rgba(91, 33, 182, 0.10)' : 'rgba(124,58,237,0.10)';
+    const mainColor = isLight ? '#6d28d9' : '#a78bfa';
+    const borderColor = isLight ? 'rgba(124, 58, 237, 0.35)' : 'rgba(124, 58, 237, 0.35)';
+    const bgColor = 'rgba(124, 58, 237, 0.1)';
+    const dotColor = isLight ? '#5b21b6' : '#a78bfa';
 
     return {
         display: 'inline-flex',
         alignItems: 'center',
         gap: '8px',
-        px: 2.2,
-        py: 0.7,
-        mb: 3,
+        px: { xs: 1.8, sm: 2.5 },
+        py: { xs: 0.6, sm: 0.8 },
+        mb: { xs: 3, sm: 4 },
         borderRadius: '999px',
-        border: `1px solid ${mainAlpha28}`,
-        backgroundColor: bgAlpha10,
+        border: `1px solid ${borderColor}`,
+        backgroundColor: bgColor,
+        backdropFilter: 'blur(8px)',
         color: mainColor,
-        fontSize: '0.72rem',
-        fontWeight: 700,
-        letterSpacing: '0.2em',
+        fontSize: { xs: '0.72rem', sm: '0.82rem' },
+        fontWeight: 600,
+        letterSpacing: '0.06em',
         textTransform: 'uppercase' as const,
+        cursor: 'default',
+        transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+        '&:hover': {
+            transform: 'scale(1.05)',
+            boxShadow: `0 0 16px ${isLight ? 'rgba(91,33,182,0.22)' : 'rgba(124,58,237,0.28)'}`,
+        },
         '&::before': {
             content: '""',
             display: 'block',
             width: '6px',
             height: '6px',
             borderRadius: '50%',
-            backgroundColor: mainColor,
+            backgroundColor: dotColor,
             animation: 'pringRing 2s ease-out infinite',
         },
         '@keyframes pringRing': {
@@ -56,7 +64,7 @@ export const gradientTextSx = (theme: Theme) => ({
 
 // Standard section layout
 export const sectionSx = {
-    py: { xs: 6, md: 8 },
+    py: { xs: 4, md: 6 },
     position: 'relative' as const,
     overflow: 'hidden' as const,
 };

@@ -34,7 +34,7 @@ const MissionVisionOverview: React.FC = () => {
   return (
     <Box
       sx={{
-        py: { xs: 6, md: 9 },
+        py: { xs: 4, md: 6 },
         backgroundColor: 'transparent',
         position: 'relative',
       }}
@@ -117,8 +117,8 @@ const MissionVisionOverview: React.FC = () => {
                   backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
                   backdropFilter: 'blur(20px)',
                   border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
-                  boxShadow: (theme) => theme.palette.mode === 'light' 
-                    ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)' 
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)'
                     : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
                   overflow: 'hidden',
                   display: 'flex',
@@ -132,8 +132,8 @@ const MissionVisionOverview: React.FC = () => {
                       ? '0 20px 40px -10px rgba(124, 58, 237, 0.18)'
                       : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(124, 58, 237, 0.15)',
                     '& .icon-wrapper': {
-                      background: (theme) => theme.palette.mode === 'light' 
-                        ? 'linear-gradient(135deg, #6d28d9, #7c3aed)' 
+                      background: (theme) => theme.palette.mode === 'light'
+                        ? 'linear-gradient(135deg, #6d28d9, #7c3aed)'
                         : 'linear-gradient(135deg, #7c3aed, #c084fc)',
                       borderColor: 'transparent',
                       color: '#FFFFFF',

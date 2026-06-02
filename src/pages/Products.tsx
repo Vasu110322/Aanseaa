@@ -168,7 +168,7 @@ const Products: React.FC = () => {
         background: (theme) => `
           radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
           radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
-          ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+          ${theme.palette.background.default}
         `,
         minHeight: '100vh',
         position: 'relative',
@@ -193,18 +193,22 @@ const Products: React.FC = () => {
         >
           {/* Badge */}
           <Box
+            component={motion.span}
+            whileHover={{ scale: 1.05 }}
             sx={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 1,
-              px: 2.5,
-              py: 0.8,
-              mb: 4,
+              px: { xs: 1.8, sm: 2.5 },
+              py: { xs: 0.6, sm: 0.8 },
+              mb: { xs: 3, sm: 4 },
               borderRadius: '999px',
               border: '1px solid rgba(124, 58, 237, 0.35)',
               backgroundColor: 'rgba(124, 58, 237, 0.1)',
               backdropFilter: 'blur(8px)',
               cursor: 'default',
+              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+              '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.25)' },
             }}
           >
             <Box
@@ -224,7 +228,7 @@ const Products: React.FC = () => {
             <Typography
               sx={{
                 color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
-                fontSize: '0.82rem',
+                fontSize: { xs: '0.72rem', sm: '0.82rem' },
                 fontWeight: 600,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
@@ -239,7 +243,7 @@ const Products: React.FC = () => {
             variant="h1"
             sx={{
               fontFamily: FONT,
-              fontSize: { xs: '2.5rem', sm: '3.2rem', md: '4rem', lg: '4.5rem' },
+              fontSize: { xs: '2.1rem', sm: '3.2rem', md: '4rem', lg: '4.5rem' },
               fontWeight: 700,
               lineHeight: 1.08,
               letterSpacing: '-0.04em',

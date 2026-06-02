@@ -105,7 +105,7 @@ const ProductShowcase: React.FC = () => {
   return (
     <Box
       sx={{
-        py: { xs: 6, md: 9 },
+        py: { xs: 4, md: 6 },
         backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',

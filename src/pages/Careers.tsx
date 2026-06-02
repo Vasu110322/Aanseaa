@@ -633,11 +633,10 @@ function CopyEmail() {
         background: copied
           ? (isLight ? 'rgba(16, 185, 129, 0.05)' : 'rgba(16, 185, 129, 0.08)')
           : (isLight ? 'rgba(124, 58, 237, 0.05)' : 'rgba(124, 58, 237, 0.08)'),
-        border: `1.5px solid ${
-          copied
-            ? (isLight ? 'rgba(16, 185, 129, 0.4)' : 'rgba(110, 231, 183, 0.5)')
-            : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.45)')
-        }`,
+        border: `1.5px solid ${copied
+          ? (isLight ? 'rgba(16, 185, 129, 0.4)' : 'rgba(110, 231, 183, 0.5)')
+          : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.45)')
+          }`,
         transition: 'all 0.3s',
         userSelect: 'none',
         '&:hover': {
@@ -646,11 +645,11 @@ function CopyEmail() {
             : V.mid,
           boxShadow: copied
             ? (isLight
-                ? '0 0 28px rgba(16,185,129,0.15), inset 0 0 20px rgba(16,185,129,0.02)'
-                : '0 0 28px rgba(16,185,129,0.25), inset 0 0 20px rgba(16,185,129,0.05)')
+              ? '0 0 28px rgba(16,185,129,0.15), inset 0 0 20px rgba(16,185,129,0.02)'
+              : '0 0 28px rgba(16,185,129,0.25), inset 0 0 20px rgba(16,185,129,0.05)')
             : (isLight
-                ? '0 0 28px rgba(124,58,237,0.15), inset 0 0 20px rgba(124,58,237,0.02)'
-                : `0 0 28px rgba(124,58,237,0.35), inset 0 0 20px rgba(124,58,237,0.07)`),
+              ? '0 0 28px rgba(124,58,237,0.15), inset 0 0 20px rgba(124,58,237,0.02)'
+              : `0 0 28px rgba(124,58,237,0.35), inset 0 0 20px rgba(124,58,237,0.07)`),
           transform: 'translateY(-2px)',
         },
         '&:active': { transform: 'translateY(0px)' },
@@ -665,11 +664,10 @@ function CopyEmail() {
           background: copied
             ? (isLight ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.12)')
             : (isLight ? 'rgba(124, 58, 237, 0.15)' : 'rgba(124, 58, 237, 0.15)'),
-          border: `1px solid ${
-            copied
-              ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
-              : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.3)')
-          }`,
+          border: `1px solid ${copied
+            ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
+            : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.3)')
+            }`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -723,11 +721,10 @@ function CopyEmail() {
           background: copied
             ? (isLight ? 'rgba(16, 185, 129, 0.15)' : 'rgba(16, 185, 129, 0.15)')
             : (isLight ? 'rgba(124, 58, 237, 0.12)' : 'rgba(124, 58, 237, 0.12)'),
-          border: `1px solid ${
-            copied
-              ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
-              : (isLight ? 'rgba(124, 58, 237, 0.2)' : 'rgba(167, 139, 250, 0.2)')
-          }`,
+          border: `1px solid ${copied
+            ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
+            : (isLight ? 'rgba(124, 58, 237, 0.2)' : 'rgba(167, 139, 250, 0.2)')
+            }`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -756,7 +753,7 @@ const Careers: React.FC = () => {
         background: (theme) => `
           radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
           radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
-          ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+          ${theme.palette.background.default}
         `,
         minHeight: '100vh',
         position: 'relative',
@@ -839,18 +836,22 @@ const Careers: React.FC = () => {
           >
             {/* Badge */}
             <Box
+              component={motion.span}
+              whileHover={{ scale: 1.05 }}
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 1,
-                px: 2.5,
-                py: 0.8,
-                mb: 4,
+                px: { xs: 1.8, sm: 2.5 },
+                py: { xs: 0.6, sm: 0.8 },
+                mb: { xs: 3, sm: 4 },
                 borderRadius: '999px',
                 border: '1px solid rgba(124, 58, 237, 0.35)',
                 backgroundColor: 'rgba(124, 58, 237, 0.1)',
                 backdropFilter: 'blur(8px)',
                 cursor: 'default',
+                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.25)' },
               }}
             >
               <Box
@@ -870,7 +871,7 @@ const Careers: React.FC = () => {
               <Typography
                 sx={{
                   color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
-                  fontSize: '0.82rem',
+                  fontSize: { xs: '0.72rem', sm: '0.82rem' },
                   fontWeight: 600,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',

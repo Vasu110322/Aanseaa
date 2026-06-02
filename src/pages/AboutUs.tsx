@@ -50,7 +50,7 @@ const AboutUs: React.FC = () => {
       background: (theme) => `
         radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
         radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
-        ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+        ${theme.palette.background.default}
       `,
       overflow: 'hidden',
       position: 'relative',
@@ -61,11 +61,11 @@ const AboutUs: React.FC = () => {
         <Box
           ref={heroRef}
           sx={{
-            minHeight: { xs: 'auto', md: '70vh' },
+            minHeight: { xs: 'auto', md: '55vh' },
             display: 'flex',
             alignItems: 'center',
             pt: { xs: 12, md: 15 },
-            pb: { xs: 8, md: 10 },
+            pb: { xs: 5, md: 6 },
             position: 'relative',
             overflow: 'hidden',
           }}
@@ -124,12 +124,16 @@ const AboutUs: React.FC = () => {
                     whileHover={{ scale: 1.05 }}
                     sx={{
                       display: 'inline-flex', alignItems: 'center', gap: 1,
-                      px: 2.5, py: 0.8, mb: 2.5, // Reduced mb from 3.5 to 2.5
+                      px: { xs: 1.8, sm: 2.5 },
+                      py: { xs: 0.6, sm: 0.8 },
+                      mb: { xs: 2, sm: 2.5 }, // Reduced mb from 3.5 to 2.5
                       borderRadius: '999px',
                       border: '1px solid rgba(124, 58, 237, 0.35)',
                       backgroundColor: 'rgba(124, 58, 237, 0.1)',
                       backdropFilter: 'blur(8px)',
                       cursor: 'default',
+                      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                      '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.28)' },
                     }}
                   >
                     <Box
@@ -147,7 +151,9 @@ const AboutUs: React.FC = () => {
                       }}
                     />
                     <Typography sx={{
-                      color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa', fontSize: '0.82rem', fontWeight: 600,
+                      color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                      fontSize: { xs: '0.72rem', sm: '0.82rem' },
+                      fontWeight: 600,
                       letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                     }}>
@@ -216,7 +222,7 @@ const AboutUs: React.FC = () => {
 
           {/* Bottom gradient fade to next section */}
           <Box sx={{
-            position: 'absolute', bottom: 0, left: 0, right: 0, height: '220px', zIndex: 1,
+            position: 'absolute', bottom: 0, left: 0, right: 0, height: '140px', zIndex: 1,
             background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
             pointerEvents: 'none',
           }} />

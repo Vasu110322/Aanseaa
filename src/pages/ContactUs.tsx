@@ -54,18 +54,22 @@ function AnimatedGetInTouchBadge() {
       style={{ display: 'inline-flex', justifyContent: 'center' }}
     >
       <Box
+        component={motion.span}
+        whileHover={{ scale: 1.05 }}
         sx={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: 1,
-          px: 2.5,
-          py: 0.8,
-          mb: 4,
+          px: { xs: 1.8, sm: 2.5 },
+          py: { xs: 0.6, sm: 0.8 },
+          mb: { xs: 3, sm: 4 },
           borderRadius: '999px',
           border: '1px solid rgba(124, 58, 237, 0.35)',
           backgroundColor: 'rgba(124, 58, 237, 0.1)',
           backdropFilter: 'blur(8px)',
           cursor: 'default',
+          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+          '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.25)' },
         }}
       >
         {/* Pulsing dot */}
@@ -86,7 +90,7 @@ function AnimatedGetInTouchBadge() {
         <Typography
           sx={{
             color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
-            fontSize: '0.82rem',
+            fontSize: { xs: '0.72rem', sm: '0.82rem' },
             fontWeight: 600,
             letterSpacing: '0.06em',
             textTransform: 'uppercase',
@@ -566,10 +570,10 @@ function BottomSection() {
   const handleSubmit = async () => {
     setAttemptedSubmit(true);
     if (!canSubmit) return;
-    
+
     setIsSubmitting(true);
     setSubmitError('');
-    
+
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -795,10 +799,10 @@ function BottomSection() {
                         flexShrink: 0,
                         transition: 'background 0.25s, transform 0.2s',
                         '&:hover': {
-                            background: '#6d28d9',
-                            transform: 'translateY(-1px)',
-                            boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
-                          },
+                          background: '#6d28d9',
+                          transform: 'translateY(-1px)',
+                          boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
+                        },
                         '&.Mui-disabled': {
                           background: 'rgba(124,58,237,0.35)',
                           color: 'text.secondary',
@@ -918,7 +922,7 @@ const ContactUs: React.FC = () => {
         background: (theme) => `
           radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
           radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
-          ${theme.palette.mode === 'light' ? '#F8FAFC' : '#000000'}
+          ${theme.palette.background.default}
         `,
         minHeight: '100vh',
         overflowX: 'hidden',

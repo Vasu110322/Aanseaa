@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -45,12 +45,12 @@ function ScrollToTop() {
 }
 
 function AppLayout() {
-
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%', overflowX: 'hidden' }}>
       <ScrollToTop />
-      <Navbar />
+      <Navbar onChatToggle={() => setIsChatOpen((prev) => !prev)} />
       <Box component="main" sx={{ flexGrow: 1, pt: 0 }}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -63,7 +63,7 @@ function AppLayout() {
         </Routes>
       </Box>
       <Footer />
-      <Chatbot />
+      <Chatbot isOpen={isChatOpen} setIsOpen={setIsChatOpen} />
     </Box>
   );
 }

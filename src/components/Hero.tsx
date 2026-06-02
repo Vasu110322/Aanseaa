@@ -1,8 +1,11 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Box, Typography, Button, Container, useTheme } from '@mui/material';
+import { Box, Typography, Button, Container, useTheme, alpha } from '@mui/material';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
+import ApartmentIcon from '@mui/icons-material/Apartment';
+import GroupsIcon from '@mui/icons-material/Groups';
 import { Link as RouterLink } from 'react-router-dom';
 
 // Client logos for social proof stack
@@ -53,6 +56,7 @@ const AnimatedCounter: React.FC<{ valueStr: string; color: string }> = ({ valueS
     if (inView && targetNumber > 0) {
       let startTime: number;
       const duration = 2000;
+      let frameId: number;
 
       const step = (timestamp: number) => {
         if (!startTime) startTime = timestamp;
@@ -60,12 +64,13 @@ const AnimatedCounter: React.FC<{ valueStr: string; color: string }> = ({ valueS
         const easeOutQuart = 1 - Math.pow(1 - progress, 4);
         setCount(Math.floor(easeOutQuart * targetNumber));
         if (progress < 1) {
-          requestAnimationFrame(step);
+          frameId = requestAnimationFrame(step);
         } else {
           setCount(targetNumber);
         }
       };
-      requestAnimationFrame(step);
+      frameId = requestAnimationFrame(step);
+      return () => cancelAnimationFrame(frameId);
     } else if (targetNumber === 0) {
       setCount(0);
     }
@@ -143,19 +148,41 @@ const FloatingPreview: React.FC = () => {
         <Box sx={{ p: { xs: 2.5, md: 4 }, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 2 }}>
           {/* Stat cards */}
           {[
-            { label: 'Active Projects', value: '112', change: '+25%', color: '#7C3AED' },
-            { label: 'Industries Covered', value: '15+', change: '+10%', color: '#6366F1' },
-            { label: 'Expert', value: '150', change: '+17%', color: '#8B5CF6' },
-          ].map((stat) => (
-            <Box key={stat.label} sx={{
-              p: 2.5, borderRadius: '16px', backgroundColor: cardBg,
-              border: `1px solid ${cardBorder}`,
-            }}>
-              <Typography sx={{ fontSize: '0.75rem', color: labelColor, mb: 1 }}>{stat.label}</Typography>
-              <AnimatedCounter valueStr={stat.value} color={valueColor} />
-              <Typography sx={{ fontSize: '0.75rem', color: stat.color, mt: 0.5, fontWeight: 600 }}>{stat.change} this month</Typography>
-            </Box>
-          ))}
+            { label: 'Active Projects', value: '112', change: '+25%', color: '#7C3AED', Icon: RocketLaunchIcon },
+            { label: 'Industries Covered', value: '15+', change: '+10%', color: '#6366F1', Icon: ApartmentIcon },
+            { label: 'Expert', value: '150', change: '+17%', color: '#8B5CF6', Icon: GroupsIcon },
+          ].map((stat) => {
+            const IconComponent = stat.Icon;
+            return (
+              <Box key={stat.label} sx={{
+                p: 2.5, borderRadius: '16px', backgroundColor: cardBg,
+                border: `1px solid ${cardBorder}`,
+                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+                '&:hover': {
+                  transform: 'translateY(-4px)',
+                  boxShadow: (theme) => theme.palette.mode === 'dark' ? '0 12px 24px rgba(0,0,0,0.4)' : '0 12px 24px rgba(0,0,0,0.06)',
+                }
+              }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
+                  <Typography sx={{ fontSize: '0.75rem', color: labelColor, fontWeight: 500 }}>{stat.label}</Typography>
+                  <Box sx={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: '50%',
+                    backgroundColor: alpha(stat.color, 0.12),
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: stat.color,
+                  }}>
+                    <IconComponent sx={{ fontSize: '1.1rem' }} />
+                  </Box>
+                </Box>
+                <AnimatedCounter valueStr={stat.value} color={valueColor} />
+                <Typography sx={{ fontSize: '0.75rem', color: stat.color, mt: 0.5, fontWeight: 600 }}>{stat.change} this month</Typography>
+              </Box>
+            );
+          })}
         </Box>
 
         {/* Chart area */}
@@ -346,7 +373,7 @@ const Hero: React.FC<HeroProps> = ({
 
       {/* Parallax wrapper */}
       <motion.div style={{ y, opacity, width: '100%' }}>
-        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 7, md: 9 }, pb: { xs: 3, md: 4 } }}>
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 10, md: 14 }, pb: { xs: 6, md: 10 } }}>
           <Box
             component={motion.div}
             variants={containerVariants}
@@ -361,17 +388,21 @@ const Hero: React.FC<HeroProps> = ({
                 whileHover={{ scale: 1.05 }}
                 sx={{
                   display: 'inline-flex', alignItems: 'center', gap: 1,
-                  px: 2.5, py: 0.8, mb: 3.5,
+                  px: { xs: 1.8, sm: 2.5 },
+                  py: { xs: 0.6, sm: 0.8 },
+                  mb: { xs: 2.5, sm: 3.5 },
                   borderRadius: '999px',
                   border: '1px solid rgba(124, 58, 237, 0.35)',
                   backgroundColor: 'rgba(124, 58, 237, 0.1)',
                   backdropFilter: 'blur(8px)',
                   cursor: 'default',
+                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                  '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.28)' },
                 }}
               >
                 <AutoAwesomeIcon
                   sx={{
-                    fontSize: '1.1rem',
+                    fontSize: { xs: '0.9rem', sm: '1.1rem' },
                     color: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
                     animation: 'pulseGlow 2s ease-in-out infinite',
                     '@keyframes pulseGlow': {
@@ -381,7 +412,9 @@ const Hero: React.FC<HeroProps> = ({
                   }}
                 />
                 <Typography sx={{
-                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa', fontSize: '0.82rem', fontWeight: 600,
+                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                  fontSize: { xs: '0.72rem', sm: '0.82rem' },
+                  fontWeight: 600,
                   letterSpacing: '0.06em',
                 }}>
                   AI-POWERED DIGITAL SOLUTIONS

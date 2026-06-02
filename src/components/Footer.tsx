@@ -115,7 +115,7 @@ const Footer: React.FC = () => {
             <Typography
               sx={{
                 fontSize: '1.15rem',
-                color: '#999999',
+                color: (theme) => theme.palette.mode === 'light' ? 'rgba(15, 23, 42, 0.75)' : 'rgba(255, 255, 255, 0.75)',
                 maxWidth: 540,
                 mx: 'auto',
                 mb: 4,
@@ -248,10 +248,10 @@ const Footer: React.FC = () => {
         <Divider sx={{ my: { xs: 5, md: 6 }, borderColor: 'divider' }} />
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 3, flexWrap: 'wrap' }}>
-          <Typography variant="body2" sx={{ color: '#666666', fontSize: '0.85rem' }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
             Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
           </Typography>
-          <Typography variant="body2" sx={{ color: '#666666', fontSize: '0.85rem' }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
             CIN: U72900KA2022PTC156344
           </Typography>
         </Box>

@@ -14,6 +14,7 @@ import {
   ListItemText,
   Collapse,
   Tooltip,
+  useTheme,
 } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -22,6 +23,7 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
+import SmartToyIcon from '@mui/icons-material/SmartToy';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
@@ -32,6 +34,7 @@ export interface NavbarProps {
   logoSrc?: string;
   /** Absolute or app-relative URL for employee login */
   employeeLoginHref?: string;
+  onChatToggle?: () => void;
 }
 
 /** Single navigation target */
@@ -67,108 +70,107 @@ const NAV_SOLUTIONS: NavDropdownGroup = {
   ],
 };
 
-const NAVBAR_GLASS_BACKGROUND = 'rgba(20, 26, 33, 0.62)';
-const NAVBAR_GLASS_BACKGROUND_IDLE = 'rgba(20, 26, 33, 0.5)';
-
-const MENU_PAPER_SX = {
-  mt: 1.6,
-  overflow: 'visible',
-  filter: 'drop-shadow(0px 8px 24px rgba(0,0,0,0.45))',
-  backgroundColor: `${NAVBAR_GLASS_BACKGROUND} !important`,
-  backgroundImage: 'none !important',
-  backdropFilter: 'blur(16px)',
-  WebkitBackdropFilter: 'blur(16px)',
-  border: '1px solid rgba(255,255,255,0.08)',
-  borderRadius: 2,
-  width: 208,
-  '& .MuiMenuItem-root': {
-    typography: 'body2',
-    py: 1.25,
-    px: 2,
-    color: 'rgba(255,255,255,0.92)',
-    transition: 'background-color 0.2s ease, color 0.2s ease',
-    '&:hover': {
-      backgroundColor: 'rgba(255,255,255,0.08)',
-    },
-  },
-} as const;
-
 function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
 }
 
-const navLinkUnderlineSx = {
-  position: 'relative' as const,
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 0.25,
-  color: 'rgba(255,255,255,0.92) !important',
-  textDecoration: 'none',
-  transition: 'color 0.2s ease',
-  '&::after': {
-    content: '""',
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: -6,
-    height: 2,
-    backgroundColor: 'rgba(255,255,255,0.85)',
-    transform: 'scaleX(0)',
-    transformOrigin: 'left',
-    transition: 'transform 0.22s ease',
-  },
-  '&:hover': {
-    color: '#FFFFFF !important',
-    '&::after': {
-      transform: 'scaleX(1)',
+const getMenuPaperSx = (theme: any, hasScrolled: boolean) => {
+  const isLight = theme.palette.mode === 'light';
+
+  const bgColor = isLight
+    ? (hasScrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.85)')
+    : (hasScrolled ? 'rgba(18, 18, 18, 0.95)' : 'rgba(20, 26, 33, 0.85)');
+
+  const borderColor = isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+  const textColor = isLight ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)';
+  const hoverBgColor = isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.08)';
+  const hoverTextColor = isLight ? '#6d28d9' : '#a78bfa';
+
+  return {
+    mt: 1.6,
+    overflow: 'visible',
+    filter: isLight ? 'drop-shadow(0px 8px 24px rgba(0,0,0,0.08))' : 'drop-shadow(0px 8px 24px rgba(0,0,0,0.45))',
+    backgroundColor: `${bgColor} !important`,
+    backgroundImage: 'none !important',
+    backdropFilter: 'blur(16px)',
+    WebkitBackdropFilter: 'blur(16px)',
+    border: `1px solid ${borderColor}`,
+    borderRadius: 2,
+    width: 208,
+    '& .MuiMenuItem-root': {
+      typography: 'body2',
+      py: 1.25,
+      px: 2,
+      color: `${textColor} !important`,
+      transition: 'background-color 0.2s ease, color 0.2s ease',
+      '&:hover': {
+        backgroundColor: hoverBgColor,
+        color: `${hoverTextColor} !important`,
+      },
     },
-  },
+  };
 };
 
-const mobileNavItemSx = {
-  mx: 0,
-  my: 0,
-  px: 2.25,
-  py: 1.45,
-  borderRadius: 0,
-  color: 'rgba(255,255,255,0.92)',
-  border: '1px solid transparent',
-  borderBottom: '1px solid rgba(255,255,255,0.06)',
-  transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
-  '&:hover': {
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    borderColor: 'transparent',
-    borderBottomColor: 'rgba(255,255,255,0.06)',
-  },
-  '& .MuiListItemText-primary': {
-    fontSize: '0.875rem',
-    fontWeight: 500,
-    color: 'inherit',
-  },
-  '& .MuiSvgIcon-root': {
-    color: 'rgba(255,255,255,0.72)',
-  },
-} as const;
+const getMobileNavItemSx = (theme: any, isOpen = false) => {
+  const isLight = theme.palette.mode === 'light';
+  const textColor = isLight ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)';
+  const borderColor = isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)';
+  const hoverBgColor = isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.08)';
+  const activeBgColor = isLight ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.07)';
+  const activeBorderColor = isLight ? 'rgba(124, 58, 237, 0.75)' : 'rgba(167, 139, 250, 0.75)';
 
-const mobileSubItemSx = {
-  ...mobileNavItemSx,
-  pl: 3.25,
-  py: 1.25,
-  backgroundColor: 'rgba(255,255,255,0.025)',
-  borderBottomColor: 'rgba(255,255,255,0.045)',
-  '&:hover': {
-    backgroundColor: 'rgba(255,255,255,0.075)',
-    borderBottomColor: 'rgba(255,255,255,0.045)',
-  },
-} as const;
+  return {
+    mx: 0,
+    my: 0,
+    px: 2.25,
+    py: 1.45,
+    borderRadius: 0,
+    color: textColor,
+    border: '1px solid transparent',
+    borderBottom: `1px solid ${borderColor}`,
+    transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+    backgroundColor: isOpen ? activeBgColor : 'transparent',
+    boxShadow: isOpen ? `inset 3px 0 0 ${activeBorderColor}` : 'none',
+    '&:hover': {
+      backgroundColor: hoverBgColor,
+      borderColor: 'transparent',
+      borderBottomColor: borderColor,
+    },
+    '& .MuiListItemText-primary': {
+      fontSize: '0.875rem',
+      fontWeight: 500,
+      color: 'inherit',
+    },
+    '& .MuiSvgIcon-root': {
+      color: isLight ? 'rgba(0, 0, 0, 0.54)' : 'rgba(255, 255, 255, 0.72)',
+    },
+  };
+};
+
+const getMobileSubItemSx = (theme: any) => {
+  const isLight = theme.palette.mode === 'light';
+  const base = getMobileNavItemSx(theme);
+  return {
+    ...base,
+    pl: 3.25,
+    py: 1.25,
+    backgroundColor: isLight ? 'rgba(0,0,0,0.01)' : 'rgba(255,255,255,0.025)',
+    borderBottomColor: isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.045)',
+    '&:hover': {
+      backgroundColor: isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.075)',
+      borderBottomColor: isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.045)',
+    },
+  };
+};
 
 const Navbar: React.FC<NavbarProps> = ({
   logoSrc = aanseaaLogo,
   employeeLoginHref = '/employee-login',
+  onChatToggle,
 }) => {
   const location = useLocation();
+  const theme = useTheme();
   const { mode, toggleTheme } = useThemeMode();
-  const isHomePage = location.pathname === '/';
   const [hasScrolled, setHasScrolled] = useState(false);
   const lastScrollY = useRef(0);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -266,18 +268,42 @@ const Navbar: React.FC<NavbarProps> = ({
     }
   }, [corporateAnchor, solutionsAnchor]);
 
-  const showNavbarBackground = isHomePage && hasScrolled;
+  const showNavbarBackground = hasScrolled;
+  const isLight = theme.palette.mode === 'light';
+
+  const normalColor = isLight ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255, 255, 255, 0.85)';
+  const hoverColor = isLight ? '#6d28d9' : '#a78bfa';
+
   const desktopNavItemSx = {
-    ...navLinkUnderlineSx,
+    position: 'relative' as const,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 0.5,
     typography: 'body2',
     fontSize: '0.875rem',
     fontWeight: 500,
-    color: 'rgba(255,255,255,0.92) !important',
+    color: `${normalColor} !important`,
     lineHeight: 1.2,
     minHeight: 36,
-    px: 0.75,
-    py: 0,
-  } as const;
+    px: 2,
+    py: 0.8,
+    borderRadius: '999px',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    background: 'none',
+    border: 'none',
+    fontFamily: 'inherit',
+    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+    '&:hover': {
+      color: `${isLight ? '#6d28d9' : '#a78bfa'} !important`,
+      backgroundColor: isLight ? 'rgba(124, 58, 237, 0.06)' : 'rgba(167, 139, 250, 0.06)',
+      transform: 'translateY(-1px)',
+    },
+    '&:active': {
+      transform: 'translateY(0)',
+    }
+  };
+
   const colorModeLabel = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   const ColorModeIcon = mode === 'dark' ? LightModeIcon : DarkModeIcon;
   const colorModeButtonSx = {
@@ -286,10 +312,70 @@ const Navbar: React.FC<NavbarProps> = ({
     color: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)',
     border: (theme: any) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.10)'}`,
     backgroundColor: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)',
+    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
     '&:hover': {
       backgroundColor: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)',
-      boxShadow: 'none',
-      transform: 'none',
+      transform: 'scale(1.08) rotate(15deg)',
+    },
+  };
+
+  const chatbotButtonSx = {
+    width: 36,
+    height: 36,
+    color: (theme: any) => theme.palette.mode === 'light' ? '#7C3AED' : '#a78bfa',
+    border: '1.5px solid transparent',
+    background: (theme: any) => {
+      const isLight = theme.palette.mode === 'light';
+      const innerColor = isLight ? '#F5F3FF' : '#121216';
+      return `linear-gradient(${innerColor}, ${innerColor}) padding-box, 
+              linear-gradient(90deg, #7C3AED, #EC4899, #3B82F6, #10B981, #7C3AED) border-box`;
+    },
+    backgroundSize: '100% 100%, 300% 100%',
+    transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+    animation: 'rainbowBorder 4s infinite linear',
+    '@keyframes rainbowBorder': {
+      '0%': {
+        backgroundPosition: '0% 0%, 0% 50%',
+        boxShadow: (theme: any) => theme.palette.mode === 'light'
+          ? '0 0 8px rgba(124, 58, 237, 0.25)'
+          : '0 0 8px rgba(167, 139, 250, 0.2)',
+      },
+      '50%': {
+        backgroundPosition: '0% 0%, 100% 50%',
+        boxShadow: (theme: any) => theme.palette.mode === 'light'
+          ? '0 0 14px rgba(236, 72, 153, 0.3)'
+          : '0 0 14px rgba(236, 72, 153, 0.25)',
+      },
+      '100%': {
+        backgroundPosition: '0% 0%, 0% 50%',
+        boxShadow: (theme: any) => theme.palette.mode === 'light'
+          ? '0 0 8px rgba(124, 58, 237, 0.25)'
+          : '0 0 8px rgba(167, 139, 250, 0.2)',
+      },
+    },
+    '&:hover': {
+      background: (theme: any) => {
+        const isLight = theme.palette.mode === 'light';
+        const innerColor = isLight ? '#EEEAFA' : '#1A1822';
+        return `linear-gradient(${innerColor}, ${innerColor}) padding-box, 
+                linear-gradient(90deg, #7C3AED, #EC4899, #3B82F6, #10B981, #7C3AED) border-box`;
+      },
+      transform: 'scale(1.1) translateY(-1px)',
+      boxShadow: (theme: any) => theme.palette.mode === 'light'
+        ? '0 6px 20px rgba(124, 58, 237, 0.45)'
+        : '0 6px 20px rgba(167, 139, 250, 0.45)',
+    },
+    '& .MuiSvgIcon-root': {
+      transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+      animation: 'breath 3s infinite ease-in-out',
+      '@keyframes breath': {
+        '0%, 100%': { transform: 'scale(1)', opacity: 0.8 },
+        '50%': { transform: 'scale(1.12)', opacity: 1 },
+      },
+    },
+    '&:hover .MuiSvgIcon-root': {
+      animation: 'none',
+      transform: 'scale(1.1) rotate(15deg)',
     },
   };
 
@@ -298,6 +384,7 @@ const Navbar: React.FC<NavbarProps> = ({
     anchor: HTMLElement | null,
     openFromHover: (anchorEl: HTMLElement) => void,
     which: 'corporate' | 'solutions',
+    isActive: boolean,
   ) => {
     const menuOpen = Boolean(anchor);
     const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
@@ -335,16 +422,14 @@ const Navbar: React.FC<NavbarProps> = ({
           onClick={handleClick}
           sx={{
             ...desktopNavItemSx,
-            cursor: 'pointer',
-            background: 'none',
-            border: 'none',
-            fontFamily: 'inherit',
-            fontSize: '0.875rem',
-            fontWeight: 500,
+            backgroundColor: (menuOpen || isActive)
+              ? (isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)')
+              : 'transparent',
+            color: (menuOpen || isActive)
+              ? `${isLight ? '#6d28d9' : '#a78bfa'} !important`
+              : `${normalColor} !important`,
             justifyContent: 'center',
             width: '100%',
-            p: 0,
-            m: 0,
           }}
         >
           {group.label}
@@ -365,10 +450,7 @@ const Navbar: React.FC<NavbarProps> = ({
           slotProps={{
             paper: {
               elevation: 0,
-              sx: {
-                ...MENU_PAPER_SX,
-                backgroundColor: showNavbarBackground ? 'rgba(0, 0, 0, 0.92) !important' : `${NAVBAR_GLASS_BACKGROUND_IDLE} !important`,
-              },
+              sx: getMenuPaperSx(theme, hasScrolled),
             },
             list: {
               'aria-labelledby': `${which}-trigger`,
@@ -390,16 +472,20 @@ const Navbar: React.FC<NavbarProps> = ({
             onMouseLeave={scheduleCloseMenus}
             sx={{ pointerEvents: 'auto' }}
           >
-            {group.items.map((item) => (
-              <MenuItem
-                key={item.path}
-                component={Link}
-                to={item.path}
-                onClick={closeAllMenus}
-              >
-                {item.label}
-              </MenuItem>
-            ))}
+            {group.items.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <MenuItem
+                  key={item.path}
+                  component={Link}
+                  to={item.path}
+                  onClick={closeAllMenus}
+                  selected={isActive}
+                >
+                  {item.label}
+                </MenuItem>
+              );
+            })}
           </Box>
         </Menu>
       </Box>
@@ -419,11 +505,17 @@ const Navbar: React.FC<NavbarProps> = ({
           content: '""',
           position: 'absolute',
           inset: 0,
-          background: `
-            radial-gradient(280px 220px at 18% 8%, rgba(124,58,237,0.22), transparent 62%),
-            radial-gradient(260px 220px at 100% 72%, rgba(79,70,229,0.14), transparent 62%),
-            linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012))
-          `,
+          background: (theme) => theme.palette.mode === 'light'
+            ? `
+              radial-gradient(280px 220px at 18% 8%, rgba(124,58,237,0.12), transparent 62%),
+              radial-gradient(260px 220px at 100% 72%, rgba(79,70,229,0.08), transparent 62%),
+              linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.005))
+            `
+            : `
+              radial-gradient(280px 220px at 18% 8%, rgba(124,58,237,0.22), transparent 62%),
+              radial-gradient(260px 220px at 100% 72%, rgba(79,70,229,0.14), transparent 62%),
+              linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012))
+            `,
           pointerEvents: 'none',
         },
       }}
@@ -439,8 +531,8 @@ const Navbar: React.FC<NavbarProps> = ({
           gap: 1.5,
           px: 2,
           py: 1.8,
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
-          backgroundColor: 'rgba(255,255,255,0.025)',
+          borderBottom: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)'}`,
+          backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.02)' : 'rgba(255,255,255,0.025)',
         }}
       >
         <Box
@@ -472,11 +564,11 @@ const Navbar: React.FC<NavbarProps> = ({
           sx={{
             width: 36,
             height: 36,
-            color: 'rgba(255,255,255,0.9)',
-            border: '1px solid rgba(255,255,255,0.10)',
-            backgroundColor: 'rgba(255,255,255,0.06)',
+            color: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)',
+            border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.10)'}`,
+            backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)',
             '&:hover': {
-              backgroundColor: 'rgba(255,255,255,0.10)',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)',
             },
           }}
         >
@@ -490,7 +582,7 @@ const Navbar: React.FC<NavbarProps> = ({
             key={item.path}
             component={Link}
             to={item.path}
-            sx={mobileNavItemSx}
+            sx={getMobileNavItemSx(theme)}
             onClick={() => setMobileOpen(false)}
           >
             <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
@@ -499,11 +591,7 @@ const Navbar: React.FC<NavbarProps> = ({
         <ListItemButton
           onClick={() => setMobileCorporateOpen((v) => !v)}
           aria-expanded={mobileCorporateOpen}
-          sx={{
-            ...mobileNavItemSx,
-            backgroundColor: mobileCorporateOpen ? 'rgba(255,255,255,0.07)' : 'transparent',
-            boxShadow: mobileCorporateOpen ? 'inset 3px 0 0 rgba(167,139,250,0.75)' : 'none',
-          }}
+          sx={getMobileNavItemSx(theme, mobileCorporateOpen)}
         >
           <ListItemText primary={NAV_CORPORATE.label} slotProps={{ primary: { variant: 'body2' } }} />
           {mobileCorporateOpen ? <ExpandLess /> : <ExpandMore />}
@@ -515,7 +603,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 key={item.path}
                 component={Link}
                 to={item.path}
-                sx={mobileSubItemSx}
+                sx={getMobileSubItemSx(theme)}
                 onClick={() => setMobileOpen(false)}
               >
                 <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
@@ -526,11 +614,7 @@ const Navbar: React.FC<NavbarProps> = ({
         <ListItemButton
           onClick={() => setMobileSolutionsOpen((v) => !v)}
           aria-expanded={mobileSolutionsOpen}
-          sx={{
-            ...mobileNavItemSx,
-            backgroundColor: mobileSolutionsOpen ? 'rgba(255,255,255,0.07)' : 'transparent',
-            boxShadow: mobileSolutionsOpen ? 'inset 3px 0 0 rgba(167,139,250,0.75)' : 'none',
-          }}
+          sx={getMobileNavItemSx(theme, mobileSolutionsOpen)}
         >
           <ListItemText primary={NAV_SOLUTIONS.label} slotProps={{ primary: { variant: 'body2' } }} />
           {mobileSolutionsOpen ? <ExpandLess /> : <ExpandMore />}
@@ -542,7 +626,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 key={item.path}
                 component={Link}
                 to={item.path}
-                sx={mobileSubItemSx}
+                sx={getMobileSubItemSx(theme)}
                 onClick={() => setMobileOpen(false)}
               >
                 <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
@@ -550,6 +634,16 @@ const Navbar: React.FC<NavbarProps> = ({
             ))}
           </List>
         </Collapse>
+        <ListItemButton
+          onClick={() => {
+            setMobileOpen(false);
+            if (onChatToggle) onChatToggle();
+          }}
+          sx={getMobileNavItemSx(theme)}
+        >
+          <ListItemText primary="AI Assistant" slotProps={{ primary: { variant: 'body2' } }} />
+          <SmartToyIcon sx={{ fontSize: 18, color: isLight ? '#7C3AED' : '#a78bfa' }} />
+        </ListItemButton>
       </List>
       <Box
         sx={{
@@ -560,8 +654,10 @@ const Navbar: React.FC<NavbarProps> = ({
           display: 'flex',
           flexDirection: 'column',
           gap: 1.4,
-          borderTop: '1px solid rgba(255,255,255,0.08)',
-          background: 'linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015))',
+          borderTop: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)'}`,
+          background: (theme) => theme.palette.mode === 'light'
+            ? 'linear-gradient(180deg, rgba(0,0,0,0.015), rgba(0,0,0,0.005))'
+            : 'linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015))',
         }}
       >
         <MuiLink
@@ -572,12 +668,12 @@ const Navbar: React.FC<NavbarProps> = ({
           variant="body2"
           onClick={() => setMobileOpen(false)}
           sx={{
-            color: 'rgba(255,255,255,0.72)',
+            color: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.65)' : 'rgba(255,255,255,0.72)',
             textDecoration: 'none',
             fontSize: '0.875rem',
             fontWeight: 500,
             px: 1,
-            '&:hover': { color: 'rgba(255,255,255,0.92)' },
+            '&:hover': { color: (theme) => theme.palette.mode === 'light' ? '#000000' : 'rgba(255,255,255,0.92)' },
           }}
         >
           Sign in
@@ -591,14 +687,14 @@ const Navbar: React.FC<NavbarProps> = ({
           fullWidth
           sx={{
             borderRadius: 999,
-            backgroundColor: '#FFFFFF',
-            color: '#0C0C0C',
-            borderColor: '#FFFFFF',
+            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#FFFFFF',
+            color: (theme) => theme.palette.mode === 'light' ? '#FFFFFF' : '#0C0C0C',
+            borderColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#FFFFFF',
             textTransform: 'none',
             fontWeight: 500,
             '&:hover': {
-              backgroundColor: '#F2F2F2',
-              borderColor: '#F2F2F2',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#F2F2F2',
+              borderColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#F2F2F2',
             },
           }}
         >
@@ -607,6 +703,12 @@ const Navbar: React.FC<NavbarProps> = ({
       </Box>
     </Box>
   );
+
+  const isLightMode = theme.palette.mode === 'light';
+  const scrolledBg = isLightMode ? 'rgba(255, 255, 255, 0.94)' : 'rgba(18, 18, 18, 0.94)';
+  const idleBg = isLightMode ? 'rgba(255, 255, 255, 0.4)' : 'rgba(18, 18, 18, 0.4)';
+  const scrolledBorder = isLightMode ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+  const idleBorder = isLightMode ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.04)';
 
   return (
     <AppBar
@@ -618,19 +720,20 @@ const Navbar: React.FC<NavbarProps> = ({
       elevation={0}
       sx={{
         backgroundImage: 'none',
-        backgroundColor: showNavbarBackground ? 'rgba(0, 0, 0, 0.92)' : NAVBAR_GLASS_BACKGROUND_IDLE,
-        borderBottom: '1px solid rgba(255,255,255,0.08)',
-        backdropFilter: showNavbarBackground ? 'blur(16px)' : 'blur(10px)',
-        WebkitBackdropFilter: showNavbarBackground ? 'blur(16px)' : 'blur(10px)',
+        backgroundColor: showNavbarBackground ? scrolledBg : idleBg,
+        borderBottom: `1px solid ${showNavbarBackground ? scrolledBorder : idleBorder}`,
+        backdropFilter: showNavbarBackground ? 'blur(20px)' : 'blur(12px)',
+        WebkitBackdropFilter: showNavbarBackground ? 'blur(20px)' : 'blur(12px)',
         boxShadow: 'none',
         top: 0,
+        zIndex: 1200,
         transition:
           'background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease',
         '& .MuiLink-root:not(.MuiButton-root)': {
-          color: 'rgba(255,255,255,0.92) !important',
+          color: `${normalColor} !important`,
         },
         '& .MuiLink-root:not(.MuiButton-root):hover': {
-          color: '#FFFFFF !important',
+          color: `${hoverColor} !important`,
         },
       }}
     >
@@ -688,43 +791,64 @@ const Navbar: React.FC<NavbarProps> = ({
             justifyContent: 'center',
           }}
         >
-          {NAV_SINGLE.map((item) => (
-            <MuiLink
-              key={item.path}
-              component={Link}
-              to={item.path}
-              underline="none"
-              sx={{
-                ...desktopNavItemSx,
-                py: 1,
-              }}
-            >
-              {item.label}
-            </MuiLink>
-          ))}
+          {NAV_SINGLE.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <MuiLink
+                key={item.path}
+                component={Link}
+                to={item.path}
+                underline="none"
+                sx={{
+                  ...desktopNavItemSx,
+                  backgroundColor: isActive
+                    ? (isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)')
+                    : 'transparent',
+                  color: isActive
+                    ? `${isLight ? '#6d28d9' : '#a78bfa'} !important`
+                    : `${normalColor} !important`,
+                }}
+              >
+                {item.label}
+              </MuiLink>
+            );
+          })}
           {renderDropdownTrigger(
             NAV_CORPORATE,
             corporateAnchor,
             openCorporate,
             'corporate',
+            ['/about', '/careers', '/contact'].includes(location.pathname),
           )}
           {renderDropdownTrigger(
             NAV_SOLUTIONS,
             solutionsAnchor,
             openSolutions,
             'solutions',
+            ['/products', '/services'].includes(location.pathname),
           )}
-          <MuiLink
-            {...(isExternalHref(employeeLoginHref)
-              ? { href: employeeLoginHref, target: '_blank', rel: 'noopener noreferrer' }
-              : { component: Link, to: employeeLoginHref })}
-            underline="none"
-            sx={{
-              ...desktopNavItemSx,
-            }}
-          >
-            Sign in
-          </MuiLink>
+          {(() => {
+            const isActive = location.pathname === employeeLoginHref;
+            return (
+              <MuiLink
+                {...(isExternalHref(employeeLoginHref)
+                  ? { href: employeeLoginHref, target: '_blank', rel: 'noopener noreferrer' }
+                  : { component: Link, to: employeeLoginHref })}
+                underline="none"
+                sx={{
+                  ...desktopNavItemSx,
+                  backgroundColor: isActive
+                    ? (isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)')
+                    : 'transparent',
+                  color: isActive
+                    ? `${isLight ? '#6d28d9' : '#a78bfa'} !important`
+                    : `${normalColor} !important`,
+                }}
+              >
+                Sign in
+              </MuiLink>
+            );
+          })()}
         </Box>
 
         <Box
@@ -745,6 +869,15 @@ const Navbar: React.FC<NavbarProps> = ({
               <ColorModeIcon sx={{ fontSize: 18 }} />
             </IconButton>
           </Tooltip>
+          <Tooltip title="AI Chatbot">
+            <IconButton
+              aria-label="AI Chatbot"
+              onClick={onChatToggle}
+              sx={chatbotButtonSx}
+            >
+              <SmartToyIcon sx={{ fontSize: 18 }} />
+            </IconButton>
+          </Tooltip>
           <Button
             onClick={() => setIsTalkToUsOpen(true)}
             size="small"
@@ -754,13 +887,13 @@ const Navbar: React.FC<NavbarProps> = ({
               py: 1,
               height: 36,
               minWidth: 0,
-              backgroundColor: '#FFFFFF',
-              color: '#0C0C0C',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#FFFFFF',
+              color: (theme) => theme.palette.mode === 'light' ? '#FFFFFF' : '#0C0C0C',
               fontSize: '0.875rem',
               fontWeight: 500,
               lineHeight: 1.2,
               '&:hover': {
-                backgroundColor: '#F2F2F2',
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#F2F2F2',
               },
             }}
           >
@@ -806,6 +939,13 @@ const Navbar: React.FC<NavbarProps> = ({
               <ColorModeIcon sx={{ fontSize: 18 }} />
             </IconButton>
             <IconButton
+              aria-label="AI Chatbot"
+              onClick={onChatToggle}
+              sx={chatbotButtonSx}
+            >
+              <SmartToyIcon sx={{ fontSize: 18 }} />
+            </IconButton>
+            <IconButton
               color="inherit"
               aria-label="Open navigation menu"
               edge="end"
@@ -838,7 +978,7 @@ const Navbar: React.FC<NavbarProps> = ({
               to={item.path}
               variant="body2"
               underline="none"
-              sx={navLinkUnderlineSx}
+              sx={desktopNavItemSx}
             >
               {item.label}
             </MuiLink>
@@ -859,12 +999,14 @@ const Navbar: React.FC<NavbarProps> = ({
               height: 'calc(100% - 16px)',
               borderRadius: 2.5,
               overflow: 'hidden',
-              filter: 'drop-shadow(0px 18px 44px rgba(0,0,0,0.55))',
-              backgroundColor: 'rgba(20, 26, 33, 0.68)',
-              backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015))',
+              filter: (theme) => theme.palette.mode === 'light' ? 'drop-shadow(0px 18px 44px rgba(0,0,0,0.1))' : 'drop-shadow(0px 18px 44px rgba(0,0,0,0.55))',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.76)' : 'rgba(20, 26, 33, 0.68)',
+              backgroundImage: (theme) => theme.palette.mode === 'light'
+                ? 'linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.005))'
+                : 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015))',
               backdropFilter: 'blur(22px) saturate(135%)',
               WebkitBackdropFilter: 'blur(22px) saturate(135%)',
-              border: '1px solid rgba(255,255,255,0.10)',
+              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)'}`,
             },
           },
           backdrop: {

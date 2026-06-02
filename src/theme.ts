@@ -13,8 +13,8 @@ export const getTheme = (mode: PaletteMode) => createTheme({
       contrastText: mode === 'dark' ? '#000000' : '#FFFFFF',
     },
     background: {
-      default: mode === 'dark' ? '#000000' : '#F8FAFC',
-      paper: mode === 'dark' ? '#111111' : '#F5F5F5',
+      default: mode === 'dark' ? '#121212' : '#F8FAFC',
+      paper: mode === 'dark' ? '#1E1E1E' : '#F5F5F5',
     },
     text: {
       primary: mode === 'dark' ? '#ffffffff' : '#111827',
@@ -80,7 +80,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         body: {
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'manipulation',
-          backgroundColor: mode === 'dark' ? '#000000' : '#F8FAFC',
+          backgroundColor: mode === 'dark' ? '#121212' : '#F8FAFC',
         },
         '*': {
           WebkitTapHighlightColor: 'transparent',
