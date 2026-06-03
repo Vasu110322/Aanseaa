@@ -505,37 +505,67 @@ const Hero: React.FC<HeroProps> = ({
                 >
                   {primaryCtaText}
                 </Button>
-                {/* <Button
+                <Button
+                  component={RouterLink}
+                  to="/services"
                   variant="outlined"
                   size="large"
-                  startIcon={<PlayArrowIcon />}
                   sx={{
                     px: 4, py: 1.75,
                     borderRadius: '999px',
                     fontSize: '1rem',
                     fontWeight: 600,
-                    borderColor: 'divider',
-                    color: 'text.secondary',
+                    borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(109, 40, 217, 0.25)' : 'rgba(255, 255, 255, 0.15)',
+                    color: (theme) => theme.palette.mode === 'light' ? '#4F46E5' : '#FFFFFF',
                     backdropFilter: 'blur(8px)',
-                    backgroundColor: 'action.hover',
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(109, 40, 217, 0.02)' : 'rgba(255, 255, 255, 0.03)',
                     '&:hover': {
-                      borderColor: 'divider',
-                      backgroundColor: 'action.hover',
-                      color: 'text.primary',
+                      borderColor: (theme) => theme.palette.mode === 'light' ? '#7C3AED' : 'rgba(255, 255, 255, 0.35)',
+                      backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(109, 40, 217, 0.08)' : 'rgba(255, 255, 255, 0.08)',
+                      color: (theme) => theme.palette.mode === 'light' ? '#7C3AED' : '#FFFFFF',
                       transform: 'translateY(-3px)',
-                      boxShadow: 'none',
+                      boxShadow: (theme) => theme.palette.mode === 'light' ? '0 8px 20px rgba(109, 40, 217, 0.08)' : 'none',
                     },
                     transition: 'all 0.3s ease',
                   }}
                 >
-                  Watch Demo
-                </Button> */}
+                  See Our Work
+                </Button>
               </Box>
             </motion.div>
 
             {/* Social proof */}
             <motion.div variants={itemUpFast}>
-              <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
+              <Box
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 2,
+                  px: 2.5,
+                  py: 1,
+                  borderRadius: '999px',
+                  backgroundColor: (theme) => theme.palette.mode === 'light'
+                    ? 'rgba(255, 255, 255, 0.65)'
+                    : 'rgba(255, 255, 255, 0.03)',
+                  border: (theme) => theme.palette.mode === 'light'
+                    ? '1px solid rgba(124, 58, 237, 0.12)'
+                    : '1px solid rgba(255, 255, 255, 0.06)',
+                  backdropFilter: 'blur(16px)',
+                  WebkitBackdropFilter: 'blur(16px)',
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? '0 12px 32px rgba(124, 58, 237, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.4)'
+                    : '0 12px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+                  mx: 'auto',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.25)' : 'rgba(255, 255, 255, 0.12)',
+                    boxShadow: (theme) => theme.palette.mode === 'light'
+                      ? '0 16px 40px rgba(124, 58, 237, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4)'
+                      : '0 16px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+                    transform: 'translateY(-1px)',
+                  }
+                }}
+              >
                 {/* Avatar stack */}
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
                   {[
@@ -548,22 +578,24 @@ const Hero: React.FC<HeroProps> = ({
                     <Box
                       key={i}
                       sx={{
-                        width: 42,
-                        height: 42,
+                        width: 30,
+                        height: 30,
                         borderRadius: '50%',
                         backgroundColor: '#FFFFFF',
-                        border: (theme) => `2px solid ${theme.palette.background.default}`,
-                        ml: i === 0 ? 0 : -1.8,
+                        border: (theme) => `1.5px solid ${theme.palette.mode === 'light' ? '#FFFFFF' : '#121216'}`,
+                        ml: i === 0 ? 0 : -1.2,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         overflow: 'hidden',
-                        boxShadow: '0 4px 8px rgba(0,0,0,0.12)',
+                        boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
                         position: 'relative',
-                        transition: 'transform 0.2s ease, z-index 0.2s ease',
+                        transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                        zIndex: 1,
                         '&:hover': {
-                          transform: 'scale(1.15) translateY(-2px)',
+                          transform: 'scale(1.25) translateY(-2px)',
                           zIndex: 10,
+                          boxShadow: '0 8px 16px rgba(0,0,0,0.18)',
                         }
                       }}
                     >
@@ -581,7 +613,7 @@ const Hero: React.FC<HeroProps> = ({
                     </Box>
                   ))}
                 </Box>
-                <Typography sx={{ fontSize: '0.88rem', color: 'text.secondary', fontWeight: 500 }}>
+                <Typography sx={{ fontSize: '0.82rem', color: 'text.secondary', fontWeight: 555, pr: 0.5, userSelect: 'none' }}>
                   Trusted by <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>50+ businesses</Box> worldwide
                 </Typography>
               </Box>

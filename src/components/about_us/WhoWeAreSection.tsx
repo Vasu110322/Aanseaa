@@ -58,7 +58,7 @@ const WhoWeAreSection: React.FC = () => {
                                     <Box
                                         component="em"
                                         sx={{
-                                            display: 'inline',
+                                            display: 'inline-block',
                                             fontStyle: 'italic',
                                             fontWeight: 400,
                                             background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
@@ -67,6 +67,7 @@ const WhoWeAreSection: React.FC = () => {
                                             backgroundClip: 'text',
                                             backgroundSize: '200%',
                                             animation: 'shimmer 5s ease infinite',
+                                            pr: '0.15em',
                                             '@keyframes shimmer': {
                                                 '0%': { backgroundPosition: '0%' },
                                                 '100%': { backgroundPosition: '200%' },
@@ -79,7 +80,7 @@ const WhoWeAreSection: React.FC = () => {
                                     <Box
                                         component="em"
                                         sx={{
-                                            display: 'inline',
+                                            display: 'inline-block',
                                             fontStyle: 'italic',
                                             fontWeight: 400,
                                             background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
@@ -88,6 +89,7 @@ const WhoWeAreSection: React.FC = () => {
                                             backgroundClip: 'text',
                                             backgroundSize: '200%',
                                             animation: 'shimmer 5s ease infinite',
+                                            pr: '0.15em',
                                             '@keyframes shimmer': {
                                                 '0%': { backgroundPosition: '0%' },
                                                 '100%': { backgroundPosition: '200%' },

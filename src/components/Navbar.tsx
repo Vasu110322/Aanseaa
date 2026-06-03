@@ -174,8 +174,14 @@ const Navbar: React.FC<NavbarProps> = ({
   const [hasScrolled, setHasScrolled] = useState(false);
   const lastScrollY = useRef(0);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileCorporateOpen, setMobileCorporateOpen] = useState(false);
-  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const corporatePages = ['/about', '/careers', '/contact'];
+  const solutionsPages = ['/products', '/services'];
+  const [mobileCorporateOpen, setMobileCorporateOpen] = useState(() =>
+    corporatePages.includes(location.pathname)
+  );
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(() =>
+    solutionsPages.includes(location.pathname)
+  );
   const [isTalkToUsOpen, setIsTalkToUsOpen] = useState(false);
 
   const [corporateAnchor, setCorporateAnchor] = useState<null | HTMLElement>(null);
@@ -577,61 +583,182 @@ const Navbar: React.FC<NavbarProps> = ({
       </Box>
 
       <List component="nav" aria-label="Mobile navigation" sx={{ position: 'relative', zIndex: 1, px: 0, py: 0 }}>
-        {NAV_SINGLE.map((item) => (
+        {NAV_SINGLE.map((item) => {
+          const isCurrentPage = location.pathname === item.path;
+          return (
           <ListItemButton
             key={item.path}
             component={Link}
             to={item.path}
-            sx={getMobileNavItemSx(theme)}
+            sx={{
+              ...getMobileNavItemSx(theme),
+              ...(isCurrentPage && {
+                background: isLight
+                  ? 'linear-gradient(90deg, rgba(109,40,217,0.13) 0%, rgba(124,58,237,0.06) 60%, transparent 100%)'
+                  : 'linear-gradient(90deg, rgba(167,139,250,0.18) 0%, rgba(124,58,237,0.08) 60%, transparent 100%)',
+                boxShadow: isLight
+                  ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.10)'
+                  : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.12)',
+                animation: 'mobileActiveGlow 2.5s ease-in-out infinite',
+                '@keyframes mobileActiveGlow': {
+                  '0%, 100%': { boxShadow: isLight ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.10)' : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.12)' },
+                  '50%': { boxShadow: isLight ? 'inset 4px 0 0 #7c3aed, 4px 0 18px rgba(124,58,237,0.25)' : 'inset 4px 0 0 #a78bfa, 4px 0 18px rgba(167,139,250,0.30)' },
+                },
+                '& .MuiListItemText-primary': {
+                  color: isLight ? '#6d28d9' : '#c4b5fd',
+                  fontWeight: 700,
+                  letterSpacing: '0.01em',
+                },
+              }),
+            }}
             onClick={() => setMobileOpen(false)}
           >
             <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
+            {isCurrentPage && (
+              <Box sx={{
+                width: 7, height: 7, borderRadius: '50%', flexShrink: 0, ml: 1,
+                background: isLight ? '#7c3aed' : '#a78bfa',
+                boxShadow: isLight ? '0 0 8px rgba(124,58,237,0.8)' : '0 0 8px rgba(167,139,250,0.8)',
+                animation: 'dotPulse 2s ease-in-out infinite',
+                '@keyframes dotPulse': {
+                  '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                  '50%': { opacity: 0.6, transform: 'scale(1.4)' },
+                },
+              }} />
+            )}
           </ListItemButton>
-        ))}
+          );
+        })}
         <ListItemButton
           onClick={() => setMobileCorporateOpen((v) => !v)}
           aria-expanded={mobileCorporateOpen}
-          sx={getMobileNavItemSx(theme, mobileCorporateOpen)}
+          sx={{
+            ...getMobileNavItemSx(theme, mobileCorporateOpen),
+            ...(corporatePages.includes(location.pathname) && !mobileCorporateOpen && {
+              background: isLight
+                ? 'linear-gradient(90deg, rgba(109,40,217,0.08) 0%, transparent 100%)'
+                : 'linear-gradient(90deg, rgba(167,139,250,0.10) 0%, transparent 100%)',
+              boxShadow: isLight ? 'inset 4px 0 0 rgba(124,58,237,0.6)' : 'inset 4px 0 0 rgba(167,139,250,0.7)',
+              '& .MuiListItemText-primary': { color: isLight ? '#6d28d9' : '#c4b5fd', fontWeight: 700 },
+            }),
+          }}
         >
           <ListItemText primary={NAV_CORPORATE.label} slotProps={{ primary: { variant: 'body2' } }} />
+          {corporatePages.includes(location.pathname) && !mobileCorporateOpen && (
+            <Box sx={{
+              width: 6, height: 6, borderRadius: '50%', mr: 0.75,
+              background: isLight ? '#7c3aed' : '#a78bfa',
+              boxShadow: isLight ? '0 0 6px rgba(124,58,237,0.8)' : '0 0 6px rgba(167,139,250,0.8)',
+              animation: 'dotPulse 2s ease-in-out infinite',
+            }} />
+          )}
           {mobileCorporateOpen ? <ExpandLess /> : <ExpandMore />}
         </ListItemButton>
         <Collapse in={mobileCorporateOpen} timeout="auto" unmountOnExit>
           <List component="div" disablePadding sx={{ py: 0 }}>
-            {NAV_CORPORATE.items.map((item) => (
+            {NAV_CORPORATE.items.map((item) => {
+              const isCurrentPage = location.pathname === item.path;
+              return (
               <ListItemButton
                 key={item.path}
                 component={Link}
                 to={item.path}
-                sx={getMobileSubItemSx(theme)}
+                sx={{
+                  ...getMobileSubItemSx(theme),
+                  ...(isCurrentPage && {
+                    background: isLight
+                      ? 'linear-gradient(90deg, rgba(109,40,217,0.14) 0%, rgba(124,58,237,0.06) 60%, transparent 100%)'
+                      : 'linear-gradient(90deg, rgba(167,139,250,0.20) 0%, rgba(124,58,237,0.08) 60%, transparent 100%)',
+                    boxShadow: isLight
+                      ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.08)'
+                      : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.10)',
+                    animation: 'mobileActiveGlow 2.5s ease-in-out infinite',
+                    '& .MuiListItemText-primary': {
+                      color: isLight ? '#6d28d9' : '#c4b5fd',
+                      fontWeight: 700,
+                    },
+                  }),
+                }}
                 onClick={() => setMobileOpen(false)}
               >
                 <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
+                {isCurrentPage && (
+                  <Box sx={{
+                    width: 7, height: 7, borderRadius: '50%', flexShrink: 0, ml: 1,
+                    background: isLight ? '#7c3aed' : '#a78bfa',
+                    boxShadow: isLight ? '0 0 8px rgba(124,58,237,0.8)' : '0 0 8px rgba(167,139,250,0.8)',
+                    animation: 'dotPulse 2s ease-in-out infinite',
+                  }} />
+                )}
               </ListItemButton>
-            ))}
+              );
+            })}
           </List>
         </Collapse>
         <ListItemButton
           onClick={() => setMobileSolutionsOpen((v) => !v)}
           aria-expanded={mobileSolutionsOpen}
-          sx={getMobileNavItemSx(theme, mobileSolutionsOpen)}
+          sx={{
+            ...getMobileNavItemSx(theme, mobileSolutionsOpen),
+            ...(solutionsPages.includes(location.pathname) && !mobileSolutionsOpen && {
+              background: isLight
+                ? 'linear-gradient(90deg, rgba(109,40,217,0.08) 0%, transparent 100%)'
+                : 'linear-gradient(90deg, rgba(167,139,250,0.10) 0%, transparent 100%)',
+              boxShadow: isLight ? 'inset 4px 0 0 rgba(124,58,237,0.6)' : 'inset 4px 0 0 rgba(167,139,250,0.7)',
+              '& .MuiListItemText-primary': { color: isLight ? '#6d28d9' : '#c4b5fd', fontWeight: 700 },
+            }),
+          }}
         >
           <ListItemText primary={NAV_SOLUTIONS.label} slotProps={{ primary: { variant: 'body2' } }} />
+          {solutionsPages.includes(location.pathname) && !mobileSolutionsOpen && (
+            <Box sx={{
+              width: 6, height: 6, borderRadius: '50%', mr: 0.75,
+              background: isLight ? '#7c3aed' : '#a78bfa',
+              boxShadow: isLight ? '0 0 6px rgba(124,58,237,0.8)' : '0 0 6px rgba(167,139,250,0.8)',
+              animation: 'dotPulse 2s ease-in-out infinite',
+            }} />
+          )}
           {mobileSolutionsOpen ? <ExpandLess /> : <ExpandMore />}
         </ListItemButton>
         <Collapse in={mobileSolutionsOpen} timeout="auto" unmountOnExit>
           <List component="div" disablePadding sx={{ py: 0 }}>
-            {NAV_SOLUTIONS.items.map((item) => (
+            {NAV_SOLUTIONS.items.map((item) => {
+              const isCurrentPage = location.pathname === item.path;
+              return (
               <ListItemButton
                 key={item.path}
                 component={Link}
                 to={item.path}
-                sx={getMobileSubItemSx(theme)}
+                sx={{
+                  ...getMobileSubItemSx(theme),
+                  ...(isCurrentPage && {
+                    background: isLight
+                      ? 'linear-gradient(90deg, rgba(109,40,217,0.14) 0%, rgba(124,58,237,0.06) 60%, transparent 100%)'
+                      : 'linear-gradient(90deg, rgba(167,139,250,0.20) 0%, rgba(124,58,237,0.08) 60%, transparent 100%)',
+                    boxShadow: isLight
+                      ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.08)'
+                      : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.10)',
+                    animation: 'mobileActiveGlow 2.5s ease-in-out infinite',
+                    '& .MuiListItemText-primary': {
+                      color: isLight ? '#6d28d9' : '#c4b5fd',
+                      fontWeight: 700,
+                    },
+                  }),
+                }}
                 onClick={() => setMobileOpen(false)}
               >
                 <ListItemText primary={item.label} slotProps={{ primary: { variant: 'body2' } }} />
+                {isCurrentPage && (
+                  <Box sx={{
+                    width: 7, height: 7, borderRadius: '50%', flexShrink: 0, ml: 1,
+                    background: isLight ? '#7c3aed' : '#a78bfa',
+                    boxShadow: isLight ? '0 0 8px rgba(124,58,237,0.8)' : '0 0 8px rgba(167,139,250,0.8)',
+                    animation: 'dotPulse 2s ease-in-out infinite',
+                  }} />
+                )}
               </ListItemButton>
-            ))}
+              );
+            })}
           </List>
         </Collapse>
         <ListItemButton

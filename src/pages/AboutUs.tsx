@@ -189,14 +189,14 @@ const AboutUs: React.FC = () => {
                         backgroundClip: 'text',
                         backgroundSize: '200%',
                         animation: 'shimmer 5s ease infinite',
-                        pr: '0.08em',
                         '@keyframes shimmer': {
                           '0%': { backgroundPosition: '0%' },
                           '100%': { backgroundPosition: '200%' },
                         }
                       }}
                     >
-                      digital experiences
+                      <Box component="span" sx={{ display: 'inline-block', pr: '0.15em' }}>digital</Box>{' '}
+                      <Box component="span" sx={{ display: 'inline-block', pr: '0.15em' }}>experiences</Box>
                     </Box>
                   </Typography>
                 </motion.div>

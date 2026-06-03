@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Box,
   Typography,
@@ -27,6 +27,40 @@ interface ChatbotProps {
   setIsOpen?: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+// Logic to generate replies
+const getAIResponse = (input: string): string => {
+  const text = input.toLowerCase();
+
+  if (text.includes('service') || text.includes('what do you do') || text.includes('offer') || text.includes('capabilities')) {
+    if (text.includes('ai') || text.includes('smart') || text.includes('model')) {
+      return "We specialize in custom artificial intelligence solutions! We integrate generative AI models, NLP, predictive analytics, and computer vision systems into your software. We can help you automate workflows, build custom chatbots, or process complex data patterns.";
+    }
+    return "At Aanseaa, we offer high-end engineering services:\n• Custom App Development\n• Mobile & Web App Engineering\n• Data Services & Analytics\n• IoT Systems Development\n• DevOps and Cloud Operations\n• IT Staff Augmentation\n\nIs there a specific service you'd like to discuss?";
+  }
+
+  if (text.includes('ai') || text.includes('smart') || text.includes('intelligence') || text.includes('generative')) {
+    return "AI is at the core of what we do. We build intelligent business solutions using generative LLMs, natural language search, recommendation algorithms, and machine learning pipelines to solve complex business needs.";
+  }
+
+  if (text.includes('start') || text.includes('project') || text.includes('hire you') || text.includes('contact') || text.includes('email') || text.includes('phone') || text.includes('talk')) {
+    return "Getting started is simple! You can:\n• Click the 'Talk to us' button in the navbar\n• Visit our Contact page to drop a line\n• Email us at info@aanseaa.com\n\nOur technical team typically responds within 24 hours to schedule a free exploration call.";
+  }
+
+  if (text.includes('hire') || text.includes('job') || text.includes('career') || text.includes('join') || text.includes('work')) {
+    return "We're always looking for talented engineers and tech enthusiasts! You can view open roles on our Careers page, or submit your resume directly to careers@aanseaa.com. We'd love to look at your profile!";
+  }
+
+  if (text.includes('product') || text.includes('saas') || text.includes('software')) {
+    return "We develop bespoke proprietary software products and custom SaaS dashboards tailored for industrial automation, enterprise management, and workflows. Let us know if you want to see our active product case studies!";
+  }
+
+  if (text.includes('hello') || text.includes('hi') || text.includes('hey') || text.includes('greetings')) {
+    return "Hi there! How is your day going? Let me know what questions you have about Aanseaa's technologies or services.";
+  }
+
+  return "Thank you for reaching out! I'm the Aanseaa AI Assistant. I can tell you about our AI services, development expertise, job opportunities, or how to contact our team. What would you like to know?";
+};
+
 const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSetIsOpen }) => {
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
@@ -47,6 +81,50 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const [viewportHeight, setViewportHeight] = useState<number | string>('100%');
+  const [viewportWidth, setViewportWidth] = useState<number | string>('100%');
+  const [viewportTop, setViewportTop] = useState<number>(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleResize = () => {
+      const mobile = window.innerWidth < 600; // xs vs sm breakpoint
+      setIsMobile(mobile);
+
+      if (mobile && window.visualViewport) {
+        setViewportHeight(window.visualViewport.height);
+        setViewportWidth(window.visualViewport.width);
+        setViewportTop(window.visualViewport.offsetTop);
+      } else {
+        setViewportHeight('100%');
+        setViewportWidth('100%');
+        setViewportTop(0);
+      }
+    };
+
+    handleResize();
+
+    window.addEventListener('resize', handleResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleResize);
+      window.visualViewport.addEventListener('scroll', handleResize);
+    }
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', handleResize);
+        window.visualViewport.removeEventListener('scroll', handleResize);
+      }
+    };
+  }, [isOpen]);
+
+  const heightStyle = typeof viewportHeight === 'number' ? `${viewportHeight}px` : viewportHeight;
+  const widthStyle = typeof viewportWidth === 'number' ? `${viewportWidth}px` : viewportWidth;
+  const topStyle = typeof viewportTop === 'number' ? `${viewportTop}px` : viewportTop;
 
   // Auto-scroll to bottom
   const scrollToBottom = () => {
@@ -74,45 +152,11 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
     { label: 'Are you hiring?', text: 'Are you currently hiring?' },
   ];
 
-  // Logic to generate replies
-  const getAIResponse = (input: string): string => {
-    const text = input.toLowerCase();
-
-    if (text.includes('service') || text.includes('what do you do') || text.includes('offer') || text.includes('capabilities')) {
-      if (text.includes('ai') || text.includes('smart') || text.includes('model')) {
-        return "We specialize in custom artificial intelligence solutions! We integrate generative AI models, NLP, predictive analytics, and computer vision systems into your software. We can help you automate workflows, build custom chatbots, or process complex data patterns.";
-      }
-      return "At Aanseaa, we offer high-end engineering services:\n• Custom App Development\n• Mobile & Web App Engineering\n• Data Services & Analytics\n• IoT Systems Development\n• DevOps and Cloud Operations\n• IT Staff Augmentation\n\nIs there a specific service you'd like to discuss?";
-    }
-
-    if (text.includes('ai') || text.includes('smart') || text.includes('intelligence') || text.includes('generative')) {
-      return "AI is at the core of what we do. We build intelligent business solutions using generative LLMs, natural language search, recommendation algorithms, and machine learning pipelines to solve complex business needs.";
-    }
-
-    if (text.includes('start') || text.includes('project') || text.includes('hire you') || text.includes('contact') || text.includes('email') || text.includes('phone') || text.includes('talk')) {
-      return "Getting started is simple! You can:\n• Click the 'Talk to us' button in the navbar\n• Visit our Contact page to drop a line\n• Email us at info@aanseaa.com\n\nOur technical team typically responds within 24 hours to schedule a free exploration call.";
-    }
-
-    if (text.includes('hire') || text.includes('job') || text.includes('career') || text.includes('join') || text.includes('work')) {
-      return "We're always looking for talented engineers and tech enthusiasts! You can view open roles on our Careers page, or submit your resume directly to careers@aanseaa.com. We'd love to look at your profile!";
-    }
-
-    if (text.includes('product') || text.includes('saas') || text.includes('software')) {
-      return "We develop bespoke proprietary software products and custom SaaS dashboards tailored for industrial automation, enterprise management, and workflows. Let us know if you want to see our active product case studies!";
-    }
-
-    if (text.includes('hello') || text.includes('hi') || text.includes('hey') || text.includes('greetings')) {
-      return "Hi there! How is your day going? Let me know what questions you have about Aanseaa's technologies or services.";
-    }
-
-    return "Thank you for reaching out! I'm the Aanseaa AI Assistant. I can tell you about our AI services, development expertise, job opportunities, or how to contact our team. What would you like to know?";
-  };
-
-  const handleSend = (text: string) => {
+  const handleSend = useCallback((text: string) => {
     if (!text.trim()) return;
 
     const userMessage: Message = {
-      id: `msg-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      id: `msg-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`,
       sender: 'user',
       text,
       timestamp: new Date(),
@@ -126,7 +170,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
     setTimeout(() => {
       const aiReplyText = getAIResponse(text);
       const aiMessage: Message = {
-        id: `msg-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        id: `msg-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`,
         sender: 'ai',
         text: aiReplyText,
         timestamp: new Date(),
@@ -134,10 +178,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
       setMessages((prev) => [...prev, aiMessage]);
       setIsTyping(false);
     }, 1200);
-  };
+  }, []);
 
   return (
-    <Box sx={{ position: 'fixed', bottom: 24, right: 24, zIndex: 1000, fontFamily: 'inherit' }}>
+    <Box sx={{ position: 'fixed', bottom: 24, right: 24, zIndex: 1300, fontFamily: 'inherit' }}>
       {/* Styles for bouncing animation */}
       <style dangerouslySetInnerHTML={{
         __html: `
@@ -159,12 +203,17 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
             elevation={0}
             sx={{
               position: 'fixed',
-              bottom: 24,
-              right: 24,
-              width: { xs: 'calc(100% - 48px)', sm: 380 },
-              height: 520,
-              borderRadius: '24px',
-              border: `1px solid ${isLight ? 'rgba(124, 58, 237, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`,
+              bottom: { xs: isMobile ? 'auto' : 0, sm: 24 },
+              right: { xs: isMobile ? 'auto' : 0, sm: 24 },
+              left: { xs: isMobile ? 0 : 'auto', sm: 'auto' },
+              top: { xs: isMobile ? topStyle : 'auto', sm: 'auto' },
+              width: { xs: isMobile ? widthStyle : 'calc(100% - 48px)', sm: 340 },
+              height: { xs: isMobile ? heightStyle : 450, sm: 450 },
+              borderRadius: { xs: 0, sm: '24px' },
+              border: {
+                xs: isMobile ? 'none' : `1px solid ${isLight ? 'rgba(124, 58, 237, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`,
+                sm: `1px solid ${isLight ? 'rgba(124, 58, 237, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`
+              },
               backgroundColor: isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(12, 12, 16, 0.88)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
@@ -336,7 +385,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
             <Box
               sx={{
                 px: 2.5,
-                pb: 2.5,
+                pb: { xs: 'calc(16px + env(safe-area-inset-bottom))', sm: 2.5 },
                 background: 'transparent',
               }}
             >
