@@ -28,6 +28,10 @@ export const CustomThemeProvider: React.FC<{ children: React.ReactNode }> = ({ c
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', mode);
+  }, [mode]);
+
   const toggleTheme = () => {
     setMode((prevMode) => {
       const newMode = prevMode === 'light' ? 'dark' : 'light';

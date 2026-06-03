@@ -1,15 +1,26 @@
 import React, { useState } from 'react';
-import { Box, Container, Typography, Divider, Link as MuiLink, Button } from '@mui/material';
+import { Box, Container, Typography, Divider, Link as MuiLink, Button, IconButton, Tooltip } from '@mui/material';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import TalkToUsDialog from './TalkToUsDialog';
 
 const Footer: React.FC = () => {
   const location = useLocation();
   const isContactPage = location.pathname === '/contact';
   const [isTalkToUsOpen, setIsTalkToUsOpen] = useState(false);
+
+  const scrollToTop = () => {
+    const container = document.getElementById('scroll-container');
+    if (container) {
+      container.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+    document.body.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const usefulLinks = [
     { label: 'Home', path: '/' },
@@ -247,13 +258,42 @@ const Footer: React.FC = () => {
 
         <Divider sx={{ my: { xs: 5, md: 6 }, borderColor: 'divider' }} />
 
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 3, flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 3, flexWrap: 'wrap' }}>
           <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
             Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
           </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
-            CIN: U72900KA2022PTC156344
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
+              CIN: U72900KA2022PTC156344
+            </Typography>
+            <Tooltip title="Scroll to Top">
+              <IconButton
+                onClick={scrollToTop}
+                aria-label="Scroll to top"
+                sx={{
+                  width: 36,
+                  height: 36,
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)',
+                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                  border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.2)' : 'rgba(167, 139, 250, 0.2)'}`,
+                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                  '&:hover': {
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                    color: '#FFFFFF',
+                    transform: 'translateY(-3px)',
+                    boxShadow: (theme) => theme.palette.mode === 'light'
+                      ? '0 6px 16px rgba(124, 58, 237, 0.25)'
+                      : '0 6px 16px rgba(167, 139, 250, 0.25)',
+                  },
+                  '&:active': {
+                    transform: 'translateY(0)',
+                  }
+                }}
+              >
+                <KeyboardArrowUpIcon sx={{ fontSize: 20 }} />
+              </IconButton>
+            </Tooltip>
+          </Box>
         </Box>
       </Container>
       <TalkToUsDialog open={isTalkToUsOpen} onClose={() => setIsTalkToUsOpen(false)} />

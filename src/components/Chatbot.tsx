@@ -13,7 +13,7 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import SendIcon from '@mui/icons-material/Send';
 import { motion, AnimatePresence } from 'framer-motion';
-import aiAvatar from '../assets/ai-chatbot-avatar.png';
+import aiAvatar from '../assets/ai-chatbot-avatar-v3.png';
 
 interface Message {
   id: string;
@@ -31,34 +31,38 @@ interface ChatbotProps {
 const getAIResponse = (input: string): string => {
   const text = input.toLowerCase();
 
-  if (text.includes('service') || text.includes('what do you do') || text.includes('offer') || text.includes('capabilities')) {
-    if (text.includes('ai') || text.includes('smart') || text.includes('model')) {
-      return "We specialize in custom artificial intelligence solutions! We integrate generative AI models, NLP, predictive analytics, and computer vision systems into your software. We can help you automate workflows, build custom chatbots, or process complex data patterns.";
-    }
-    return "At Aanseaa, we offer high-end engineering services:\n• Custom App Development\n• Mobile & Web App Engineering\n• Data Services & Analytics\n• IoT Systems Development\n• DevOps and Cloud Operations\n• IT Staff Augmentation\n\nIs there a specific service you'd like to discuss?";
+  // 1. What services do you offer?
+  if (text.includes('service') || text.includes('what do you offer') || text.includes('capabilities') || text.includes('what you do')) {
+    return "AANSEAA provides a wide range of technology services including Application Development, Mobile & Web Development, UI/UX Design, Digital Marketing, Cybersecurity, QA & Automation, DevOps & Cloud Services, Data Services, IoT Development, Intelligent Automation & AI Services, Managed Services, and Staff Augmentation.";
   }
 
-  if (text.includes('ai') || text.includes('smart') || text.includes('intelligence') || text.includes('generative')) {
-    return "AI is at the core of what we do. We build intelligent business solutions using generative LLMs, natural language search, recommendation algorithms, and machine learning pipelines to solve complex business needs.";
+  // 2. Can I see your portfolio or previous work?
+  if (text.includes('portfolio') || text.includes('previous work') || text.includes('case study') || text.includes('case studies') || text.includes('experience') || text.includes('industries')) {
+    return "Yes. AANSEAA has experience across multiple industries including Retail, E-Commerce, Healthcare, and Banking. The company also provides case studies related to Data Lakes, Cloud Computing, Microsoft Azure, and IBM DataStage solutions.";
   }
 
-  if (text.includes('start') || text.includes('project') || text.includes('hire you') || text.includes('contact') || text.includes('email') || text.includes('phone') || text.includes('talk')) {
-    return "Getting started is simple! You can:\n• Click the 'Talk to us' button in the navbar\n• Visit our Contact page to drop a line\n• Email us at info@aanseaa.com\n\nOur technical team typically responds within 24 hours to schedule a free exploration call.";
+  // 3. Do you develop custom software and mobile applications?
+  if (text.includes('custom') || text.includes('mobile') || text.includes('develop custom') || text.includes('application') || text.includes('saas') || text.includes('product') || text.includes('enterprise')) {
+    return "Yes. AANSEAA specializes in custom software development, web applications, mobile applications, enterprise solutions, SaaS products, and AI-powered solutions. The team supports projects from planning and design to deployment and maintenance.";
   }
 
-  if (text.includes('hire') || text.includes('job') || text.includes('career') || text.includes('join') || text.includes('work')) {
-    return "We're always looking for talented engineers and tech enthusiasts! You can view open roles on our Careers page, or submit your resume directly to careers@aanseaa.com. We'd love to look at your profile!";
+  // 4. Which technologies do you work with?
+  if (text.includes('technolog') || text.includes('work with') || text.includes('stack') || text.includes('framework') || text.includes('database') || text.includes('tool')) {
+    return "Our team works with modern technologies such as React, Angular, Node.js, Java, .NET, Spring Boot, Python, Kotlin, AWS, Azure, GCP, Docker, Kubernetes, AI/ML technologies, SQL and NoSQL databases, and DevOps tools.";
   }
 
-  if (text.includes('product') || text.includes('saas') || text.includes('software')) {
-    return "We develop bespoke proprietary software products and custom SaaS dashboards tailored for industrial automation, enterprise management, and workflows. Let us know if you want to see our active product case studies!";
+  // 5. How can I contact your team?
+  if (text.includes('contact') || text.includes('email') || text.includes('phone') || text.includes('address') || text.includes('number') || text.includes('call') || text.includes('talk') || text.includes('reach')) {
+    return "You can contact AANSEAA through:\n\nEmail: info@aanseaa.com\nIndia: +91 96004 74842 / +91 97895 98428\nUSA: +1 (615) 502-2132\n\nYou can also submit your inquiry through the Contact Us page on the website.";
   }
 
+  // Greetings
   if (text.includes('hello') || text.includes('hi') || text.includes('hey') || text.includes('greetings')) {
-    return "Hi there! How is your day going? Let me know what questions you have about Aanseaa's technologies or services.";
+    return "Hi there! 👋 I'm the Aanseaa AI Assistant. How can I help you today? Feel free to ask about our services, technologies, portfolio, custom software development, or contact details.";
   }
 
-  return "Thank you for reaching out! I'm the Aanseaa AI Assistant. I can tell you about our AI services, development expertise, job opportunities, or how to contact our team. What would you like to know?";
+  // Default fallback
+  return "I'm the Aanseaa AI Assistant. I can help answer questions about:\n• Our Services\n• Our Portfolio / Case Studies\n• Custom Software & App Development\n• Technologies we use\n• How to Contact us\n\nWhat would you like to know?";
 };
 
 const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSetIsOpen }) => {
@@ -146,10 +150,11 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
 
   // Prompt suggestions
   const quickPrompts = [
-    { label: 'What services do you offer?', text: 'What services do you offer?' },
-    { label: 'How to start a project?', text: 'How do I start a project with Aanseaa?' },
-    { label: 'Tell me about your AI tech.', text: 'Tell me about your AI capabilities.' },
-    { label: 'Are you hiring?', text: 'Are you currently hiring?' },
+    { label: 'Services Offered', text: 'What services do you offer?' },
+    { label: 'Portfolio & Work', text: 'Can I see your portfolio or previous work?' },
+    { label: 'Custom App & Software Dev', text: 'Do you develop custom software and mobile applications?' },
+    { label: 'Technologies Used', text: 'Which technologies do you work with?' },
+    { label: 'Contact Us', text: 'How can I contact your team?' },
   ];
 
   const handleSend = useCallback((text: string) => {
@@ -208,7 +213,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
               left: { xs: isMobile ? 0 : 'auto', sm: 'auto' },
               top: { xs: isMobile ? topStyle : 'auto', sm: 'auto' },
               width: { xs: isMobile ? widthStyle : 'calc(100% - 48px)', sm: 340 },
-              height: { xs: isMobile ? heightStyle : 450, sm: 450 },
+              height: { xs: isMobile ? heightStyle : 400, sm: 500 },
               borderRadius: { xs: 0, sm: '24px' },
               border: {
                 xs: isMobile ? 'none' : `1px solid ${isLight ? 'rgba(124, 58, 237, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`,
@@ -277,6 +282,22 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 2,
+                '&::-webkit-scrollbar': {
+                  width: '4px',
+                },
+                '&::-webkit-scrollbar-track': {
+                  background: 'transparent',
+                },
+                '&::-webkit-scrollbar-thumb': {
+                  background: isLight ? 'rgba(109, 40, 217, 0.2)' : 'rgba(167, 139, 250, 0.25)',
+                  borderRadius: '4px',
+                  '&:hover': {
+                    background: isLight ? 'rgba(109, 40, 217, 0.45)' : 'rgba(167, 139, 250, 0.5)',
+                  },
+                },
+                msOverflowStyle: 'auto',
+                scrollbarWidth: 'thin',
+                scrollbarColor: isLight ? 'rgba(109, 40, 217, 0.2) transparent' : 'rgba(167, 139, 250, 0.25) transparent',
               }}
             >
               {messages.map((msg) => {

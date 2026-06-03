@@ -1,4 +1,5 @@
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
@@ -8,7 +9,9 @@ html, body {
   touch-action: manipulation;
 }
 
-html, body, * {
+html,
+body,
+* {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -36,4 +39,55 @@ a:focus-visible,
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+/* Custom global scrollbar styled similarly to Chatbot */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.25);
+  /* Default dark mode purple */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.5);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(109, 40, 217, 0.22);
+  /* Light mode purple */
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(109, 40, 217, 0.45);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.25);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.5);
+}
+
+/* Fallback for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.25) transparent;
+}
+
+[data-theme="light"] * {
+  scrollbar-color: rgba(109, 40, 217, 0.22) transparent;
+}
+
+[data-theme="dark"] * {
+  scrollbar-color: rgba(167, 139, 250, 0.25) transparent;
 }

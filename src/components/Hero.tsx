@@ -149,7 +149,7 @@ const FloatingPreview: React.FC = () => {
           {/* Stat cards */}
           {[
             { label: 'Active Projects', value: '112', change: '+25%', color: '#7C3AED', Icon: RocketLaunchIcon },
-            { label: 'Industries Covered', value: '15+', change: '+10%', color: '#6366F1', Icon: ApartmentIcon },
+            { label: 'Industries Covered', value: '15+', change: '+10%', color: '#7C3AED', Icon: ApartmentIcon },
             { label: 'Expert', value: '150', change: '+17%', color: '#8B5CF6', Icon: GroupsIcon },
           ].map((stat) => {
             const IconComponent = stat.Icon;
