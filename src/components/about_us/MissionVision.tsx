@@ -106,12 +106,10 @@ const MissionVision: React.FC = () => {
             >
               Built on{' '}
               <Box
-                component="em"
+                component="span"
                 sx={{
                   display: 'inline',
-                  fontStyle: 'italic',
-                  fontWeight: 400,
-                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -197,7 +195,7 @@ const MissionVision: React.FC = () => {
                     >
                       <Typography
                         sx={{
-                          color: '#a78bfa',
+                          color: '#66B6E5',
                           fontSize: { xs: '0.65rem', md: '0.75rem' },
                           fontWeight: 700,
                           letterSpacing: '0.2em',
@@ -220,11 +218,11 @@ const MissionVision: React.FC = () => {
                     overflow: 'hidden',
                     display: 'flex',
                     alignItems: 'flex-end',
-                    border: isActive ? '1px solid rgba(124, 58, 237, 0.4)' : '1px solid rgba(255, 255, 255, 0.05)',
-                    boxShadow: isActive ? '0 20px 60px rgba(124, 58, 237, 0.15)' : 'none',
+                    border: isActive ? '1px solid rgba(0, 124, 196, 0.4)' : '1px solid rgba(255, 255, 255, 0.05)',
+                    boxShadow: isActive ? '0 20px 60px rgba(0, 124, 196, 0.15)' : 'none',
                     transition: 'border 0.3s ease',
                     '&:hover': {
-                      border: isActive ? '1px solid rgba(124, 58, 237, 0.4)' : '1px solid rgba(255, 255, 255, 0.15)',
+                      border: isActive ? '1px solid rgba(0, 124, 196, 0.4)' : '1px solid rgba(255, 255, 255, 0.15)',
                     }
                   }}
                 >
@@ -333,12 +331,10 @@ const MissionVision: React.FC = () => {
                                 <React.Fragment>
                                   {normal}{' '}
                                   <Box
-                                    component="em"
+                                    component="span"
                                     sx={{
                                       display: 'inline',
-                                      fontStyle: 'italic',
-                                      fontWeight: 400,
-                                      background: 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                      background: 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                                       WebkitBackgroundClip: 'text',
                                       WebkitTextFillColor: 'transparent',
                                       backgroundClip: 'text',
@@ -372,7 +368,6 @@ const MissionVision: React.FC = () => {
                                   key={i}
                                   sx={{
                                     color: 'rgba(255, 255, 255, 0.85)',
-                                    fontWeight: 400,
                                     fontSize: { xs: '0.85rem', md: '0.95rem' },
                                     lineHeight: 1.6,
                                     mb: 2,
@@ -388,7 +383,7 @@ const MissionVision: React.FC = () => {
                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'flex-start', width: '100%', maxWidth: '400px', mx: 'auto' }}>
                               {content.bullets.map((bullet, i) => (
                                 <Box key={i} sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, width: '100%', textAlign: 'left' }}>
-                                  <CheckCircleIcon sx={{ color: '#a78bfa', mt: 0.3, fontSize: 20 }} />
+                                  <CheckCircleIcon sx={{ color: '#66B6E5', mt: 0.3, fontSize: 20 }} />
                                   <Typography
                                     sx={{
                                       color: 'rgba(255, 255, 255, 0.8)',

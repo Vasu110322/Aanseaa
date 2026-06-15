@@ -32,10 +32,10 @@ export type ServiceData = {
 
 // Standardized color tokens
 const V = {
-  v1: "#7C3AED", // Violet
-  v2: "#A78BFA", // Light Violet
-  v3: "#6366F1", // Indigo
-  v4: "#c084fc", // Purple
+  v1: "#007CC4", // Brand Blue
+  v2: "#66B6E5", // Light Blue
+  v3: "#0063A6", // Medium-Dark Blue
+  v4: "#89CAF0", // Pastel Blue
 };
 
 export const servicesData: ServiceData[] = [

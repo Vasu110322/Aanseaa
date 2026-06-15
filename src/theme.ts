@@ -5,7 +5,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
   palette: {
     mode,
     primary: {
-      main: '#7C3AED', // Nubien Violet Accent
+      main: '#007CC4', // Aanseaa Blue Accent
       contrastText: '#FFFFFF',
     },
     secondary: {
@@ -23,7 +23,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
     divider: mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
   },
   typography: {
-    fontFamily: '"Inter", "Plus Jakarta Sans", "Roboto", sans-serif',
+    fontFamily: '"Plus Jakarta Sans", "Inter", "Roboto", sans-serif',
     h1: {
       fontWeight: 600,
       fontSize: '4.5rem',
@@ -129,7 +129,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         root: {
           WebkitTapHighlightColor: 'transparent',
           '&:hover, &:focus-visible': {
-            backgroundColor: 'rgba(124, 58, 237, 0.1)',
+            backgroundColor: 'rgba(0, 124, 196, 0.1)',
           },
         },
       },
@@ -140,7 +140,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
           WebkitTapHighlightColor: 'transparent',
           transition: 'background-color 180ms ease, transform 180ms ease',
           '&:hover': {
-            backgroundColor: 'rgba(138, 43, 226, 0.1)',
+            backgroundColor: 'rgba(0, 124, 196, 0.1)',
           },
           '&:focus-visible': {
             outline: 'none',
@@ -187,11 +187,11 @@ export const getTheme = (mode: PaletteMode) => createTheme({
     MuiTouchRipple: {
       styleOverrides: {
         root: {
-          color: '#8A2BE2',
+          color: '#007CC4',
           opacity: 0.24,
         },
         child: {
-          backgroundColor: '#8A2BE2',
+          backgroundColor: '#007CC4',
           opacity: 0.18,
         },
         childLeaving: {
@@ -218,7 +218,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
             outline: 'none',
           },
           '&:hover': {
-            boxShadow: '0 0 20px rgba(124, 58, 237, 0.4)',
+            boxShadow: '0 0 20px rgba(0, 124, 196, 0.4)',
             transform: 'translateY(-2px)',
           },
         },

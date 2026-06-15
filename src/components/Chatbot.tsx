@@ -216,14 +216,14 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
               height: { xs: isMobile ? heightStyle : 400, sm: 500 },
               borderRadius: { xs: 0, sm: '24px' },
               border: {
-                xs: isMobile ? 'none' : `1px solid ${isLight ? 'rgba(124, 58, 237, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`,
-                sm: `1px solid ${isLight ? 'rgba(124, 58, 237, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`
+                xs: isMobile ? 'none' : `1px solid ${isLight ? 'rgba(0, 124, 196, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`,
+                sm: `1px solid ${isLight ? 'rgba(0, 124, 196, 0.16)' : 'rgba(255, 255, 255, 0.08)'}`
               },
               backgroundColor: isLight ? 'rgba(255, 255, 255, 0.85)' : 'rgba(12, 12, 16, 0.88)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
               boxShadow: isLight
-                ? '0 24px 64px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(124, 58, 237, 0.04)'
+                ? '0 24px 64px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(0, 124, 196, 0.04)'
                 : '0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04)',
               display: 'flex',
               flexDirection: 'column',
@@ -239,7 +239,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 borderBottom: `1px solid ${isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'}`,
-                background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.04) 0%, rgba(79, 70, 229, 0.04) 100%)',
+                background: 'linear-gradient(135deg, rgba(0, 124, 196, 0.04) 0%, rgba(0, 99, 166, 0.04) 100%)',
               }}
             >
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -251,7 +251,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                     width: 38,
                     height: 38,
                     borderRadius: '50%',
-                    border: '1px solid rgba(124, 58, 237, 0.2)',
+                    border: '1px solid rgba(0, 124, 196, 0.2)',
                   }}
                 />
                 <Box>
@@ -289,15 +289,15 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                   background: 'transparent',
                 },
                 '&::-webkit-scrollbar-thumb': {
-                  background: isLight ? 'rgba(109, 40, 217, 0.2)' : 'rgba(167, 139, 250, 0.25)',
+                  background: isLight ? 'rgba(0, 99, 166, 0.2)' : 'rgba(102, 182, 229, 0.25)',
                   borderRadius: '4px',
                   '&:hover': {
-                    background: isLight ? 'rgba(109, 40, 217, 0.45)' : 'rgba(167, 139, 250, 0.5)',
+                    background: isLight ? 'rgba(0, 99, 166, 0.45)' : 'rgba(102, 182, 229, 0.5)',
                   },
                 },
                 msOverflowStyle: 'auto',
                 scrollbarWidth: 'thin',
-                scrollbarColor: isLight ? 'rgba(109, 40, 217, 0.2) transparent' : 'rgba(167, 139, 250, 0.25) transparent',
+                scrollbarColor: isLight ? 'rgba(0, 99, 166, 0.2) transparent' : 'rgba(102, 182, 229, 0.25) transparent',
               }}
             >
               {messages.map((msg) => {
@@ -319,12 +319,12 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                         borderRadius: isAI ? '16px 16px 16px 4px' : '16px 16px 4px 16px',
                         background: isAI
                           ? (isLight ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.05)')
-                          : 'linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)',
+                          : 'linear-gradient(135deg, #007CC4 0%, #0063A6 100%)',
                         color: isAI ? 'text.primary' : '#FFFFFF',
                         border: isAI
                           ? `1px solid ${isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)'}`
                           : 'none',
-                        boxShadow: isAI ? 'none' : '0 4px 12px rgba(124, 58, 237, 0.15)',
+                        boxShadow: isAI ? 'none' : '0 4px 12px rgba(0, 124, 196, 0.15)',
                       }}
                     >
                       <Typography sx={{ fontSize: '0.84rem', lineHeight: 1.5, whiteSpace: 'pre-line', color: 'inherit' }}>
@@ -386,12 +386,12 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                     fontSize: '0.74rem',
                     fontWeight: 600,
                     height: 28,
-                    backgroundColor: isLight ? 'rgba(124, 58, 237, 0.05)' : 'rgba(255, 255, 255, 0.04)',
-                    border: `1px solid ${isLight ? 'rgba(124, 58, 237, 0.1)' : 'rgba(255, 255, 255, 0.06)'}`,
-                    color: isLight ? '#7C3AED' : '#a78bfa',
+                    backgroundColor: isLight ? 'rgba(0, 124, 196, 0.05)' : 'rgba(255, 255, 255, 0.04)',
+                    border: `1px solid ${isLight ? 'rgba(0, 124, 196, 0.1)' : 'rgba(255, 255, 255, 0.06)'}`,
+                    color: isLight ? '#007CC4' : '#66B6E5',
                     '&:hover': {
-                      backgroundColor: isLight ? 'rgba(124, 58, 237, 0.1)' : 'rgba(255, 255, 255, 0.08)',
-                      borderColor: '#7C3AED',
+                      backgroundColor: isLight ? 'rgba(0, 124, 196, 0.1)' : 'rgba(255, 255, 255, 0.08)',
+                      borderColor: '#007CC4',
                     },
                     '&:active': {
                       transform: 'scale(0.96)',
@@ -432,9 +432,9 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                           onClick={() => handleSend(inputText)}
                           disabled={isTyping || !inputText.trim()}
                           sx={{
-                            color: '#7C3AED',
+                            color: '#007CC4',
                             '&:hover': {
-                              backgroundColor: 'rgba(124, 58, 237, 0.08)',
+                              backgroundColor: 'rgba(0, 124, 196, 0.08)',
                             },
                           }}
                         >
@@ -451,13 +451,13 @@ const Chatbot: React.FC<ChatbotProps> = ({ isOpen: propIsOpen, setIsOpen: propSe
                     backgroundColor: isLight ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.02)',
                     backdropFilter: 'blur(8px)',
                     '& fieldset': {
-                      borderColor: isLight ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255,255,255,0.08)',
+                      borderColor: isLight ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255,255,255,0.08)',
                     },
                     '&:hover fieldset': {
-                      borderColor: '#7C3AED',
+                      borderColor: '#007CC4',
                     },
                     '&.Mui-focused fieldset': {
-                      borderColor: '#7C3AED',
+                      borderColor: '#007CC4',
                       borderWidth: '1.5px',
                     },
                   },

@@ -118,7 +118,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
         position: 'relative',
         backgroundColor: isCenter ? 'background.paper' : 'background.default',
         border: '1px solid',
-        borderColor: isCenter ? 'rgba(124, 58, 237, 0.35)' : 'divider',
+        borderColor: isCenter ? 'rgba(0, 124, 196, 0.35)' : 'divider',
         boxShadow: 'none',
         backdropFilter: 'blur(24px)',
         WebkitBackdropFilter: 'blur(24px)',
@@ -130,7 +130,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
         height: '100%',
         justifyContent: { xs: 'flex-start', md: 'space-between' },
         '&:hover': isCenter ? {
-          borderColor: 'rgba(124, 58, 237, 0.6)',
+          borderColor: 'rgba(0, 124, 196, 0.6)',
           transform: 'translateY(-8px)',
           boxShadow: 'none',
         } : {},
@@ -140,8 +140,8 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
       <Box aria-hidden="true" sx={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background: `
-          radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.18), transparent 50%),
-          radial-gradient(circle at 100% 100%, rgba(79, 70, 229, 0.18), transparent 50%)
+          radial-gradient(circle at 0% 0%, rgba(0, 124, 196, 0.18), transparent 50%),
+          radial-gradient(circle at 100% 100%, rgba(102, 182, 229, 0.18), transparent 50%)
         `,
         opacity: isCenter ? 1 : 0.4,
       }} />
@@ -157,27 +157,27 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
       }}>
         <Box>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1.5, mb: { xs: 2, md: 2.5 } }}>
-            {/* Glowing Icon Container with Unified Brand Purple */}
+            {/* Glowing Icon Container with Unified Brand Blue */}
             <Box sx={{
               width: 44,
               height: 44,
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(79, 70, 229, 0.08))',
-              border: '1px solid rgba(124, 58, 237, 0.25)',
+              background: 'linear-gradient(135deg, rgba(0, 124, 196, 0.15), rgba(102, 182, 229, 0.08))',
+              border: '1px solid rgba(0, 124, 196, 0.25)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 8px 20px rgba(124, 58, 237, 0.08)',
+              boxShadow: '0 8px 20px rgba(0, 124, 196, 0.08)',
             }}>
-              <Icon sx={{ color: '#7C3AED', fontSize: '1.3rem' }} />
+              <Icon sx={{ color: '#007CC4', fontSize: '1.3rem' }} />
             </Box>
 
             <Typography variant="overline" sx={{
-              color: '#7C3AED',
+              color: '#007CC4',
               fontWeight: 700,
               letterSpacing: 2,
               textTransform: 'uppercase',
-              backgroundColor: 'rgba(124, 58, 237, 0.12)',
+              backgroundColor: 'rgba(0, 124, 196, 0.12)',
               px: 1.5,
               py: 0.5,
               borderRadius: 1.5,
@@ -206,7 +206,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 1, md: 1.4 }, mb: { xs: 2, md: 2.5 }, minHeight: { xs: 160, md: 175 } }}>
             {(service.bullets ?? []).slice(0, 4).map((b) => (
               <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-                <CheckCircleIcon sx={{ mt: 0.25, color: '#7C3AED', fontSize: { xs: '1rem', md: '1.1rem' }, filter: 'drop-shadow(0 0 4px rgba(124, 58, 237, 0.4))' }} />
+                <CheckCircleIcon sx={{ mt: 0.25, color: '#007CC4', fontSize: { xs: '1rem', md: '1.1rem' }, filter: 'drop-shadow(0 0 4px rgba(0, 124, 196, 0.4))' }} />
                 <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5, fontSize: { xs: '0.8rem', sm: '0.88rem', md: '0.9rem' }, fontWeight: 500 }}>{b}</Typography>
               </Box>
             ))}
@@ -223,13 +223,13 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
             width: { xs: 'min(100%, 260px)', md: '100%' },
             alignSelf: { xs: 'center', md: 'stretch' },
             borderRadius: 2.5,
-            background: isCenter ? 'linear-gradient(135deg, #7C3AED, #4F46E5)' : 'action.hover',
+            background: isCenter ? 'linear-gradient(135deg, #007CC4, #0063A6)' : 'action.hover',
             color: isCenter ? '#ffffff' : 'text.primary',
             py: 1.2,
             border: isCenter ? 'none' : (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)'}`,
-            boxShadow: isCenter ? '0 10px 25px rgba(124, 58, 237, 0.25)' : 'none',
+            boxShadow: isCenter ? '0 10px 25px rgba(0, 124, 196, 0.25)' : 'none',
             '&:hover': {
-              background: isCenter ? 'linear-gradient(135deg, #8B5CF6, #6366F1)' : 'action.focus',
+              background: isCenter ? 'linear-gradient(135deg, #2693D4, #0063A6)' : 'action.focus',
               border: isCenter ? 'none' : (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)'}`,
               '& .MuiButton-endIcon': { transform: 'translateX(4px)' }
             },
@@ -523,7 +523,7 @@ const OurServices: React.FC = () => {
         '&::before': {
           content: '""', position: 'absolute', inset: 0, pointerEvents: 'none',
           background: `
-            radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.08), transparent 40%),
+            radial-gradient(circle at 15% 20%, rgba(0, 124, 196, 0.08), transparent 40%),
             radia l-gradient(circle at 85% 80%, rgba(33, 150, 243, 0.05), transparent 40%)
           `,
         },
@@ -565,12 +565,10 @@ const OurServices: React.FC = () => {
             }}>
               Solutions Designed for the{' '}
               <Box
-                component="em"
+                component="span"
                 sx={{
                   display: 'inline',
-                  fontStyle: 'italic',
-                  fontWeight: 400,
-                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -588,12 +586,12 @@ const OurServices: React.FC = () => {
             </Typography>
 
             <Box sx={{ mt: 2.5, display: 'flex', justifyContent: 'flex-start' }}>
-              <Box sx={{ height: 3, width: 240, borderRadius: 999, overflow: 'hidden', backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.15)' : 'rgba(255, 255, 255, 0.08)' }}>
+              <Box sx={{ height: 3, width: 240, borderRadius: 999, overflow: 'hidden', backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.15)' : 'rgba(255, 255, 255, 0.08)' }}>
                 <Box
                   key={progressKey}
                   sx={{
                     height: '100%', width: '100%', transformOrigin: 'left',
-                    background: 'linear-gradient(90deg, #7C3AED, #4F46E5)',
+                    background: 'linear-gradient(90deg, #007CC4, #0063A6)',
                     animation: `${progressFill} ${INTERVAL_MS}ms linear both`,
                     animationPlayState: isPaused ? 'paused' : 'running',
                   }}
@@ -746,13 +744,13 @@ const OurServices: React.FC = () => {
                       height: { xs: 6, md: 8 },
                       borderRadius: 999,
                       backgroundColor: i === activeIndex
-                        ? '#7C3AED'
+                        ? '#007CC4'
                         : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.22)' : 'rgba(255, 255, 255, 0.2)',
                       transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)',
                       cursor: 'pointer',
                       '&:hover': {
                         backgroundColor: i === activeIndex
-                          ? '#7C3AED'
+                          ? '#007CC4'
                           : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.45)' : 'rgba(255, 255, 255, 0.4)'
                       }
                     }}

@@ -84,7 +84,7 @@ const getMenuPaperSx = (theme: any, hasScrolled: boolean) => {
   const borderColor = isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
   const textColor = isLight ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)';
   const hoverBgColor = isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.08)';
-  const hoverTextColor = isLight ? '#6d28d9' : '#a78bfa';
+  const hoverTextColor = isLight ? '#0063A6' : '#66B6E5';
 
   return {
     mt: 1.6,
@@ -117,7 +117,7 @@ const getMobileNavItemSx = (theme: any, isOpen = false) => {
   const borderColor = isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)';
   const hoverBgColor = isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.08)';
   const activeBgColor = isLight ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.07)';
-  const activeBorderColor = isLight ? 'rgba(124, 58, 237, 0.75)' : 'rgba(167, 139, 250, 0.75)';
+  const activeBorderColor = isLight ? 'rgba(0, 124, 196, 0.75)' : 'rgba(102, 182, 229, 0.75)';
 
   return {
     mx: 0,
@@ -278,7 +278,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const isLight = theme.palette.mode === 'light';
 
   const normalColor = isLight ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255, 255, 255, 0.85)';
-  const hoverColor = isLight ? '#6d28d9' : '#a78bfa';
+  const hoverColor = isLight ? '#0063A6' : '#66B6E5';
 
   const desktopNavItemSx = {
     position: 'relative' as const,
@@ -301,8 +301,8 @@ const Navbar: React.FC<NavbarProps> = ({
     fontFamily: 'inherit',
     transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
     '&:hover': {
-      color: `${isLight ? '#6d28d9' : '#a78bfa'} !important`,
-      backgroundColor: isLight ? 'rgba(124, 58, 237, 0.06)' : 'rgba(167, 139, 250, 0.06)',
+      color: `${isLight ? '#0063A6' : '#66B6E5'} !important`,
+      backgroundColor: isLight ? 'rgba(0, 124, 196, 0.06)' : 'rgba(102, 182, 229, 0.06)',
       transform: 'translateY(-1px)',
     },
     '&:active': {
@@ -328,13 +328,13 @@ const Navbar: React.FC<NavbarProps> = ({
   const chatbotButtonSx = {
     width: 36,
     height: 36,
-    color: (theme: any) => theme.palette.mode === 'light' ? '#7C3AED' : '#a78bfa',
+    color: (theme: any) => theme.palette.mode === 'light' ? '#007CC4' : '#66B6E5',
     border: '1.5px solid transparent',
     background: (theme: any) => {
       const isLight = theme.palette.mode === 'light';
-      const innerColor = isLight ? '#F5F3FF' : '#121216';
+      const innerColor = isLight ? '#F4FAFE' : '#121216';
       return `linear-gradient(${innerColor}, ${innerColor}) padding-box, 
-              linear-gradient(90deg, #7C3AED, #EC4899, #3B82F6, #10B981, #7C3AED) border-box`;
+              linear-gradient(90deg, #007CC4, #EC4899, #3B82F6, #10B981, #007CC4) border-box`;
     },
     backgroundSize: '100% 100%, 300% 100%',
     transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -343,8 +343,8 @@ const Navbar: React.FC<NavbarProps> = ({
       '0%': {
         backgroundPosition: '0% 0%, 0% 50%',
         boxShadow: (theme: any) => theme.palette.mode === 'light'
-          ? '0 0 8px rgba(124, 58, 237, 0.25)'
-          : '0 0 8px rgba(167, 139, 250, 0.2)',
+          ? '0 0 8px rgba(0, 124, 196, 0.25)'
+          : '0 0 8px rgba(102, 182, 229, 0.2)',
       },
       '50%': {
         backgroundPosition: '0% 0%, 100% 50%',
@@ -355,21 +355,21 @@ const Navbar: React.FC<NavbarProps> = ({
       '100%': {
         backgroundPosition: '0% 0%, 0% 50%',
         boxShadow: (theme: any) => theme.palette.mode === 'light'
-          ? '0 0 8px rgba(124, 58, 237, 0.25)'
-          : '0 0 8px rgba(167, 139, 250, 0.2)',
+          ? '0 0 8px rgba(0, 124, 196, 0.25)'
+          : '0 0 8px rgba(102, 182, 229, 0.2)',
       },
     },
     '&:hover': {
       background: (theme: any) => {
         const isLight = theme.palette.mode === 'light';
-        const innerColor = isLight ? '#EEEAFA' : '#1A1822';
+        const innerColor = isLight ? '#E6F4FC' : '#0A131F';
         return `linear-gradient(${innerColor}, ${innerColor}) padding-box, 
-                linear-gradient(90deg, #7C3AED, #EC4899, #3B82F6, #10B981, #7C3AED) border-box`;
+                linear-gradient(90deg, #007CC4, #EC4899, #3B82F6, #10B981, #007CC4) border-box`;
       },
       transform: 'scale(1.1) translateY(-1px)',
       boxShadow: (theme: any) => theme.palette.mode === 'light'
-        ? '0 6px 20px rgba(124, 58, 237, 0.45)'
-        : '0 6px 20px rgba(167, 139, 250, 0.45)',
+        ? '0 6px 20px rgba(0, 124, 196, 0.45)'
+        : '0 6px 20px rgba(102, 182, 229, 0.45)',
     },
     '& .MuiSvgIcon-root': {
       transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -429,10 +429,10 @@ const Navbar: React.FC<NavbarProps> = ({
           sx={{
             ...desktopNavItemSx,
             backgroundColor: (menuOpen || isActive)
-              ? (isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)')
+              ? (isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)')
               : 'transparent',
             color: (menuOpen || isActive)
-              ? `${isLight ? '#6d28d9' : '#a78bfa'} !important`
+              ? `${isLight ? '#0063A6' : '#66B6E5'} !important`
               : `${normalColor} !important`,
             justifyContent: 'center',
             width: '100%',
@@ -513,13 +513,13 @@ const Navbar: React.FC<NavbarProps> = ({
           inset: 0,
           background: (theme) => theme.palette.mode === 'light'
             ? `
-              radial-gradient(280px 220px at 18% 8%, rgba(124,58,237,0.12), transparent 62%),
-              radial-gradient(260px 220px at 100% 72%, rgba(79,70,229,0.08), transparent 62%),
+              radial-gradient(280px 220px at 18% 8%, rgba(0, 124, 196,0.12), transparent 62%),
+              radial-gradient(260px 220px at 100% 72%, rgba(102, 182, 229,0.08), transparent 62%),
               linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.005))
             `
             : `
-              radial-gradient(280px 220px at 18% 8%, rgba(124,58,237,0.22), transparent 62%),
-              radial-gradient(260px 220px at 100% 72%, rgba(79,70,229,0.14), transparent 62%),
+              radial-gradient(280px 220px at 18% 8%, rgba(0, 124, 196,0.22), transparent 62%),
+              radial-gradient(260px 220px at 100% 72%, rgba(102, 182, 229,0.14), transparent 62%),
               linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.012))
             `,
           pointerEvents: 'none',
@@ -560,7 +560,7 @@ const Navbar: React.FC<NavbarProps> = ({
               width: 132,
               height: 'auto',
               display: 'block',
-              filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
+              filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
             }}
           />
         </Box>
@@ -594,18 +594,18 @@ const Navbar: React.FC<NavbarProps> = ({
                 ...getMobileNavItemSx(theme),
                 ...(isCurrentPage && {
                   background: isLight
-                    ? 'linear-gradient(90deg, rgba(109,40,217,0.13) 0%, rgba(124,58,237,0.06) 60%, transparent 100%)'
-                    : 'linear-gradient(90deg, rgba(167,139,250,0.18) 0%, rgba(124,58,237,0.08) 60%, transparent 100%)',
+                    ? 'linear-gradient(90deg, rgba(0, 99, 166,0.13) 0%, rgba(0, 124, 196,0.06) 60%, transparent 100%)'
+                    : 'linear-gradient(90deg, rgba(102, 182, 229,0.18) 0%, rgba(0, 124, 196,0.08) 60%, transparent 100%)',
                   boxShadow: isLight
-                    ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.10)'
-                    : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.12)',
+                    ? 'inset 4px 0 0 #007CC4, inset 0 0 0 1px rgba(0, 124, 196,0.10)'
+                    : 'inset 4px 0 0 #66B6E5, inset 0 0 0 1px rgba(102, 182, 229,0.12)',
                   animation: 'mobileActiveGlow 2.5s ease-in-out infinite',
                   '@keyframes mobileActiveGlow': {
-                    '0%, 100%': { boxShadow: isLight ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.10)' : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.12)' },
-                    '50%': { boxShadow: isLight ? 'inset 4px 0 0 #7c3aed, 4px 0 18px rgba(124,58,237,0.25)' : 'inset 4px 0 0 #a78bfa, 4px 0 18px rgba(167,139,250,0.30)' },
+                    '0%, 100%': { boxShadow: isLight ? 'inset 4px 0 0 #007CC4, inset 0 0 0 1px rgba(0, 124, 196,0.10)' : 'inset 4px 0 0 #66B6E5, inset 0 0 0 1px rgba(102, 182, 229,0.12)' },
+                    '50%': { boxShadow: isLight ? 'inset 4px 0 0 #007CC4, 4px 0 18px rgba(0, 124, 196,0.25)' : 'inset 4px 0 0 #66B6E5, 4px 0 18px rgba(102, 182, 229,0.30)' },
                   },
                   '& .MuiListItemText-primary': {
-                    color: isLight ? '#6d28d9' : '#c4b5fd',
+                    color: isLight ? '#0063A6' : '#66B6E5',
                     fontWeight: 700,
                     letterSpacing: '0.01em',
                   },
@@ -617,8 +617,8 @@ const Navbar: React.FC<NavbarProps> = ({
               {isCurrentPage && (
                 <Box sx={{
                   width: 7, height: 7, borderRadius: '50%', flexShrink: 0, ml: 'auto', mr: '8.5px',
-                  background: isLight ? '#7c3aed' : '#a78bfa',
-                  boxShadow: isLight ? '0 0 8px rgba(124,58,237,0.8)' : '0 0 8px rgba(167,139,250,0.8)',
+                  background: isLight ? '#007CC4' : '#66B6E5',
+                  boxShadow: isLight ? '0 0 8px rgba(0, 124, 196,0.8)' : '0 0 8px rgba(102, 182, 229,0.8)',
                   animation: 'dotPulse 2s ease-in-out infinite',
                   '@keyframes dotPulse': {
                     '0%, 100%': { opacity: 1, transform: 'scale(1)' },
@@ -636,10 +636,10 @@ const Navbar: React.FC<NavbarProps> = ({
             ...getMobileNavItemSx(theme, mobileCorporateOpen),
             ...(corporatePages.includes(location.pathname) && !mobileCorporateOpen && {
               background: isLight
-                ? 'linear-gradient(90deg, rgba(109,40,217,0.08) 0%, transparent 100%)'
-                : 'linear-gradient(90deg, rgba(167,139,250,0.10) 0%, transparent 100%)',
-              boxShadow: isLight ? 'inset 4px 0 0 rgba(124,58,237,0.6)' : 'inset 4px 0 0 rgba(167,139,250,0.7)',
-              '& .MuiListItemText-primary': { color: isLight ? '#6d28d9' : '#c4b5fd', fontWeight: 700 },
+                ? 'linear-gradient(90deg, rgba(0, 99, 166,0.08) 0%, transparent 100%)'
+                : 'linear-gradient(90deg, rgba(102, 182, 229,0.10) 0%, transparent 100%)',
+              boxShadow: isLight ? 'inset 4px 0 0 rgba(0, 124, 196,0.6)' : 'inset 4px 0 0 rgba(102, 182, 229,0.7)',
+              '& .MuiListItemText-primary': { color: isLight ? '#0063A6' : '#66B6E5', fontWeight: 700 },
             }),
           }}
         >
@@ -647,8 +647,8 @@ const Navbar: React.FC<NavbarProps> = ({
           {corporatePages.includes(location.pathname) && !mobileCorporateOpen && (
             <Box sx={{
               width: 6, height: 6, borderRadius: '50%', mr: 0.75,
-              background: isLight ? '#7c3aed' : '#a78bfa',
-              boxShadow: isLight ? '0 0 6px rgba(124,58,237,0.8)' : '0 0 6px rgba(167,139,250,0.8)',
+              background: isLight ? '#007CC4' : '#66B6E5',
+              boxShadow: isLight ? '0 0 6px rgba(0, 124, 196,0.8)' : '0 0 6px rgba(102, 182, 229,0.8)',
               animation: 'dotPulse 2s ease-in-out infinite',
             }} />
           )}
@@ -667,14 +667,14 @@ const Navbar: React.FC<NavbarProps> = ({
                     ...getMobileSubItemSx(theme),
                     ...(isCurrentPage && {
                       background: isLight
-                        ? 'linear-gradient(90deg, rgba(109,40,217,0.14) 0%, rgba(124,58,237,0.06) 60%, transparent 100%)'
-                        : 'linear-gradient(90deg, rgba(167,139,250,0.20) 0%, rgba(124,58,237,0.08) 60%, transparent 100%)',
+                        ? 'linear-gradient(90deg, rgba(0, 99, 166,0.14) 0%, rgba(0, 124, 196,0.06) 60%, transparent 100%)'
+                        : 'linear-gradient(90deg, rgba(102, 182, 229,0.20) 0%, rgba(0, 124, 196,0.08) 60%, transparent 100%)',
                       boxShadow: isLight
-                        ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.08)'
-                        : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.10)',
+                        ? 'inset 4px 0 0 #007CC4, inset 0 0 0 1px rgba(0, 124, 196,0.08)'
+                        : 'inset 4px 0 0 #66B6E5, inset 0 0 0 1px rgba(102, 182, 229,0.10)',
                       animation: 'mobileActiveGlow 2.5s ease-in-out infinite',
                       '& .MuiListItemText-primary': {
-                        color: isLight ? '#6d28d9' : '#c4b5fd',
+                        color: isLight ? '#0063A6' : '#66B6E5',
                         fontWeight: 700,
                       },
                     }),
@@ -685,8 +685,8 @@ const Navbar: React.FC<NavbarProps> = ({
                   {isCurrentPage && (
                     <Box sx={{
                       width: 7, height: 7, borderRadius: '50%', flexShrink: 0, ml: 'auto', mr: '8.5px',
-                      background: isLight ? '#7c3aed' : '#a78bfa',
-                      boxShadow: isLight ? '0 0 8px rgba(124,58,237,0.8)' : '0 0 8px rgba(167,139,250,0.8)',
+                      background: isLight ? '#007CC4' : '#66B6E5',
+                      boxShadow: isLight ? '0 0 8px rgba(0, 124, 196,0.8)' : '0 0 8px rgba(102, 182, 229,0.8)',
                       animation: 'dotPulse 2s ease-in-out infinite',
                     }} />
                   )}
@@ -702,10 +702,10 @@ const Navbar: React.FC<NavbarProps> = ({
             ...getMobileNavItemSx(theme, mobileSolutionsOpen),
             ...(solutionsPages.includes(location.pathname) && !mobileSolutionsOpen && {
               background: isLight
-                ? 'linear-gradient(90deg, rgba(109,40,217,0.08) 0%, transparent 100%)'
-                : 'linear-gradient(90deg, rgba(167,139,250,0.10) 0%, transparent 100%)',
-              boxShadow: isLight ? 'inset 4px 0 0 rgba(124,58,237,0.6)' : 'inset 4px 0 0 rgba(167,139,250,0.7)',
-              '& .MuiListItemText-primary': { color: isLight ? '#6d28d9' : '#c4b5fd', fontWeight: 700 },
+                ? 'linear-gradient(90deg, rgba(0, 99, 166,0.08) 0%, transparent 100%)'
+                : 'linear-gradient(90deg, rgba(102, 182, 229,0.10) 0%, transparent 100%)',
+              boxShadow: isLight ? 'inset 4px 0 0 rgba(0, 124, 196,0.6)' : 'inset 4px 0 0 rgba(102, 182, 229,0.7)',
+              '& .MuiListItemText-primary': { color: isLight ? '#0063A6' : '#66B6E5', fontWeight: 700 },
             }),
           }}
         >
@@ -713,8 +713,8 @@ const Navbar: React.FC<NavbarProps> = ({
           {solutionsPages.includes(location.pathname) && !mobileSolutionsOpen && (
             <Box sx={{
               width: 6, height: 6, borderRadius: '50%', mr: 0.75,
-              background: isLight ? '#7c3aed' : '#a78bfa',
-              boxShadow: isLight ? '0 0 6px rgba(124,58,237,0.8)' : '0 0 6px rgba(167,139,250,0.8)',
+              background: isLight ? '#007CC4' : '#66B6E5',
+              boxShadow: isLight ? '0 0 6px rgba(0, 124, 196,0.8)' : '0 0 6px rgba(102, 182, 229,0.8)',
               animation: 'dotPulse 2s ease-in-out infinite',
             }} />
           )}
@@ -733,14 +733,14 @@ const Navbar: React.FC<NavbarProps> = ({
                     ...getMobileSubItemSx(theme),
                     ...(isCurrentPage && {
                       background: isLight
-                        ? 'linear-gradient(90deg, rgba(109,40,217,0.14) 0%, rgba(124,58,237,0.06) 60%, transparent 100%)'
-                        : 'linear-gradient(90deg, rgba(167,139,250,0.20) 0%, rgba(124,58,237,0.08) 60%, transparent 100%)',
+                        ? 'linear-gradient(90deg, rgba(0, 99, 166,0.14) 0%, rgba(0, 124, 196,0.06) 60%, transparent 100%)'
+                        : 'linear-gradient(90deg, rgba(102, 182, 229,0.20) 0%, rgba(0, 124, 196,0.08) 60%, transparent 100%)',
                       boxShadow: isLight
-                        ? 'inset 4px 0 0 #7c3aed, inset 0 0 0 1px rgba(124,58,237,0.08)'
-                        : 'inset 4px 0 0 #a78bfa, inset 0 0 0 1px rgba(167,139,250,0.10)',
+                        ? 'inset 4px 0 0 #007CC4, inset 0 0 0 1px rgba(0, 124, 196,0.08)'
+                        : 'inset 4px 0 0 #66B6E5, inset 0 0 0 1px rgba(102, 182, 229,0.10)',
                       animation: 'mobileActiveGlow 2.5s ease-in-out infinite',
                       '& .MuiListItemText-primary': {
-                        color: isLight ? '#6d28d9' : '#c4b5fd',
+                        color: isLight ? '#0063A6' : '#66B6E5',
                         fontWeight: 700,
                       },
                     }),
@@ -751,8 +751,8 @@ const Navbar: React.FC<NavbarProps> = ({
                   {isCurrentPage && (
                     <Box sx={{
                       width: 7, height: 7, borderRadius: '50%', flexShrink: 0, ml: 'auto', mr: '8.5px',
-                      background: isLight ? '#7c3aed' : '#a78bfa',
-                      boxShadow: isLight ? '0 0 8px rgba(124,58,237,0.8)' : '0 0 8px rgba(167,139,250,0.8)',
+                      background: isLight ? '#007CC4' : '#66B6E5',
+                      boxShadow: isLight ? '0 0 8px rgba(0, 124, 196,0.8)' : '0 0 8px rgba(102, 182, 229,0.8)',
                       animation: 'dotPulse 2s ease-in-out infinite',
                     }} />
                   )}
@@ -769,7 +769,7 @@ const Navbar: React.FC<NavbarProps> = ({
           sx={getMobileNavItemSx(theme)}
         >
           <ListItemText primary="AI Assistant" slotProps={{ primary: { variant: 'body2' } }} />
-          <SmartToyIcon sx={{ fontSize: 18, color: isLight ? '#7C3AED' : '#a78bfa' }} />
+          <SmartToyIcon sx={{ fontSize: 18, color: isLight ? '#007CC4' : '#66B6E5' }} />
         </ListItemButton>
       </List>
       <Box
@@ -814,14 +814,14 @@ const Navbar: React.FC<NavbarProps> = ({
           fullWidth
           sx={{
             borderRadius: 999,
-            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#FFFFFF',
+            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#FFFFFF',
             color: (theme) => theme.palette.mode === 'light' ? '#FFFFFF' : '#0C0C0C',
-            borderColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#FFFFFF',
+            borderColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#FFFFFF',
             textTransform: 'none',
             fontWeight: 500,
             '&:hover': {
-              backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#F2F2F2',
-              borderColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#F2F2F2',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#F2F2F2',
+              borderColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#F2F2F2',
             },
           }}
         >
@@ -901,7 +901,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 width: 180,
                 height: 'auto',
                 display: 'block',
-                filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
+                filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
               }}
             />
           </Box>
@@ -929,10 +929,10 @@ const Navbar: React.FC<NavbarProps> = ({
                 sx={{
                   ...desktopNavItemSx,
                   backgroundColor: isActive
-                    ? (isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)')
+                    ? (isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)')
                     : 'transparent',
                   color: isActive
-                    ? `${isLight ? '#6d28d9' : '#a78bfa'} !important`
+                    ? `${isLight ? '#0063A6' : '#66B6E5'} !important`
                     : `${normalColor} !important`,
                 }}
               >
@@ -965,10 +965,10 @@ const Navbar: React.FC<NavbarProps> = ({
                 sx={{
                   ...desktopNavItemSx,
                   backgroundColor: isActive
-                    ? (isLight ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)')
+                    ? (isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)')
                     : 'transparent',
                   color: isActive
-                    ? `${isLight ? '#6d28d9' : '#a78bfa'} !important`
+                    ? `${isLight ? '#0063A6' : '#66B6E5'} !important`
                     : `${normalColor} !important`,
                 }}
               >
@@ -1014,13 +1014,13 @@ const Navbar: React.FC<NavbarProps> = ({
               py: 1,
               height: 36,
               minWidth: 0,
-              backgroundColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#FFFFFF',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#FFFFFF',
               color: (theme) => theme.palette.mode === 'light' ? '#FFFFFF' : '#0C0C0C',
               fontSize: '0.875rem',
               fontWeight: 500,
               lineHeight: 1.2,
               '&:hover': {
-                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#F2F2F2',
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#F2F2F2',
               },
             }}
           >
@@ -1053,7 +1053,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 width: 120,
                 height: 'auto',
                 display: 'block',
-                filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
+                filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
               }}
             />
           </Box>

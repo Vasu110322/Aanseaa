@@ -13,8 +13,8 @@ const Home: React.FC = () => {
     <Box
       sx={{
         background: (theme) => `
-          radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
-          radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+          radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+          radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
           ${theme.palette.background.default}
         `,
       }}

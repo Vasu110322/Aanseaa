@@ -18,17 +18,17 @@ const useV = () => {
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
   return {
-    deep: '#7c3aed',
-    mid: isLight ? '#5b21b6' : '#a78bfa',
-    light: '#c084fc',
-    tagBg: isLight ? 'rgba(91, 33, 182, 0.1)' : 'rgba(124,58,237,0.10)',
-    tagBd: isLight ? 'rgba(91, 33, 182, 0.3)' : 'rgba(167,139,250,0.28)',
-    glow: isLight ? 'rgba(91, 33, 182, 0.12)' : 'rgba(124,58,237,0.18)',
-    glowMd: isLight ? 'rgba(91, 33, 182, 0.20)' : 'rgba(124,58,237,0.30)',
+    deep: '#007CC4',
+    mid: isLight ? '#004B82' : '#66B6E5',
+    light: '#89CAF0',
+    tagBg: isLight ? 'rgba(0, 75, 130, 0.1)' : 'rgba(0, 124, 196,0.10)',
+    tagBd: isLight ? 'rgba(0, 75, 130, 0.3)' : 'rgba(102, 182, 229,0.28)',
+    glow: isLight ? 'rgba(0, 75, 130, 0.12)' : 'rgba(0, 124, 196,0.18)',
+    glowMd: isLight ? 'rgba(0, 75, 130, 0.20)' : 'rgba(0, 124, 196,0.30)',
   };
 };
 
-const FONT = '"Inter", "Segoe UI", sans-serif';
+const FONT = '"Plus Jakarta Sans", sans-serif';
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 type Opening = {
@@ -113,14 +113,12 @@ const fadeUp: Variants = {
 function AnimatedHeadlineWords() {
   return (
     <Box
-      component="em"
+      component="span"
       sx={{
         display: 'inline',
-        fontStyle: 'italic',
-        fontWeight: 400,
         background: (theme) => theme.palette.mode === 'light'
-          ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
-          : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+          ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)'
+          : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
         WebkitBackgroundClip: 'text',
         WebkitTextFillColor: 'transparent',
         backgroundClip: 'text',
@@ -155,8 +153,8 @@ function ApplyButton() {
         px: 2.8,
         py: 1.15,
         borderRadius: '100px',
-        border: `1.5px solid rgba(167,139,250,0.35)`,
-        background: 'rgba(124,58,237,0.08)',
+        border: `1.5px solid rgba(102, 182, 229,0.35)`,
+        background: 'rgba(0, 124, 196,0.08)',
         color: V.mid,
         textDecoration: 'none',
         fontFamily: FONT,
@@ -167,10 +165,10 @@ function ApplyButton() {
         userSelect: 'none',
         '&:hover': {
           borderColor: V.mid,
-          background: 'rgba(124,58,237,0.18)',
+          background: 'rgba(0, 124, 196,0.18)',
           color: 'text.primary',
           transform: 'translateY(-2px)',
-          boxShadow: `0 6px 24px rgba(124,58,237,0.28)`,
+          boxShadow: `0 6px 24px rgba(0, 124, 196,0.28)`,
         },
         '&:active': { transform: 'translateY(0)' },
       }}
@@ -204,7 +202,7 @@ function JobCard({
           border: '1px solid',
           borderColor: open ? V.tagBd : 'divider',
           background: open
-            ? `linear-gradient(145deg, ${V.tagBd}, rgba(124,58,237,0.02))`
+            ? `linear-gradient(145deg, ${V.tagBd}, rgba(0, 124, 196,0.02))`
             : 'background.paper',
           backdropFilter: 'blur(12px)',
           cursor: 'pointer',
@@ -371,7 +369,6 @@ function JobCard({
                         sx={{
                           fontSize: '0.85rem',
                           color: 'text.secondary',
-                          fontWeight: 400,
                           fontFamily: FONT,
                         }}
                       >
@@ -434,9 +431,9 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
         borderRadius: '24px',
         backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
         backdropFilter: 'blur(20px)',
-        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
+        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
         boxShadow: (theme) => theme.palette.mode === 'light'
-          ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)'
+          ? '0 10px 30px -10px rgba(0, 124, 196, 0.05)'
           : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
         position: 'relative',
         overflow: 'hidden',
@@ -446,19 +443,19 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
         cursor: 'pointer',
         height: '100%',
         '&:hover': {
-          borderColor: 'rgba(124,58,237,0.45)',
+          borderColor: 'rgba(0, 124, 196,0.45)',
           transform: 'translateY(-6px)',
           boxShadow: (theme) => theme.palette.mode === 'light'
-            ? '0 20px 40px -10px rgba(124, 58, 237, 0.18)'
-            : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(124, 58, 237, 0.15)',
+            ? '0 20px 40px -10px rgba(0, 124, 196, 0.18)'
+            : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 124, 196, 0.15)',
           '& .icon-wrapper': {
             background: (theme) => theme.palette.mode === 'light'
-              ? 'linear-gradient(135deg, #6d28d9, #7c3aed)'
-              : 'linear-gradient(135deg, #7c3aed, #c084fc)',
+              ? 'linear-gradient(135deg, #0063A6, #007CC4)'
+              : 'linear-gradient(135deg, #007CC4, #89CAF0)',
             borderColor: 'transparent',
             color: '#FFFFFF',
             transform: 'scale(1.12) rotate(-4deg)',
-            boxShadow: `0 0 20px rgba(124,58,237,0.45)`,
+            boxShadow: `0 0 20px rgba(0, 124, 196,0.45)`,
           },
           '& .icon-wrapper::before': {
             animation: 'iconRipple1 1.2s ease-out infinite',
@@ -494,7 +491,7 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
           left: 0,
           width: '100%',
           height: '100%',
-          background: `radial-gradient(ellipse at 0% 0%, rgba(124,58,237,0.13) 0%, transparent 60%)`,
+          background: `radial-gradient(ellipse at 0% 0%, rgba(0, 124, 196,0.13) 0%, transparent 60%)`,
           opacity: 0,
           transition: 'opacity 0.4s ease',
           pointerEvents: 'none',
@@ -510,8 +507,8 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(255, 255, 255, 0.03)',
-          border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.18)' : 'rgba(255, 255, 255, 0.05)'}`,
+          backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.03)',
+          border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.18)' : 'rgba(255, 255, 255, 0.05)'}`,
           color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255, 255, 255, 0.7)',
           mb: 3,
           transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -526,10 +523,10 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
             pointerEvents: 'none',
           },
           '&::before': {
-            border: '1.5px solid #a78bfa',
+            border: '1.5px solid #66B6E5',
           },
           '&::after': {
-            border: '1.5px solid #7c3aed',
+            border: '1.5px solid #007CC4',
           }
         }}
       >
@@ -632,10 +629,10 @@ function CopyEmail() {
         borderRadius: '14px',
         background: copied
           ? (isLight ? 'rgba(16, 185, 129, 0.05)' : 'rgba(16, 185, 129, 0.08)')
-          : (isLight ? 'rgba(124, 58, 237, 0.05)' : 'rgba(124, 58, 237, 0.08)'),
+          : (isLight ? 'rgba(0, 124, 196, 0.05)' : 'rgba(0, 124, 196, 0.08)'),
         border: `1.5px solid ${copied
           ? (isLight ? 'rgba(16, 185, 129, 0.4)' : 'rgba(110, 231, 183, 0.5)')
-          : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.45)')
+          : (isLight ? 'rgba(0, 124, 196, 0.25)' : 'rgba(102, 182, 229, 0.45)')
           }`,
         transition: 'all 0.3s',
         userSelect: 'none',
@@ -648,8 +645,8 @@ function CopyEmail() {
               ? '0 0 28px rgba(16,185,129,0.15), inset 0 0 20px rgba(16,185,129,0.02)'
               : '0 0 28px rgba(16,185,129,0.25), inset 0 0 20px rgba(16,185,129,0.05)')
             : (isLight
-              ? '0 0 28px rgba(124,58,237,0.15), inset 0 0 20px rgba(124,58,237,0.02)'
-              : `0 0 28px rgba(124,58,237,0.35), inset 0 0 20px rgba(124,58,237,0.07)`),
+              ? '0 0 28px rgba(0, 124, 196,0.15), inset 0 0 20px rgba(0, 124, 196,0.02)'
+              : `0 0 28px rgba(0, 124, 196,0.35), inset 0 0 20px rgba(0, 124, 196,0.07)`),
           transform: 'translateY(-2px)',
         },
         '&:active': { transform: 'translateY(0px)' },
@@ -663,10 +660,10 @@ function CopyEmail() {
           flexShrink: 0,
           background: copied
             ? (isLight ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.12)')
-            : (isLight ? 'rgba(124, 58, 237, 0.15)' : 'rgba(124, 58, 237, 0.15)'),
+            : (isLight ? 'rgba(0, 124, 196, 0.15)' : 'rgba(0, 124, 196, 0.15)'),
           border: `1px solid ${copied
             ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
-            : (isLight ? 'rgba(124, 58, 237, 0.25)' : 'rgba(167, 139, 250, 0.3)')
+            : (isLight ? 'rgba(0, 124, 196, 0.25)' : 'rgba(102, 182, 229, 0.3)')
             }`,
           display: 'flex',
           alignItems: 'center',
@@ -682,7 +679,7 @@ function CopyEmail() {
           stroke={
             copied
               ? (isLight ? '#059669' : '#6ee7b7')
-              : (isLight ? '#6d28d9' : '#a78bfa')
+              : (isLight ? '#0063A6' : '#66B6E5')
           }
           strokeWidth="1.8"
           strokeLinecap="round"
@@ -720,10 +717,10 @@ function CopyEmail() {
           ml: 0.5,
           background: copied
             ? (isLight ? 'rgba(16, 185, 129, 0.15)' : 'rgba(16, 185, 129, 0.15)')
-            : (isLight ? 'rgba(124, 58, 237, 0.12)' : 'rgba(124, 58, 237, 0.12)'),
+            : (isLight ? 'rgba(0, 124, 196, 0.12)' : 'rgba(0, 124, 196, 0.12)'),
           border: `1px solid ${copied
             ? (isLight ? 'rgba(16, 185, 129, 0.25)' : 'rgba(110, 231, 183, 0.3)')
-            : (isLight ? 'rgba(124, 58, 237, 0.2)' : 'rgba(167, 139, 250, 0.2)')
+            : (isLight ? 'rgba(0, 124, 196, 0.2)' : 'rgba(102, 182, 229, 0.2)')
             }`,
           display: 'flex',
           alignItems: 'center',
@@ -751,8 +748,8 @@ const Careers: React.FC = () => {
     <Box
       sx={{
         background: (theme) => `
-          radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
-          radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+          radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+          radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
           ${theme.palette.background.default}
         `,
         minHeight: '100vh',
@@ -783,7 +780,7 @@ const Careers: React.FC = () => {
           top: { xs: -140, md: -250 },
           left: { xs: -160, md: -200 },
           borderRadius: '50%',
-          background: 'radial-gradient(circle,rgba(124,58,237,.09) 0%,transparent 70%)',
+          background: 'radial-gradient(circle,rgba(0, 124, 196,.09) 0%,transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0,
           animation: 'drift1 22s ease-in-out infinite',
@@ -801,7 +798,7 @@ const Careers: React.FC = () => {
           bottom: { xs: -120, md: -120 },
           right: { xs: -140, md: -140 },
           borderRadius: '50%',
-          background: 'radial-gradient(circle,rgba(192,132,252,.07) 0%,transparent 70%)',
+          background: 'radial-gradient(circle,rgba(102, 182, 229,.07) 0%,transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0,
           animation: 'drift2 26s ease-in-out infinite',
@@ -846,12 +843,12 @@ const Careers: React.FC = () => {
                 py: { xs: 0.6, sm: 0.8 },
                 mb: { xs: 3, sm: 4 },
                 borderRadius: '999px',
-                border: '1px solid rgba(124, 58, 237, 0.35)',
-                backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                border: '1px solid rgba(0, 124, 196, 0.35)',
+                backgroundColor: 'rgba(0, 124, 196, 0.1)',
                 backdropFilter: 'blur(8px)',
                 cursor: 'default',
                 transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.25)' },
+                '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
               }}
             >
               <Box
@@ -859,18 +856,18 @@ const Careers: React.FC = () => {
                   width: 6,
                   height: 6,
                   borderRadius: '50%',
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
                   animation: 'pringRingCareers 2s ease-out infinite',
                   '@keyframes pringRingCareers': {
-                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
-                    '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
-                    '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                    '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
+                    '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                   }
                 }}
               />
               <Typography
                 sx={{
-                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                  color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                   fontSize: { xs: '0.72rem', sm: '0.82rem' },
                   fontWeight: 600,
                   letterSpacing: '0.06em',
@@ -897,10 +894,9 @@ const Careers: React.FC = () => {
             >
               We're{' '}
               <Box
-                component="em"
+                component="span"
                 sx={{
-                  fontWeight: 400,
-                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundSize: '200%',
@@ -920,7 +916,6 @@ const Careers: React.FC = () => {
                 fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
                 maxWidth: 640,
                 mx: 'auto',
-                fontWeight: 400,
                 lineHeight: 1.6,
                 px: { xs: 1, sm: 0 },
               }}
@@ -966,15 +961,6 @@ const Careers: React.FC = () => {
                 >
                   Current Openings
                 </Typography>
-                <Box
-                  sx={{
-                    width: 40,
-                    height: 2,
-                    mt: 1.5,
-                    background: `linear-gradient(90deg,${V.deep},transparent)`,
-                    borderRadius: 2,
-                  }}
-                />
               </Box>
               {openings.map((job, i) => (
                 <JobCard
@@ -1015,15 +1001,6 @@ const Careers: React.FC = () => {
                 >
                   What We Offer
                 </Typography>
-                <Box
-                  sx={{
-                    width: 40,
-                    height: 2,
-                    mt: 1.5,
-                    background: `linear-gradient(90deg,${V.deep},transparent)`,
-                    borderRadius: 2,
-                  }}
-                />
               </Box>
               <Box
                 sx={{
@@ -1055,7 +1032,7 @@ const Careers: React.FC = () => {
               sx={{
                 position: 'absolute',
                 inset: 0,
-                background: `radial-gradient(ellipse at center, rgba(124,58,237,0.12) 0%, transparent 70%)`,
+                background: `radial-gradient(ellipse at center, rgba(0, 124, 196,0.12) 0%, transparent 70%)`,
               }}
             />
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { alpha, Box, Container, Stack, Typography, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
-import aboutimg from '../../assets/about-img1.jpg';
+import aboutimg from '../../assets/about-img1.png';
 import { eyebrowSx, revealUp, sectionBgSx, sectionSx, staggerReveal } from '../../design';
 
 const WhoWeAreSection: React.FC = () => {
@@ -56,12 +56,10 @@ const WhoWeAreSection: React.FC = () => {
                                 >
                                     Where{' '}
                                     <Box
-                                        component="em"
+                                        component="span"
                                         sx={{
                                             display: 'inline-block',
-                                            fontStyle: 'italic',
-                                            fontWeight: 400,
-                                            background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                            background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                                             WebkitBackgroundClip: 'text',
                                             WebkitTextFillColor: 'transparent',
                                             backgroundClip: 'text',
@@ -78,12 +76,10 @@ const WhoWeAreSection: React.FC = () => {
                                     </Box>{' '}
                                     Meets{' '}
                                     <Box
-                                        component="em"
+                                        component="span"
                                         sx={{
                                             display: 'inline-block',
-                                            fontStyle: 'italic',
-                                            fontWeight: 400,
-                                            background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                            background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                                             WebkitBackgroundClip: 'text',
                                             WebkitTextFillColor: 'transparent',
                                             backgroundClip: 'text',

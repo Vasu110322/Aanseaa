@@ -53,41 +53,41 @@ a:focus-visible,
 
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(167, 139, 250, 0.25);
-  /* Default dark mode purple */
+  background: rgba(102, 182, 229, 0.25);
+  /* Default dark mode blue */
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.5);
+  background: rgba(102, 182, 229, 0.5);
 }
 
 [data-theme="light"] ::-webkit-scrollbar-thumb {
-  background: rgba(109, 40, 217, 0.22);
-  /* Light mode purple */
+  background: rgba(0, 99, 166, 0.22);
+  /* Light mode blue */
 }
 
 [data-theme="light"] ::-webkit-scrollbar-thumb:hover {
-  background: rgba(109, 40, 217, 0.45);
+  background: rgba(0, 99, 166, 0.45);
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.25);
+  background: rgba(102, 182, 229, 0.25);
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.5);
+  background: rgba(102, 182, 229, 0.5);
 }
 
 /* Fallback for Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(167, 139, 250, 0.25) transparent;
+  scrollbar-color: rgba(102, 182, 229, 0.25) transparent;
 }
 
 [data-theme="light"] * {
-  scrollbar-color: rgba(109, 40, 217, 0.22) transparent;
+  scrollbar-color: rgba(0, 99, 166, 0.22) transparent;
 }
 
 [data-theme="dark"] * {
-  scrollbar-color: rgba(167, 139, 250, 0.25) transparent;
+  scrollbar-color: rgba(102, 182, 229, 0.25) transparent;
 }

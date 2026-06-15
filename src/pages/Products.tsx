@@ -24,7 +24,7 @@ import HomeWorkOutlinedIcon from '@mui/icons-material/HomeWorkOutlined';
 import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
 import LocalGroceryStoreOutlinedIcon from '@mui/icons-material/LocalGroceryStoreOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
-const FONT = '"Inter", "Segoe UI", sans-serif';
+const FONT = '"Plus Jakarta Sans", sans-serif';
 
 import healthcareImg from '/images/Product_Images/healthcare.jpg';
 import rentalCarImg from '/images/Product_Images/rental-car.jpg';
@@ -127,6 +127,11 @@ const progressFill = keyframes`
   to { transform: scaleX(1); }
 `;
 
+const shimmerAnimation = keyframes`
+  0% { background-position: 0%; }
+  100% { background-position: 200%; }
+`;
+
 const Products: React.FC = () => {
   const theme = useTheme();
   const isMdUp = useMediaQuery(theme.breakpoints.up('md'));
@@ -166,8 +171,8 @@ const Products: React.FC = () => {
     <Box
       sx={{
         background: (theme) => `
-          radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
-          radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+          radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+          radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
           ${theme.palette.background.default}
         `,
         minHeight: '100vh',
@@ -177,9 +182,9 @@ const Products: React.FC = () => {
       }}
     >
       {/* ── Background layers ── */}
-      <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(124,58,237,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
-      <Box sx={{ position: 'fixed', width: 600, height: 600, bottom: -150, right: -180, borderRadius: '50%', background: 'radial-gradient(circle,rgba(192,132,252,.08) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift2 28s ease-in-out infinite', '@keyframes drift2': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(-60px,-70px)' } } }} />
-      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.018, pointerEvents: 'none', zIndex: 0, backgroundImage: 'linear-gradient(rgba(167,139,250,1) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,1) 1px,transparent 1px)', backgroundSize: '80px 80px' }} />
+      <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(0, 124, 196,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
+      <Box sx={{ position: 'fixed', width: 600, height: 600, bottom: -150, right: -180, borderRadius: '50%', background: 'radial-gradient(circle,rgba(102, 182, 229,.08) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift2 28s ease-in-out infinite', '@keyframes drift2': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(-60px,-70px)' } } }} />
+      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.018, pointerEvents: 'none', zIndex: 0, backgroundImage: 'linear-gradient(rgba(102, 182, 229,1) 1px,transparent 1px),linear-gradient(90deg,rgba(102, 182, 229,1) 1px,transparent 1px)', backgroundSize: '80px 80px' }} />
       <Box sx={{ position: 'fixed', inset: 0, opacity: 0.03, pointerEvents: 'none', zIndex: 0, backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
 
       <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
@@ -203,12 +208,12 @@ const Products: React.FC = () => {
               py: { xs: 0.6, sm: 0.8 },
               mb: { xs: 3, sm: 4 },
               borderRadius: '999px',
-              border: '1px solid rgba(124, 58, 237, 0.35)',
-              backgroundColor: 'rgba(124, 58, 237, 0.1)',
+              border: '1px solid rgba(0, 124, 196, 0.35)',
+              backgroundColor: 'rgba(0, 124, 196, 0.1)',
               backdropFilter: 'blur(8px)',
               cursor: 'default',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-              '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.25)' },
+              '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
             }}
           >
             <Box
@@ -216,18 +221,18 @@ const Products: React.FC = () => {
                 width: 6,
                 height: 6,
                 borderRadius: '50%',
-                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
                 animation: 'pringRingProducts 2s ease-out infinite',
                 '@keyframes pringRingProducts': {
-                  '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
-                  '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
-                  '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                  '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                  '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
+                  '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                 }
               }}
             />
             <Typography
               sx={{
-                color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                 fontSize: { xs: '0.72rem', sm: '0.82rem' },
                 fontWeight: 600,
                 letterSpacing: '0.06em',
@@ -253,15 +258,15 @@ const Products: React.FC = () => {
           >
             Industry products built for{' '}
             <Box
-              component="em"
+              component="span"
               sx={{
                 display: 'inline',
-                fontStyle: 'italic',
-                fontWeight: 400,
                 pr: '0.22em',
                 background: (theme) => theme.palette.mode === 'light'
-                  ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
-                  : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)'
+                  : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
+                backgroundSize: '200%',
+                animation: `${shimmerAnimation} 5s ease infinite`,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -270,15 +275,15 @@ const Products: React.FC = () => {
               real
             </Box>{' '}
             <Box
-              component="em"
+              component="span"
               sx={{
                 display: 'inline',
-                fontStyle: 'italic',
-                fontWeight: 400,
                 pr: '0.22em',
                 background: (theme) => theme.palette.mode === 'light'
-                  ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
-                  : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)'
+                  : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
+                backgroundSize: '200%',
+                animation: `${shimmerAnimation} 5s ease infinite`,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -295,7 +300,6 @@ const Products: React.FC = () => {
               fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
               maxWidth: 640,
               mx: 'auto',
-              fontWeight: 400,
               lineHeight: 1.6,
               px: { xs: 1, sm: 0 },
             }}
@@ -460,7 +464,7 @@ const Products: React.FC = () => {
                       height: '100%',
                       transformOrigin: 'left',
                       borderRadius: 999,
-                      background: 'linear-gradient(90deg, #7C3AED, #4F46E5)',
+                      background: 'linear-gradient(90deg, #007CC4, #0063A6)',
                       animation: `${progressFill} ${DURATION}ms linear both`,
                       '@media (prefers-reduced-motion: reduce)': {
                         animation: 'none',

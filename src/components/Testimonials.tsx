@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { Box, Typography, Container, Avatar } from '@mui/material';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import StarIcon from '@mui/icons-material/Star';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
 import { eyebrowSx } from '../design';
+import AnimatedCounter from './AnimatedCounter';
+
 
 // ── Testimonials Original Data ────────────────────────────────────────────────
 const testimonials = [
@@ -14,7 +16,7 @@ const testimonials = [
     rating: 4.5,
     text: 'Aanseaa transformed our data infrastructure completely. Their team delivered practical AI solutions that drove measurable business outcomes from day one.',
     avatar: 'FM',
-    color: '#7C3AED',
+    color: '#10B981', // Vibrant Emerald
   },
   {
     name: 'Robert Fox',
@@ -22,7 +24,7 @@ const testimonials = [
     rating: 4.5,
     text: 'Following up on complex data pipelines is so seamless now. The automation and cloud sync features save us hours every week.',
     avatar: 'RF',
-    color: '#9B59B6',
+    color: '#6366F1', // Vibrant Indigo
   },
   {
     name: 'Brooklyn Simmons',
@@ -30,7 +32,7 @@ const testimonials = [
     rating: 4,
     text: "Sharing our data through Aanseaa's enterprise platform is effortless. The QR-code integrations and API suite are best-in-class.",
     avatar: 'BS',
-    color: '#6366F1',
+    color: '#8B5CF6', // Vibrant Purple
   },
   {
     name: 'Esther Howard',
@@ -38,7 +40,7 @@ const testimonials = [
     rating: 5,
     text: "What sets Aanseaa apart is their deep understanding of real-world business constraints. Their solutions are not just technically sound — they're practical.",
     avatar: 'EH',
-    color: '#8B5CF6',
+    color: '#14B8A6', // Vibrant Teal
   },
   {
     name: 'Jenny Wilson',
@@ -46,7 +48,7 @@ const testimonials = [
     rating: 4.5,
     text: 'The tagging, filtering, and analytics dashboards are brilliant. I can quickly find insights by skill, industry, or event — everything is now structured and accessible.',
     avatar: 'JW',
-    color: '#A855F7',
+    color: '#EC4899', // Vibrant Pink
   },
   {
     name: 'Cameron Williamson',
@@ -54,7 +56,7 @@ const testimonials = [
     rating: 4,
     text: 'Aanseaa completely changed how we manage our customer data. Their scanning and cloud sync feature is a lifesaver for retail professionals.',
     avatar: 'CW',
-    color: '#7C3AED',
+    color: '#F97316', // Vibrant Orange
   },
 ];
 
@@ -65,7 +67,7 @@ const testimonials2 = [
     rating: 4,
     text: 'Aanseaa completely changed how I manage my contacts. Their enterprise tools helped us save hours every week. Clean design, powerful features, and super easy to use.',
     avatar: 'MM',
-    color: '#6366F1',
+    color: '#F59E0B', // Vibrant Amber
   },
   {
     name: 'Leslie Alexander',
@@ -73,7 +75,7 @@ const testimonials2 = [
     rating: 4.5,
     text: "I lost several months of patient data due to a system failure, but Aanseaa's cloud backup had everything covered. A true lifesaver for professionals.",
     avatar: 'LA',
-    color: '#8B5CF6',
+    color: '#06B6D4', // Vibrant Cyan
   },
   {
     name: 'Darrell Steward',
@@ -81,7 +83,7 @@ const testimonials2 = [
     rating: 4.5,
     text: 'The tagging and filtering in Aanseaa are brilliant. I can quickly find contacts by skill, industry, or event. My entire network is now structured and accessible.',
     avatar: 'DS',
-    color: '#A855F7',
+    color: '#A855F7', // Vibrant Violet
   },
   {
     name: 'Savannah Nguyen',
@@ -89,7 +91,7 @@ const testimonials2 = [
     rating: 5,
     text: 'The security and compliance features gave us the confidence to migrate our entire data stack to Aanseaa. A game changer for regulated industries.',
     avatar: 'SN',
-    color: '#7C3AED',
+    color: '#2563EB', // Cobalt Blue
   },
   {
     name: 'Wade Warren',
@@ -97,7 +99,7 @@ const testimonials2 = [
     rating: 4,
     text: "Aanseaa is more than a data platform — it's a complete business intelligence solution. From strategy to execution, they stay focused on measurable results.",
     avatar: 'WW',
-    color: '#9B59B6',
+    color: '#059669', // Deep Emerald
   },
   {
     name: 'Kristin Watson',
@@ -105,7 +107,7 @@ const testimonials2 = [
     rating: 4.5,
     text: 'The integration with our existing stack was surprisingly smooth. Aanseaa\'s team was responsive, knowledgeable, and delivered ahead of schedule.',
     avatar: 'KW',
-    color: '#6366F1',
+    color: '#F43F5E', // Vibrant Crimson
   },
 ];
 
@@ -120,11 +122,11 @@ const StarRating: React.FC<{ rating: number }> = ({ rating }) => {
   const stars = [];
   for (let i = 1; i <= 5; i++) {
     if (rating >= i) {
-      stars.push(<StarIcon key={i} sx={{ fontSize: 14, color: '#7C3AED' }} />);
+      stars.push(<StarIcon key={i} sx={{ fontSize: 14, color: '#007CC4' }} />);
     } else if (rating >= i - 0.5) {
-      stars.push(<StarHalfIcon key={i} sx={{ fontSize: 14, color: '#7C3AED' }} />);
+      stars.push(<StarHalfIcon key={i} sx={{ fontSize: 14, color: '#007CC4' }} />);
     } else {
-      stars.push(<StarBorderIcon key={i} sx={{ fontSize: 14, color: 'rgba(124, 58, 237, 0.3)' }} />);
+      stars.push(<StarBorderIcon key={i} sx={{ fontSize: 14, color: 'rgba(0, 124, 196, 0.3)' }} />);
     }
   }
   return <Box sx={{ display: 'flex', gap: '2px', mt: 0.5 }}>{stars}</Box>;
@@ -156,8 +158,8 @@ const TestimonialCard: React.FC<{
       gap: 1.6,
       '&:hover': {
         transform: 'translateY(-5px)',
-        borderColor: 'rgba(124, 58, 237, 0.4)',
-        boxShadow: '0 16px 40px rgba(124, 58, 237, 0.12)',
+        borderColor: 'rgba(0, 124, 196, 0.4)',
+        boxShadow: '0 16px 40px rgba(0, 124, 196, 0.12)',
         backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.85)' : 'rgba(20, 20, 20, 0.72)',
         '& .card-glow': { opacity: 0.12 }
       },
@@ -170,7 +172,7 @@ const TestimonialCard: React.FC<{
         position: 'absolute',
         inset: 0,
         borderRadius: 'inherit',
-        background: 'radial-gradient(circle at 50% 50%, #7C3AED, transparent 65%)',
+        background: 'radial-gradient(circle at 50% 50%, #007CC4, transparent 65%)',
         opacity: 0,
         pointerEvents: 'none',
         transition: 'opacity 0.4s ease',
@@ -189,7 +191,7 @@ const TestimonialCard: React.FC<{
               backgroundColor: color,
               fontSize: '0.8rem',
               fontWeight: 700,
-              border: '2px solid rgba(124, 58, 237, 0.25)',
+              border: `2px solid ${color}40`,
               boxShadow: `0 4px 10px ${color}20`
             }}
           >
@@ -221,49 +223,6 @@ const TestimonialCard: React.FC<{
   </Box>
 );
 
-// ── Animated Counter Component ───────────────────────────────────────────────
-interface AnimatedCounterProps {
-  value: number;
-  decimals?: number;
-  suffix?: string;
-  duration?: number;
-}
-
-const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value, decimals = 0, suffix = '', duration = 1.5 }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px 0px" });
-
-  useEffect(() => {
-    if (isInView && value > 0) {
-      let startTime: number | null = null;
-      let animationFrameId: number;
-
-      const animate = (timestamp: number) => {
-        if (!startTime) startTime = timestamp;
-        const progress = (timestamp - startTime) / 1000;
-        const progressPercentage = Math.min(progress / duration, 1);
-        const easedProgress = progressPercentage * (2 - progressPercentage);
-        const currentValue = easedProgress * value;
-        setCount(currentValue);
-
-        if (progress < duration) {
-          animationFrameId = requestAnimationFrame(animate);
-        } else {
-          setCount(value);
-        }
-      };
-
-      animationFrameId = requestAnimationFrame(animate);
-
-      return () => {
-        cancelAnimationFrame(animationFrameId);
-      };
-    }
-  }, [isInView, value, duration]);
-
-  return <span ref={ref}>{count.toFixed(decimals)}{suffix}</span>;
-};
 
 // ── Main Testimonials Component ──────────────────────────────────────────────
 const Testimonials: React.FC = () => {
@@ -284,7 +243,7 @@ const Testimonials: React.FC = () => {
         width: '350px',
         height: '350px',
         borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(0, 124, 196, 0.08) 0%, transparent 70%)',
         filter: 'blur(50px)',
         pointerEvents: 'none',
         zIndex: 1
@@ -296,7 +255,7 @@ const Testimonials: React.FC = () => {
         width: '400px',
         height: '400px',
         borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(79, 70, 229, 0.06) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(102, 182, 229, 0.06) 0%, transparent 70%)',
         filter: 'blur(60px)',
         pointerEvents: 'none',
         zIndex: 1
@@ -344,12 +303,10 @@ const Testimonials: React.FC = () => {
               <br />
               Our{' '}
               <Box
-                component="em"
+                component="span"
                 sx={{
                   display: 'inline',
-                  fontStyle: 'italic',
-                  fontWeight: 400,
-                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -390,7 +347,7 @@ const Testimonials: React.FC = () => {
               pt: 4
             }}>
               <Box>
-                <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
+                <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#007CC4', lineHeight: 1 }}>
                   <AnimatedCounter value={99.8} decimals={1} suffix="%" />
                 </Typography>
                 <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>
@@ -398,7 +355,7 @@ const Testimonials: React.FC = () => {
                 </Typography>
               </Box>
               <Box>
-                <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#7C3AED', lineHeight: 1 }}>
+                <Typography sx={{ fontSize: { xs: '1.5rem', sm: '1.8rem', md: '2.1rem' }, fontWeight: 900, color: '#007CC4', lineHeight: 1 }}>
                   <AnimatedCounter value={150} decimals={0} suffix="+" />
                 </Typography>
                 <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary', mt: 0.8, fontWeight: 600, letterSpacing: 0.5, textTransform: 'uppercase' }}>

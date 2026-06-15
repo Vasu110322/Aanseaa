@@ -102,7 +102,7 @@ const LogoMarquee: React.FC = () => {
           textAlign: 'center',
           fontSize: '0.78rem',
           fontWeight: 600,
-          color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+          color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
           letterSpacing: '0.16em',
           textTransform: 'uppercase',
           mb: 3,

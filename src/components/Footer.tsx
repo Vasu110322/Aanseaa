@@ -44,9 +44,9 @@ const Footer: React.FC = () => {
   return (
     <Box
       sx={{
-        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#F5F3FF' : '#0B0A16',
+        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#F4FAFE' : '#0B0A16',
         borderTop: '1px solid',
-        borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+        borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.1)' : 'rgba(255, 255, 255, 0.05)',
         position: 'relative',
         overflow: 'hidden',
         pt: isContactPage ? { xs: 8, md: 10 } : { xs: 8, md: 12 },
@@ -65,10 +65,10 @@ const Footer: React.FC = () => {
               py: { xs: 8, md: 10 },
               px: { xs: 4, md: 8 },
               borderRadius: '32px',
-              border: '1px solid rgba(124, 58, 237, 0.2)',
+              border: '1px solid rgba(0, 124, 196, 0.2)',
               background: (theme) => theme.palette.mode === 'dark'
-                ? 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)'
-                : 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(255, 255, 255, 0.9) 100%)',
+                ? 'linear-gradient(135deg, rgba(0, 124, 196, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)'
+                : 'linear-gradient(135deg, rgba(0, 124, 196, 0.08) 0%, rgba(255, 255, 255, 0.9) 100%)',
               textAlign: 'center',
               position: 'relative',
               overflow: 'hidden',
@@ -84,7 +84,7 @@ const Footer: React.FC = () => {
                 transform: 'translate(-50%, -50%)',
                 width: '80%',
                 height: '80%',
-                background: 'radial-gradient(ellipse at center, rgba(124, 58, 237, 0.12) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at center, rgba(0, 124, 196, 0.12) 0%, transparent 70%)',
                 pointerEvents: 'none',
               }}
             />
@@ -102,12 +102,10 @@ const Footer: React.FC = () => {
             >
               Let's Build Something{' '}
               <Box
-                component="em"
+                component="span"
                 sx={{
-                  fontStyle: 'italic',
-                  fontWeight: 400,
                   fontFamily: 'inherit',
-                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
@@ -176,7 +174,7 @@ const Footer: React.FC = () => {
                 sx={{
                   width: 170,
                   height: 'auto',
-                  filter: 'brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(1906%) hue-rotate(248deg) brightness(98%) contrast(98%)',
+                  filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
                 }}
               />
             </Box>
@@ -197,7 +195,7 @@ const Footer: React.FC = () => {
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 +1(615)502-2132
               </Typography>
-              <Typography variant="body2" sx={{ color: '#7C3AED', fontWeight: 600 }}>
+              <Typography variant="body2" sx={{ color: '#007CC4', fontWeight: 600 }}>
                 info@aanseaa.com
               </Typography>
             </Box>
@@ -218,7 +216,7 @@ const Footer: React.FC = () => {
                     color: 'text.secondary',
                     fontSize: '0.9rem',
                     transition: 'color 0.3s ease, transform 0.3s ease',
-                    '&:hover': { color: '#7C3AED', transform: 'translateX(4px)' },
+                    '&:hover': { color: '#007CC4', transform: 'translateX(4px)' },
                     width: 'fit-content',
                     display: 'inline-block',
                   }}
@@ -244,7 +242,7 @@ const Footer: React.FC = () => {
                     color: 'text.secondary',
                     fontSize: '0.9rem',
                     transition: 'color 0.3s ease, transform 0.3s ease',
-                    '&:hover': { color: '#7C3AED', transform: 'translateX(4px)' },
+                    '&:hover': { color: '#007CC4', transform: 'translateX(4px)' },
                     width: 'fit-content',
                     display: 'inline-block',
                   }}
@@ -273,17 +271,17 @@ const Footer: React.FC = () => {
                 sx={{
                   width: 36,
                   height: 36,
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(167, 139, 250, 0.08)',
-                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
-                  border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.2)' : 'rgba(167, 139, 250, 0.2)'}`,
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)',
+                  color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+                  border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.2)' : 'rgba(102, 182, 229, 0.2)'}`,
                   transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                   '&:hover': {
-                    backgroundColor: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                     color: '#FFFFFF',
                     transform: 'translateY(-3px)',
                     boxShadow: (theme) => theme.palette.mode === 'light'
-                      ? '0 6px 16px rgba(124, 58, 237, 0.25)'
-                      : '0 6px 16px rgba(167, 139, 250, 0.25)',
+                      ? '0 6px 16px rgba(0, 124, 196, 0.25)'
+                      : '0 6px 16px rgba(102, 182, 229, 0.25)',
                   },
                   '&:active': {
                     transform: 'translateY(0)',

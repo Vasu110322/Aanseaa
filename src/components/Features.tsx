@@ -17,6 +17,14 @@ export interface FeatureItem {
   subtitle?: string;
   badge?: string;
   tags?: string[];
+  colorTheme?: {
+    primary: string;
+    accent: string;
+    bgLight: string;
+    bgGlow: string;
+    borderColor: string;
+    hoverBorder: string;
+  };
 }
 
 export interface FeaturesProps {
@@ -34,7 +42,15 @@ const defaultFeatures: FeatureItem[] = [
     icon: <AutoGraphIcon fontSize="medium" />,
     image: '/images/features/digital-transformation.png',
     badge: 'Trending',
-    tags: ['Cloud', 'Strategy', 'DevOps']
+    tags: ['Cloud', 'Strategy', 'DevOps'],
+    colorTheme: {
+      primary: '#10B981',
+      accent: '#34D399',
+      bgLight: 'rgba(16, 185, 129, 0.15)',
+      bgGlow: 'rgba(16, 185, 129, 0.08)',
+      borderColor: 'rgba(16, 185, 129, 0.25)',
+      hoverBorder: 'rgba(16, 185, 129, 0.45)',
+    }
   },
   {
     title: 'Bespoke Development',
@@ -44,7 +60,15 @@ const defaultFeatures: FeatureItem[] = [
     icon: <CodeIcon fontSize="medium" />,
     image: '/images/features/bespoke-development.png',
     badge: 'Popular',
-    tags: ['React', 'Node.js', 'Custom']
+    tags: ['React', 'Node.js', 'Custom'],
+    colorTheme: {
+      primary: '#3B82F6',
+      accent: '#60A5FA',
+      bgLight: 'rgba(59, 130, 246, 0.15)',
+      bgGlow: 'rgba(59, 130, 246, 0.08)',
+      borderColor: 'rgba(59, 130, 246, 0.25)',
+      hoverBorder: 'rgba(59, 130, 246, 0.45)',
+    }
   },
   {
     title: 'IoT',
@@ -54,7 +78,15 @@ const defaultFeatures: FeatureItem[] = [
     icon: <DeviceHubIcon fontSize="medium" />,
     image: '/images/features/iot.png',
     badge: 'Advanced',
-    tags: ['Smart Hardware', 'Real-time', 'Sensors']
+    tags: ['Smart Hardware', 'Real-time', 'Sensors'],
+    colorTheme: {
+      primary: '#06B6D4',
+      accent: '#22D3EE',
+      bgLight: 'rgba(6, 182, 212, 0.15)',
+      bgGlow: 'rgba(6, 182, 212, 0.08)',
+      borderColor: 'rgba(6, 182, 212, 0.25)',
+      hoverBorder: 'rgba(6, 182, 212, 0.45)',
+    }
   },
   {
     title: 'Artificial Intelligence',
@@ -64,7 +96,15 @@ const defaultFeatures: FeatureItem[] = [
     icon: <SmartToyIcon fontSize="medium" />,
     image: '/images/features/ai.png',
     badge: 'Hot',
-    tags: ['ML', 'NLP', 'Data Science']
+    tags: ['ML', 'NLP', 'Data Science'],
+    colorTheme: {
+      primary: '#8B5CF6',
+      accent: '#A78BFA',
+      bgLight: 'rgba(139, 92, 246, 0.15)',
+      bgGlow: 'rgba(139, 92, 246, 0.08)',
+      borderColor: 'rgba(139, 92, 246, 0.25)',
+      hoverBorder: 'rgba(139, 92, 246, 0.45)',
+    }
   },
   {
     title: 'Contracted Support',
@@ -74,7 +114,15 @@ const defaultFeatures: FeatureItem[] = [
     icon: <SupportAgentIcon fontSize="medium" />,
     image: '/images/features/support.png',
     badge: 'Reliable',
-    tags: ['24/7 Support', 'Legacy', 'Maintenance']
+    tags: ['24/7 Support', 'Legacy', 'Maintenance'],
+    colorTheme: {
+      primary: '#F59E0B',
+      accent: '#FBBF24',
+      bgLight: 'rgba(245, 158, 11, 0.15)',
+      bgGlow: 'rgba(245, 158, 11, 0.08)',
+      borderColor: 'rgba(245, 158, 11, 0.25)',
+      hoverBorder: 'rgba(245, 158, 11, 0.45)',
+    }
   },
   {
     title: 'Mobile Applications',
@@ -84,7 +132,15 @@ const defaultFeatures: FeatureItem[] = [
     icon: <PhoneIphoneIcon fontSize="medium" />,
     image: '/images/features/mobile-apps.jpg',
     badge: 'Success',
-    tags: ['iOS', 'Android', 'Flutter']
+    tags: ['iOS', 'Android', 'Flutter'],
+    colorTheme: {
+      primary: '#F43F5E',
+      accent: '#FB7185',
+      bgLight: 'rgba(244, 63, 94, 0.15)',
+      bgGlow: 'rgba(244, 63, 94, 0.08)',
+      borderColor: 'rgba(244, 63, 94, 0.25)',
+      hoverBorder: 'rgba(244, 63, 94, 0.45)',
+    }
   },
 ];
 
@@ -132,8 +188,8 @@ const Features: React.FC<FeaturesProps> = ({
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(800px 600px at 20% 30%, rgba(124, 58, 237, 0.08), transparent 70%),
-            radial-gradient(800px 600px at 80% 80%, rgba(124, 58, 237, 0.06), transparent 70%)
+            radial-gradient(800px 600px at 20% 30%, rgba(0, 124, 196, 0.08), transparent 70%),
+            radial-gradient(800px 600px at 80% 80%, rgba(0, 124, 196, 0.06), transparent 70%)
           `,
           pointerEvents: 'none',
         },
@@ -164,12 +220,10 @@ const Features: React.FC<FeaturesProps> = ({
               <>
                 Our{' '}
                 <Box
-                  component="em"
+                  component="span"
                   sx={{
                     display: 'inline',
-                    fontStyle: 'italic',
-                    fontWeight: 400,
-                    background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                    background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
@@ -206,6 +260,16 @@ const Features: React.FC<FeaturesProps> = ({
         >
           {features.map((feature, idx) => {
             const isHovered = hoveredIndex === idx;
+            const defaultTheme = {
+              primary: '#007CC4',
+              accent: '#66B6E5',
+              bgLight: 'rgba(0, 124, 196, 0.15)',
+              bgGlow: 'rgba(0, 124, 196, 0.08)',
+              borderColor: 'rgba(0, 124, 196, 0.25)',
+              hoverBorder: 'rgba(0, 124, 196, 0.35)',
+            };
+            const themeColors = feature.colorTheme || defaultTheme;
+
             return (
               <Box
                 component={motion.div}
@@ -226,8 +290,8 @@ const Features: React.FC<FeaturesProps> = ({
                     overflow: 'hidden',
                     transition: 'all 0.4s cubic-bezier(0.25, 1, 0.5, 1)',
                     '&:hover': {
-                      borderColor: 'rgba(139,92,246,0.4)',
-                      boxShadow: '0 24px 48px rgba(139,92,246,0.15)',
+                      borderColor: themeColors.hoverBorder,
+                      boxShadow: `0 24px 48px ${themeColors.bgGlow}`,
                     },
                   }}
                 >
@@ -249,7 +313,19 @@ const Features: React.FC<FeaturesProps> = ({
                         width: '100%',
                         height: '100%',
                         objectFit: 'cover',
-                        filter: 'brightness(0.68)',
+                        filter: 'brightness(0.65)',
+                      }}
+                    />
+
+                    {/* Color Overlay on Image based on Feature Theme */}
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundColor: themeColors.primary,
+                        opacity: 0.18,
+                        mixBlendMode: 'color',
+                        pointerEvents: 'none',
                       }}
                     />
 
@@ -262,12 +338,13 @@ const Features: React.FC<FeaturesProps> = ({
                         width: 40,
                         height: 40,
                         borderRadius: '50%',
-                        backgroundColor: 'rgba(139,92,246,0.22)',
+                        backgroundColor: themeColors.bgLight,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: '#a78bfa',
-                        border: '1px solid rgba(139,92,246,0.3)',
+                        color: themeColors.accent,
+                        border: `1px solid ${themeColors.borderColor}`,
+                        backdropFilter: 'blur(8px)',
                       }}
                     >
                       {feature.icon}
@@ -281,7 +358,7 @@ const Features: React.FC<FeaturesProps> = ({
                         left: 0,
                         right: 0,
                         padding: 3,
-                        background: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
+                        background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%)',
                         display: 'flex',
                         alignItems: 'flex-end',
                         justifyContent: 'space-between',
@@ -326,8 +403,8 @@ const Features: React.FC<FeaturesProps> = ({
                             width: 38,
                             height: 38,
                             borderRadius: '9px',
-                            backgroundColor: 'rgba(139,92,246,0.22)',
-                            color: '#a78bfa',
+                            backgroundColor: themeColors.bgLight,
+                            color: themeColors.accent,
                             mr: 1.5,
                           }}
                         >
@@ -373,8 +450,8 @@ const Features: React.FC<FeaturesProps> = ({
                             label={tag}
                             size="small"
                             sx={{
-                              backgroundColor: 'rgba(139,92,246,0.15)',
-                              color: '#a78bfa',
+                              backgroundColor: themeColors.bgLight,
+                              color: themeColors.accent,
                               fontSize: '10px',
                               height: '20px',
                               fontWeight: 500,
@@ -388,7 +465,7 @@ const Features: React.FC<FeaturesProps> = ({
                         sx={{
                           height: 2,
                           borderRadius: '2px',
-                          background: 'rgba(139,92,246,0.3)',
+                          background: themeColors.primary,
                           width: '100%',
                           flexShrink: 0,
                         }}

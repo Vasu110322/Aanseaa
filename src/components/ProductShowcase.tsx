@@ -59,7 +59,7 @@ const ProductShowcase: React.FC = () => {
         description:
           'AgentGuard governs agent behavior with policy-aware guardrails, auditability, and runtime protection—so you can deploy agentic AI confidently.',
         bullets: ['Policy enforcement', 'Observability & audits', 'Secure-by-default'],
-        accent: { from: 'rgba(139, 92, 246, 0.95)', to: 'rgba(124, 58, 237, 0.85)' },
+        accent: { from: 'rgba(102, 182, 229, 0.95)', to: 'rgba(0, 124, 196, 0.85)' },
         Icon: SecurityOutlinedIcon,
         image: AgentGuardImg,
         exploreLink: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/',
@@ -114,8 +114,8 @@ const ProductShowcase: React.FC = () => {
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(900px 520px at 18% 28%, rgba(124, 58, 237, 0.10), transparent 60%),
-            radial-gradient(760px 520px at 82% 30%, rgba(124, 58, 237, 0.06), transparent 60%)
+            radial-gradient(900px 520px at 18% 28%, rgba(0, 124, 196, 0.10), transparent 60%),
+            radial-gradient(760px 520px at 82% 30%, rgba(0, 124, 196, 0.06), transparent 60%)
           `,
           pointerEvents: 'none',
         },
@@ -150,12 +150,10 @@ const ProductShowcase: React.FC = () => {
             }}
           >
             <Box
-              component="em"
+              component="span"
               sx={{
                 display: 'inline',
-                fontStyle: 'italic',
-                fontWeight: 400,
-                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -172,12 +170,10 @@ const ProductShowcase: React.FC = () => {
             </Box>{' '}
             &{' '}
             <Box
-              component="em"
+              component="span"
               sx={{
                 display: 'inline',
-                fontStyle: 'italic',
-                fontWeight: 400,
-                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -206,9 +202,9 @@ const ProductShowcase: React.FC = () => {
               borderRadius: '24px',
               backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
               backdropFilter: 'blur(20px)',
-              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(255, 255, 255, 0.05)'}`,
+              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255, 255, 255, 0.05)'}`,
               boxShadow: (theme) => theme.palette.mode === 'light'
-                ? '0 10px 30px -10px rgba(124, 58, 237, 0.05)'
+                ? '0 10px 30px -10px rgba(0, 124, 196, 0.05)'
                 : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
               overflow: 'hidden',
             }}
@@ -243,10 +239,10 @@ const ProductShowcase: React.FC = () => {
                       position: 'relative',
                       outline: 'none',
                       transition: 'background-color 180ms ease',
-                      backgroundColor: isActive ? 'rgba(124, 58, 237, 0.08)' : 'transparent',
-                      '&:hover': { backgroundColor: 'rgba(124, 58, 237, 0.06)' },
+                      backgroundColor: isActive ? 'rgba(0, 124, 196, 0.08)' : 'transparent',
+                      '&:hover': { backgroundColor: 'rgba(0, 124, 196, 0.06)' },
                       '&:focus-visible': {
-                        boxShadow: '0 0 0 3px rgba(124, 58, 237, 0.35)',
+                        boxShadow: '0 0 0 3px rgba(0, 124, 196, 0.35)',
                       },
                       '&:not(:last-of-type)': {
                         borderBottom: '1px solid',
@@ -263,10 +259,10 @@ const ProductShowcase: React.FC = () => {
                             borderRadius: 2.5,
                             display: 'grid',
                             placeItems: 'center',
-                            color: isActive ? '#7C3AED' : 'text.secondary',
+                            color: isActive ? '#007CC4' : 'text.secondary',
                             background: isActive
                               ? `linear-gradient(135deg, ${p.accent.from}, ${p.accent.to})`
-                              : (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.05)' : 'rgba(255,255,255,0.05)',
+                              : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.05)' : 'rgba(255,255,255,0.05)',
                             boxShadow: isActive ? '0 10px 24px rgba(0,0,0,0.18)' : 'none',
                             '& svg': { color: isActive ? 'rgba(255,255,255,0.92)' : 'text.secondary' },
                           }}
@@ -347,8 +343,8 @@ const ProductShowcase: React.FC = () => {
                 px: 1.5,
                 py: 0.75,
                 borderRadius: 999,
-                border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.15)' : 'rgba(255,255,255,0.18)'}`,
-                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.08)' : 'rgba(0,0,0,0.28)',
+                border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.15)' : 'rgba(255,255,255,0.18)'}`,
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(0,0,0,0.28)',
                 backdropFilter: 'blur(10px)',
                 WebkitBackdropFilter: 'blur(10px)',
                 alignSelf: 'flex-start',

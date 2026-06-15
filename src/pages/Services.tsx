@@ -28,17 +28,17 @@ import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import TransformIcon from '@mui/icons-material/Transform';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 
-const FONT = '"Inter", "Segoe UI", sans-serif';
+const FONT = '"Plus Jakarta Sans", sans-serif';
 
 const V = {
-  deep: '#7c3aed',
-  mid: '#a78bfa',
-  light: '#c084fc',
-  tagBg: 'rgba(124,58,237,0.10)',
-  tagBd: 'rgba(167,139,250,0.28)',
-  glow: 'rgba(124,58,237,0.18)',
-  glowMd: 'rgba(124,58,237,0.35)',
-  glowLg: 'rgba(124,58,237,0.50)',
+  deep: '#007CC4',
+  mid: '#66B6E5',
+  light: '#89CAF0',
+  tagBg: 'rgba(0, 124, 196,0.10)',
+  tagBd: 'rgba(102, 182, 229,0.28)',
+  glow: 'rgba(0, 124, 196,0.18)',
+  glowMd: 'rgba(0, 124, 196,0.35)',
+  glowLg: 'rgba(0, 124, 196,0.50)',
 };
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -78,30 +78,30 @@ const getTechIcon = (category: string): React.ReactElement => {
 const getCardGradients = (mode: 'light' | 'dark') => {
   if (mode === 'light') {
     return [
-      'linear-gradient(160deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%)',
-      'linear-gradient(160deg, #e0e7ff 0%, #c7d2fe 50%, #a5b4fc 100%)',
-      'linear-gradient(160deg, #faf5ff 0%, #f3e8ff 50%, #d8b4fe 100%)',
+      'linear-gradient(160deg, #E5F4FD 0%, #BDE3FB 50%, #9AD6F9 100%)',
+      'linear-gradient(160deg, #EBF6FE 0%, #C8E6FA 50%, #A0D3F7 100%)',
+      'linear-gradient(160deg, #F2F9FE 0%, #E5F4FD 50%, #9AD6F9 100%)',
       'linear-gradient(160deg, #eff6ff 0%, #dbeafe 50%, #93c5fd 100%)',
-      'linear-gradient(160deg, #f5f3ff 0%, #ede9fe 50%, #c4b5fd 100%)',
+      'linear-gradient(160deg, #F4FAFE 0%, #EBF6FE 50%, #9AD6F9 100%)',
       'linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 50%, #7dd3fc 100%)',
     ];
   }
   return [
-    'linear-gradient(160deg, #1a0533 0%, #3b0764 50%, #6d28d9 100%)',
-    'linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%)',
-    'linear-gradient(160deg, #0c0a1e 0%, #1e1035 50%, #7c3aed 100%)',
+    'linear-gradient(160deg, #000A1A 0%, #001F3B 50%, #0063A6 100%)',
+    'linear-gradient(160deg, #000A1A 0%, #001B33 50%, #005994 100%)',
+    'linear-gradient(160deg, #000612 0%, #000B1D 50%, #007CC4 100%)',
     'linear-gradient(160deg, #0a0f1e 0%, #0f2040 50%, #1d4ed8 100%)',
-    'linear-gradient(160deg, #130a2a 0%, #2e1065 50%, #7c3aed 100%)',
+    'linear-gradient(160deg, #000713 0%, #001F3B 50%, #007CC4 100%)',
     'linear-gradient(160deg, #07101a 0%, #0c1f38 50%, #0369a1 100%)',
   ];
 };
 
 const getCardAccent = (index: number, mode: 'light' | 'dark') => {
   const darkAccents = [
-    '#c084fc', '#818cf8', '#a78bfa', '#60a5fa', '#c084fc', '#38bdf8',
+    '#89CAF0', '#66B6E5', '#66B6E5', '#60a5fa', '#89CAF0', '#38bdf8',
   ];
   const lightAccents = [
-    '#7c3aed', '#4f46e5', '#8b5cf6', '#2563eb', '#7c3aed', '#0284c7',
+    '#007CC4', '#007CC4', '#2693D4', '#2563eb', '#007CC4', '#0284c7',
   ];
   return mode === 'light' ? lightAccents[index % 6] : darkAccents[index % 6];
 };
@@ -182,13 +182,11 @@ const RenderTitleWithGradient: React.FC<{ title: string }> = ({ title }) => {
     <>
       {firstPart}{' '}
       <Box
-        component="em"
+        component="span"
         sx={{
-          fontStyle: 'italic',
-          fontWeight: 400,
           background: mode === 'light'
-            ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)'
-            : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+            ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)'
+            : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
           backgroundClip: 'text',
@@ -216,7 +214,6 @@ const SectionHeader: React.FC<{ subtitle: string; title: string }> = ({ subtitle
     <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.025em', fontSize: { xs: '1.6rem', md: '2rem' } }}>
       {title}
     </Typography>
-    <Box sx={{ width: 48, height: 2.5, mt: 2, background: `linear-gradient(90deg,${V.deep},${V.mid},transparent)`, borderRadius: 4 }} />
   </Box>
 );
 
@@ -557,7 +554,7 @@ const BulletCard: React.FC<{ text: string; index: number }> = ({ text, index }) 
         transition: 'all 0.3s ease',
         '&:hover': {
           borderColor: V.tagBd,
-          background: 'linear-gradient(135deg, rgba(124,58,237,0.08), rgba(167,139,250,0.04))',
+          background: 'linear-gradient(135deg, rgba(0, 124, 196,0.08), rgba(102, 182, 229,0.04))',
           boxShadow: `0 4px 24px ${V.glow}`,
           '& .bullet-dot': { boxShadow: `0 0 16px ${V.mid}` },
         },
@@ -658,8 +655,8 @@ const Services: React.FC = () => {
   return (
     <Box sx={{
       background: (theme) => `
-        radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
-        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
         ${theme.palette.background.default}
       `,
       minHeight: '100vh',
@@ -669,9 +666,9 @@ const Services: React.FC = () => {
     }}>
 
       {/* ── Background ── */}
-      <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(124,58,237,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
-      <Box sx={{ position: 'fixed', width: 600, height: 600, bottom: -150, right: -180, borderRadius: '50%', background: 'radial-gradient(circle,rgba(192,132,252,.08) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift2 28s ease-in-out infinite', '@keyframes drift2': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(-60px,-70px)' } } }} />
-      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.018, pointerEvents: 'none', zIndex: 0, backgroundImage: 'linear-gradient(rgba(167,139,250,1) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,1) 1px,transparent 1px)', backgroundSize: '80px 80px' }} />
+      <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(0, 124, 196,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
+      <Box sx={{ position: 'fixed', width: 600, height: 600, bottom: -150, right: -180, borderRadius: '50%', background: 'radial-gradient(circle,rgba(102, 182, 229,.08) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift2 28s ease-in-out infinite', '@keyframes drift2': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(-60px,-70px)' } } }} />
+      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.018, pointerEvents: 'none', zIndex: 0, backgroundImage: 'linear-gradient(rgba(102, 182, 229,1) 1px,transparent 1px),linear-gradient(90deg,rgba(102, 182, 229,1) 1px,transparent 1px)', backgroundSize: '80px 80px' }} />
       <Box sx={{ position: 'fixed', inset: 0, opacity: 0.03, pointerEvents: 'none', zIndex: 0, backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
 
       {/* ── Scroll to Top FAB ── */}
@@ -699,12 +696,12 @@ const Services: React.FC = () => {
                 py: { xs: 0.6, sm: 0.8 },
                 mb: { xs: 3.5, sm: 5 },
                 borderRadius: '999px',
-                border: '1px solid rgba(124, 58, 237, 0.35)',
-                backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                border: '1px solid rgba(0, 124, 196, 0.35)',
+                backgroundColor: 'rgba(0, 124, 196, 0.1)',
                 backdropFilter: 'blur(8px)',
                 cursor: 'default',
                 transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.25)' },
+                '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
               }}
             >
               <Box
@@ -712,18 +709,18 @@ const Services: React.FC = () => {
                   width: 6,
                   height: 6,
                   borderRadius: '50%',
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
                   animation: 'pringRingServices 2s ease-out infinite',
                   '@keyframes pringRingServices': {
-                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
-                    '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
-                    '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                    '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
+                    '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                   }
                 }}
               />
               <Typography
                 sx={{
-                  color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                  color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                   fontSize: { xs: '0.72rem', sm: '0.82rem' },
                   fontWeight: 600,
                   letterSpacing: '0.06em',
@@ -737,12 +734,12 @@ const Services: React.FC = () => {
 
             <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
               What We{' '}
-              <Box component="em" sx={{ fontStyle: 'italic', fontWeight: 400, background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
+              <Box component="span" sx={{ background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
                 Deliver
               </Box>
             </Typography>
 
-            <Typography sx={{ color: 'text.secondary', fontFamily: FONT, fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' }, maxWidth: 640, mx: 'auto', fontWeight: 400, lineHeight: 1.6 }}>
+            <Typography sx={{ color: 'text.secondary', fontFamily: FONT, fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' }, maxWidth: 640, mx: 'auto', lineHeight: 1.6 }}>
               Precision Engineered Solutions
             </Typography>
           </Box>
@@ -761,13 +758,13 @@ const Services: React.FC = () => {
                 backgroundColor: 'background.paper',
                 backdropFilter: 'blur(16px)',
                 boxShadow: (theme) => theme.palette.mode === 'light'
-                  ? '0 12px 32px -12px rgba(124, 58, 237, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
+                  ? '0 12px 32px -12px rgba(0, 124, 196, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
                   : '0 16px 40px rgba(0, 0, 0, 0.4)'
               }}>
                 {servicesData.map((service, index) => {
                   const isActive = selectedIndex === index;
                   return (
-                    <Box key={service.key} onClick={() => handleSelect(index)} sx={{ position: 'relative', px: 2.5, py: 2.2, cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.04)', background: isActive ? 'linear-gradient(90deg,rgba(124,58,237,0.14),rgba(124,58,237,0.04))' : 'transparent', transition: 'all 0.3s', '&:last-child': { borderBottom: 'none' }, '&:hover': { background: isActive ? 'linear-gradient(90deg,rgba(124,58,237,0.14),rgba(124,58,237,0.04))' : 'rgba(255,255,255,0.04)' } }}>
+                    <Box key={service.key} onClick={() => handleSelect(index)} sx={{ position: 'relative', px: 2.5, py: 2.2, cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.04)', background: isActive ? 'linear-gradient(90deg,rgba(0, 124, 196,0.14),rgba(0, 124, 196,0.04))' : 'transparent', transition: 'all 0.3s', '&:last-child': { borderBottom: 'none' }, '&:hover': { background: isActive ? 'linear-gradient(90deg,rgba(0, 124, 196,0.14),rgba(0, 124, 196,0.04))' : 'rgba(255,255,255,0.04)' } }}>
                       {isActive && <Box component={motion.div} layoutId="sidebar-bar" sx={{ position: 'absolute', left: 0, top: '15%', bottom: '15%', width: 3, background: `linear-gradient(180deg,${V.mid},${V.deep})`, borderRadius: '0 3px 3px 0', boxShadow: `0 0 12px ${V.mid}` }} />}
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <Typography sx={{ fontSize: '0.855rem', fontWeight: isActive ? 700 : 400, color: isActive ? 'text.primary' : 'text.secondary', transition: 'color 0.2s', lineHeight: 1.4 }}>{service.title}</Typography>
@@ -809,14 +806,14 @@ const Services: React.FC = () => {
                       <Box sx={{
                         p: { xs: '32px 28px', md: '52px 48px' },
                         borderRadius: '28px',
-                        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(124, 58, 237, 0.16)' : 'rgba(167, 139, 250, 0.24)'}`,
+                        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.16)' : 'rgba(102, 182, 229, 0.24)'}`,
                         backgroundColor: 'background.paper',
                         backdropFilter: 'blur(24px)',
                         position: 'relative',
                         overflow: 'hidden',
                         mb: 7,
                         boxShadow: (theme) => theme.palette.mode === 'light'
-                          ? `0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 16px 48px -12px rgba(124, 58, 237, 0.12), 0 8px 24px -16px rgba(0, 0, 0, 0.08)`
+                          ? `0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 16px 48px -12px rgba(0, 124, 196, 0.12), 0 8px 24px -16px rgba(0, 0, 0, 0.08)`
                           : `0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 24px 64px -12px rgba(0, 0, 0, 0.5)`
                       }}>
                         <Box sx={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 80% 0%,${V.glowMd},transparent 60%)`, pointerEvents: 'none' }} />
@@ -830,9 +827,9 @@ const Services: React.FC = () => {
                             py: 0.6,
                             mb: 3.5,
                             borderRadius: '8px',
-                            border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.22)' : 'rgba(167, 139, 250, 0.28)'}`,
-                            background: (theme) => theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.06)' : V.tagBg,
-                            color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : V.mid,
+                            border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.22)' : 'rgba(102, 182, 229, 0.28)'}`,
+                            background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.06)' : V.tagBg,
+                            color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : V.mid,
                             fontSize: '0.68rem',
                             fontWeight: 700,
                             letterSpacing: '0.14em',
@@ -843,7 +840,7 @@ const Services: React.FC = () => {
                           <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>
                             <RenderTitleWithGradient title={service.title} />
                           </Typography>
-                          {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, fontStyle: 'italic', mb: 3.5 }}>{service.tagline}</Typography>}
+                          {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, mb: 3.5 }}>{service.tagline}</Typography>}
                           {service.description.split('\n\n').map((para, i) => (
                             <Typography key={i} sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.975rem', mb: 2 }}>{para}</Typography>
                           ))}

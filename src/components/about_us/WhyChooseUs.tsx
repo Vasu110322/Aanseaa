@@ -96,12 +96,10 @@ const WhyChooseUs: React.FC = () => {
                         >
                             Reasons to Choose{' '}
                             <Box
-                                component="em"
+                                component="span"
                                 sx={{
                                     display: 'inline',
-                                    fontStyle: 'italic',
-                                    fontWeight: 400,
-                                    background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                                    background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent',
                                     backgroundClip: 'text',

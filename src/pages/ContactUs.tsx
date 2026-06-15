@@ -13,17 +13,17 @@ import {
 } from '@mui/icons-material';
 
 // ── DESIGN TOKENS ─────────────────────────────────────────────────────────────
-const FONT = '"Inter", "Segoe UI", sans-serif';
+const FONT = '"Plus Jakarta Sans", sans-serif';
 
 const C = {
   bg: 'background.default',
   cardBg: 'background.paper',
   cardBorder: 'divider',
-  cardBorderHover: 'rgba(124,58,237,0.45)',
-  violet: '#7c3aed',
-  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
-  violetBg: 'rgba(124,58,237,0.12)',
-  violetBadge: 'rgba(124,58,237,0.18)',
+  cardBorderHover: 'rgba(0, 124, 196,0.45)',
+  violet: '#007CC4',
+  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+  violetBg: 'rgba(0, 124, 196,0.12)',
+  violetBadge: 'rgba(0, 124, 196,0.18)',
   white: 'text.primary',
   textPrimary: 'text.primary',
   textMuted: 'text.secondary',
@@ -64,12 +64,12 @@ function AnimatedGetInTouchBadge() {
           py: { xs: 0.6, sm: 0.8 },
           mb: { xs: 3, sm: 4 },
           borderRadius: '999px',
-          border: '1px solid rgba(124, 58, 237, 0.35)',
-          backgroundColor: 'rgba(124, 58, 237, 0.1)',
+          border: '1px solid rgba(0, 124, 196, 0.35)',
+          backgroundColor: 'rgba(0, 124, 196, 0.1)',
           backdropFilter: 'blur(8px)',
           cursor: 'default',
           transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-          '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.25)' },
+          '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
         }}
       >
         {/* Pulsing dot */}
@@ -78,18 +78,18 @@ function AnimatedGetInTouchBadge() {
             width: 6,
             height: 6,
             borderRadius: '50%',
-            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
             animation: 'pringRingContact 2s ease-out infinite',
             '@keyframes pringRingContact': {
-              '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
-              '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
-              '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+              '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+              '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
+              '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
             }
           }}
         />
         <Typography
           sx={{
-            color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+            color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
             fontSize: { xs: '0.72rem', sm: '0.82rem' },
             fontWeight: 600,
             letterSpacing: '0.06em',
@@ -114,7 +114,7 @@ function BadgePill({ label }: { label: string }) {
         px: 1.8,
         py: 0.6,
         borderRadius: '20px',
-        border: '1px solid rgba(124,58,237,0.35)',
+        border: '1px solid rgba(0, 124, 196,0.35)',
         background: C.violetBadge,
         mb: 2,
       }}
@@ -122,7 +122,7 @@ function BadgePill({ label }: { label: string }) {
       <Typography
         sx={{
           fontFamily: FONT,
-          fontSize: '0.65rem',
+          fontSize: '0.75rem',
           fontWeight: 600,
           color: C.violetLight,
           letterSpacing: '0.18em',
@@ -412,13 +412,13 @@ const contactCards = [
                 px: 1.8,
                 py: 0.9,
                 borderRadius: '8px',
-                border: '1px solid rgba(124,58,237,0.25)',
+                border: '1px solid rgba(0, 124, 196,0.25)',
                 background: C.violetBg,
                 color: C.violetLight,
                 cursor: 'pointer',
                 textDecoration: 'none',
                 transition: 'all 0.25s',
-                '&:hover': { background: 'rgba(124,58,237,0.22)', borderColor: 'rgba(124,58,237,0.5)' },
+                '&:hover': { background: 'rgba(0, 124, 196,0.22)', borderColor: 'rgba(0, 124, 196,0.5)' },
               }}
             >
               {s.icon}
@@ -498,7 +498,7 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
             justifyContent: 'center',
             mb: 2.5,
             background: C.violetBg,
-            border: '1px solid rgba(124,58,237,0.25)',
+            border: '1px solid rgba(0, 124, 196,0.25)',
             color: C.violetLight,
             flexShrink: 0,
           }}
@@ -514,9 +514,9 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
             <Typography
               sx={{
                 fontFamily: FONT,
-                fontSize: '0.62rem',
+                fontSize: '0.75rem',
                 fontWeight: 500,
-                color: 'rgba(167,139,250,0.45)',
+                color: 'rgba(102, 182, 229,0.45)',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
               }}
@@ -611,7 +611,7 @@ function BottomSection() {
       fontSize: '0.87rem',
       fontFamily: FONT,
       '& fieldset': { borderColor: C.cardBorder, transition: 'all 0.25s' },
-      '&:hover fieldset': { borderColor: 'rgba(124,58,237,0.35)' },
+      '&:hover fieldset': { borderColor: 'rgba(0, 124, 196,0.35)' },
       '&.Mui-focused fieldset': { borderColor: C.violet, borderWidth: '1px' },
       '& input::placeholder': { color: 'text.disabled', fontFamily: FONT },
       '& textarea::placeholder': { color: 'text.disabled', fontFamily: FONT },
@@ -726,7 +726,7 @@ function BottomSection() {
 
                     return (
                       <Box key={field.key}>
-                        <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'text.secondary', mb: 0.8 }}>
+                        <Typography sx={{ fontFamily: FONT, fontSize: '0.8rem', color: 'text.secondary', mb: 0.8 }}>
                           {field.label}
                         </Typography>
                         <TextField
@@ -754,7 +754,7 @@ function BottomSection() {
                 </Box>
 
                 <Box sx={{ mb: 3 }}>
-                  <Typography sx={{ fontFamily: FONT, fontSize: '0.72rem', color: 'text.secondary', mb: 0.8 }}>
+                  <Typography sx={{ fontFamily: FONT, fontSize: '0.8rem', color: 'text.secondary', mb: 0.8 }}>
                     Message
                   </Typography>
                   <TextField
@@ -799,12 +799,12 @@ function BottomSection() {
                         flexShrink: 0,
                         transition: 'background 0.25s, transform 0.2s',
                         '&:hover': {
-                          background: '#6d28d9',
+                          background: '#0063A6',
                           transform: 'translateY(-1px)',
-                          boxShadow: '0 8px 24px rgba(124,58,237,0.35)',
+                          boxShadow: '0 8px 24px rgba(0, 124, 196,0.35)',
                         },
                         '&.Mui-disabled': {
-                          background: 'rgba(124,58,237,0.35)',
+                          background: 'rgba(0, 124, 196,0.35)',
                           color: 'text.secondary',
                         },
                       }}
@@ -825,14 +825,14 @@ function BottomSection() {
                         alignItems: 'center',
                         justifyContent: { xs: 'center', sm: 'flex-start' },
                         borderRadius: '0 10px 10px 0',
-                        background: 'rgba(124,58,237,0.14)',
-                        border: '1px solid rgba(124,58,237,0.22)',
+                        background: 'rgba(0, 124, 196,0.14)',
+                        border: '1px solid rgba(0, 124, 196,0.22)',
                         borderLeft: 'none',
                         cursor: !canSubmit || isSubmitting ? 'not-allowed' : 'pointer',
                         opacity: !canSubmit || isSubmitting ? 0.75 : 1,
                         transition: 'background 0.25s',
                         '&:hover':
-                          !canSubmit || isSubmitting ? undefined : { background: 'rgba(124,58,237,0.22)' },
+                          !canSubmit || isSubmitting ? undefined : { background: 'rgba(0, 124, 196,0.22)' },
                       }}
                     >
                       <Typography
@@ -886,10 +886,9 @@ function BottomSection() {
                       sx={{
                         fontFamily: FONT,
                         fontSize: '0.82rem',
-                        fontWeight: 400,
                         color: 'inherit',
                         letterSpacing: '0.01em',
-                        '& strong': { fontWeight: 500, color: (theme: any) => theme.palette.mode === 'light' ? '#6d28d9' : 'rgba(167,139,250,0.85)' },
+                        '& strong': { fontWeight: 500, color: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : 'rgba(102, 182, 229,0.85)' },
                       }}
                     >
                       reach us at <Box component="strong">info@aanseaa.com</Box>
@@ -920,8 +919,8 @@ const ContactUs: React.FC = () => {
       ref={containerRef}
       sx={{
         background: (theme) => `
-          radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
-          radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+          radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+          radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
           ${theme.palette.background.default}
         `,
         minHeight: '100vh',
@@ -946,7 +945,7 @@ const ContactUs: React.FC = () => {
           left: { xs: '-20%', md: '-10%' },
           width: { xs: 300, sm: 400, md: 500 },
           height: { xs: 300, sm: 400, md: 500 },
-          background: 'radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 65%)',
+          background: 'radial-gradient(circle, rgba(0, 124, 196,0.07) 0%, transparent 65%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -958,7 +957,7 @@ const ContactUs: React.FC = () => {
           right: { xs: '-20%', md: '-8%' },
           width: { xs: 240, sm: 320, md: 400 },
           height: { xs: 240, sm: 320, md: 400 },
-          background: 'radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%)',
+          background: 'radial-gradient(circle, rgba(0, 124, 196,0.05) 0%, transparent 65%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -1004,12 +1003,10 @@ const ContactUs: React.FC = () => {
                 >
                   Let's{' '}
                   <Box
-                    component="em"
+                    component="span"
                     sx={{
                       display: 'inline',
-                      fontStyle: 'italic',
-                      fontWeight: 400,
-                      background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                      background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
                       backgroundClip: 'text',
@@ -1036,7 +1033,6 @@ const ContactUs: React.FC = () => {
                     fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
                     maxWidth: 640,
                     mx: 'auto',
-                    fontWeight: 400,
                     lineHeight: 1.6,
                     px: { xs: 1, sm: 0 },
                   }}

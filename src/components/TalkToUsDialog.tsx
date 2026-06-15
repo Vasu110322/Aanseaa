@@ -34,13 +34,13 @@ const SERVICES = [
 // Actual Web3Forms access key provided by user
 const WEB3FORMS_ACCESS_KEY = 'd9d9ec33-c880-45cb-b064-dc76008ff718';
 
-const FONT = '"Inter", "Segoe UI", sans-serif';
+const FONT = '"Plus Jakarta Sans", sans-serif';
 const C = {
   bg: 'background.default',
   cardBg: 'background.paper',
   cardBorder: 'divider',
-  violet: '#7c3aed',
-  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+  violet: '#007CC4',
+  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
   textPrimary: 'text.primary',
   textMuted: 'text.secondary',
 };
@@ -140,11 +140,11 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
         backgroundColor: isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.05)',
       },
       '&:hover fieldset': {
-        borderColor: isLight ? 'rgba(124,58,237,0.3)' : 'rgba(167,139,250,0.3)'
+        borderColor: isLight ? 'rgba(0, 124, 196,0.3)' : 'rgba(102, 182, 229,0.3)'
       },
       '&.Mui-focused': {
         backgroundColor: isLight ? '#fff' : 'rgba(20,26,33,0.8)',
-        boxShadow: isLight ? '0 4px 20px rgba(124,58,237,0.08)' : '0 4px 20px rgba(167,139,250,0.1)',
+        boxShadow: isLight ? '0 4px 20px rgba(0, 124, 196,0.08)' : '0 4px 20px rgba(102, 182, 229,0.1)',
       },
       '&.Mui-focused fieldset': {
         borderColor: C.violet,
@@ -178,7 +178,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
             backgroundColor: bgColor,
             backgroundImage: 'none',
             boxShadow: isLight
-              ? '0 32px 64px rgba(124,58,237,0.15)'
+              ? '0 32px 64px rgba(0, 124, 196,0.15)'
               : '0 32px 64px rgba(0,0,0,0.6)',
             m: { xs: 2, sm: 3 },
             width: { xs: 'calc(100% - 32px)', sm: 'auto' },
@@ -239,7 +239,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                     fontWeight: 600,
                     borderColor: C.cardBorder,
                     color: C.textPrimary,
-                    '&:hover': { borderColor: C.violet, backgroundColor: isLight ? 'rgba(124,58,237,0.05)' : 'rgba(167,139,250,0.05)' }
+                    '&:hover': { borderColor: C.violet, backgroundColor: isLight ? 'rgba(0, 124, 196,0.05)' : 'rgba(102, 182, 229,0.05)' }
                   }}
                 >
                   Done
@@ -260,10 +260,10 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                 <motion.div variants={itemVariants}>
                   <Box sx={{
                     display: 'inline-flex', alignItems: 'center', px: 1.5, py: 0.5,
-                    borderRadius: '20px', border: '1px solid rgba(124,58,237,0.35)',
-                    background: isLight ? 'rgba(124,58,237,0.08)' : 'rgba(124,58,237,0.18)', mb: 1.5
+                    borderRadius: '20px', border: '1px solid rgba(0, 124, 196,0.35)',
+                    background: isLight ? 'rgba(0, 124, 196,0.08)' : 'rgba(0, 124, 196,0.18)', mb: 1.5
                   }}>
-                    <Typography sx={{ fontFamily: FONT, fontSize: '0.62rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                    <Typography sx={{ fontFamily: FONT, fontSize: '0.75rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                       LET'S CONNECT
                     </Typography>
                   </Box>
@@ -393,15 +393,15 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                         backgroundColor: C.violet,
                         color: '#fff',
                         textTransform: 'none',
-                        boxShadow: '0 4px 14px rgba(124,58,237,0.3)',
+                        boxShadow: '0 4px 14px rgba(0, 124, 196,0.3)',
                         transition: 'all 0.3s ease',
                         '&:hover': {
-                          backgroundColor: '#6D28D9',
+                          backgroundColor: '#0063A6',
                           transform: 'translateY(-2px)',
-                          boxShadow: '0 8px 24px rgba(124,58,237,0.4)',
+                          boxShadow: '0 8px 24px rgba(0, 124, 196,0.4)',
                         },
                         '&.Mui-disabled': {
-                          background: isLight ? 'rgba(124,58,237,0.2)' : 'rgba(124,58,237,0.3)',
+                          background: isLight ? 'rgba(0, 124, 196,0.2)' : 'rgba(0, 124, 196,0.3)',
                           color: isLight ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.5)',
                           boxShadow: 'none'
                         },

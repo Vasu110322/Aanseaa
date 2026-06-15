@@ -48,8 +48,8 @@ const AboutUs: React.FC = () => {
   return (
     <Box sx={{
       background: (theme) => `
-        radial-gradient(circle at top right, rgba(124, 58, 237, 0.15), transparent 35%),
-        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.08), transparent 30%),
+        radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
         ${theme.palette.background.default}
       `,
       overflow: 'hidden',
@@ -105,9 +105,9 @@ const AboutUs: React.FC = () => {
               overflow: 'hidden',
             }}
           >
-            <GlowOrb color="rgba(124, 58, 237, 0.6)" size={700} top="-250px" left="50%" opacity={0.3} blur={160} />
-            <GlowOrb color="rgba(99, 102, 241, 0.5)" size={500} top="0%" left="-150px" opacity={0.2} blur={140} />
-            <GlowOrb color="rgba(139, 92, 246, 0.4)" size={400} top="5%" right="-100px" opacity={0.2} blur={120} />
+            <GlowOrb color="rgba(0, 124, 196, 0.6)" size={700} top="-250px" left="50%" opacity={0.3} blur={160} />
+            <GlowOrb color="rgba(102, 182, 229, 0.5)" size={500} top="0%" left="-150px" opacity={0.2} blur={140} />
+            <GlowOrb color="rgba(0, 124, 196, 0.4)" size={400} top="5%" right="-100px" opacity={0.2} blur={120} />
           </Box>
 
           <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
@@ -128,12 +128,12 @@ const AboutUs: React.FC = () => {
                       py: { xs: 0.6, sm: 0.8 },
                       mb: { xs: 2, sm: 2.5 }, // Reduced mb from 3.5 to 2.5
                       borderRadius: '999px',
-                      border: '1px solid rgba(124, 58, 237, 0.35)',
-                      backgroundColor: 'rgba(124, 58, 237, 0.1)',
+                      border: '1px solid rgba(0, 124, 196, 0.35)',
+                      backgroundColor: 'rgba(0, 124, 196, 0.1)',
                       backdropFilter: 'blur(8px)',
                       cursor: 'default',
                       transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-                      '&:hover': { boxShadow: '0 0 16px rgba(124,58,237,0.28)' },
+                      '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.28)' },
                     }}
                   >
                     <Box
@@ -141,17 +141,17 @@ const AboutUs: React.FC = () => {
                         width: 6,
                         height: 6,
                         borderRadius: '50%',
-                        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#5b21b6' : '#a78bfa',
+                        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
                         animation: 'pringRingAboutUs 2s ease-out infinite',
                         '@keyframes pringRingAboutUs': {
-                          '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(91, 33, 182, 0.7)' : 'rgba(167, 139, 250, 0.7)'}` },
-                          '70%': { boxShadow: '0 0 0 8px rgba(167, 139, 250, 0)' },
-                          '100%': { boxShadow: '0 0 0 0px rgba(167, 139, 250, 0)' },
+                          '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                          '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
+                          '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                         }
                       }}
                     />
                     <Typography sx={{
-                      color: (theme) => theme.palette.mode === 'light' ? '#6d28d9' : '#a78bfa',
+                      color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                       fontSize: { xs: '0.72rem', sm: '0.82rem' },
                       fontWeight: 600,
                       letterSpacing: '0.06em',
@@ -178,12 +178,10 @@ const AboutUs: React.FC = () => {
                   >
                     We build modern{' '}
                     <Box
-                      component="em"
+                      component="span"
                       sx={{
                         display: 'inline',
-                        fontStyle: 'italic',
-                        fontWeight: 400,
-                        background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#6d28d9,#7c3aed,#8b5cf6)' : 'linear-gradient(120deg,#c084fc,#a78bfa,#7c3aed)',
+                        background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
                         backgroundClip: 'text',
@@ -209,7 +207,6 @@ const AboutUs: React.FC = () => {
                       mx: 'auto',
                       mb: 4,
                       lineHeight: 1.6,
-                      fontWeight: 400,
                       fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
                     }}
                   >
