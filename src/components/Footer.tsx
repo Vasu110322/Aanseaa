@@ -98,6 +98,7 @@ const Footer: React.FC = () => {
                 color: 'text.primary',
                 position: 'relative',
                 zIndex: 1,
+                fontSize: { xs: '1.6rem', sm: '2.0rem', md: '2.5rem' },
               }}
             >
               Let's Build Something{' '}
@@ -174,7 +175,6 @@ const Footer: React.FC = () => {
                 sx={{
                   width: 170,
                   height: 'auto',
-                  filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
                 }}
               />
             </Box>

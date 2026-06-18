@@ -51,7 +51,7 @@ const ProductShowcase: React.FC = () => {
         accent: { from: 'rgba(255, 100, 0, 0.95)', to: 'rgba(255, 160, 0, 0.85)' },
         Icon: AutoAwesomeOutlinedIcon,
         image: ShiftLeftImg,
-        exploreLink: '#',
+        exploreLink: 'https://shiftleft-app-hdhtebakc4hsh0d9.centralindia-01.azurewebsites.net/',
       },
       {
         name: 'AgentGuard',
@@ -59,7 +59,7 @@ const ProductShowcase: React.FC = () => {
         description:
           'AgentGuard governs agent behavior with policy-aware guardrails, auditability, and runtime protection—so you can deploy agentic AI confidently.',
         bullets: ['Policy enforcement', 'Observability & audits', 'Secure-by-default'],
-        accent: { from: 'rgba(102, 182, 229, 0.95)', to: 'rgba(0, 124, 196, 0.85)' },
+        accent: { from: 'rgba(223, 185, 77, 0.95)', to: 'rgba(179, 139, 44, 0.85)' },
         Icon: SecurityOutlinedIcon,
         image: AgentGuardImg,
         exploreLink: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/',
@@ -73,7 +73,7 @@ const ProductShowcase: React.FC = () => {
         accent: { from: 'rgba(122, 71, 8, 0.95)', to: 'rgba(99, 50, 14, 0.85)' },
         Icon: AccountTreeOutlinedIcon,
         image: LangorcImg,
-        exploreLink: '#',
+        exploreLink: '',
       },
     ],
     []
@@ -145,7 +145,7 @@ const ProductShowcase: React.FC = () => {
               lineHeight: 1.08,
               maxWidth: 860,
               pb: 0.5,
-              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
+              fontSize: { xs: '1.5rem', sm: '1.85rem', md: '2.25rem', lg: '2.5rem' },
               color: 'text.primary',
             }}
           >

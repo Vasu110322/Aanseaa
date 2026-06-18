@@ -157,7 +157,6 @@ const SimpleStats: React.FC = () => {
 
 /* ─── Main Hero component ─────────────────────────────────────────────────── */
 export interface HeroProps {
-  headline?: string;
   subheadline?: string;
   primaryCtaText?: string;
 }
@@ -191,7 +190,7 @@ const Hero: React.FC<HeroProps> = ({
 
       {/* Content wrapper with gentle animation */}
       <motion.div style={{ y, opacity, width: '100%' }}>
-        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 8, md: 12 }, pb: { xs: 6, md: 9 } }}>
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 15 }, pb: { xs: 6, md: 9 } }}>
           <Box
             component={motion.div}
             variants={containerVariants}
@@ -247,7 +246,7 @@ const Hero: React.FC<HeroProps> = ({
               <Typography
                 component="h1"
                 sx={{
-                  fontSize: { xs: '2.2rem', sm: '3rem', md: '3.8rem', lg: '4.2rem' },
+                  fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
                   fontWeight: 800,
                   lineHeight: 1.12,
                   letterSpacing: '-0.03em',

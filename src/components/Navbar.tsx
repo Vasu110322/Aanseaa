@@ -557,10 +557,9 @@ const Navbar: React.FC<NavbarProps> = ({
             src={logoSrc}
             alt="Aanseaa Technologies"
             sx={{
-              width: 132,
+              width: 152,
               height: 'auto',
               display: 'block',
-              filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
             }}
           />
         </Box>
@@ -830,13 +829,11 @@ const Navbar: React.FC<NavbarProps> = ({
       </Box>
     </Box>
   );
-
   const isLightMode = theme.palette.mode === 'light';
-  const scrolledBg = isLightMode ? 'rgba(255, 255, 255, 0.94)' : 'rgba(18, 18, 18, 0.94)';
-  const idleBg = isLightMode ? 'rgba(255, 255, 255, 0.4)' : 'rgba(18, 18, 18, 0.4)';
-  const scrolledBorder = isLightMode ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
-  const idleBorder = isLightMode ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.04)';
-
+  const scrolledBg = isLightMode ? 'rgba(224, 242, 254, 0.95)' : 'rgba(18, 18, 18, 0.94)';
+  const idleBg = isLightMode ? 'rgba(224, 242, 254, 0.4)' : 'rgba(18, 18, 18, 0.4)';
+  const scrolledBorder = isLightMode ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255, 255, 255, 0.08)';
+  const idleBorder = isLightMode ? 'rgba(0, 124, 196, 0.06)' : 'rgba(255, 255, 255, 0.04)';
   return (
     <AppBar
       component={motion.header}
@@ -869,7 +866,7 @@ const Navbar: React.FC<NavbarProps> = ({
         sx={{
           justifyContent: 'space-between',
           alignItems: 'center',
-          minHeight: { xs: 52, md: 56 },
+          minHeight: { xs: 60, md: 80 },
           px: { xs: 1.5, md: 3 },
           gap: { xs: 1, md: 2 },
           width: '100%',
@@ -898,10 +895,9 @@ const Navbar: React.FC<NavbarProps> = ({
               src={logoSrc}
               alt="Aanseaa Technologies"
               sx={{
-                width: 180,
+                width: 210,
                 height: 'auto',
                 display: 'block',
-                filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
               }}
             />
           </Box>
@@ -1050,10 +1046,9 @@ const Navbar: React.FC<NavbarProps> = ({
               src={logoSrc}
               alt="Aanseaa Technologies"
               sx={{
-                width: 120,
+                width: 170,
                 height: 'auto',
                 display: 'block',
-                filter: 'brightness(0) saturate(100%) invert(40%) sepia(100%) saturate(530%) hue-rotate(158deg) brightness(84%) contrast(100%)',
               }}
             />
           </Box>
@@ -1093,24 +1088,7 @@ const Navbar: React.FC<NavbarProps> = ({
           </Box>
         </Box>
 
-        <Box
-          sx={{
-            display: 'none',
-          }}
-        >
-          {NAV_SINGLE.map((item) => (
-            <MuiLink
-              key={item.path}
-              component={Link}
-              to={item.path}
-              variant="body2"
-              underline="none"
-              sx={desktopNavItemSx}
-            >
-              {item.label}
-            </MuiLink>
-          ))}
-        </Box>
+
       </Toolbar>
 
       <Drawer

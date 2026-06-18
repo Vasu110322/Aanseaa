@@ -20,10 +20,10 @@ const C = {
   cardBg: 'background.paper',
   cardBorder: 'divider',
   cardBorderHover: 'rgba(0, 124, 196,0.45)',
-  violet: '#007CC4',
-  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-  violetBg: 'rgba(0, 124, 196,0.12)',
-  violetBadge: 'rgba(0, 124, 196,0.18)',
+  blue: '#007CC4',
+  blueLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+  blueBg: 'rgba(0, 124, 196,0.12)',
+  blueBadge: 'rgba(0, 124, 196,0.18)',
   white: 'text.primary',
   textPrimary: 'text.primary',
   textMuted: 'text.secondary',
@@ -115,7 +115,7 @@ function BadgePill({ label }: { label: string }) {
         py: 0.6,
         borderRadius: '20px',
         border: '1px solid rgba(0, 124, 196,0.35)',
-        background: C.violetBadge,
+        background: C.blueBadge,
         mb: 2,
       }}
     >
@@ -124,7 +124,7 @@ function BadgePill({ label }: { label: string }) {
           fontFamily: FONT,
           fontSize: '0.75rem',
           fontWeight: 600,
-          color: C.violetLight,
+          color: C.blueLight,
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
         }}
@@ -164,7 +164,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -206,7 +206,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -248,7 +248,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -293,7 +293,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -311,7 +311,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -328,7 +328,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -344,7 +344,7 @@ const contactCards = [
           sx={{
             display: 'inline-block',
             mt: 1.2,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontSize: '0.9rem',
             transition: 'color 0.25s',
@@ -373,7 +373,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -413,8 +413,8 @@ const contactCards = [
                 py: 0.9,
                 borderRadius: '8px',
                 border: '1px solid rgba(0, 124, 196,0.25)',
-                background: C.violetBg,
-                color: C.violetLight,
+                background: C.blueBg,
+                color: C.blueLight,
                 cursor: 'pointer',
                 textDecoration: 'none',
                 transition: 'all 0.25s',
@@ -422,7 +422,7 @@ const contactCards = [
               }}
             >
               {s.icon}
-              <Typography sx={{ fontFamily: FONT, fontSize: '0.74rem', fontWeight: 500, color: C.violetLight }}>
+              <Typography sx={{ fontFamily: FONT, fontSize: '0.74rem', fontWeight: 500, color: C.blueLight }}>
                 {s.label}
               </Typography>
             </Box>
@@ -432,7 +432,7 @@ const contactCards = [
         <Typography
           sx={{
             mb: 0.5,
-            color: C.violetLight,
+            color: C.blueLight,
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: '0.68rem',
@@ -497,9 +497,9 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
             alignItems: 'center',
             justifyContent: 'center',
             mb: 2.5,
-            background: C.violetBg,
+            background: C.blueBg,
             border: '1px solid rgba(0, 124, 196,0.25)',
-            color: C.violetLight,
+            color: C.blueLight,
             flexShrink: 0,
           }}
         >
@@ -515,8 +515,8 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
               sx={{
                 fontFamily: FONT,
                 fontSize: '0.75rem',
-                fontWeight: 500,
-                color: 'rgba(102, 182, 229,0.45)',
+                fontWeight: 600,
+                color: C.blueLight,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
               }}
@@ -530,7 +530,7 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
           sx={{
             height: '1px',
             width: hovered ? '100%' : '32px',
-            background: `linear-gradient(to right, ${C.violet}, transparent)`,
+            background: `linear-gradient(to right, ${C.blue}, transparent)`,
             mb: 2.5,
             transition: 'width 0.5s cubic-bezier(0.22,1,0.36,1)',
           }}
@@ -612,7 +612,7 @@ function BottomSection() {
       fontFamily: FONT,
       '& fieldset': { borderColor: C.cardBorder, transition: 'all 0.25s' },
       '&:hover fieldset': { borderColor: 'rgba(0, 124, 196,0.35)' },
-      '&.Mui-focused fieldset': { borderColor: C.violet, borderWidth: '1px' },
+      '&.Mui-focused fieldset': { borderColor: C.blue, borderWidth: '1px' },
       '& input::placeholder': { color: 'text.disabled', fontFamily: FONT },
       '& textarea::placeholder': { color: 'text.disabled', fontFamily: FONT },
     },
@@ -660,7 +660,7 @@ function BottomSection() {
                 transition={{ duration: 0.45, delay: 0.2 + i * 0.1 }}
               >
                 <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                  <CheckCircleOutlineIcon sx={{ fontSize: 17, color: C.violetLight, mt: '3px', flexShrink: 0 }} />
+                  <CheckCircleOutlineIcon sx={{ fontSize: 17, color: C.blueLight, mt: '3px', flexShrink: 0 }} />
                   <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.85rem', lineHeight: 1.7 }}>
                     {item}
                   </Typography>
@@ -789,7 +789,7 @@ function BottomSection() {
                         width: 46,
                         height: 46,
                         borderRadius: '10px 0 0 10px',
-                        background: C.violet,
+                        background: C.blue,
                         color: C.white,
                         p: 0,
                         display: 'flex',
@@ -840,7 +840,7 @@ function BottomSection() {
                           fontFamily: FONT,
                           fontSize: '0.88rem',
                           fontWeight: 600,
-                          color: C.violetLight,
+                          color: C.blueLight,
                           letterSpacing: '0.01em',
                         }}
                       >
@@ -874,8 +874,8 @@ function BottomSection() {
                       textDecoration: 'none',
                       color: 'text.secondary',
                       transition: 'color 0.25s',
-                      '&:hover': { color: C.violetLight },
-                      '&:hover .mail-icon': { color: C.violetLight },
+                      '&:hover': { color: C.blueLight },
+                      '&:hover .mail-icon': { color: C.blueLight },
                     }}
                   >
                     <MailOutlinedIcon
@@ -931,8 +931,6 @@ const ContactUs: React.FC = () => {
     >
       {/* Keyframes for shimmer and pulse */}
       <style>{`
-        @keyframes glow-pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
-        @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(2.4); opacity: 0; } }
         @keyframes shimmer { 0% { background-position: 0%; } 100% { background-position: 200%; } }
         * { box-sizing: border-box; }
       `}</style>
@@ -989,7 +987,7 @@ const ContactUs: React.FC = () => {
                   variant="h1"
                   sx={{
                     fontFamily: FONT,
-                    fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
+                    fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
                     fontWeight: 700,
                     lineHeight: 1.08,
                     letterSpacing: '-0.04em',

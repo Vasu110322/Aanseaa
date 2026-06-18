@@ -99,7 +99,7 @@ const MissionVision: React.FC = () => {
                 letterSpacing: '-0.04em',
                 lineHeight: 1.08,
                 pb: 0.5,
-                fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
+                fontSize: { xs: '1.5rem', sm: '1.85rem', md: '2.25rem', lg: '2.5rem' },
                 color: 'text.primary',
                 mb: 2,
               }}
@@ -238,6 +238,24 @@ const MissionVision: React.FC = () => {
                       backgroundSize: 'cover',
                       backgroundPosition: 'center',
                       zIndex: 0,
+                      filter: isActive
+                        ? 'grayscale(30%) brightness(0.9) contrast(1.1)'
+                        : 'grayscale(70%) brightness(0.6) contrast(0.9)',
+                      transition: 'filter 0.6s ease',
+                    }}
+                  />
+
+                  {/* Brand Color Tint Layer using mixBlendMode */}
+                  <Box
+                    sx={{
+                      position: 'absolute',
+                      inset: 0,
+                      backgroundColor: theme.palette.primary.main,
+                      mixBlendMode: 'color',
+                      opacity: isActive ? 0.65 : 0.35,
+                      zIndex: 1,
+                      pointerEvents: 'none',
+                      transition: 'opacity 0.6s ease',
                     }}
                   />
 
@@ -246,14 +264,14 @@ const MissionVision: React.FC = () => {
                     component={motion.div}
                     animate={{
                       background: isActive
-                        ? 'linear-gradient(180deg, rgba(3,3,3,0.1) 0%, rgba(3,3,3,0.85) 55%, #030303 100%)'
-                        : 'rgba(5,5,10,0.8)',
+                        ? 'linear-gradient(180deg, rgba(3,3,3,0.05) 0%, rgba(3,3,3,0.85) 55%, #030303 100%)'
+                        : 'rgba(5,5,10,0.82)',
                     }}
                     transition={{ duration: 0.6 }}
                     sx={{
                       position: 'absolute',
                       inset: 0,
-                      zIndex: 1,
+                      zIndex: 2,
                     }}
                   />
 
@@ -261,7 +279,7 @@ const MissionVision: React.FC = () => {
                   <Box
                     sx={{
                       position: 'relative',
-                      zIndex: 2,
+                      zIndex: 3,
                       width: '100%',
                       height: '100%',
                       display: 'flex',

@@ -66,7 +66,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     '& .feature-title': {
                         color: 'text.primary',
                     },
-                    '& .violet-rule': {
+                    '& .blue-rule': {
                         width: '100%',
                     }
                 },
@@ -151,7 +151,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 </Typography>
 
                 <Box
-                    className="violet-rule"
+                    className="blue-rule"
                     sx={{
                         height: '1px',
                         width: '32px',

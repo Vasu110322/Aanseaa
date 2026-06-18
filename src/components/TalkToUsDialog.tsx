@@ -39,8 +39,8 @@ const C = {
   bg: 'background.default',
   cardBg: 'background.paper',
   cardBorder: 'divider',
-  violet: '#007CC4',
-  violetLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+  blue: '#007CC4',
+  blueLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
   textPrimary: 'text.primary',
   textMuted: 'text.secondary',
 };
@@ -147,7 +147,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
         boxShadow: isLight ? '0 4px 20px rgba(0, 124, 196,0.08)' : '0 4px 20px rgba(102, 182, 229,0.1)',
       },
       '&.Mui-focused fieldset': {
-        borderColor: C.violet,
+        borderColor: C.blue,
         borderWidth: '2px'
       },
       '& input::placeholder': { color: 'rgba(150,150,150,0.6)', fontFamily: FONT, opacity: 1 },
@@ -158,12 +158,12 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
       fontSize: '0.88rem',
       color: C.textMuted,
       '&.Mui-focused': {
-        color: C.violetLight,
+        color: C.blueLight,
       }
     }
   };
 
-  const bgColor = isLight ? '#ffffff' : '#111827';
+  const bgColor = isLight ? '#ffffff' : '#121829';
 
   return (
     <Dialog
@@ -239,7 +239,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                     fontWeight: 600,
                     borderColor: C.cardBorder,
                     color: C.textPrimary,
-                    '&:hover': { borderColor: C.violet, backgroundColor: isLight ? 'rgba(0, 124, 196,0.05)' : 'rgba(102, 182, 229,0.05)' }
+                    '&:hover': { borderColor: C.blue, backgroundColor: isLight ? 'rgba(0, 124, 196,0.05)' : 'rgba(102, 182, 229,0.05)' }
                   }}
                 >
                   Done
@@ -263,7 +263,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                     borderRadius: '20px', border: '1px solid rgba(0, 124, 196,0.35)',
                     background: isLight ? 'rgba(0, 124, 196,0.08)' : 'rgba(0, 124, 196,0.18)', mb: 1.5
                   }}>
-                    <Typography sx={{ fontFamily: FONT, fontSize: '0.75rem', fontWeight: 600, color: C.violetLight, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                    <Typography sx={{ fontFamily: FONT, fontSize: '0.75rem', fontWeight: 600, color: C.blueLight, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                       LET'S CONNECT
                     </Typography>
                   </Box>
@@ -390,7 +390,7 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
                         fontFamily: FONT,
                         fontWeight: 600,
                         fontSize: '0.95rem',
-                        backgroundColor: C.violet,
+                        backgroundColor: C.blue,
                         color: '#fff',
                         textTransform: 'none',
                         boxShadow: '0 4px 14px rgba(0, 124, 196,0.3)',

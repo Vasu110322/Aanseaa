@@ -63,7 +63,7 @@ const MissionVisionOverview: React.FC = () => {
               letterSpacing: '-0.04em',
               lineHeight: 1.08,
               pb: 0.5,
-              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
+              fontSize: { xs: '1.5rem', sm: '1.85rem', md: '2.25rem', lg: '2.5rem' },
               color: 'text.primary',
             }}
           >
@@ -150,7 +150,7 @@ const MissionVisionOverview: React.FC = () => {
                     '& .card-heading': {
                       color: 'text.primary',
                     },
-                    '& .violet-rule': {
+                    '& .blue-rule': {
                       width: '100%',
                     }
                   },
@@ -225,7 +225,7 @@ const MissionVisionOverview: React.FC = () => {
                   </Typography>
 
                   <Box
-                    className="violet-rule"
+                    className="blue-rule"
                     sx={{
                       height: '1px',
                       width: '32px',

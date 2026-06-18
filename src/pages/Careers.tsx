@@ -201,9 +201,13 @@ function JobCard({
           borderRadius: '18px',
           border: '1px solid',
           borderColor: open ? V.tagBd : 'divider',
-          background: open
-            ? `linear-gradient(145deg, ${V.tagBd}, rgba(0, 124, 196,0.02))`
-            : 'background.paper',
+          background: (theme) => theme.palette.mode === 'light'
+            ? (open
+              ? 'linear-gradient(145deg, rgba(0, 124, 196, 0.04), rgba(0, 124, 196, 0.01))'
+              : 'background.paper')
+            : (open
+              ? 'linear-gradient(145deg, rgba(102, 182, 229, 0.06), rgba(0, 124, 196, 0.01))'
+              : 'background.paper'),
           backdropFilter: 'blur(12px)',
           cursor: 'pointer',
           overflow: 'hidden',
@@ -348,7 +352,7 @@ function JobCard({
                       sx={{
                         p: 2,
                         borderRadius: '12px',
-                        background: 'background.paper',
+                        background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.02)' : 'rgba(255, 255, 255, 0.02)',
                         border: '1px solid', borderColor: 'divider',
                       }}
                     >
@@ -469,7 +473,7 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
           '& .card-heading': {
             color: 'text.primary',
           },
-          '& .violet-rule': {
+          '& .blue-rule': {
             width: '100%',
           }
         },
@@ -555,7 +559,7 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
         {offer.title}
       </Typography>
       <Box
-        className="violet-rule"
+        className="blue-rule"
         sx={{
           height: '1px',
           width: '32px',
@@ -760,10 +764,6 @@ const Careers: React.FC = () => {
     >
       {/* Keyframes */}
       <style>{`
-        @keyframes wordShimmer {
-          0% { background-position: 0% center; }
-          100% { background-position: 200% center; }
-        }
         @keyframes shimmer {
           0% { background-position: 0%; }
           100% { background-position: 200%; }
@@ -885,7 +885,7 @@ const Careers: React.FC = () => {
               sx={{
                 fontFamily: FONT,
                 fontWeight: 700,
-                fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
+              fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
                 letterSpacing: '-0.04em',
                 lineHeight: 1.08,
                 mb: 2,
@@ -956,7 +956,7 @@ const Careers: React.FC = () => {
                     fontWeight: 700,
                     color: 'text.primary',
                     letterSpacing: '-0.02em',
-                    fontSize: { xs: '1.4rem', sm: '1.6rem', md: '1.75rem' },
+                    fontSize: { xs: '1.3rem', sm: '1.5rem', md: '1.65rem' },
                   }}
                 >
                   Current Openings
@@ -996,7 +996,7 @@ const Careers: React.FC = () => {
                     fontWeight: 700,
                     color: 'text.primary',
                     letterSpacing: '-0.02em',
-                    fontSize: { xs: '1.4rem', sm: '1.6rem', md: '1.75rem' },
+                    fontSize: { xs: '1.3rem', sm: '1.5rem', md: '1.65rem' },
                   }}
                 >
                   What We Offer
@@ -1059,7 +1059,7 @@ const Careers: React.FC = () => {
                 color: 'text.primary',
                 mb: 2,
                 position: 'relative',
-                fontSize: { xs: '1.35rem', sm: '1.6rem', md: '2rem' },
+                fontSize: { xs: '1.3rem', sm: '1.6rem', md: '1.85rem' },
                 lineHeight: 1.25,
                 letterSpacing: '-0.02em',
               }}

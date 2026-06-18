@@ -6,16 +6,7 @@ import WhyChooseUs from '../components/about_us/WhyChooseUs';
 import MissionVision from '../components/about_us/MissionVision';
 import { revealUp, staggerReveal } from '../design';
 
-/* ─── Noise texture (base64 SVG filter) ──────────────────────────────────── */
-const NoiseSvg = () => (
-  <svg style={{ position: 'absolute', width: 0, height: 0 }}>
-    <filter id="noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
-      <feColorMatrix type="saturate" values="0" />
-      <feBlend in="SourceGraphic" mode="multiply" />
-    </filter>
-  </svg>
-);
+
 
 /* ─── Orb component ───────────────────────────────────────────────────────── */
 const GlowOrb: React.FC<{
@@ -70,8 +61,7 @@ const AboutUs: React.FC = () => {
             overflow: 'hidden',
           }}
         >
-          {/* SVG noise filter */}
-          <NoiseSvg />
+
 
           {/* Grain texture overlay */}
           <Box
@@ -171,7 +161,7 @@ const AboutUs: React.FC = () => {
                       letterSpacing: '-0.04em',
                       lineHeight: 1.08,
                       pb: 0.5,
-                      fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' },
+                      fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
                       color: 'text.primary',
                       mb: 2.5, // Reduced from 3 to 2.5
                     }}

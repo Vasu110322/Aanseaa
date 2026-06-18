@@ -559,7 +559,7 @@ const OurServices: React.FC = () => {
               letterSpacing: '-0.04em',
               lineHeight: 1.08,
               maxWidth: 800,
-              fontSize: { xs: '2rem', sm: '2.5rem', md: '3.2rem' },
+              fontSize: { xs: '1.5rem', sm: '1.85rem', md: '2.25rem', lg: '2.5rem' },
               pb: 0.5,
               color: 'text.primary',
             }}>

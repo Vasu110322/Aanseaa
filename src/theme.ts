@@ -26,26 +26,62 @@ export const getTheme = (mode: PaletteMode) => createTheme({
     fontFamily: '"Plus Jakarta Sans", "Inter", "Roboto", sans-serif',
     h1: {
       fontWeight: 600,
-      fontSize: '4.5rem',
+      fontSize: '2.0rem',
       lineHeight: 1.1,
       letterSpacing: '-0.04em',
+      '@media (min-width:600px)': {
+        fontSize: '2.75rem',
+      },
+      '@media (min-width:900px)': {
+        fontSize: '3.5rem',
+      },
+      '@media (min-width:1200px)': {
+        fontSize: '4.0rem',
+      },
     },
     h2: {
       fontWeight: 600,
-      fontSize: '3.5rem',
+      fontSize: '1.5rem',
       lineHeight: 1.2,
       letterSpacing: '-0.03em',
+      '@media (min-width:600px)': {
+        fontSize: '1.85rem',
+      },
+      '@media (min-width:900px)': {
+        fontSize: '2.25rem',
+      },
+      '@media (min-width:1200px)': {
+        fontSize: '2.5rem',
+      },
     },
     h3: {
       fontWeight: 500,
-      fontSize: '2.5rem',
+      fontSize: '1.25rem',
       lineHeight: 1.2,
       letterSpacing: '-0.02em',
+      '@media (min-width:600px)': {
+        fontSize: '1.45rem',
+      },
+      '@media (min-width:900px)': {
+        fontSize: '1.75rem',
+      },
+      '@media (min-width:1200px)': {
+        fontSize: '1.85rem',
+      },
     },
     h4: {
       fontWeight: 500,
-      fontSize: '1.5rem',
+      fontSize: '1.15rem',
       letterSpacing: '-0.01em',
+      '@media (min-width:600px)': {
+        fontSize: '1.25rem',
+      },
+      '@media (min-width:900px)': {
+        fontSize: '1.35rem',
+      },
+      '@media (min-width:1200px)': {
+        fontSize: '1.5rem',
+      },
     },
     subtitle1: {
       fontSize: '1.25rem',

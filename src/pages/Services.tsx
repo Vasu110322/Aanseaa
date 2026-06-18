@@ -211,7 +211,7 @@ const SectionHeader: React.FC<{ subtitle: string; title: string }> = ({ subtitle
     <Typography sx={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: V.mid, mb: 1.5 }}>
       {subtitle}
     </Typography>
-    <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.025em', fontSize: { xs: '1.6rem', md: '2rem' } }}>
+    <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.025em', fontSize: { xs: '1.3rem', md: '1.6rem' } }}>
       {title}
     </Typography>
   </Box>
@@ -732,7 +732,7 @@ const Services: React.FC = () => {
               </Typography>
             </Box>
 
-            <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '2rem', sm: '2.8rem', md: '3.8rem', lg: '4.2rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
+            <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
               What We{' '}
               <Box component="span" sx={{ background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
                 Deliver
@@ -837,7 +837,7 @@ const Services: React.FC = () => {
                           }}>
                             {service.badge ?? 'Service'}
                           </Box>
-                          <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.9rem', md: '2.8rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>
+                          <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.5rem', md: '2.2rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>
                             <RenderTitleWithGradient title={service.title} />
                           </Typography>
                           {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, mb: 3.5 }}>{service.tagline}</Typography>}

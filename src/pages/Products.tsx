@@ -248,7 +248,7 @@ const Products: React.FC = () => {
             variant="h1"
             sx={{
               fontFamily: FONT,
-              fontSize: { xs: '2.1rem', sm: '3.2rem', md: '4rem', lg: '4.5rem' },
+              fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
               fontWeight: 700,
               lineHeight: 1.08,
               letterSpacing: '-0.04em',
@@ -388,7 +388,7 @@ const Products: React.FC = () => {
                 <Typography sx={{ color: 'rgba(255,255,255,0.82)', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontSize: '0.72rem' }}>
                   {activeProduct.tag}
                 </Typography>
-                <Typography variant="h3" sx={{ color: '#fff', fontWeight: 760, letterSpacing: '-0.03em', lineHeight: 1.08, mt: 0.5, fontSize: { xs: '1.55rem', md: '2rem' } }}>
+                <Typography variant="h3" sx={{ color: '#fff', fontWeight: 760, letterSpacing: '-0.03em', lineHeight: 1.08, mt: 0.5, fontSize: { xs: '1.35rem', md: '1.75rem' } }}>
                   {activeProduct.title}
                 </Typography>
               </Box>
@@ -416,7 +416,7 @@ const Products: React.FC = () => {
               </Box>
 
               <Box key={`${activeProduct.key}-copy`} component={motion.div} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-                <Typography variant="h2" sx={{ fontWeight: 740, letterSpacing: '-0.04em', lineHeight: 1.08, fontSize: { xs: '1.45rem', md: '2rem' }, color: 'text.primary' }}>
+                <Typography variant="h2" sx={{ fontWeight: 740, letterSpacing: '-0.04em', lineHeight: 1.08, fontSize: { xs: '1.25rem', md: '1.75rem' }, color: 'text.primary' }}>
                   {activeProduct.tagline}
                 </Typography>
                 <Typography variant="body1" sx={{ mt: 1.35, color: 'text.secondary', lineHeight: 1.55, maxWidth: 570, fontSize: { xs: '0.88rem', md: '0.94rem' } }}>
