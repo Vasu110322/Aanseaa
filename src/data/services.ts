@@ -27,7 +27,6 @@ export type ServiceData = {
   bullets?: string[];
   subSections?: SubSection[];
   accent: { from: string; to: string };
-  imageUrl?: string;
 };
 
 // Standardized color tokens
@@ -53,7 +52,6 @@ export const servicesData: ServiceData[] = [
       'Launch planning & ongoing support',
     ],
     accent: { from: V.v1, to: V.v3 },
-    imageUrl: '/images/services/app-dev.png',
   },
   {
     key: 'mobile-web-development',
@@ -69,7 +67,6 @@ export const servicesData: ServiceData[] = [
       'Seamless CI/CD releases',
     ],
     accent: { from: V.v2, to: V.v4 },
-    imageUrl: '/images/services/mobile-web.png',
   },
   {
     key: 'managed-services',
@@ -85,7 +82,6 @@ export const servicesData: ServiceData[] = [
       'Security measures & compliance',
     ],
     accent: { from: V.v3, to: V.v1 },
-    imageUrl: '/images/services/managed.png',
   },
   {
     key: 'data-services',
@@ -101,7 +97,6 @@ export const servicesData: ServiceData[] = [
       'Scalable DaaS on cloud platforms',
     ],
     accent: { from: V.v4, to: V.v2 },
-    imageUrl: '/images/services/data.png',
   },
   {
     key: 'iot-development-services',
@@ -117,7 +112,6 @@ export const servicesData: ServiceData[] = [
       'Integration & cloud scaling',
     ],
     accent: { from: V.v1, to: V.v4 },
-    imageUrl: '/images/services/iot.png',
   },
   {
     key: 'intelligent-automation-ai-services',
@@ -174,7 +168,6 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: V.v3, to: V.v2 },
-    imageUrl: '/images/services/ai-automation.png',
   },
   {
     key: 'digital-marketing-solutions',
@@ -216,7 +209,6 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: V.v2, to: V.v1 },
-    imageUrl: '/images/services/marketing.png',
   },
   {
     key: 'cybersecurity-services',
@@ -258,7 +250,6 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: V.v1, to: V.v3 },
-    imageUrl: '/images/services/cybersecurity.png',
   },
   {
     key: 'ui-ux-design-services',
@@ -300,7 +291,6 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: V.v4, to: V.v1 },
-    imageUrl: '/images/services/ui-ux.png',
   },
   {
     key: 'qa-automation-services',
@@ -352,7 +342,6 @@ export const servicesData: ServiceData[] = [
       },
     ],
     accent: { from: V.v3, to: V.v1 },
-    imageUrl: '/images/services/qa.png',
   },
   {
     key: 'devops-cloud-services',
@@ -368,7 +357,6 @@ export const servicesData: ServiceData[] = [
       'Reliability engineering & scaling',
     ],
     accent: { from: V.v1, to: V.v2 },
-    imageUrl: '/images/services/devops.png',
   },
   {
     key: 'staff-augmentation',
@@ -384,7 +372,6 @@ export const servicesData: ServiceData[] = [
       'Flexible scaling & knowledge transfer',
     ],
     accent: { from: V.v2, to: V.v3 },
-    imageUrl: '/images/services/staff-augmentation.png',
   },
 ];
 

@@ -52,7 +52,7 @@ const AboutUs: React.FC = () => {
         <Box
           ref={heroRef}
           sx={{
-            minHeight: { xs: 'auto', md: '55vh' },
+            minHeight: { xs: 'auto', md: 'clamp(400px, 55vh, 600px)' },
             display: 'flex',
             alignItems: 'center',
             pt: { xs: 12, md: 15 },

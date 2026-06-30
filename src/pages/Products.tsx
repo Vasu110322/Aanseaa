@@ -170,11 +170,15 @@ const Products: React.FC = () => {
   return (
     <Box
       sx={{
-        background: (theme) => `
-          radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
-          radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
-          ${theme.palette.background.default}
-        `,
+        background: (theme) => {
+          const isLight = theme.palette.mode === 'light';
+          const bottomBg = isLight ? '#F4FAFE' : '#0B0A16';
+          return `
+            radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+            radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
+            linear-gradient(180deg, ${theme.palette.background.default} 0%, ${bottomBg} 100%)
+          `;
+        },
         minHeight: '100vh',
         position: 'relative',
         overflow: 'hidden',

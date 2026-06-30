@@ -12,6 +12,7 @@ import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 import GroupsIcon from '@mui/icons-material/Groups';
 import BalanceIcon from '@mui/icons-material/Balance';
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 // ── Design Tokens ────────────────────────────────────────────────────────────
 const useV = () => {
@@ -148,6 +149,7 @@ function ApplyButton() {
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
+        justifyContent: 'center',
         gap: 1,
         mt: 3,
         px: 2.8,
@@ -169,12 +171,22 @@ function ApplyButton() {
           color: 'text.primary',
           transform: 'translateY(-2px)',
           boxShadow: `0 6px 24px rgba(0, 124, 196,0.28)`,
+          '& .apply-arrow': {
+            transform: 'translateX(4px)'
+          }
         },
         '&:active': { transform: 'translateY(0)' },
       }}
     >
       Apply
-      <Box component="span" sx={{ fontSize: '1rem', lineHeight: 1, mt: '1px' }}>→</Box>
+      <ArrowForwardIcon 
+        className="apply-arrow" 
+        sx={{ 
+          fontSize: '1rem', 
+          transition: 'transform 0.2s ease',
+          display: 'block' 
+        }} 
+      />
     </Box>
   );
 }
@@ -751,11 +763,15 @@ const Careers: React.FC = () => {
   return (
     <Box
       sx={{
-        background: (theme) => `
-          radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
-          radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
-          ${theme.palette.background.default}
-        `,
+        background: (theme) => {
+          const isLight = theme.palette.mode === 'light';
+          const bottomBg = isLight ? '#F4FAFE' : '#0B0A16';
+          return `
+            radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
+            radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
+            linear-gradient(180deg, ${theme.palette.background.default} 0%, ${bottomBg} 100%)
+          `;
+        },
         minHeight: '100vh',
         position: 'relative',
         overflowX: 'hidden',
@@ -885,7 +901,7 @@ const Careers: React.FC = () => {
               sx={{
                 fontFamily: FONT,
                 fontWeight: 700,
-              fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
+                fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
                 letterSpacing: '-0.04em',
                 lineHeight: 1.08,
                 mb: 2,

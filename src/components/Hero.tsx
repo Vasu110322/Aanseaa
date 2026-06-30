@@ -179,7 +179,7 @@ const Hero: React.FC<HeroProps> = ({
         position: 'relative',
         overflow: 'hidden',
         backgroundColor: 'transparent',
-        minHeight: '65vh',
+        minHeight: 'clamp(500px, 65vh, 750px)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

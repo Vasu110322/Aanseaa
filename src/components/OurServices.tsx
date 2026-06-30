@@ -684,8 +684,8 @@ const OurServices: React.FC = () => {
                 sx={{
                   display: 'flex',
                   overflowX: 'auto',
-                  gap: '20px',
-                  px: '24px',
+                  gap: '0px',
+                  px: '0px',
                   pb: 3,
                   pt: 1,
                   scrollbarWidth: 'none',
@@ -698,10 +698,12 @@ const OurServices: React.FC = () => {
                   <Box
                     key={i === 0 ? 'cloned-last' : i === cardCount + 1 ? 'cloned-first' : service.key}
                     sx={{
-                      flex: '0 0 85%',
+                      flex: '0 0 100%',
                       scrollSnapAlign: 'center',
                       display: 'flex',
                       alignItems: 'stretch',
+                      px: '20px',
+                      boxSizing: 'border-box',
                     }}
                   >
                     <ServiceCard

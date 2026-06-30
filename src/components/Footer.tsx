@@ -49,7 +49,7 @@ const Footer: React.FC = () => {
         borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.1)' : 'rgba(255, 255, 255, 0.05)',
         position: 'relative',
         overflow: 'hidden',
-        pt: isContactPage ? { xs: 8, md: 10 } : { xs: 8, md: 12 },
+        pt: isContactPage ? { xs: 6, md: 8 } : { xs: 5, md: 6 },
       }}
     >
       {/* CTA Banner */}
@@ -260,7 +260,15 @@ const Footer: React.FC = () => {
           <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
             Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
           </Typography>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 3 }}>
+          <Box 
+            sx={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: 3,
+              width: { xs: '100%', sm: 'auto' },
+              justifyContent: 'space-between'
+            }}
+          >
             <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
               CIN: U72900KA2022PTC156344
             </Typography>
