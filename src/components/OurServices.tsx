@@ -381,19 +381,17 @@ const OurServices: React.FC = () => {
       }
     }
 
+    let realIndex = closestIndex - 1;
     if (closestIndex === 0) {
-      scrollToCard(cardCount, false);
-      setActiveIndex(cardCount - 1);
+      realIndex = cardCount - 1;
     } else if (closestIndex === cardCount + 1) {
-      scrollToCard(1, false);
-      setActiveIndex(0);
-    } else {
-      const realIndex = closestIndex - 1;
-      if (realIndex >= 0 && realIndex < cardCount && realIndex !== activeIndexRef.current) {
-        setActiveIndex(realIndex);
-      }
+      realIndex = 0;
     }
-  }, [cardCount, scrollToCard]);
+
+    if (realIndex >= 0 && realIndex < cardCount && realIndex !== activeIndexRef.current) {
+      setActiveIndex(realIndex);
+    }
+  }, [cardCount]);
 
   const handleDotClick = useCallback((idx: number) => {
     if (isMdUp) {
@@ -470,6 +468,60 @@ const OurServices: React.FC = () => {
     void el.offsetHeight;
     el.style.animation = `${name} ${SLIDE_MS}ms cubic-bezier(0.16, 1, 0.3, 1) both`;
   }, [navKey, navDir]);
+
+  // Handle mobile infinite scroll resets silently when scrolling has completely ceased (idle)
+  useEffect(() => {
+    const el = mobileContainerRef.current;
+    if (!el || isMdUp) return;
+
+    let scrollTimeout: ReturnType<typeof setTimeout> | null = null;
+
+    const handleScrollEnd = () => {
+      if (isResettingRef.current) return;
+
+      const containerRect = el.getBoundingClientRect();
+      const containerCenter = containerRect.left + containerRect.width / 2;
+
+      let closestIndex = 1;
+      let minDistance = Infinity;
+
+      for (let i = 0; i < el.children.length; i++) {
+        const cardEl = el.children[i] as HTMLElement;
+        const cardRect = cardEl.getBoundingClientRect();
+        const cardCenter = cardRect.left + cardRect.width / 2;
+        const distance = Math.abs(cardCenter - containerCenter);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIndex = i;
+        }
+      }
+
+      if (closestIndex === 0) {
+        scrollToCard(cardCount, false);
+      } else if (closestIndex === cardCount + 1) {
+        scrollToCard(1, false);
+      }
+    };
+
+    const onScroll = () => {
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(handleScrollEnd, 100); // 100ms debounce
+    };
+
+    const onNativeScrollEnd = () => {
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      handleScrollEnd();
+    };
+
+    el.addEventListener('scroll', onScroll, { passive: true });
+    el.addEventListener('scrollend', onNativeScrollEnd, { passive: true });
+
+    return () => {
+      if (scrollTimeout) clearTimeout(scrollTimeout);
+      el.removeEventListener('scroll', onScroll);
+      el.removeEventListener('scrollend', onNativeScrollEnd);
+    };
+  }, [cardCount, isMdUp, scrollToCard]);
 
   const onPointerDown = useCallback((e: React.PointerEvent<HTMLElement>) => {
     if (isInteractiveTarget(e)) return;
@@ -708,11 +760,7 @@ const OurServices: React.FC = () => {
                   >
                     <ServiceCard
                       service={service}
-                      isCenter={
-                        (i === 0 && activeIndex === cardCount - 1) ||
-                        (i === cardCount + 1 && activeIndex === 0) ||
-                        (i > 0 && i <= cardCount && i - 1 === activeIndex)
-                      }
+                      isCenter={true}
                       isSide={false}
                       onOpen={onOpenService}
                     />

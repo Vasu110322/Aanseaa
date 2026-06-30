@@ -179,13 +179,13 @@ function ApplyButton() {
       }}
     >
       Apply
-      <ArrowForwardIcon 
-        className="apply-arrow" 
-        sx={{ 
-          fontSize: '1rem', 
+      <ArrowForwardIcon
+        className="apply-arrow"
+        sx={{
+          fontSize: '1rem',
           transition: 'transform 0.2s ease',
-          display: 'block' 
-        }} 
+          display: 'block'
+        }}
       />
     </Box>
   );

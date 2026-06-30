@@ -172,7 +172,7 @@ const contactCards = [
             textTransform: 'uppercase',
           }}
         >
-          India HQ
+          INDIA(Bangalore)HQ
         </Typography>
         <Box
           component="a"
@@ -214,7 +214,7 @@ const contactCards = [
             textTransform: 'uppercase',
           }}
         >
-          Coimbatore
+          INDIA(Coimbatore)
         </Typography>
         <Box
           component="a"
@@ -237,11 +237,11 @@ const contactCards = [
             '&:focus-visible': { outline: `2px solid ${C.cardBorderHover}`, outlineOffset: 2, borderRadius: 6 },
           }}
         >
-          2/165/1, Kottamangalam Village,
+          Udumalai-Tiruppur Salai East Side,
           <br />
-          Udumalaipettai City, Coimbatore
+          Kottamangalam,Udumalpet - 642201,
           <br />
-          Tamil Nadu – 642201, India
+          Tiruppur,Tamil Nadu, India.
         </Box>
 
         {/* FIX 2: USA — updated Google Maps URL */}
@@ -336,19 +336,19 @@ const contactCards = [
             textTransform: 'uppercase',
           }}
         >
-          Send a Mail
+          General Inquiries
         </Typography>
         {/* FIX 3: mailto link — browser opens Gmail/Outlook automatically */}
         <EmailLink
           email="info@aanseaa.com"
           sx={{
             display: 'inline-block',
-            mt: 1.2,
-            color: C.blueLight,
+            mt: 0.5,
+            color: C.textMuted,
             fontFamily: FONT,
             fontSize: '0.9rem',
             transition: 'color 0.25s',
-            '&:hover': { color: C.white },
+            '&:hover': { color: C.blueLight },
           }}
         >
           <Typography
@@ -360,6 +360,43 @@ const contactCards = [
             }}
           >
             info@aanseaa.com
+          </Typography>
+        </EmailLink>
+        <Typography
+          sx={{
+            mb: 0.5,
+            mt: 2.5,
+            color: C.blueLight,
+            fontFamily: FONT,
+            fontWeight: 600,
+            fontSize: '0.68rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+          }}
+        >
+          Careers
+        </Typography>
+        <EmailLink
+          email="careers@aanseaa.com"
+          sx={{
+            display: 'inline-block',
+            mt: 0.5,
+            color: C.textMuted,
+            fontFamily: FONT,
+            fontSize: '0.9rem',
+            transition: 'color 0.25s',
+            '&:hover': { color: C.blueLight },
+          }}
+        >
+          <Typography
+            sx={{
+              color: 'inherit',
+              fontFamily: FONT,
+              fontSize: '0.9rem',
+              transition: 'color 0.25s',
+            }}
+          >
+            careers@aanseaa.com
           </Typography>
         </EmailLink>
       </Box>
@@ -477,8 +514,8 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
           p: { xs: 3, sm: 3.5, md: 4 },
           borderRadius: '16px',
           backgroundColor: C.cardBg,
-          border: '1px solid',
-          borderColor: hovered ? C.cardBorderHover : C.cardBorder,
+          border: '1px solid transparent',
+          borderColor: hovered ? C.cardBorderHover : 'transparent',
           position: 'relative',
           overflow: 'hidden',
           transition: 'border-color 0.3s ease, transform 0.3s ease',

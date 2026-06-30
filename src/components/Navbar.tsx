@@ -15,6 +15,7 @@ import {
   Collapse,
   Tooltip,
   useTheme,
+  Typography,
 } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -24,11 +25,20 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
+import {
+  Facebook as FacebookIcon,
+  Twitter as TwitterIcon,
+  LinkedIn as LinkedInIcon,
+  Pinterest as PinterestIcon,
+  Instagram as InstagramIcon,
+} from '@mui/icons-material';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.png';
 import { useThemeMode } from '../ThemeContext';
 import TalkToUsDialog from './TalkToUsDialog';
+
+const FONT = '"Plus Jakarta Sans", sans-serif';
 
 export interface NavbarProps {
   logoSrc?: string;
@@ -165,7 +175,7 @@ const getMobileSubItemSx = (theme: any) => {
 
 const Navbar: React.FC<NavbarProps> = ({
   logoSrc = aanseaaLogo,
-  employeeLoginHref = '/employee-login',
+  employeeLoginHref = 'https://payroll.razorpay.com/login?redirect=%2Fdashboard',
   onChatToggle,
 }) => {
   const location = useLocation();
@@ -504,7 +514,7 @@ const Navbar: React.FC<NavbarProps> = ({
         width: { xs: 292, sm: 328 },
         minHeight: '100%',
         position: 'relative',
-        overflow: 'hidden',
+        overflowY: 'auto',
         px: 0,
         pb: 0,
         '&::before': {
@@ -804,28 +814,183 @@ const Navbar: React.FC<NavbarProps> = ({
         >
           Sign in
         </MuiLink>
-        <Button
-          onClick={() => {
-            setMobileOpen(false);
-            setIsTalkToUsOpen(true);
-          }}
-          variant="outlined"
-          fullWidth
+      </Box>
+
+      {/* Contact Info Section */}
+      <Box
+        sx={{
+          position: 'relative',
+          zIndex: 1,
+          p: 3,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2.2,
+          borderTop: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)'}`,
+          background: (theme) => theme.palette.mode === 'light'
+            ? 'linear-gradient(180deg, rgba(0,0,0,0.01), rgba(0,0,0,0.002))'
+            : 'linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005))',
+        }}
+      >
+        <Typography
           sx={{
-            borderRadius: 999,
-            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#FFFFFF',
-            color: (theme) => theme.palette.mode === 'light' ? '#FFFFFF' : '#0C0C0C',
-            borderColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#FFFFFF',
-            textTransform: 'none',
-            fontWeight: 500,
-            '&:hover': {
-              backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#F2F2F2',
-              borderColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#F2F2F2',
-            },
+            fontFamily: FONT,
+            fontSize: '0.95rem',
+            fontWeight: 700,
+            color: 'text.primary',
+            letterSpacing: '-0.01em',
           }}
         >
-          Talk to us
-        </Button>
+          Contact Info
+        </Typography>
+
+        {/* Bangalore */}
+        <Box>
+          <Typography
+            sx={{
+              fontFamily: FONT,
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              mb: 0.5,
+            }}
+          >
+            INDIA (Bangalore)
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: FONT,
+              fontSize: '0.8rem',
+              color: 'text.secondary',
+              lineHeight: 1.5,
+            }}
+          >
+            677, 1st floor, 27th Main 13th cross,,
+            <br />
+            HSR Layout, 1 sector, Bangalore,
+            <br />
+            Karnataka - 560102, India.
+          </Typography>
+        </Box>
+
+        {/* Coimbatore */}
+        <Box>
+          <Typography
+            sx={{
+              fontFamily: FONT,
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              mb: 0.5,
+            }}
+          >
+            INDIA (Coimbatore)
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: FONT,
+              fontSize: '0.8rem',
+              color: 'text.secondary',
+              lineHeight: 1.5,
+            }}
+          >
+            Udumalai-Tiruppur Salai East Side,
+            <br />
+            Kottamangalam, Udumalpet - 642201,
+            <br />
+            Tiruppur District, Tamil Nadu, India.
+          </Typography>
+        </Box>
+
+        {/* USA */}
+        <Box>
+          <Typography
+            sx={{
+              fontFamily: FONT,
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              mb: 0.5,
+            }}
+          >
+            USA
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: FONT,
+              fontSize: '0.8rem',
+              color: 'text.secondary',
+              lineHeight: 1.5,
+            }}
+          >
+            885 Gold Hill Rd #3039 Fort Mill,
+            <br />
+            SC 29708, USA.
+          </Typography>
+        </Box>
+
+        {/* Phone Links */}
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: 0.5 }}>
+          {[
+            { href: 'tel:+919600474842', label: '+91- 96004 74842' },
+            { href: 'tel:+919789598428', label: '+91- 97895 98428' },
+            { href: 'tel:+16155022132', label: '+1(615)-502-2132' },
+          ].map((phone) => (
+            <MuiLink
+              key={phone.label}
+              href={phone.href}
+              underline="none"
+              sx={{
+                fontFamily: FONT,
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                color: (theme) => theme.palette.mode === 'light' ? '#007CC4' : '#66B6E5',
+                width: 'fit-content',
+                transition: 'color 0.2s ease',
+                '&:hover': {
+                  color: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#89CAF0',
+                },
+              }}
+            >
+              {phone.label}
+            </MuiLink>
+          ))}
+        </Box>
+
+        {/* Social Icons */}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.2, mt: 1 }}>
+          {[
+            { icon: <FacebookIcon sx={{ fontSize: 18 }} />, href: 'https://www.facebook.com/profile.php?id=61558237976865' },
+            { icon: <TwitterIcon sx={{ fontSize: 18 }} />, href: 'https://x.com/tech_aanseaa' },
+            { icon: <LinkedInIcon sx={{ fontSize: 18 }} />, href: 'https://www.linkedin.com/company/aanseaa-technologies/posts/?feedView=all' },
+            { icon: <PinterestIcon sx={{ fontSize: 18 }} />, href: '#' },
+            { icon: <InstagramIcon sx={{ fontSize: 18 }} />, href: 'https://www.instagram.com/tech_aanseaa/' },
+          ].map((social, i) => (
+            <IconButton
+              key={i}
+              component="a"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                p: 0,
+                color: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.54)' : 'rgba(255, 255, 255, 0.7)',
+                transition: 'all 0.25s',
+                '&:hover': {
+                  color: (theme) => theme.palette.mode === 'light' ? '#007CC4' : '#66B6E5',
+                  transform: 'translateY(-2px)',
+                },
+              }}
+            >
+              {social.icon}
+            </IconButton>
+          ))}
+        </Box>
       </Box>
     </Box>
   );
@@ -1070,7 +1235,6 @@ const Navbar: React.FC<NavbarProps> = ({
             <IconButton
               color="inherit"
               aria-label="Open navigation menu"
-              edge="end"
               onClick={() => setMobileOpen(true)}
               sx={{
                 width: 36,

@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
     { label: 'Products', path: '/products' },
     { label: 'Services', path: '/services' },
     { label: 'Careers', path: '/careers' },
-    { label: 'Employee Login', path: '/employee-login' },
+    { label: 'Employee Login', path: 'https://payroll.razorpay.com/login?redirect=%2Fdashboard' },
     { label: 'Contact Us', path: '/contact' },
   ];
 
@@ -206,24 +206,28 @@ const Footer: React.FC = () => {
               Useful Links
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-              {usefulLinks.map((l) => (
-                <MuiLink
-                  key={l.label}
-                  component={RouterLink}
-                  to={l.path}
-                  underline="none"
-                  sx={{
-                    color: 'text.secondary',
-                    fontSize: '0.9rem',
-                    transition: 'color 0.3s ease, transform 0.3s ease',
-                    '&:hover': { color: '#007CC4', transform: 'translateX(4px)' },
-                    width: 'fit-content',
-                    display: 'inline-block',
-                  }}
-                >
-                  {l.label}
-                </MuiLink>
-              ))}
+              {usefulLinks.map((l) => {
+                const isExternal = /^https?:\/\//i.test(l.path);
+                return (
+                  <MuiLink
+                    key={l.label}
+                    {...(isExternal
+                      ? { href: l.path, target: '_blank', rel: 'noopener noreferrer' }
+                      : { component: RouterLink, to: l.path })}
+                    underline="none"
+                    sx={{
+                      color: 'text.secondary',
+                      fontSize: '0.9rem',
+                      transition: 'color 0.3s ease, transform 0.3s ease',
+                      '&:hover': { color: '#007CC4', transform: 'translateX(4px)' },
+                      width: 'fit-content',
+                      display: 'inline-block',
+                    }}
+                  >
+                    {l.label}
+                  </MuiLink>
+                );
+              })}
             </Box>
           </Box>
 
