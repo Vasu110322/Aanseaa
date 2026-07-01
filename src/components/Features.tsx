@@ -40,7 +40,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'As the world undergoes a digital shift, it becomes imperative to proactively advance and actively participate in this transformative revolution. Our team is prepared to Facilitate this digital transformation via software development and digital services.',
     icon: <AutoGraphIcon fontSize="medium" />,
-    image: '/images/features/digital-transformation.png',
+    image: '/images/features/digital-transformation.webp',
     badge: 'Trending',
     tags: ['Cloud', 'Strategy', 'DevOps'],
     colorTheme: {
@@ -58,7 +58,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'Each organization possesses its distinct business style and uniqueness. To address the evolving requirements of your business, you require an application tailored to accommodate these highly specific needs, especially in situations where no off-the-shelf products are viable. Our team is prepared to elevate your business to new heights.',
     icon: <CodeIcon fontSize="medium" />,
-    image: '/images/features/bespoke-development.png',
+    image: '/images/features/bespoke-development.webp',
     badge: 'Popular',
     tags: ['React', 'Node.js', 'Custom'],
     colorTheme: {
@@ -76,7 +76,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'The Internet of Things (IoT) has ascended the ranks, emerging as a highly potent technological solution in contemporary times. Invite our team of IoT experts to seamlessly integrate into your development process and begin generating prompt, tangible outcomes.',
     icon: <DeviceHubIcon fontSize="medium" />,
-    image: '/images/features/iot.png',
+    image: '/images/features/iot.webp',
     badge: 'Advanced',
     tags: ['Smart Hardware', 'Real-time', 'Sensors'],
     colorTheme: {
@@ -94,7 +94,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'AI is here. And it is disrupting industries, communities and the world at large. For your business, it’s no longer a “nice to have” but an imperative that should be woven into the core fabric of your enterprise. To do this effectively requires a partner who goes beyond technology implementation.',
     icon: <SmartToyIcon fontSize="medium" />,
-    image: '/images/features/ai.png',
+    image: '/images/features/ai.webp',
     badge: 'Hot',
     tags: ['ML', 'NLP', 'Data Science'],
     colorTheme: {
@@ -112,7 +112,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'We are committed to providing sustained support for your IT team over the long term, addressing everything from end-of-life legacy platforms, such as Microsoft Technologies, to classic technology. Count on us for ongoing assistance, support, and enhancement.',
     icon: <SupportAgentIcon fontSize="medium" />,
-    image: '/images/features/support.png',
+    image: '/images/features/support.webp',
     badge: 'Reliable',
     tags: ['24/7 Support', 'Legacy', 'Maintenance'],
     colorTheme: {
@@ -130,7 +130,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'Embracing mobile technology can optimize your business operations, fostering increased focus and more engaging communication with customers, vendors, and employees. Our team is dedicated to ensuring the success of your mobile strategy.',
     icon: <PhoneIphoneIcon fontSize="medium" />,
-    image: '/images/features/mobile-apps.jpg',
+    image: '/images/features/mobile-apps.webp',
     badge: 'Success',
     tags: ['iOS', 'Android', 'Flutter'],
     colorTheme: {
