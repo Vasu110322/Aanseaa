@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Box, Container, Typography, Divider, Link as MuiLink, Button, IconButton, Tooltip } from '@mui/material';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import aanseaaLogo from '../assets/aanseaa-logo.png';
+import aanseaaLogo from '../assets/aanseaa-logo.webp';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import TalkToUsDialog from './TalkToUsDialog';

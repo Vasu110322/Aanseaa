@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { eyebrowSx } from '../../design';
 
-import ourMissionImg from '../../assets/ourmission (1).png';
-import ourVisionImg from '../../assets/ourvision.png';
-import coreValuesImg from '../../assets/corevalues.jpeg';
+import ourMissionImg from '../../assets/ourmission (1).webp';
+import ourVisionImg from '../../assets/ourvision.webp';
+import coreValuesImg from '../../assets/corevalues.webp';
 
 type TabKey = 'mission' | 'vision' | 'values';
 

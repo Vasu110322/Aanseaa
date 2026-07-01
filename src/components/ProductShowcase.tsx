@@ -5,9 +5,9 @@ import { motion } from 'framer-motion';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
-import ShiftLeftImg from '../assets/ShiftLeft.png';
-import AgentGuardImg from '../assets/AgentGuard.png';
-import LangorcImg from '../assets/Langorc.png';
+import ShiftLeftImg from '../assets/ShiftLeft.webp';
+import AgentGuardImg from '../assets/AgentGuard.webp';
+import LangorcImg from '../assets/Langorc.webp';
 import { eyebrowSx } from '../design';
 
 type ShowcaseProduct = {

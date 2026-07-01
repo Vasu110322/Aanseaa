@@ -13,7 +13,7 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import SendIcon from '@mui/icons-material/Send';
 import { motion, AnimatePresence } from 'framer-motion';
-import aiAvatar from '../assets/ai-chatbot-avatar-v3.png';
+import aiAvatar from '../assets/ai-chatbot-avatar-v3.webp';
 
 interface Message {
   id: string;

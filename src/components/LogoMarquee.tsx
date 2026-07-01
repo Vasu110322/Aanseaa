@@ -3,23 +3,23 @@ import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
 
 // Import logos
-import accentureLogo from '../assets/clients/Accenture.png';
-import leretaLogo from '../assets/clients/LERETA.png';
-import lorvenLogo from '../assets/clients/Lorven.png';
-import paraxelLogo from '../assets/clients/PARAXEL.png';
-import pslLogo from '../assets/clients/PSL.png';
-import promantusLogo from '../assets/clients/Promantus.png';
-import savicLogo from '../assets/clients/Savic.png';
-import techMahindraLogo from '../assets/clients/Tech_Mahindra.png';
-import xactlyLogo from '../assets/clients/Xactly.png';
-import agilitweLogo from '../assets/clients/agilitwe.png';
-import baxterLogo from '../assets/clients/baxter.png';
-import dexigaLogo from '../assets/clients/dexiga.png';
-import finderecLogo from '../assets/clients/finderec.png';
-import powerschoolLogo from '../assets/clients/powerschool.png';
-import solarsysLogo from '../assets/clients/solarsys.png';
-import wiproLogo from '../assets/clients/wipro.png';
-import topcoderLogo from '../assets/clients/topcoder.png';
+import accentureLogo from '../assets/clients/Accenture.webp';
+import leretaLogo from '../assets/clients/LERETA.webp';
+import lorvenLogo from '../assets/clients/Lorven.webp';
+import paraxelLogo from '../assets/clients/PARAXEL.webp';
+import pslLogo from '../assets/clients/PSL.webp';
+import promantusLogo from '../assets/clients/Promantus.webp';
+import savicLogo from '../assets/clients/Savic.webp';
+import techMahindraLogo from '../assets/clients/Tech_Mahindra.webp';
+import xactlyLogo from '../assets/clients/Xactly.webp';
+import agilitweLogo from '../assets/clients/agilitwe.webp';
+import baxterLogo from '../assets/clients/baxter.webp';
+import dexigaLogo from '../assets/clients/dexiga.webp';
+import finderecLogo from '../assets/clients/finderec.webp';
+import powerschoolLogo from '../assets/clients/powerschool.webp';
+import solarsysLogo from '../assets/clients/solarsys.webp';
+import wiproLogo from '../assets/clients/wipro.webp';
+import topcoderLogo from '../assets/clients/topcoder.webp';
 
 
 const clients = [

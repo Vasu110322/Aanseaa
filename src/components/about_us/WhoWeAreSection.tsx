@@ -1,7 +1,7 @@
 import React from 'react';
 import { alpha, Box, Container, Stack, Typography, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
-import aboutimg from '../../assets/about-img1.png';
+import aboutimg from '../../assets/about-img1.webp';
 import { eyebrowSx, revealUp, sectionBgSx, sectionSx, staggerReveal } from '../../design';
 
 const WhoWeAreSection: React.FC = () => {

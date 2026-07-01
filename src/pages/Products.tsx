@@ -26,13 +26,13 @@ import LocalGroceryStoreOutlinedIcon from '@mui/icons-material/LocalGroceryStore
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 const FONT = '"Plus Jakarta Sans", sans-serif';
 
-import healthcareImg from '/images/Product_Images/healthcare.jpg';
-import rentalCarImg from '/images/Product_Images/rental-car.jpg';
-import ecommerceImg from '/images/Product_Images/ecommerce.jpg';
-import homeRentalImg from '/images/Product_Images/home-rental.jpg';
-import restaurantImg from '/images/Product_Images/restaurant.jpg';
-import groceryImg from '/images/Product_Images/grocery.jpg';
-import aiDoctorImg from '/images/Product_Images/ai-doctor.jpg';
+const healthcareImg = '/images/Product_Images/healthcare.webp';
+const rentalCarImg = '/images/Product_Images/rental-car.webp';
+const ecommerceImg = '/images/Product_Images/ecommerce.webp';
+const homeRentalImg = '/images/Product_Images/home-rental.webp';
+const restaurantImg = '/images/Product_Images/restaurant.webp';
+const groceryImg = '/images/Product_Images/grocery.webp';
+const aiDoctorImg = '/images/Product_Images/ai-doctor.webp';
 
 type Product = {
   key: string;

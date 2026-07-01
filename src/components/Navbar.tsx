@@ -34,7 +34,7 @@ import {
 } from '@mui/icons-material';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import aanseaaLogo from '../assets/aanseaa-logo.png';
+import aanseaaLogo from '../assets/aanseaa-logo.webp';
 import { useThemeMode } from '../ThemeContext';
 import TalkToUsDialog from './TalkToUsDialog';
 
