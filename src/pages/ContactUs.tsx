@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Box, Typography, Container, TextField, Button, Stack, CircularProgress } from '@mui/material';
+import type { Theme } from '@mui/material';
 import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence } from 'framer-motion';
 import {
   LocationOn as LocationOnIcon,
@@ -21,7 +22,7 @@ const C = {
   cardBorder: 'divider',
   cardBorderHover: 'rgba(0, 124, 196,0.45)',
   blue: '#007CC4',
-  blueLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+  blueLight: (theme: Theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
   blueBg: 'rgba(0, 124, 196,0.12)',
   blueBadge: 'rgba(0, 124, 196,0.18)',
   white: 'text.primary',
@@ -68,7 +69,7 @@ function AnimatedGetInTouchBadge() {
           backgroundColor: 'rgba(0, 124, 196, 0.1)',
           backdropFilter: 'blur(8px)',
           cursor: 'default',
-          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+          transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
           '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
         }}
       >
@@ -632,9 +633,10 @@ function BottomSection() {
       } else {
         throw new Error(result.message || 'Something went wrong');
       }
-    } catch (error: any) {
-      console.error('Email submission error:', error);
-      setSubmitError(error.message || 'Failed to send message. Please try again later.');
+    } catch (error: unknown) {
+      const err = error as Error;
+      console.error('Email submission error:', err);
+      setSubmitError(err.message || 'Failed to send message. Please try again later.');
     } finally {
       setIsSubmitting(false);
     }
@@ -925,7 +927,7 @@ function BottomSection() {
                         fontSize: '0.82rem',
                         color: 'inherit',
                         letterSpacing: '0.01em',
-                        '& strong': { fontWeight: 500, color: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : 'rgba(102, 182, 229,0.85)' },
+                        '& strong': { fontWeight: 500, color: (theme: Theme) => theme.palette.mode === 'light' ? '#0063A6' : 'rgba(102, 182, 229,0.85)' },
                       }}
                     >
                       reach us at <Box component="strong">info@aanseaa.com</Box>
@@ -955,11 +957,7 @@ const ContactUs: React.FC = () => {
     <Box
       ref={containerRef}
       sx={{
-        background: (theme) => `
-          radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
-          radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
-          ${theme.palette.background.default}
-        `,
+        backgroundColor: 'background.default',
         minHeight: '100vh',
         overflowX: 'hidden',
         position: 'relative',
@@ -971,32 +969,6 @@ const ContactUs: React.FC = () => {
         @keyframes shimmer { 0% { background-position: 0%; } 100% { background-position: 200%; } }
         * { box-sizing: border-box; }
       `}</style>
-
-      {/* Violet glow orbs */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: { xs: '-5%', md: '-5%' },
-          left: { xs: '-20%', md: '-10%' },
-          width: { xs: 300, sm: 400, md: 500 },
-          height: { xs: 300, sm: 400, md: 500 },
-          background: 'radial-gradient(circle, rgba(0, 124, 196,0.07) 0%, transparent 65%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-      <Box
-        sx={{
-          position: 'absolute',
-          top: { xs: '28%', md: '35%' },
-          right: { xs: '-20%', md: '-8%' },
-          width: { xs: 240, sm: 320, md: 400 },
-          height: { xs: 240, sm: 320, md: 400 },
-          background: 'radial-gradient(circle, rgba(0, 124, 196,0.05) 0%, transparent 65%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
 
       <Box sx={{ position: 'relative', zIndex: 2 }}>
 

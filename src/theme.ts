@@ -13,14 +13,14 @@ export const getTheme = (mode: PaletteMode) => createTheme({
       contrastText: mode === 'dark' ? '#000000' : '#FFFFFF',
     },
     background: {
-      default: mode === 'dark' ? '#121212' : '#F8FAFC',
-      paper: mode === 'dark' ? '#1E1E1E' : '#F5F5F5',
+      default: mode === 'dark' ? '#080F25' : '#FFFDF5', // Near-white with a warm hint of gold
+      paper: mode === 'dark' ? '#101935' : '#FAF5E6',   // Very light goldish-cream paper
     },
     text: {
       primary: mode === 'dark' ? '#ffffffff' : '#111827',
-      secondary: mode === 'dark' ? '#999999' : '#666666',
+      secondary: mode === 'dark' ? '#94A3B8' : '#5F6B84',
     },
-    divider: mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)',
+    divider: 'rgba(140, 140, 140, 0.22)',
   },
   typography: {
     fontFamily: '"Plus Jakarta Sans", "Inter", "Roboto", sans-serif',
@@ -116,7 +116,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         body: {
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'manipulation',
-          backgroundColor: mode === 'dark' ? '#121212' : '#F8FAFC',
+          backgroundColor: mode === 'dark' ? '#080F25' : '#FFFDF5',
         },
         '*': {
           WebkitTapHighlightColor: 'transparent',
@@ -133,7 +133,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           backgroundImage: 'none',
-          backgroundColor: alpha(theme.palette.background.default, 0.7),
+          backgroundColor: alpha(theme.palette.background.default, 0.72),
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
           borderBottom: `1px solid ${theme.palette.divider}`,
@@ -219,7 +219,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         },
       },
     },
-    // @ts-ignore: MuiTouchRipple is missing from the default MUI component types but valid in runtime
+    // @ts-expect-error: MuiTouchRipple is missing from the default MUI component types but valid in runtime
     MuiTouchRipple: {
       styleOverrides: {
         root: {
@@ -303,3 +303,4 @@ export const getTheme = (mode: PaletteMode) => createTheme({
     },
   },
 });
+

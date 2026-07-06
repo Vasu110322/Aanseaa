@@ -58,7 +58,7 @@ const WhoWeAreSection: React.FC = () => {
                                     <Box
                                         component="span"
                                         sx={{
-                                            display: 'inline-block',
+                                            display: 'inline',
                                             background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                                             WebkitBackgroundClip: 'text',
                                             WebkitTextFillColor: 'transparent',
@@ -78,7 +78,7 @@ const WhoWeAreSection: React.FC = () => {
                                     <Box
                                         component="span"
                                         sx={{
-                                            display: 'inline-block',
+                                            display: 'inline',
                                             background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                                             WebkitBackgroundClip: 'text',
                                             WebkitTextFillColor: 'transparent',

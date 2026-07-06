@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import StarIcon from '@mui/icons-material/Star';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
-import { eyebrowSx } from '../design';
+import { eyebrowSx } from '../../design';
 import AnimatedCounter from './AnimatedCounter';
 
 
@@ -147,8 +147,9 @@ const TestimonialCard: React.FC<{
       borderRadius: '20px',
       border: '1px solid',
       borderColor: 'divider',
-      backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(15, 15, 15, 0.52)',
-      backdropFilter: 'blur(16px)',
+      backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+      backdropFilter: 'blur(20px)',
+      WebkitBackdropFilter: 'blur(20px)',
       position: 'relative',
       transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
       cursor: 'default',
@@ -160,7 +161,7 @@ const TestimonialCard: React.FC<{
         transform: 'translateY(-5px)',
         borderColor: 'rgba(0, 124, 196, 0.4)',
         boxShadow: '0 16px 40px rgba(0, 124, 196, 0.12)',
-        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.85)' : 'rgba(20, 20, 20, 0.72)',
+        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(17, 17, 17, 0.4)',
         '& .card-glow': { opacity: 0.12 }
       },
     }}

@@ -8,24 +8,6 @@ import { revealUp, staggerReveal } from '../design';
 
 
 
-/* ─── Orb component ───────────────────────────────────────────────────────── */
-const GlowOrb: React.FC<{
-  color: string; size: number; top?: string; left?: string; right?: string; bottom?: string; opacity?: number; blur?: number;
-}> = ({ color, size, top, left, right, bottom, opacity = 0.35, blur = 120 }) => (
-  <Box
-    sx={{
-      position: 'absolute',
-      width: size, height: size,
-      top, left, right, bottom,
-      borderRadius: '50%',
-      background: color,
-      filter: `blur(${blur}px)`,
-      opacity,
-      pointerEvents: 'none',
-    }}
-  />
-);
-
 const AboutUs: React.FC = () => {
   const heroRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -33,16 +15,11 @@ const AboutUs: React.FC = () => {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const heroImageY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, 160]);
   const heroContentY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [0, -40]);
 
   return (
     <Box sx={{
-      background: (theme) => `
-        radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
-        radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
-        ${theme.palette.background.default}
-      `,
+      backgroundColor: 'background.default',
       overflow: 'hidden',
       position: 'relative',
     }}>
@@ -73,32 +50,9 @@ const AboutUs: React.FC = () => {
             }}
           />
 
-          {/* Subtle grid lines */}
-          <Box sx={{
-            position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', opacity: 0.03,
-            backgroundImage: (theme) => `
-              linear-gradient(${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.5)'} 1px, transparent 1px),
-              linear-gradient(90deg, ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.5)'} 1px, transparent 1px)
-            `,
-            backgroundSize: '72px 72px',
-          }} />
 
-          {/* Glowing orbs wrapped in parallax motion container */}
-          <Box
-            component={motion.div}
-            style={{ y: heroImageY }}
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              pointerEvents: 'none',
-              zIndex: 0,
-              overflow: 'hidden',
-            }}
-          >
-            <GlowOrb color="rgba(0, 124, 196, 0.6)" size={700} top="-250px" left="50%" opacity={0.3} blur={160} />
-            <GlowOrb color="rgba(102, 182, 229, 0.5)" size={500} top="0%" left="-150px" opacity={0.2} blur={140} />
-            <GlowOrb color="rgba(0, 124, 196, 0.4)" size={400} top="5%" right="-100px" opacity={0.2} blur={120} />
-          </Box>
+
+
 
           <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
             <motion.div
@@ -122,7 +76,7 @@ const AboutUs: React.FC = () => {
                       backgroundColor: 'rgba(0, 124, 196, 0.1)',
                       backdropFilter: 'blur(8px)',
                       cursor: 'default',
-                      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                      transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
                       '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.28)' },
                     }}
                   >
@@ -183,8 +137,7 @@ const AboutUs: React.FC = () => {
                         }
                       }}
                     >
-                      <Box component="span" sx={{ display: 'inline-block', pr: '0.15em' }}>digital</Box>{' '}
-                      <Box component="span" sx={{ display: 'inline-block', pr: '0.15em' }}>experiences</Box>
+                      digital experiences
                     </Box>
                   </Typography>
                 </motion.div>

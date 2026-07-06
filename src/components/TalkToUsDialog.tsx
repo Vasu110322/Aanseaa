@@ -10,6 +10,7 @@ import {
   CircularProgress,
   useTheme
 } from '@mui/material';
+import type { Theme } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import ErrorOutlinedIcon from '@mui/icons-material/ErrorOutlined';
@@ -40,7 +41,7 @@ const C = {
   cardBg: 'background.paper',
   cardBorder: 'divider',
   blue: '#007CC4',
-  blueLight: (theme: any) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+  blueLight: (theme: Theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
   textPrimary: 'text.primary',
   textMuted: 'text.secondary',
 };
@@ -106,10 +107,11 @@ const TalkToUsDialog: React.FC<TalkToUsDialogProps> = ({ open, onClose }) => {
       } else {
         throw new Error(result.message || 'Something went wrong');
       }
-    } catch (error: any) {
-      console.error('Email submission error:', error);
+    } catch (error: unknown) {
+      const err = error as Error;
+      console.error('Email submission error:', err);
       setStatus('error');
-      setErrorMessage(error.message || 'Failed to send message. Please try again later.');
+      setErrorMessage(err.message || 'Failed to send message. Please try again later.');
     }
   };
 

@@ -170,26 +170,13 @@ const Products: React.FC = () => {
   return (
     <Box
       sx={{
-        background: (theme) => {
-          const isLight = theme.palette.mode === 'light';
-          const bottomBg = isLight ? '#F4FAFE' : '#0B0A16';
-          return `
-            radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
-            radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
-            linear-gradient(180deg, ${theme.palette.background.default} 0%, ${bottomBg} 100%)
-          `;
-        },
+        backgroundColor: 'background.default',
         minHeight: '100vh',
         position: 'relative',
         overflow: 'hidden',
         fontFamily: FONT,
       }}
     >
-      {/* ── Background layers ── */}
-      <Box sx={{ position: 'fixed', width: 800, height: 800, top: -300, left: -250, borderRadius: '50%', background: 'radial-gradient(circle,rgba(0, 124, 196,.11) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift1 22s ease-in-out infinite', '@keyframes drift1': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(70px,60px)' } } }} />
-      <Box sx={{ position: 'fixed', width: 600, height: 600, bottom: -150, right: -180, borderRadius: '50%', background: 'radial-gradient(circle,rgba(102, 182, 229,.08) 0%,transparent 70%)', pointerEvents: 'none', zIndex: 0, animation: 'drift2 28s ease-in-out infinite', '@keyframes drift2': { '0%,100%': { transform: 'translate(0,0)' }, '50%': { transform: 'translate(-60px,-70px)' } } }} />
-      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.018, pointerEvents: 'none', zIndex: 0, backgroundImage: 'linear-gradient(rgba(102, 182, 229,1) 1px,transparent 1px),linear-gradient(90deg,rgba(102, 182, 229,1) 1px,transparent 1px)', backgroundSize: '80px 80px' }} />
-      <Box sx={{ position: 'fixed', inset: 0, opacity: 0.03, pointerEvents: 'none', zIndex: 0, backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
 
       <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
         {/* ── HERO ── */}
@@ -216,7 +203,7 @@ const Products: React.FC = () => {
               backgroundColor: 'rgba(0, 124, 196, 0.1)',
               backdropFilter: 'blur(8px)',
               cursor: 'default',
-              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+              transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
               '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
             }}
           >
@@ -526,8 +513,8 @@ const Products: React.FC = () => {
                   bgcolor: isActive ? alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.08 : 0.14) : 'background.paper',
                   borderColor: isActive ? alpha(theme.palette.primary.main, 0.38) : 'divider',
                   boxShadow: 'none',
+                  transition: 'background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
                   '&:hover': {
-                    transform: 'translateY(-4px)',
                     borderColor: alpha(theme.palette.primary.main, 0.34),
                     boxShadow: theme.palette.mode === 'light' ? '0 18px 38px rgba(15,23,42,0.08)' : '0 18px 38px rgba(0,0,0,0.28)',
                   },

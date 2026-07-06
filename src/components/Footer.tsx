@@ -44,9 +44,9 @@ const Footer: React.FC = () => {
   return (
     <Box
       sx={{
-        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#F4FAFE' : '#0B0A16',
+        backgroundColor: 'background.default',
         borderTop: '1px solid',
-        borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.1)' : 'rgba(255, 255, 255, 0.05)',
+        borderColor: 'divider',
         position: 'relative',
         overflow: 'hidden',
         pt: isContactPage ? { xs: 6, md: 8 } : { xs: 5, md: 6 },
@@ -65,10 +65,11 @@ const Footer: React.FC = () => {
               py: { xs: 8, md: 10 },
               px: { xs: 4, md: 8 },
               borderRadius: '32px',
-              border: '1px solid rgba(0, 124, 196, 0.2)',
+              border: '1px solid',
+              borderColor: 'divider',
               background: (theme) => theme.palette.mode === 'dark'
-                ? 'linear-gradient(135deg, rgba(0, 124, 196, 0.08) 0%, rgba(17, 17, 17, 0.9) 100%)'
-                : 'linear-gradient(135deg, rgba(0, 124, 196, 0.08) 0%, rgba(255, 255, 255, 0.9) 100%)',
+                ? 'linear-gradient(135deg, rgba(193, 158, 90, 0.05) 0%, rgba(17, 17, 17, 0.9) 100%)'
+                : 'linear-gradient(135deg, rgba(193, 158, 90, 0.03) 0%, rgba(255, 255, 255, 0.95) 100%)',
               textAlign: 'center',
               position: 'relative',
               overflow: 'hidden',
@@ -84,7 +85,7 @@ const Footer: React.FC = () => {
                 transform: 'translate(-50%, -50%)',
                 width: '80%',
                 height: '80%',
-                background: 'radial-gradient(ellipse at center, rgba(0, 124, 196, 0.12) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at center, rgba(193, 158, 90, 0.05) 0%, transparent 70%)',
                 pointerEvents: 'none',
               }}
             />
@@ -264,10 +265,10 @@ const Footer: React.FC = () => {
           <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
             Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
           </Typography>
-          <Box 
-            sx={{ 
-              display: 'flex', 
-              alignItems: 'center', 
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
               gap: 3,
               width: { xs: '100%', sm: 'auto' },
               justifyContent: 'space-between'

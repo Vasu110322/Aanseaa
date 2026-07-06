@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, Container, Card, Chip, Divider, Avatar } from '@mui/material';
+import { Box, Typography, Container, Card } from '@mui/material';
 import { motion, type Variants } from 'framer-motion';
 import DeviceHubIcon from '@mui/icons-material/DeviceHub';
 import CodeIcon from '@mui/icons-material/Code';
@@ -7,7 +7,7 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import AutoGraphIcon from '@mui/icons-material/AutoGraph';
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
-import { eyebrowSx } from '../design';
+import { eyebrowSx } from '../../design';
 
 export interface FeatureItem {
   title: string;
@@ -40,7 +40,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'As the world undergoes a digital shift, it becomes imperative to proactively advance and actively participate in this transformative revolution. Our team is prepared to Facilitate this digital transformation via software development and digital services.',
     icon: <AutoGraphIcon fontSize="medium" />,
-    image: '/images/features/digital-transformation.webp',
+    image: '/images/features/digital-transformation.webp?v=7',
     badge: 'Trending',
     tags: ['Cloud', 'Strategy', 'DevOps'],
     colorTheme: {
@@ -58,7 +58,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'Each organization possesses its distinct business style and uniqueness. To address the evolving requirements of your business, you require an application tailored to accommodate these highly specific needs, especially in situations where no off-the-shelf products are viable. Our team is prepared to elevate your business to new heights.',
     icon: <CodeIcon fontSize="medium" />,
-    image: '/images/features/bespoke-development.webp',
+    image: '/images/features/bespoke-development.webp?v=2',
     badge: 'Popular',
     tags: ['React', 'Node.js', 'Custom'],
     colorTheme: {
@@ -76,7 +76,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'The Internet of Things (IoT) has ascended the ranks, emerging as a highly potent technological solution in contemporary times. Invite our team of IoT experts to seamlessly integrate into your development process and begin generating prompt, tangible outcomes.',
     icon: <DeviceHubIcon fontSize="medium" />,
-    image: '/images/features/iot.webp',
+    image: '/images/features/iot.webp?v=2',
     badge: 'Advanced',
     tags: ['Smart Hardware', 'Real-time', 'Sensors'],
     colorTheme: {
@@ -94,7 +94,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'AI is here. And it is disrupting industries, communities and the world at large. For your business, it’s no longer a “nice to have” but an imperative that should be woven into the core fabric of your enterprise. To do this effectively requires a partner who goes beyond technology implementation.',
     icon: <SmartToyIcon fontSize="medium" />,
-    image: '/images/features/ai.webp',
+    image: '/images/features/ai.webp?v=6',
     badge: 'Hot',
     tags: ['ML', 'NLP', 'Data Science'],
     colorTheme: {
@@ -112,7 +112,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'We are committed to providing sustained support for your IT team over the long term, addressing everything from end-of-life legacy platforms, such as Microsoft Technologies, to classic technology. Count on us for ongoing assistance, support, and enhancement.',
     icon: <SupportAgentIcon fontSize="medium" />,
-    image: '/images/features/support.webp',
+    image: '/images/features/support.webp?v=2',
     badge: 'Reliable',
     tags: ['24/7 Support', 'Legacy', 'Maintenance'],
     colorTheme: {
@@ -130,7 +130,7 @@ const defaultFeatures: FeatureItem[] = [
     description:
       'Embracing mobile technology can optimize your business operations, fostering increased focus and more engaging communication with customers, vendors, and employees. Our team is dedicated to ensuring the success of your mobile strategy.',
     icon: <PhoneIphoneIcon fontSize="medium" />,
-    image: '/images/features/mobile-apps.webp',
+    image: '/images/features/mobile-apps.webp?v=2',
     badge: 'Success',
     tags: ['iOS', 'Android', 'Flutter'],
     colorTheme: {
@@ -188,8 +188,8 @@ const Features: React.FC<FeaturesProps> = ({
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(800px 600px at 20% 30%, rgba(0, 124, 196, 0.08), transparent 70%),
-            radial-gradient(800px 600px at 80% 80%, rgba(0, 124, 196, 0.06), transparent 70%)
+            radial-gradient(800px 600px at 20% 30%, rgba(193, 158, 90, 0.04), transparent 70%),
+            radial-gradient(800px 600px at 80% 80%, rgba(193, 158, 90, 0.03), transparent 70%)
           `,
           pointerEvents: 'none',
         },
@@ -283,7 +283,9 @@ const Features: React.FC<FeaturesProps> = ({
                   sx={{
                     position: 'relative',
                     borderRadius: '16px',
-                    backgroundColor: 'background.paper',
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+                    backdropFilter: 'blur(20px)',
+                    WebkitBackdropFilter: 'blur(20px)',
                     border: '1px solid',
                     borderColor: 'divider',
                     height: 350,
@@ -295,143 +297,90 @@ const Features: React.FC<FeaturesProps> = ({
                     },
                   }}
                 >
-                  {/* Default State: Image Visible */}
+                  {/* Clean Corporate Developer Card Structure */}
                   <Box
                     sx={{
                       position: 'absolute',
                       inset: 0,
-                      zIndex: 1,
-                      opacity: isHovered ? 0 : 1,
-                      transition: 'opacity 0.4s ease',
+                      p: 3.5,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      backgroundColor: 'transparent',
+                      transition: 'all 0.4s ease',
                     }}
                   >
-                    {/* Full-bleed cover image */}
-                    <Box
-                      component="img"
-                      src={feature.image}
-                      sx={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        filter: 'brightness(0.65)',
-                      }}
-                    />
-
-                    {/* Color Overlay on Image based on Feature Theme */}
+                    {/* Glowing radial gradient backdrop on hover */}
                     <Box
                       sx={{
                         position: 'absolute',
                         inset: 0,
-                        backgroundColor: themeColors.primary,
-                        opacity: 0.18,
-                        mixBlendMode: 'color',
+                        background: `radial-gradient(350px circle at 50% 50%, ${themeColors.bgGlow} 0%, transparent 80%)`,
+                        opacity: isHovered ? 0.15 : 0,
+                        transition: 'opacity 0.4s ease',
                         pointerEvents: 'none',
+                        zIndex: 0,
                       }}
                     />
 
-                    {/* Small circular icon badge top-left */}
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        top: 16,
-                        left: 16,
-                        width: 40,
-                        height: 40,
-                        borderRadius: '50%',
-                        backgroundColor: themeColors.bgLight,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: themeColors.accent,
-                        border: `1px solid ${themeColors.borderColor}`,
-                        backdropFilter: 'blur(8px)',
-                      }}
-                    >
-                      {feature.icon}
-                    </Box>
-
-                    {/* Gradient title overlay pinned to bottom */}
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        padding: 3,
-                        background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%)',
-                        display: 'flex',
-                        alignItems: 'flex-end',
-                        justifyContent: 'space-between',
-                      }}
-                    >
-                      <Box>
-                        <Typography variant="h6" sx={{ color: '#fff', fontWeight: 700, mb: 0.5 }}>
-                          {feature.title}
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: '#9ca3af' }}>
-                          {feature.subtitle || 'Service'}
-                        </Typography>
+                    {/* Top Row: Icon & Category */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 1, width: '100%' }}>
+                      <Box
+                        sx={{
+                          width: 44,
+                          height: 44,
+                          borderRadius: '12px',
+                          backgroundColor: themeColors.bgLight,
+                          color: themeColors.accent,
+                          border: `1px solid ${themeColors.borderColor}`,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                          transform: isHovered ? 'scale(1.08) translateY(-2px)' : 'none',
+                          boxShadow: isHovered ? `0 8px 24px ${themeColors.bgGlow}` : 'none',
+                          '& svg': { fontSize: 24 },
+                        }}
+                      >
+                        {feature.icon}
                       </Box>
-
-                    </Box>
-                  </Box>
-
-                  {/* Hover State: Content Panel */}
-                  <Box
-                    component={motion.div}
-                    animate={{
-                      y: isHovered ? 0 : '100%',
-                      opacity: isHovered ? 1 : 0
-                    }}
-                    transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-                    sx={{
-                      position: 'absolute',
-                      inset: 0,
-                      backgroundColor: 'background.paper',
-                      zIndex: 2,
-                      padding: 3,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                    }}
-                  >
-                    {/* Header Row */}
-                    <Box sx={{ mb: 2 }}>
-                      <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5 }}>
-                        <Avatar
-                          sx={{
-                            width: 38,
-                            height: 38,
-                            borderRadius: '9px',
-                            backgroundColor: themeColors.bgLight,
-                            color: themeColors.accent,
-                            mr: 1.5,
-                          }}
-                        >
-                          {feature.icon}
-                        </Avatar>
-                        <Box>
-                          <Typography variant="h6" sx={{ color: 'text.primary', fontWeight: 700, fontSize: '1rem', lineHeight: 1.2 }}>
-                            {feature.title}
-                          </Typography>
-                          <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.75rem' }}>
-                            {feature.subtitle || 'Service'}
-                          </Typography>
-                        </Box>
-                      </Box>
-                      <Divider sx={{ backgroundColor: 'rgba(255,255,255,0.05)' }} />
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: themeColors.accent,
+                          fontWeight: 750,
+                          fontSize: '0.7rem',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.08em',
+                        }}
+                      >
+                        {feature.subtitle || 'Service'}
+                      </Typography>
                     </Box>
 
-                    {/* Description Paragraph */}
-                    <Box sx={{ flexGrow: 1, overflow: 'hidden' }}>
+                    {/* Middle Section: Title & Description */}
+                    <Box sx={{ mt: 3, mb: 'auto', textAlign: 'left', zIndex: 1 }}>
+                      <Typography
+                        variant="h6"
+                        sx={{
+                          color: 'text.primary',
+                          fontWeight: 800,
+                          fontSize: '1.25rem',
+                          lineHeight: 1.25,
+                          mb: 1.5,
+                          letterSpacing: '-0.02em',
+                        }}
+                      >
+                        {feature.title}
+                      </Typography>
                       <Typography
                         variant="body2"
                         sx={{
-                          fontSize: '14px',
-                          lineHeight: 1.75,
                           color: 'text.secondary',
+                          fontSize: '0.88rem',
+                          lineHeight: 1.6,
                           display: '-webkit-box',
-                          WebkitLineClamp: 8,
+                          WebkitLineClamp: 5,
                           WebkitBoxOrient: 'vertical',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -441,33 +390,47 @@ const Features: React.FC<FeaturesProps> = ({
                       </Typography>
                     </Box>
 
-                    {/* Tech Chips Row + Accent Line */}
-                    <Box sx={{ mt: 2, flexShrink: 0 }}>
+                    {/* Bottom Section: Clean Chips & Accent Line */}
+                    <Box sx={{ mt: 2, zIndex: 1 }}>
                       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
-                        {(feature.tags || ['Service', 'Solutions']).map((tag, idx) => (
-                          <Chip
+                        {(feature.tags || []).map((t, idx) => (
+                          <Box
                             key={idx}
-                            label={tag}
-                            size="small"
                             sx={{
-                              backgroundColor: themeColors.bgLight,
-                              color: themeColors.accent,
-                              fontSize: '10px',
-                              height: '20px',
-                              fontWeight: 500,
+                              px: 1.5,
+                              borderRadius: '6px',
+                              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.03)',
+                              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)'}`,
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              height: 24,
+                              boxSizing: 'border-box',
                             }}
-                          />
+                          >
+                            <Typography
+                              variant="caption"
+                              sx={{
+                                fontSize: '10px',
+                                fontWeight: 650,
+                                color: 'text.secondary',
+                                lineHeight: 1,
+                              }}
+                            >
+                              {t}
+                            </Typography>
+                          </Box>
                         ))}
                       </Box>
 
-                      {/* Bottom accent line */}
+                      {/* Bottom accent border line */}
                       <Box
                         sx={{
                           height: 2,
                           borderRadius: '2px',
                           background: themeColors.primary,
-                          width: '100%',
-                          flexShrink: 0,
+                          width: isHovered ? '100%' : '20%',
+                          transition: 'width 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                         }}
                       />
                     </Box>

@@ -17,6 +17,7 @@ import {
   useTheme,
   Typography,
 } from '@mui/material';
+import type { Theme } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
@@ -84,12 +85,12 @@ function isExternalHref(href: string): boolean {
   return /^https?:\/\//i.test(href);
 }
 
-const getMenuPaperSx = (theme: any, hasScrolled: boolean) => {
+const getMenuPaperSx = (theme: Theme, hasScrolled: boolean) => {
   const isLight = theme.palette.mode === 'light';
 
   const bgColor = isLight
     ? (hasScrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.85)')
-    : (hasScrolled ? 'rgba(18, 18, 18, 0.95)' : 'rgba(20, 26, 33, 0.85)');
+    : (hasScrolled ? 'rgba(8, 15, 37, 0.95)' : 'rgba(16, 25, 53, 0.85)');
 
   const borderColor = isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
   const textColor = isLight ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)';
@@ -121,7 +122,7 @@ const getMenuPaperSx = (theme: any, hasScrolled: boolean) => {
   };
 };
 
-const getMobileNavItemSx = (theme: any, isOpen = false) => {
+const getMobileNavItemSx = (theme: Theme, isOpen = false) => {
   const isLight = theme.palette.mode === 'light';
   const textColor = isLight ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)';
   const borderColor = isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)';
@@ -157,7 +158,7 @@ const getMobileNavItemSx = (theme: any, isOpen = false) => {
   };
 };
 
-const getMobileSubItemSx = (theme: any) => {
+const getMobileSubItemSx = (theme: Theme) => {
   const isLight = theme.palette.mode === 'light';
   const base = getMobileNavItemSx(theme);
   return {
@@ -282,7 +283,7 @@ const Navbar: React.FC<NavbarProps> = ({
         window.removeEventListener('click', handleGlobalClick);
       };
     }
-  }, [corporateAnchor, solutionsAnchor]);
+  }, [corporateAnchor, solutionsAnchor, closeAllMenus]);
 
   const showNavbarBackground = hasScrolled;
   const isLight = theme.palette.mode === 'light';
@@ -325,12 +326,12 @@ const Navbar: React.FC<NavbarProps> = ({
   const colorModeButtonSx = {
     width: 36,
     height: 36,
-    color: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)',
-    border: (theme: any) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.10)'}`,
-    backgroundColor: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)',
+    color: (theme: Theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)',
+    border: (theme: Theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.10)'}`,
+    backgroundColor: (theme: Theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.06)',
     transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
     '&:hover': {
-      backgroundColor: (theme: any) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)',
+      backgroundColor: (theme: Theme) => theme.palette.mode === 'light' ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.10)',
       transform: 'scale(1.08) rotate(15deg)',
     },
   };
@@ -338,9 +339,9 @@ const Navbar: React.FC<NavbarProps> = ({
   const chatbotButtonSx = {
     width: 36,
     height: 36,
-    color: (theme: any) => theme.palette.mode === 'light' ? '#007CC4' : '#66B6E5',
+    color: (theme: Theme) => theme.palette.mode === 'light' ? '#007CC4' : '#66B6E5',
     border: '1.5px solid transparent',
-    background: (theme: any) => {
+    background: (theme: Theme) => {
       const isLight = theme.palette.mode === 'light';
       const innerColor = isLight ? '#F4FAFE' : '#121216';
       return `linear-gradient(${innerColor}, ${innerColor}) padding-box, 
@@ -352,32 +353,32 @@ const Navbar: React.FC<NavbarProps> = ({
     '@keyframes rainbowBorder': {
       '0%': {
         backgroundPosition: '0% 0%, 0% 50%',
-        boxShadow: (theme: any) => theme.palette.mode === 'light'
+        boxShadow: (theme: Theme) => theme.palette.mode === 'light'
           ? '0 0 8px rgba(0, 124, 196, 0.25)'
           : '0 0 8px rgba(102, 182, 229, 0.2)',
       },
       '50%': {
         backgroundPosition: '0% 0%, 100% 50%',
-        boxShadow: (theme: any) => theme.palette.mode === 'light'
+        boxShadow: (theme: Theme) => theme.palette.mode === 'light'
           ? '0 0 14px rgba(236, 72, 153, 0.3)'
           : '0 0 14px rgba(236, 72, 153, 0.25)',
       },
       '100%': {
         backgroundPosition: '0% 0%, 0% 50%',
-        boxShadow: (theme: any) => theme.palette.mode === 'light'
+        boxShadow: (theme: Theme) => theme.palette.mode === 'light'
           ? '0 0 8px rgba(0, 124, 196, 0.25)'
           : '0 0 8px rgba(102, 182, 229, 0.2)',
       },
     },
     '&:hover': {
-      background: (theme: any) => {
+      background: (theme: Theme) => {
         const isLight = theme.palette.mode === 'light';
         const innerColor = isLight ? '#E6F4FC' : '#0A131F';
         return `linear-gradient(${innerColor}, ${innerColor}) padding-box, 
                 linear-gradient(90deg, #007CC4, #EC4899, #3B82F6, #10B981, #007CC4) border-box`;
       },
       transform: 'scale(1.1) translateY(-1px)',
-      boxShadow: (theme: any) => theme.palette.mode === 'light'
+      boxShadow: (theme: Theme) => theme.palette.mode === 'light'
         ? '0 6px 20px rgba(0, 124, 196, 0.45)'
         : '0 6px 20px rgba(102, 182, 229, 0.45)',
     },
@@ -995,10 +996,10 @@ const Navbar: React.FC<NavbarProps> = ({
     </Box>
   );
   const isLightMode = theme.palette.mode === 'light';
-  const scrolledBg = isLightMode ? 'rgba(224, 242, 254, 0.95)' : 'rgba(18, 18, 18, 0.94)';
-  const idleBg = isLightMode ? 'rgba(224, 242, 254, 0.4)' : 'rgba(18, 18, 18, 0.4)';
-  const scrolledBorder = isLightMode ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255, 255, 255, 0.08)';
-  const idleBorder = isLightMode ? 'rgba(0, 124, 196, 0.06)' : 'rgba(255, 255, 255, 0.04)';
+  const scrolledBg = isLightMode ? 'rgba(255, 253, 245, 0.95)' : 'rgba(8, 15, 37, 0.94)';
+  const idleBg = isLightMode ? 'rgba(255, 253, 245, 0.4)' : 'rgba(8, 15, 37, 0.4)';
+  const scrolledBorder = isLightMode ? 'rgba(192, 185, 174, 0.2)' : 'rgba(255, 255, 255, 0.08)';
+  const idleBorder = isLightMode ? 'rgba(192, 185, 174, 0.1)' : 'rgba(255, 255, 255, 0.04)';
   return (
     <AppBar
       component={motion.header}
@@ -1101,20 +1102,24 @@ const Navbar: React.FC<NavbarProps> = ({
               </MuiLink>
             );
           })}
-          {renderDropdownTrigger(
-            NAV_CORPORATE,
-            corporateAnchor,
-            openCorporate,
-            'corporate',
-            ['/about', '/careers', '/contact'].includes(location.pathname),
-          )}
-          {renderDropdownTrigger(
-            NAV_SOLUTIONS,
-            solutionsAnchor,
-            openSolutions,
-            'solutions',
-            ['/products', '/services'].includes(location.pathname),
-          )}
+          {
+            renderDropdownTrigger(
+              NAV_CORPORATE,
+              corporateAnchor,
+              openCorporate, // eslint-disable-line react-hooks/refs
+              'corporate',
+              ['/about', '/careers', '/contact'].includes(location.pathname),
+            )
+          }
+          {
+            renderDropdownTrigger(
+              NAV_SOLUTIONS,
+              solutionsAnchor,
+              openSolutions, // eslint-disable-line react-hooks/refs
+              'solutions',
+              ['/products', '/services'].includes(location.pathname),
+            )
+          }
           {(() => {
             const isActive = location.pathname === employeeLoginHref;
             return (
@@ -1185,7 +1190,7 @@ const Navbar: React.FC<NavbarProps> = ({
               },
             }}
           >
-            Talk to us
+            Let's Connect
           </Button>
         </Box>
 
@@ -1269,7 +1274,7 @@ const Navbar: React.FC<NavbarProps> = ({
               borderRadius: 2.5,
               overflow: 'hidden',
               filter: (theme) => theme.palette.mode === 'light' ? 'drop-shadow(0px 18px 44px rgba(0,0,0,0.1))' : 'drop-shadow(0px 18px 44px rgba(0,0,0,0.55))',
-              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.76)' : 'rgba(20, 26, 33, 0.68)',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.76)' : 'rgba(16, 25, 53, 0.76)',
               backgroundImage: (theme) => theme.palette.mode === 'light'
                 ? 'linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.005))'
                 : 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015))',

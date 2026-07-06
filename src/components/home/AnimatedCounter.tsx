@@ -13,14 +13,18 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value, decimals = 0, 
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: false, margin: "-50px 0px" });
 
-  useEffect(() => {
+  const [prevIsInView, setPrevIsInView] = useState(isInView);
+  if (isInView !== prevIsInView) {
+    setPrevIsInView(isInView);
     if (!isInView) {
       setCount(0);
-      return;
     }
+  }
 
-    if (isInView && value > 0) {
-      let startTime: number | null = null;
+  useEffect(() => {
+    if (!isInView || value <= 0) return;
+
+    let startTime: number | null = null;
       let animationFrameId: number;
 
       const animate = (timestamp: number) => {
@@ -43,7 +47,6 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value, decimals = 0, 
       return () => {
         cancelAnimationFrame(animationFrameId);
       };
-    }
   }, [isInView, value, duration]);
 
   return <span ref={ref}>{count.toFixed(decimals)}{suffix}</span>;

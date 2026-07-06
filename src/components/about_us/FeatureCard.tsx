@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography, useTheme, useMediaQuery } from '@mui/material';
 import { motion } from 'framer-motion';
+import { iconRippleKeyframes, iconRippleEffectsSx, iconRippleTriggerSx } from '../../design';
 
 type Feature = {
     number: string;
@@ -25,6 +26,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
             component={motion.div}
             whileHover={{ y: -8, transition: { duration: 0.3 } }}
             sx={{
+                ...iconRippleKeyframes,
                 display: 'flex',
                 flexDirection: isLarge ? { xs: 'column', sm: 'row' } : 'column',
                 alignItems: isLarge ? { xs: 'flex-start', sm: 'center' } : 'flex-start',
@@ -34,32 +36,21 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 borderRadius: '32px',
                 backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
                 backdropFilter: 'blur(20px)',
-                border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
+                border: '1px solid',
+                borderColor: 'divider',
                 boxShadow: (theme) => theme.palette.mode === 'light'
                     ? '0 10px 30px -10px rgba(0, 124, 196, 0.05)'
                     : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
                 height: '100%',
                 overflow: 'hidden',
                 cursor: 'pointer',
-                transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                transition: 'background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                 '&:hover': {
                     borderColor: 'rgba(0, 124, 196,0.45)',
                     boxShadow: (theme) => theme.palette.mode === 'light'
                         ? '0 20px 40px -10px rgba(0, 124, 196, 0.18)'
                         : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 124, 196, 0.15)',
-                    '& .feature-icon-container': {
-                        background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(135deg, #0063A6, #007CC4)' : 'linear-gradient(135deg, #007CC4, #89CAF0)',
-                        borderColor: 'transparent',
-                        color: '#FFFFFF',
-                        transform: 'scale(1.12) rotate(-4deg)',
-                        boxShadow: `0 0 20px rgba(0, 124, 196,0.45)`,
-                    },
-                    '& .feature-icon-container::before': {
-                        animation: 'iconRipple1 1.2s ease-out infinite',
-                    },
-                    '& .feature-icon-container::after': {
-                        animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
-                    },
+                    ...iconRippleTriggerSx('.feature-icon-container'),
                     '& .feature-glow': {
                         opacity: 1,
                     },
@@ -69,14 +60,6 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     '& .blue-rule': {
                         width: '100%',
                     }
-                },
-                '@keyframes iconRipple1': {
-                    '0%': { transform: 'scale(1)', opacity: 0.5 },
-                    '100%': { transform: 'scale(1.55)', opacity: 0 },
-                },
-                '@keyframes iconRipple2': {
-                    '0%': { transform: 'scale(1)', opacity: 0.4 },
-                    '100%': { transform: 'scale(1.7)', opacity: 0 },
                 }
             }}
         >
@@ -101,6 +84,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
             <Box
                 className="feature-icon-container"
                 sx={{
+                    ...iconRippleEffectsSx,
                     width: isLarge ? 56 : 48,
                     height: isLarge ? 56 : 48,
                     borderRadius: isLarge ? '24px' : '16px',
@@ -113,23 +97,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255, 255, 255, 0.7)',
                     transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                     zIndex: 1,
-                    position: 'relative',
-                    '&::before, &::after': {
-                        content: '""',
-                        position: 'absolute',
-                        inset: -6,
-                        borderRadius: isLarge ? '28px' : '20px',
-                        opacity: 0,
-                        pointerEvents: 'none',
-                    },
-                    '&::before': {
-                        border: '1.5px solid #66B6E5',
-                    },
-                    '&::after': {
-                        border: '1.5px solid #007CC4',
-                    }
-                }}
-            >
+                }}>
                 {feature.icon}
             </Box>
 

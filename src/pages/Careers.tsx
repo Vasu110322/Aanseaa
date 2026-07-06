@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography, Container, useTheme } from '@mui/material';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import { iconRippleKeyframes, iconRippleEffectsSx, iconRippleTriggerSx } from '../design';
 import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import WorkOutlinedIcon from '@mui/icons-material/WorkOutlined';
@@ -212,7 +213,7 @@ function JobCard({
           mb: 2.5,
           borderRadius: '18px',
           border: '1px solid',
-          borderColor: open ? V.tagBd : 'divider',
+          borderColor: open ? 'primary.main' : 'divider',
           background: (theme) => theme.palette.mode === 'light'
             ? (open
               ? 'linear-gradient(145deg, rgba(0, 124, 196, 0.04), rgba(0, 124, 196, 0.01))'
@@ -225,7 +226,7 @@ function JobCard({
           overflow: 'hidden',
           transition: 'all 0.35s',
           boxShadow: open ? `0 0 32px ${V.glow}` : 'none',
-          '&:hover': { borderColor: V.tagBd, boxShadow: `0 0 24px ${V.glow}` },
+          '&:hover': { borderColor: 'primary.main', boxShadow: `0 0 24px ${V.glow}` },
         }}
       >
         {/* Header row */}
@@ -309,7 +310,7 @@ function JobCard({
               borderRadius: '50%',
               flexShrink: 0,
               background: open ? V.tagBg : 'background.paper',
-              border: '1px solid', borderColor: open ? V.tagBd : 'divider',
+              border: '1px solid', borderColor: open ? 'primary.main' : 'divider',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -443,11 +444,13 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
       viewport={{ once: true }}
       transition={{ duration: 0.7, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
       sx={{
+        ...iconRippleKeyframes,
         p: { xs: 3, md: 3.5 },
         borderRadius: '24px',
         backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
         backdropFilter: 'blur(20px)',
-        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255, 255, 255, 0.06)'}`,
+        border: '1px solid',
+        borderColor: 'divider',
         boxShadow: (theme) => theme.palette.mode === 'light'
           ? '0 10px 30px -10px rgba(0, 124, 196, 0.05)'
           : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
@@ -455,30 +458,15 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
         cursor: 'pointer',
         height: '100%',
         '&:hover': {
           borderColor: 'rgba(0, 124, 196,0.45)',
-          transform: 'translateY(-6px)',
           boxShadow: (theme) => theme.palette.mode === 'light'
             ? '0 20px 40px -10px rgba(0, 124, 196, 0.18)'
             : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 124, 196, 0.15)',
-          '& .icon-wrapper': {
-            background: (theme) => theme.palette.mode === 'light'
-              ? 'linear-gradient(135deg, #0063A6, #007CC4)'
-              : 'linear-gradient(135deg, #007CC4, #89CAF0)',
-            borderColor: 'transparent',
-            color: '#FFFFFF',
-            transform: 'scale(1.12) rotate(-4deg)',
-            boxShadow: `0 0 20px rgba(0, 124, 196,0.45)`,
-          },
-          '& .icon-wrapper::before': {
-            animation: 'iconRipple1 1.2s ease-out infinite',
-          },
-          '& .icon-wrapper::after': {
-            animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
-          },
+          ...iconRippleTriggerSx('.icon-wrapper'),
           '& .feature-glow': {
             opacity: 1,
           },
@@ -488,14 +476,6 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
           '& .blue-rule': {
             width: '100%',
           }
-        },
-        '@keyframes iconRipple1': {
-          '0%': { transform: 'scale(1)', opacity: 0.5 },
-          '100%': { transform: 'scale(1.55)', opacity: 0 },
-        },
-        '@keyframes iconRipple2': {
-          '0%': { transform: 'scale(1)', opacity: 0.4 },
-          '100%': { transform: 'scale(1.7)', opacity: 0 },
         }
       }}
     >
@@ -517,6 +497,7 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
       <Box
         className="icon-wrapper"
         sx={{
+          ...iconRippleEffectsSx,
           width: 54,
           height: 54,
           borderRadius: '16px',
@@ -530,20 +511,6 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
           transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
           zIndex: 1,
           position: 'relative',
-          '&::before, &::after': {
-            content: '""',
-            position: 'absolute',
-            inset: -6,
-            borderRadius: '20px',
-            opacity: 0,
-            pointerEvents: 'none',
-          },
-          '&::before': {
-            border: '1.5px solid #66B6E5',
-          },
-          '&::after': {
-            border: '1.5px solid #007CC4',
-          }
         }}
       >
         <Box
@@ -763,15 +730,7 @@ const Careers: React.FC = () => {
   return (
     <Box
       sx={{
-        background: (theme) => {
-          const isLight = theme.palette.mode === 'light';
-          const bottomBg = isLight ? '#F4FAFE' : '#0B0A16';
-          return `
-            radial-gradient(circle at top right, rgba(0, 124, 196, 0.15), transparent 35%),
-            radial-gradient(circle at bottom left, rgba(102, 182, 229, 0.08), transparent 30%),
-            linear-gradient(180deg, ${theme.palette.background.default} 0%, ${bottomBg} 100%)
-          `;
-        },
+        backgroundColor: 'background.default',
         minHeight: '100vh',
         position: 'relative',
         overflowX: 'hidden',
@@ -786,55 +745,6 @@ const Careers: React.FC = () => {
         }
         * { box-sizing: border-box; }
       `}</style>
-
-      {/* BG orbs */}
-      <Box
-        sx={{
-          position: 'fixed',
-          width: { xs: 320, sm: 440, md: 700 },
-          height: { xs: 320, sm: 440, md: 700 },
-          top: { xs: -140, md: -250 },
-          left: { xs: -160, md: -200 },
-          borderRadius: '50%',
-          background: 'radial-gradient(circle,rgba(0, 124, 196,.09) 0%,transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-          animation: 'drift1 22s ease-in-out infinite',
-          '@keyframes drift1': {
-            '0%,100%': { transform: 'translate(0,0)' },
-            '50%': { transform: 'translate(60px,50px)' },
-          },
-        }}
-      />
-      <Box
-        sx={{
-          position: 'fixed',
-          width: { xs: 260, sm: 360, md: 500 },
-          height: { xs: 260, sm: 360, md: 500 },
-          bottom: { xs: -120, md: -120 },
-          right: { xs: -140, md: -140 },
-          borderRadius: '50%',
-          background: 'radial-gradient(circle,rgba(102, 182, 229,.07) 0%,transparent 70%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-          animation: 'drift2 26s ease-in-out infinite',
-          '@keyframes drift2': {
-            '0%,100%': { transform: 'translate(0,0)' },
-            '50%': { transform: 'translate(-50px,-60px)' },
-          },
-        }}
-      />
-      {/* Noise texture */}
-      <Box
-        sx={{
-          position: 'fixed',
-          inset: 0,
-          opacity: 0.025,
-          pointerEvents: 'none',
-          zIndex: 0,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-        }}
-      />
 
       <Box sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 15 }, pb: { xs: 2, sm: 3, md: 4 } }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
@@ -863,7 +773,7 @@ const Careers: React.FC = () => {
                 backgroundColor: 'rgba(0, 124, 196, 0.1)',
                 backdropFilter: 'blur(8px)',
                 cursor: 'default',
-                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
                 '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
               }}
             >
@@ -1031,7 +941,6 @@ const Careers: React.FC = () => {
               </Box>
             </Box>
           </Box>
-
           {/* ── CTA BANNER ── */}
           <Box
             sx={{
@@ -1039,7 +948,8 @@ const Careers: React.FC = () => {
               p: { xs: 4, sm: 6, md: 9 },
               borderRadius: { xs: '20px', md: '28px' },
               background: 'rgba(255,255,255,0.02)',
-              border: `1px solid ${V.tagBd}`,
+              border: '1px solid',
+              borderColor: 'divider',
               position: 'relative',
               overflow: 'hidden',
             }}
@@ -1048,7 +958,7 @@ const Careers: React.FC = () => {
               sx={{
                 position: 'absolute',
                 inset: 0,
-                background: `radial-gradient(ellipse at center, rgba(0, 124, 196,0.12) 0%, transparent 70%)`,
+                background: `radial-gradient(ellipse at center, rgba(193, 158, 90, 0.05) 0%, transparent 70%)`,
               }}
             />
 

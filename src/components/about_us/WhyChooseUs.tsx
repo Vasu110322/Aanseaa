@@ -44,20 +44,12 @@ const WhyChooseUs: React.FC = () => {
                 zIndex: 1,
             }}
         >
-            {/* Premium Mesh/Grid and Glow Background */}
+            {/* Premium Glow Background */}
             <Box
                 sx={{
                     position: 'absolute',
                     inset: 0,
-                    background: `
-                        radial-gradient(circle at 50% 50%, ${alpha(theme.palette.primary.main, 0.07)}, transparent 65%),
-                        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px)
-                    `,
-                    backgroundSize: '100% 100%, 48px 48px, 48px 48px',
-                    maskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 100%)',
-                    WebkitMaskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, #000 40%, transparent 100%)',
-                    opacity: 0.8,
+                    background: `radial-gradient(circle at 50% 50%, ${alpha(theme.palette.primary.main, 0.07)}, transparent 65%)`,
                     pointerEvents: 'none',
                     zIndex: 0,
                 }}

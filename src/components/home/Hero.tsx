@@ -23,8 +23,7 @@ const itemUp = {
 
 /* ─── Premium Custom Background ───────────────────────────────────────────── */
 const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => {
-  const gridColor = isLightMode ? 'rgba(0, 124, 196, 0.03)' : 'rgba(255, 255, 255, 0.02)';
-  const glowColor = isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(0, 124, 196, 0.1)';
+  const glowColor = isLightMode ? 'rgba(193, 158, 90, 0.04)' : 'rgba(193, 158, 90, 0.08)';
 
   return (
     <Box
@@ -36,20 +35,6 @@ const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => 
         overflow: 'hidden',
         pointerEvents: 'none',
         background: `radial-gradient(circle 800px at 50% -100px, ${glowColor}, transparent 80%)`,
-        '&::after': {
-          content: '""',
-          position: 'absolute',
-          inset: 0,
-          backgroundImage: `
-            linear-gradient(${gridColor} 1px, transparent 1px),
-            linear-gradient(90deg, ${gridColor} 1px, transparent 1px)
-          `,
-          backgroundSize: '64px 64px',
-          backgroundPosition: 'center -150px',
-          maskImage: 'radial-gradient(circle 600px at 50% -150px, black 30%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(circle 600px at 50% -150px, black 30%, transparent 100%)',
-          opacity: 0.75,
-        }
       }}
     />
   );
@@ -163,7 +148,7 @@ export interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({
   subheadline = 'Beyond Solutions — AANSEAA empowers startups and enterprises with innovative AI-driven digital services that deliver real business outcomes.',
-  primaryCtaText = 'Get Started',
+  primaryCtaText = "Let's Talk",
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -215,7 +200,7 @@ const Hero: React.FC<HeroProps> = ({
                   backgroundColor: isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.03)',
                   backdropFilter: 'blur(12px)',
                   cursor: 'default',
-                  transition: 'all 0.2s ease',
+                  transition: 'border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease',
                   '&:hover': {
                     borderColor: isLightMode ? 'rgba(0, 124, 196, 0.3)' : 'rgba(255, 255, 255, 0.15)',
                     boxShadow: isLightMode ? '0 0 16px rgba(0, 124, 196, 0.08)' : '0 0 16px rgba(255, 255, 255, 0.04)',
@@ -254,7 +239,7 @@ const Hero: React.FC<HeroProps> = ({
                   color: 'text.primary',
                 }}
               >
-                Boost your business with
+                Building Intelligent Solutions
                 <br />
                 <Box
                   component="span"
@@ -267,14 +252,14 @@ const Hero: React.FC<HeroProps> = ({
                     backgroundClip: 'text',
                     backgroundSize: '200%',
                     animation: 'shimmer 5s ease infinite',
-                    display: 'inline-block',
+                    display: 'inline',
                     '@keyframes shimmer': {
                       '0%': { backgroundPosition: '0%' },
                       '100%': { backgroundPosition: '200%' },
                     },
                   }}
                 >
-                  smart minds today
+                  for a Smarter Future
                 </Box>
               </Typography>
             </motion.div>
@@ -297,22 +282,29 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* CTA Buttons */}
             <motion.div variants={itemUp}>
-              <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap', mb: 1 }}>
+              <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'nowrap', justifyContent: 'center', gap: 1.5, mb: 1 }}>
                 <Button
                   component={RouterLink}
                   to="/contact"
                   variant="contained"
                   size="large"
-                  endIcon={<ArrowForwardIcon sx={{ fontSize: '1.1rem' }} />}
+                  endIcon={<ArrowForwardIcon sx={{ fontSize: '1.1rem', display: { xs: 'none', sm: 'inline-flex' } }} />}
                   sx={{
-                    px: 4,
-                    py: 1.6,
+                    flex: 'none',
+                    width: { xs: 145, sm: 200 },
+                    height: { xs: 44, sm: 54 },
                     borderRadius: '999px',
-                    fontSize: '0.95rem',
+                    fontSize: { xs: '0.8rem', sm: '0.95rem' },
                     fontWeight: 700,
                     backgroundColor: '#007CC4',
                     color: '#FFFFFF',
                     boxShadow: '0 4px 14px rgba(0, 124, 196, 0.25)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxSizing: 'border-box',
+                    whiteSpace: 'nowrap',
+                    px: { xs: 1, sm: 3 },
                     '&:hover': {
                       backgroundColor: '#0063A6',
                       boxShadow: '0 6px 20px rgba(0, 124, 196, 0.4)',
@@ -329,14 +321,21 @@ const Hero: React.FC<HeroProps> = ({
                   variant="outlined"
                   size="large"
                   sx={{
-                    px: 4,
-                    py: 1.6,
+                    flex: 'none',
+                    width: { xs: 145, sm: 200 },
+                    height: { xs: 44, sm: 54 },
                     borderRadius: '999px',
-                    fontSize: '0.95rem',
+                    fontSize: { xs: '0.8rem', sm: '0.95rem' },
                     fontWeight: 600,
                     borderColor: isLightMode ? 'rgba(0, 124, 196, 0.25)' : 'rgba(255, 255, 255, 0.12)',
                     color: isLightMode ? '#007CC4' : '#FFFFFF',
                     backgroundColor: 'transparent',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxSizing: 'border-box',
+                    whiteSpace: 'nowrap',
+                    px: { xs: 1, sm: 3 },
                     '&:hover': {
                       borderColor: isLightMode ? '#007CC4' : 'rgba(255, 255, 255, 0.3)',
                       backgroundColor: isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.04)',
@@ -345,7 +344,7 @@ const Hero: React.FC<HeroProps> = ({
                     transition: 'all 0.2s ease',
                   }}
                 >
-                  See Our Work
+                  Explore our work
                 </Button>
               </Box>
             </motion.div>

@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { eyebrowSx } from '../design';
+import { eyebrowSx } from '../../design';
 
 // Mui Icons for services
 import CodeIcon from '@mui/icons-material/Code';
@@ -24,7 +24,7 @@ import BugReportIcon from '@mui/icons-material/BugReport';
 import CloudQueueIcon from '@mui/icons-material/CloudQueue';
 import GroupsIcon from '@mui/icons-material/Groups';
 
-import { servicesData } from '../data/services';
+import { servicesData } from '../../data/services';
 
 // Helper to map service keys to icons
 const getServiceIcon = (key: string) => {
@@ -99,7 +99,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
     if (!isSide && (e.key === 'Enter' || e.key === ' ')) onOpen(service.key);
   }, [isSide, onOpen, service.key]);
 
-  const Icon = getServiceIcon(service.key);
+
 
   return (
     <Card
@@ -169,7 +169,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
               justifyContent: 'center',
               boxShadow: '0 8px 20px rgba(0, 124, 196, 0.08)',
             }}>
-              <Icon sx={{ color: '#007CC4', fontSize: '1.3rem' }} />
+              {React.createElement(getServiceIcon(service.key), { sx: { color: '#007CC4', fontSize: '1.3rem' } })}
             </Box>
 
             <Typography variant="overline" sx={{
@@ -204,7 +204,7 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
           </Typography>
 
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: 1, md: 1.4 }, mb: { xs: 2, md: 2.5 }, minHeight: { xs: 160, md: 175 } }}>
-            {(service.bullets ?? []).slice(0, 4).map((b) => (
+            {(service.bullets ?? []).slice(0, 4).map((b: string) => (
               <Box key={b} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
                 <CheckCircleIcon sx={{ mt: 0.25, color: '#007CC4', fontSize: { xs: '1rem', md: '1.1rem' }, filter: 'drop-shadow(0 0 4px rgba(0, 124, 196, 0.4))' }} />
                 <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5, fontSize: { xs: '0.8rem', sm: '0.88rem', md: '0.9rem' }, fontWeight: 500 }}>{b}</Typography>
@@ -223,14 +223,13 @@ const ServiceCard = React.memo(({ service, isCenter, isSide, onOpen, onClickSide
             width: { xs: 'min(100%, 260px)', md: '100%' },
             alignSelf: { xs: 'center', md: 'stretch' },
             borderRadius: 2.5,
-            background: isCenter ? 'linear-gradient(135deg, #007CC4, #0063A6)' : 'action.hover',
-            color: isCenter ? '#ffffff' : 'text.primary',
+            background: 'linear-gradient(135deg, #007CC4, #0063A6)',
+            color: '#ffffff',
             py: 1.2,
-            border: isCenter ? 'none' : (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)'}`,
-            boxShadow: isCenter ? '0 10px 25px rgba(0, 124, 196, 0.25)' : 'none',
+            border: 'none',
+            boxShadow: '0 10px 25px rgba(0, 124, 196, 0.25)',
             '&:hover': {
-              background: isCenter ? 'linear-gradient(135deg, #2693D4, #0063A6)' : 'action.focus',
-              border: isCenter ? 'none' : (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)'}`,
+              background: 'linear-gradient(135deg, #2693D4, #0063A6)',
               '& .MuiButton-endIcon': { transform: 'translateX(4px)' }
             },
             '& .MuiButton-endIcon': { transition: 'transform 0.3s ease' },
@@ -256,7 +255,6 @@ const OurServices: React.FC = () => {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [progressKey, setProgressKey] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
 
@@ -269,7 +267,8 @@ const OurServices: React.FC = () => {
 
   const elapsedRef = useRef(0);
   const startTimeRef = useRef<number | null>(null);
-  const timerIdRef = useRef<any>(null);
+  const timerIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startTimerRef = useRef<(delay: number) => void>(() => {});
 
   const clearTimer = useCallback(() => {
     if (timerIdRef.current) {
@@ -288,17 +287,10 @@ const OurServices: React.FC = () => {
       const targetLeft = el.scrollLeft + (cardRect.left - containerRect.left) - (containerRect.width - cardRect.width) / 2;
       if (!smooth) {
         isResettingRef.current = true;
-        const originalSnap = el.style.scrollSnapType;
-        el.style.scrollSnapType = 'none';
         el.scrollTo({ left: targetLeft, behavior: 'auto' });
-        requestAnimationFrame(() => {
-          if (el) {
-            el.style.scrollSnapType = originalSnap;
-          }
-          setTimeout(() => {
-            isResettingRef.current = false;
-          }, 50);
-        });
+        setTimeout(() => {
+          isResettingRef.current = false;
+        }, 50);
       } else {
         el.scrollTo({ left: targetLeft, behavior: 'smooth' });
       }
@@ -318,7 +310,6 @@ const OurServices: React.FC = () => {
   const goTo = useCallback((idx: number, dir: 1 | -1) => {
     setNavDir(dir);
     setNavKey((k) => k + 1);
-    setProgressKey((k) => k + 1);
     setActiveIndex(idx);
   }, []);
 
@@ -355,9 +346,13 @@ const OurServices: React.FC = () => {
       elapsedRef.current = 0;
       startTimeRef.current = null;
       triggerNext();
-      startTimer(INTERVAL_MS);
+      startTimerRef.current(INTERVAL_MS);
     }, delay);
   }, [clearTimer, triggerNext]);
+
+  useEffect(() => {
+    startTimerRef.current = startTimer;
+  }, [startTimer]);
 
   const handleMobileScroll = useCallback(() => {
     if (isResettingRef.current) return;
@@ -402,9 +397,8 @@ const OurServices: React.FC = () => {
     }
   }, [isMdUp, activeIndex, goTo, scrollToCard]);
 
-  const mobileRef = useCallback((node: HTMLDivElement | null) => {
-    if (node) {
-      mobileContainerRef.current = node;
+  useEffect(() => {
+    if (mobileContainerRef.current) {
       requestAnimationFrame(() => {
         scrollToCard(1, false);
       });
@@ -422,7 +416,6 @@ const OurServices: React.FC = () => {
 
   // Handle activeIndex changes (including manual ones)
   useEffect(() => {
-    setProgressKey((k) => k + 1);
     elapsedRef.current = 0;
 
     if (!isPaused && cardCount > 1) {
@@ -477,6 +470,7 @@ const OurServices: React.FC = () => {
     let scrollTimeout: ReturnType<typeof setTimeout> | null = null;
 
     const handleScrollEnd = () => {
+      setIsPaused(false);
       if (isResettingRef.current) return;
 
       const containerRect = el.getBoundingClientRect();
@@ -504,6 +498,7 @@ const OurServices: React.FC = () => {
     };
 
     const onScroll = () => {
+      setIsPaused(true);
       if (scrollTimeout) clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(handleScrollEnd, 100); // 100ms debounce
     };
@@ -640,7 +635,7 @@ const OurServices: React.FC = () => {
             <Box sx={{ mt: 2.5, display: 'flex', justifyContent: 'flex-start' }}>
               <Box sx={{ height: 3, width: 240, borderRadius: 999, overflow: 'hidden', backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.15)' : 'rgba(255, 255, 255, 0.08)' }}>
                 <Box
-                  key={progressKey}
+                  key={activeIndex}
                   sx={{
                     height: '100%', width: '100%', transformOrigin: 'left',
                     background: 'linear-gradient(90deg, #007CC4, #0063A6)',
@@ -672,14 +667,14 @@ const OurServices: React.FC = () => {
           <Box
             sx={{
               position: 'relative', height: { xs: 'auto', md: 540 },
-              overflow: 'hidden', touchAction: 'pan-y',
-              cursor: isDragging ? 'grabbing' : 'grab',
-              userSelect: 'none',
+              overflow: 'hidden', touchAction: isMdUp ? 'pan-y' : 'auto',
+              cursor: isMdUp ? (isDragging ? 'grabbing' : 'grab') : 'default',
+              userSelect: isMdUp ? 'none' : 'auto',
             }}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerCancel}
+            onPointerDown={isMdUp ? onPointerDown : undefined}
+            onPointerMove={isMdUp ? onPointerMove : undefined}
+            onPointerUp={isMdUp ? onPointerUp : undefined}
+            onPointerCancel={isMdUp ? onPointerCancel : undefined}
           >
             {isMdUp && (
               <Box sx={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', perspective: '1500px', overflow: 'visible' }}>
@@ -731,7 +726,7 @@ const OurServices: React.FC = () => {
 
             {!isMdUp && (
               <Box
-                ref={mobileRef}
+                ref={mobileContainerRef}
                 onScroll={handleMobileScroll}
                 sx={{
                   display: 'flex',

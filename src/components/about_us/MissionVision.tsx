@@ -4,9 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { eyebrowSx } from '../../design';
 
-import ourMissionImg from '../../assets/ourmission (1).webp';
-import ourVisionImg from '../../assets/ourvision.webp';
-import coreValuesImg from '../../assets/corevalues.webp';
+import ourMissionImg from '../../assets/aanseaa_mission_tech_3d.webp';
+import ourVisionImg from '../../assets/aanseaa_vision_tech_3d.webp';
+import coreValuesImg from '../../assets/aanseaa_values_tech_3d.webp';
 
 type TabKey = 'mission' | 'vision' | 'values';
 
@@ -195,7 +195,7 @@ const MissionVision: React.FC = () => {
                     >
                       <Typography
                         sx={{
-                          color: '#66B6E5',
+                          color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                           fontSize: { xs: '0.65rem', md: '0.75rem' },
                           fontWeight: 700,
                           letterSpacing: '0.2em',
@@ -239,8 +239,8 @@ const MissionVision: React.FC = () => {
                       backgroundPosition: 'center',
                       zIndex: 0,
                       filter: isActive
-                        ? 'grayscale(30%) brightness(0.9) contrast(1.1)'
-                        : 'grayscale(70%) brightness(0.6) contrast(0.9)',
+                        ? 'brightness(0.48) contrast(1.05)'
+                        : 'brightness(0.75) contrast(0.9)',
                       transition: 'filter 0.6s ease',
                     }}
                   />
@@ -252,7 +252,7 @@ const MissionVision: React.FC = () => {
                       inset: 0,
                       backgroundColor: theme.palette.primary.main,
                       mixBlendMode: 'color',
-                      opacity: isActive ? 0.65 : 0.35,
+                      opacity: isActive ? 0.25 : 0.15,
                       zIndex: 1,
                       pointerEvents: 'none',
                       transition: 'opacity 0.6s ease',
@@ -264,8 +264,8 @@ const MissionVision: React.FC = () => {
                     component={motion.div}
                     animate={{
                       background: isActive
-                        ? 'linear-gradient(180deg, rgba(3,3,3,0.05) 0%, rgba(3,3,3,0.85) 55%, #030303 100%)'
-                        : 'rgba(5,5,10,0.82)',
+                        ? 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.65) 50%, rgba(0,0,0,0.85) 100%)'
+                        : 'rgba(0,0,0,0.75)',
                     }}
                     transition={{ duration: 0.6 }}
                     sx={{
@@ -352,7 +352,7 @@ const MissionVision: React.FC = () => {
                                     component="span"
                                     sx={{
                                       display: 'inline',
-                                      background: 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
+                                      background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
                                       WebkitBackgroundClip: 'text',
                                       WebkitTextFillColor: 'transparent',
                                       backgroundClip: 'text',

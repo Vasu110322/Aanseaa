@@ -139,5 +139,54 @@ export const revealUp: Variants = {
     },
 };
 
+// ── Shared Glowing Ripple Icon Animations ─────────────────────────────────────
+
+export const iconRippleKeyframes = {
+    '@keyframes iconRipple1': {
+        '0%': { transform: 'scale(1)', opacity: 0.5 },
+        '100%': { transform: 'scale(1.55)', opacity: 0 },
+    },
+    '@keyframes iconRipple2': {
+        '0%': { transform: 'scale(1)', opacity: 0.4 },
+        '100%': { transform: 'scale(1.7)', opacity: 0 },
+    }
+};
+
+export const iconRippleEffectsSx = {
+    position: 'relative' as const,
+    '&::before, &::after': {
+        content: '""',
+        position: 'absolute' as const,
+        inset: -6,
+        borderRadius: 'inherit',
+        opacity: 0,
+        pointerEvents: 'none' as const,
+    },
+    '&::before': {
+        border: '1.5px solid #66B6E5',
+    },
+    '&::after': {
+        border: '1.5px solid #007CC4',
+    }
+};
+
+export const iconRippleTriggerSx = (selector: string = '.icon-wrapper') => ({
+    [`& ${selector}`]: {
+        background: (theme: Theme) => theme.palette.mode === 'light'
+            ? 'linear-gradient(135deg, #0063A6, #007CC4)'
+            : 'linear-gradient(135deg, #007CC4, #89CAF0)',
+        borderColor: 'transparent',
+        color: '#FFFFFF',
+        transform: 'scale(1.12) rotate(-4deg)',
+        boxShadow: `0 0 20px rgba(0, 124, 196, 0.45)`,
+    },
+    [`& ${selector}::before`]: {
+        animation: 'iconRipple1 1.2s ease-out infinite',
+    },
+    [`& ${selector}::after`]: {
+        animation: 'iconRipple2 1.2s ease-out 0.35s infinite',
+    }
+});
+
 
 

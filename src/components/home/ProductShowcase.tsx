@@ -5,10 +5,10 @@ import { motion } from 'framer-motion';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
-import ShiftLeftImg from '../assets/ShiftLeft.webp';
-import AgentGuardImg from '../assets/AgentGuard.webp';
-import LangorcImg from '../assets/Langorc.webp';
-import { eyebrowSx } from '../design';
+import ShiftLeftImg from '../../assets/ShiftLeft.webp';
+import AgentGuardImg from '../../assets/AgentGuard.webp';
+import LangorcImg from '../../assets/Langorc.webp';
+import { eyebrowSx } from '../../design';
 
 type ShowcaseProduct = {
   name: string;
@@ -43,6 +43,17 @@ const ProductShowcase: React.FC = () => {
   const products: ShowcaseProduct[] = useMemo(
     () => [
       {
+        name: 'AgentGuard',
+        eyebrow: 'Agentic AI • Safety & compliance',
+        description:
+          'AgentGuard governs agent behavior with policy-aware guardrails, auditability, and runtime protection—so you can deploy agentic AI confidently.',
+        bullets: ['Policy enforcement', 'Observability & audits', 'Secure-by-default'],
+        accent: { from: 'rgba(223, 185, 77, 0.95)', to: 'rgba(179, 139, 44, 0.85)' },
+        Icon: SecurityOutlinedIcon,
+        image: AgentGuardImg,
+        exploreLink: 'https://actaclad.com/',
+      },
+      {
         name: 'ShiftLeft',
         eyebrow: 'AI • Quality & productivity',
         description:
@@ -52,17 +63,6 @@ const ProductShowcase: React.FC = () => {
         Icon: AutoAwesomeOutlinedIcon,
         image: ShiftLeftImg,
         exploreLink: 'https://shiftleft-app-hdhtebakc4hsh0d9.centralindia-01.azurewebsites.net/',
-      },
-      {
-        name: 'AgentGuard',
-        eyebrow: 'Agentic AI • Safety & compliance',
-        description:
-          'AgentGuard governs agent behavior with policy-aware guardrails, auditability, and runtime protection—so you can deploy agentic AI confidently.',
-        bullets: ['Policy enforcement', 'Observability & audits', 'Secure-by-default'],
-        accent: { from: 'rgba(223, 185, 77, 0.95)', to: 'rgba(179, 139, 44, 0.85)' },
-        Icon: SecurityOutlinedIcon,
-        image: AgentGuardImg,
-        exploreLink: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/',
       },
       {
         name: 'LangOrch',
@@ -109,16 +109,6 @@ const ProductShowcase: React.FC = () => {
         backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          inset: 0,
-          background: `
-            radial-gradient(900px 520px at 18% 28%, rgba(0, 124, 196, 0.10), transparent 60%),
-            radial-gradient(760px 520px at 82% 30%, rgba(0, 124, 196, 0.06), transparent 60%)
-          `,
-          pointerEvents: 'none',
-        },
       }}
     >
       <Container maxWidth="lg" sx={{ position: 'relative' }}>
@@ -202,7 +192,7 @@ const ProductShowcase: React.FC = () => {
               borderRadius: '24px',
               backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
               backdropFilter: 'blur(20px)',
-              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.12)' : 'rgba(255, 255, 255, 0.05)'}`,
+              border: (theme) => `1px solid ${theme.palette.mode === 'light' ? theme.palette.divider : 'rgba(255, 255, 255, 0.05)'}`,
               boxShadow: (theme) => theme.palette.mode === 'light'
                 ? '0 10px 30px -10px rgba(0, 124, 196, 0.05)'
                 : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
@@ -364,7 +354,7 @@ const ProductShowcase: React.FC = () => {
                 borderRadius: '24px',
                 overflow: 'hidden',
                 minHeight: { xs: 'auto', md: 350 },
-                border: `1px solid ${active.name === 'ShiftLeft' ? 'rgba(253, 119, 3, 0.3)' : active.accent.from}`,
+                border: (theme) => `1px solid ${theme.palette.mode === 'light' ? theme.palette.divider : (active.name === 'ShiftLeft' ? 'rgba(253, 119, 3, 0.3)' : active.accent.from)}`,
                 boxShadow: 'none',
                 background: (active.name === 'ShiftLeft' || active.name === 'LangOrch')
                   ? 'rgba(10, 10, 10, 0.95)'
