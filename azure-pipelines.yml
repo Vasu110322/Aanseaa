@@ -1,21 +1,43 @@
-# Node.js with React
-# Build a Node.js project that uses React.
-# Add steps that analyze code, save build artifacts, deploy, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
-
 trigger:
 - main
 
+pr:
+- main
+
 pool:
-  vmImage: ubuntu-latest
+  vmImage: 'ubuntu-latest'
+
+variables:
+  NODE_VERSION: '20.x'
 
 steps:
+
+# Checkout the repository
+- checkout: self
+  submodules: true
+
+# Install Node.js
 - task: NodeTool@0
   inputs:
-    versionSpec: '20.x'
+    versionSpec: $(NODE_VERSION)
   displayName: 'Install Node.js'
 
+# Install dependencies
 - script: |
-    npm install
+    npm ci
+  displayName: 'Install dependencies'
+
+# Build the application
+- script: |
     npm run build
-  displayName: 'npm install and build'
+  displayName: 'Build Next.js'
+
+# Deploy to Azure Static Web Apps
+- task: AzureStaticWebApp@0
+  displayName: 'Deploy to Azure Static Web Apps'
+  inputs:
+    app_location: "/"
+    api_location: ""
+    output_location: ".next"
+    skip_app_build: true
+    azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)
