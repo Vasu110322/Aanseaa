@@ -268,7 +268,7 @@ const OurServices: React.FC = () => {
   const elapsedRef = useRef(0);
   const startTimeRef = useRef<number | null>(null);
   const timerIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const startTimerRef = useRef<(delay: number) => void>(() => {});
+  const startTimerRef = useRef<(delay: number) => void>(() => { });
 
   const clearTimer = useCallback(() => {
     if (timerIdRef.current) {

@@ -159,7 +159,7 @@ const Footer: React.FC = () => {
       )}
 
       {/* Footer Content */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 8 } }}>
+      <Container maxWidth="lg" sx={{ pb: { xs: 2.5, md: 3.5 } }}>
         <Box
           sx={{
             display: 'grid',

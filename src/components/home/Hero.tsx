@@ -231,7 +231,7 @@ const Hero: React.FC<HeroProps> = ({
               <Typography
                 component="h1"
                 sx={{
-                  fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
+                  fontSize: { xs: '1.5rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
                   fontWeight: 800,
                   lineHeight: 1.12,
                   letterSpacing: '-0.03em',

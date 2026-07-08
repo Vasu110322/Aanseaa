@@ -1,50 +1,116 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   Typography,
   Container,
   Button,
-  Card,
-  CardContent,
   useTheme,
 } from '@mui/material';
 import { motion } from 'framer-motion';
-import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined';
+import { eyebrowSx, revealUp } from '../../design';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
-import PolicyOutlinedIcon from '@mui/icons-material/PolicyOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
-import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
-import ActacladImg from '../../assets/Actaclad.webp';
-import ActacladLogoImg from '../../assets/Logo.svg';
 
-// Actaclad Logo SVG imported from assets
+import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
+import AnalyticsOutlinedIcon from '@mui/icons-material/AnalyticsOutlined';
+import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
+import AgentGuardImg from '../../assets/AgentGuard.webp';
+import ShiftLeftImg from '../../assets/ShiftLeft.webp';
+import LangOrcImg from '../../assets/Langorc.webp';
+import PlumblineImg from '../../assets/Plumbline.png';
+import ActacladAgentGuard from '../../assets/ActacladAgentGuard.png'
+
+// Inline SVG wordmark component to handle adaptive coloring
+interface ActaCladWordmarkProps {
+  isDark: boolean;
+  height: { xs: number; sm: number; md: number };
+}
+
+const ActaCladWordmark: React.FC<ActaCladWordmarkProps> = ({ isDark, height }) => {
+  const actaColor = isDark ? '#ffffff' : '#0c0c0b';
+  const cladColor = '#c79c53';
+  return (
+    <Box
+      component="svg"
+      id="Layer_1"
+      data-name="Layer 1"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 515 701 120"
+      sx={{
+        height: height,
+        width: 'auto',
+        display: 'block',
+      }}
+    >
+      <g>
+        {/* ACTA paths & dots */}
+        <path
+          fill={actaColor}
+          d="M15.6,625.44c-.6,1.27-1.2,2.1-1.8,2.5-.6.4-1.5.6-2.7.6H2.2c-1.47,0-2.2-.47-2.2-1.4,0-.33.17-.9.5-1.7l31.1-63.5c.93-2,1.7-3.33,2.3-4,.6-.67,1.27-1,2-1s1.37.33,1.9,1c.53.67,1.3,2,2.3,4l31.3,63.5c.33.8.5,1.37.5,1.7,0,.93-.73,1.4-2.2,1.4h-9.5c-1.13,0-2-.2-2.6-.6-.6-.4-1.2-1.23-1.8-2.5l-20.2-42.6-20,42.6Z"
+        />
+        <path
+          fill={actaColor}
+          d="M145.6,610.24c.73-.6,1.37-.9,1.9-.9s1.07.37,1.6,1.1l4.4,6.3c.4.6.6,1.1.6,1.5,0,.33-.1.67-.3,1-.2.33-.53.7-1,1.1-3.6,3-7.63,5.32-12.1,6.95-4.47,1.63-9.13,2.45-14,2.45-6.8,0-12.98-1.55-18.55-4.65-5.57-3.1-9.95-7.38-13.15-12.85-3.2-5.47-4.8-11.6-4.8-18.4s1.62-13.17,4.85-18.7c3.23-5.53,7.67-9.88,13.3-13.05,5.63-3.17,11.98-4.75,19.05-4.75,4.87,0,9.47.83,13.8,2.5,4.33,1.67,8.27,3.93,11.8,6.8.33.33.6.65.8.95.2.3.3.58.3.85,0,.47-.23,1.03-.7,1.7l-4.4,6.2c-.6.8-1.2,1.2-1.8,1.2-.47,0-1.07-.27-1.8-.8-2.67-2-5.53-3.57-8.6-4.7-3.07-1.13-6.27-1.7-9.6-1.7-4.2,0-8.02.98-11.45,2.95-3.43,1.97-6.13,4.72-8.1,8.25-1.97,3.53-2.95,7.57-2.95,12.1s.98,8.35,2.95,11.85c1.97,3.5,4.65,6.25,8.05,8.25s7.23,3,11.5,3c6.87,0,13-2.17,18.4-6.5Z"
+        />
+        <path
+          fill={actaColor}
+          d="M232.55,570.99c-.37.37-.98.55-1.85.55h-17.2c-.47,0-.8.1-1,.3-.2.2-.3.53-.3,1v53.3c0,.87-.2,1.48-.6,1.85-.4.37-1.03.55-1.9.55h-9.1c-.87,0-1.48-.18-1.85-.55-.37-.37-.55-.98-.55-1.85v-53.3c0-.47-.12-.8-.35-1-.23-.2-.58-.3-1.05-.3h-17.2c-.87,0-1.48-.18-1.85-.55-.37-.37-.55-.98-.55-1.85v-8.2c0-.87.18-1.48.55-1.85.37-.37.98-.55,1.85-.55h51.1c.87,0,1.48.18,1.85.55.37.37.55.98.55,1.85v8.2c0,.87-.18,1.48-.55,1.85Z"
+        />
+        <path
+          fill={actaColor}
+          d="M261.4,625.44c-.6,1.27-1.2,2.1-1.8,2.5-.6.4-1.5.6-2.7.6h-8.9c-1.47,0-2.2-.47-2.2-1.4,0-.33.17-.9.5-1.7l31.1-63.5c.93-2,1.7-3.33,2.3-4,.6-.67,1.27-1,2-1s1.37.33,1.9,1c.53.67,1.3,2,2.3,4l31.3,63.5c.33.8.5,1.37.5,1.7,0,.93-.73,1.4-2.2,1.4h-9.5c-1.13,0-2-.2-2.6-.6-.6-.4-1.2-1.23-1.8-2.5l-20.2-42.6-20,42.6Z"
+        />
+        <circle fill={actaColor} cx="33.97" cy="614.89" r="6" />
+        <circle fill={actaColor} cx="281.76" cy="614.89" r="6" />
+
+        {/* CLAD paths & dots */}
+        <path
+          fill={cladColor}
+          d="M437.4,610.24c.73-.6,1.37-.9,1.9-.9s1.07.37,1.6,1.1l4.4,6.3c.4.6.6,1.1.6,1.5,0,.33-.1.67-.3,1-.2.33-.53.7-1,1.1-3.6,3-7.63,5.32-12.1,6.95-4.47,1.63-9.13,2.45-14,2.45-6.8,0-12.98-1.55-18.55-4.65-5.57-3.1-9.95-7.38-13.15-12.85-3.2-5.47-4.8-11.6-4.8-18.4s1.62-13.17,4.85-18.7c3.23-5.53,7.67-9.88,13.3-13.05,5.63-3.17,11.98-4.75,19.05-4.75,4.87,0,9.47.83,13.8,2.5,4.33,1.67,8.27,3.93,11.8,6.8.33.33.6.65.8.95s.3.58.3.85c0,.47-.23,1.03-.7,1.7l-4.4,6.2c-.6.8-1.2,1.2-1.8,1.2-.47,0-1.07-.27-1.8-.8-2.67-2-5.53-3.57-8.6-4.7-3.07-1.13-6.27-1.7-9.6-1.7-4.2,0-8.02.98-11.45,2.95-3.43,1.97-6.13,4.72-8.1,8.25-1.97,3.53-2.95,7.57-2.95,12.1s.98,8.35,2.95,11.85c1.97,3.5,4.65,6.25,8.05,8.25,3.4,2,7.23,3,11.5,3,6.87,0,13-2.17,18.4-6.5Z"
+        />
+        <path
+          fill={cladColor}
+          d="M487.4,615.24c.2.2.53.3,1,.3h27.5c.87,0,1.48.18,1.85.55.37.37.55.98.55,1.85v8.2c0,.87-.18,1.48-.55,1.85-.37.37-.98.55-1.85.55h-40.4c-.87,0-1.48-.18-1.85-.55-.37-.37-.55-.98-.55-1.85v-65.2c0-.87.18-1.48.55-1.85s.98-.55,1.85-.55h9.1c.87,0,1.5.18,1.9.55.4.37.6.98.6,1.85v53.3c0,.47.1.8.3,1Z"
+        />
+        <path
+          fill={cladColor}
+          d="M557.1,625.44c-.6,1.27-1.2,2.1-1.8,2.5-.6.4-1.5.6-2.7.6h-8.9c-1.47,0-2.2-.47-2.2-1.4,0-.33.17-.9.5-1.7l31.1-63.5c.93-2,1.7-3.33,2.3-4,.6-.67,1.27-1,2-1s1.37.33,1.9,1c.53.67,1.3,2,2.3,4l31.3,63.5c.33.8.5,1.37.5,1.7,0,.93-.73,1.4-2.2,1.4h-9.5c-1.13,0-2-.2-2.6-.6-.6-.4-1.2-1.23-1.8-2.5l-20.2-42.6-20,42.6Z"
+        />
+        <path
+          fill={cladColor}
+          d="M638.25,559.09c.37-.37.98-.55,1.85-.55h22.9c7.87,0,14.67,1.4,20.4,4.2,5.73,2.8,10.1,6.78,13.1,11.95,3,5.17,4.5,11.18,4.5,18.05,0,7.27-1.57,13.58-4.7,18.95-3.13,5.37-7.68,9.52-13.65,12.45-5.97,2.93-13.05,4.4-21.25,4.4h-21.3c-.87,0-1.48-.18-1.85-.55-.37-.37-.55-.98-.55-1.85v-65.2c0-.87.18-1.48.55-1.85ZM652,571.84c-.2.2-.3.53-.3,1v41.4c0,.47.1.8.3,1,.2.2.53.3,1,.3h8.4c5.33,0,9.88-.9,13.65-2.7,3.77-1.8,6.62-4.37,8.55-7.7,1.93-3.33,2.9-7.3,2.9-11.9s-.97-8.23-2.9-11.5c-1.93-3.27-4.75-5.78-8.45-7.55-3.7-1.77-8.15-2.65-13.35-2.65h-8.8c-.47,0-.8.1-1,.3Z"
+        />
+        <circle fill={cladColor} cx="577.93" cy="614.89" r="6" />
+      </g>
+    </Box>
+  );
+};
 
 const ProductShowcase: React.FC = () => {
+  const [activeTab, setActiveTab] = useState(0);
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
 
-  // Modern UI Colors
+  // Modern UI Colors aligned with the global theme
   const modeColors = {
-    primary: '#2563EB',
-    secondary: '#3B82F6',
-    accent: '#60A5FA',
-    background: isDark ? '#0F172A' : '#F8FAFC',
-    card: isDark ? '#1E293B' : '#FFFFFF',
-    text: isDark ? '#F8FAFC' : '#0F172A',
-    border: isDark ? '#334155' : '#E2E8F0',
-    textMuted: isDark ? '#94A3B8' : '#64748B',
-    glow: isDark ? 'rgba(37, 99, 235, 0.22)' : 'rgba(37, 99, 235, 0.08)',
+    primary: '#007CC4', // Aanseaa Blue Accent
+    secondary: '#0063A6', // Secondary brand blue
+    accent: '#2693D4',
+    background: isDark ? '#080F25' : '#FFFDF5', // Matching site theme background
+    card: isDark ? '#101935' : '#FFFFFF', // Pop white cards on light cream background
+    text: isDark ? '#FFFFFF' : '#111827',
+    border: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
+    textMuted: isDark ? '#94A3B8' : '#5F6B84',
+    glow: isDark ? 'rgba(0, 124, 196, 0.15)' : 'rgba(0, 124, 196, 0.04)',
   };
 
   // Feature Points Left Column
   const leftFeatures = [
-    { title: 'AI Governance', desc: 'Policy-aware runtime guardrails.', icon: ShieldOutlinedIcon, color: '#2563EB' },
-    { title: 'Security & Compliance', desc: 'Enterprise trust and data protection.', icon: PolicyOutlinedIcon, color: '#10B981' },
-    { title: 'Observability', desc: 'Real-time trace logs and metrics.', icon: VisibilityOutlinedIcon, color: '#3B82F6' },
-    { title: 'Enterprise Ready', desc: 'Scalable infrastructure and SSO.', icon: BusinessOutlinedIcon, color: '#8B5CF6' },
+    { title: 'Observability', desc: 'See every agent decision, trace, and workflow in real time.', icon: VisibilityOutlinedIcon, color: '#007CC4' },
+    { title: 'Evaluation', desc: 'Measure AI quality, reliability, and performance across every release.', icon: AnalyticsOutlinedIcon, color: '#0D9488' },
+    { title: 'Security', desc: 'Protect AI systems with guardrails, red-team testing, and runtime defense.', icon: SecurityOutlinedIcon, color: '#2693D4' },
+    { title: 'Governance', desc: 'Audit-ready policies, compliance, and enterprise AI trust.', icon: AdminPanelSettingsOutlinedIcon, color: '#7C3AED' },
   ];
 
   // Bottom Product Suite Cards
@@ -54,24 +120,27 @@ const ProductShowcase: React.FC = () => {
       category: 'AI Safety & Compliance',
       description: 'Policy-aware AI governance, runtime protection, observability, and enterprise compliance.',
       icon: SecurityOutlinedIcon,
-      color: '#2563EB',
-      glow: 'rgba(37, 99, 235, 0.15)',
+      color: '#C79C53',
+      glow: 'rgba(199, 156, 83, 0.15)',
+      link: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/auth/sign-in',
     },
     {
       name: 'ShiftLeft',
       category: 'AI Quality & Productivity',
       description: 'Improve AI quality with testing, evaluation, benchmarking, and continuous optimization.',
       icon: AutoAwesomeOutlinedIcon,
-      color: '#0D9488',
-      glow: 'rgba(13, 148, 136, 0.15)',
+      color: '#EA580C',
+      glow: 'rgba(234, 88, 12, 0.15)',
+      link: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/auth/sign-in',
     },
     {
       name: 'LangOrch',
       category: 'AI Orchestration',
       description: 'Build and orchestrate intelligent AI workflows across enterprise systems.',
       icon: AccountTreeOutlinedIcon,
-      color: '#7C3AED',
-      glow: 'rgba(124, 58, 237, 0.15)',
+      color: '#9C6644',
+      glow: 'rgba(156, 102, 68, 0.15)',
+      link: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/auth/sign-in',
     },
   ];
 
@@ -86,148 +155,59 @@ const ProductShowcase: React.FC = () => {
         transition: 'background-color 0.4s ease',
       }}
     >
-      {/* Soft Blue Radial Background Gradients */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: '-15%',
-          right: '-10%',
-          width: '600px',
-          height: '600px',
-          background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(96, 165, 250, 0.03) 50%, rgba(0,0,0,0) 100%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-      <Box
-        sx={{
-          position: 'absolute',
-          bottom: '10%',
-          left: '-10%',
-          width: '500px',
-          height: '500px',
-          background: 'radial-gradient(circle, rgba(96, 165, 250, 0.06) 0%, rgba(37, 99, 235, 0.02) 60%, rgba(0,0,0,0) 100%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
+
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
 
         {/* Section Header */}
-        <Box sx={{ mb: { xs: 6, md: 9 }, textAlign: 'center' }}>
+        <Box sx={{ mb: { xs: 5, md: 7 }, textAlign: 'left', maxWidth: 860 }}>
+          <Typography
+            component="span"
+            sx={eyebrowSx}
+          >
+            PART OF THE AANSEAA ECOSYSTEM
+          </Typography>
+
           <Box
             component={motion.div}
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 1.2,
-              px: 2,
-              py: 0.8,
-              borderRadius: '999px',
-              border: `1.5px solid ${isDark ? 'rgba(37, 99, 235, 0.3)' : 'rgba(37, 99, 235, 0.15)'}`,
-              backgroundColor: isDark ? 'rgba(37, 99, 235, 0.12)' : 'rgba(37, 99, 235, 0.06)',
-              mb: 3,
-            }}
-          >
-            <Box
-              sx={{
-                width: 6,
-                height: 6,
-                borderRadius: '50%',
-                backgroundColor: modeColors.primary,
-                boxShadow: `0 0 10px ${modeColors.primary}`,
-              }}
-            />
-            <Typography
-              variant="caption"
-              sx={{
-                color: modeColors.primary,
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                fontSize: '0.72rem',
-              }}
-            >
-              PART OF THE AANSEAA ECOSYSTEM
-            </Typography>
-          </Box>
-
-          <Typography
-            variant="h2"
-            component={motion.h2}
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
             sx={{
-              fontWeight: 800,
-              color: modeColors.text,
-              fontSize: { xs: '2.25rem', sm: '3rem', md: '3.5rem' },
-              lineHeight: 1.1,
-              letterSpacing: '-0.03em',
-              mb: 2.5,
+              display: 'flex',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+              mb: 0,
+              mt: 1,
             }}
           >
-            Discover Actaclad
-          </Typography>
-
-          <Typography
-            variant="body1"
-            component={motion.p}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            sx={{
-              color: modeColors.textMuted,
-              fontSize: { xs: '1.1rem', md: '1.25rem' },
-              maxWidth: '750px',
-              mx: 'auto',
-              lineHeight: 1.6,
-            }}
-          >
-            Enterprise AI Governance Platform helping organizations build, govern, and scale trusted Agentic AI solutions.
-          </Typography>
+            <ActaCladWordmark
+              isDark={isDark}
+              height={{ xs: 35, sm: 44, md: 52 }}
+            />
+          </Box>
         </Box>
 
         {/* Two-Column Hero Showcase */}
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '0.7fr 1.3fr' },
+            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
             gap: { xs: 6, lg: 8 },
             alignItems: 'center',
-            mb: { xs: 10, md: 16 },
+            mb: { xs: 6, md: 8 },
           }}
         >
 
           {/* Left Column (40%) */}
           <Box
             component={motion.div}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={revealUp}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* Actaclad Logo */}
-            <Box sx={{ mb: 4.5, mt: 1 }}>
-              <Box
-                component="img"
-                src={ActacladLogoImg}
-                alt="Actaclad Logo"
-                sx={{
-                  height: { xs: 55, md: 68 },
-                  width: 'auto',
-                  display: 'block',
-                  filter: isDark ? 'invert(0.9) brightness(2)' : 'none',
-                }}
-              />
-            </Box>
 
             <Typography
               variant="body1"
@@ -238,7 +218,7 @@ const ProductShowcase: React.FC = () => {
                 fontSize: '1.02rem',
               }}
             >
-              Actaclad delivers a comprehensive platform designed to manage the safety, reliability, and lifecycle of Agentic AI. We empower the enterprise with modular tools to evaluate, protect, and orchestrate AI applications securely.
+              ActaClad delivers a comprehensive platform for managing the safety, reliability, and lifecycle of Agentic AI. We empower enterprises with modular tools to evaluate, protect, and orchestrate AI applications securely.
             </Typography>
 
             {/* Feature Icons Grid */}
@@ -309,7 +289,7 @@ const ProductShowcase: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 sx={{
-                  backgroundColor: modeColors.primary,
+                  backgroundColor: '#c79c53',
                   color: '#FFFFFF',
                   borderRadius: '999px',
                   px: 4,
@@ -317,10 +297,10 @@ const ProductShowcase: React.FC = () => {
                   fontWeight: 600,
                   fontSize: '0.95rem',
                   textTransform: 'none',
-                  boxShadow: `0 8px 24px -6px ${modeColors.primary}45`,
+                  boxShadow: '0 8px 24px -6px rgba(199, 156, 83, 0.45)',
                   '&:hover': {
-                    backgroundColor: '#1D4ED8',
-                    boxShadow: `0 12px 30px -4px ${modeColors.primary}60`,
+                    backgroundColor: '#b08744',
+                    boxShadow: '0 12px 30px -4px rgba(199, 156, 83, 0.60)',
                     transform: 'translateY(-2px)',
                   },
                 }}
@@ -343,53 +323,68 @@ const ProductShowcase: React.FC = () => {
             </Typography>
           </Box>
 
-          {/* Right Column (60%) - SaaS Dashboard Mockup Image */}
+          {/* Right Column (50%) - Stacked Mockup Images */}
           <Box
             component={motion.div}
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            variants={revealUp}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
             sx={{
-              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 4,
               width: '100%',
+              maxWidth: 650,
+              ml: { md: 'auto' },
             }}
           >
-            {/* Soft Shadow Glow behind Dashboard */}
+            {/* First Image: AgentGuard Mockup */}
             <Box
               sx={{
-                position: 'absolute',
-                inset: '20px',
-                borderRadius: '24px',
-                background: 'rgba(37, 99, 235, 0.15)',
-                filter: 'blur(45px)',
-                zIndex: 0,
-                pointerEvents: 'none',
-              }}
-            />
-
-            {/* Browser Wrapper showing the full image directly */}
-            <Box
-              sx={{
-                position: 'relative',
+                width: '100%',
                 borderRadius: '20px',
-                border: `1px solid ${modeColors.border}`,
+                border: `1.5px solid ${modeColors.border}`,
                 boxShadow: isDark ? '0 25px 60px -15px rgba(0,0,0,0.6)' : '0 25px 60px -15px rgba(0,0,0,0.08)',
                 overflow: 'hidden',
-                zIndex: 1,
                 transition: 'all 0.3s ease',
-                backgroundColor: 'transparent',
                 '&:hover': {
                   transform: 'translateY(-4px)',
                   boxShadow: isDark ? '0 30px 70px -10px rgba(0,0,0,0.7)' : '0 30px 70px -10px rgba(0,0,0,0.12)',
                 },
               }}
             >
-              {/* Mockup Image */}
               <Box
                 component="img"
-                src={ActacladImg}
-                alt="Actaclad Dashboard Mockup"
+                src={ActacladAgentGuard}
+                alt="AgentGuard Dashboard Mockup"
+                sx={{
+                  width: '100%',
+                  height: 'auto',
+                  display: 'block',
+                }}
+              />
+            </Box>
+
+            {/* Second Image: Plumbline Mockup */}
+            <Box
+              sx={{
+                width: '100%',
+                borderRadius: '20px',
+                border: `1.5px solid ${modeColors.border}`,
+                boxShadow: isDark ? '0 25px 60px -15px rgba(0,0,0,0.6)' : '0 25px 60px -15px rgba(0,0,0,0.08)',
+                overflow: 'hidden',
+                transition: 'all 0.3s ease',
+                '&:hover': {
+                  transform: 'translateY(-4px)',
+                  boxShadow: isDark ? '0 30px 70px -10px rgba(0,0,0,0.7)' : '0 30px 70px -10px rgba(0,0,0,0.12)',
+                },
+              }}
+            >
+              <Box
+                component="img"
+                src={PlumblineImg}
+                alt="Plumbline Dashboard Mockup"
                 sx={{
                   width: '100%',
                   height: 'auto',
@@ -401,186 +396,261 @@ const ProductShowcase: React.FC = () => {
         </Box>
 
         {/* Bottom Section - Our Product Suite */}
-        <Box sx={{ borderTop: `1px solid ${modeColors.border}`, pt: { xs: 8, md: 10 } }}>
-          <Box sx={{ mb: 6, textAlign: 'center' }}>
-
+        <Box sx={{ borderTop: `1px solid ${modeColors.border}`, pt: { xs: 5, md: 6 } }}>
+          <Box sx={{ mb: 6, textAlign: 'left' }}>
             <Typography
-              variant="caption"
+              variant="h2"
               sx={{
-                color: modeColors.textMuted,
                 fontWeight: 700,
-                fontSize: '0.78rem',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                display: 'block',
-                mb: 1.5,
+                letterSpacing: '-0.04em',
+                lineHeight: 1.08,
+                pb: 0.5,
+                fontSize: { xs: '1.5rem', sm: '1.85rem', md: '2.25rem', lg: '2.5rem' },
+                color: 'text.primary',
               }}
             >
-              Built by Actaclad
-            </Typography>
-
-            <Typography
-              variant="h3"
-              sx={{
-                fontWeight: 800,
-                fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.5rem' },
-                color: modeColors.text,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              Our Product Suite
+              Our{' '}
+              <Box
+                component="span"
+                sx={{
+                  display: 'inline',
+                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  backgroundSize: '200%',
+                  animation: 'shimmer 5s ease infinite',
+                  pr: '0.08em',
+                  '@keyframes shimmer': {
+                    '0%': { backgroundPosition: '0%' },
+                    '100%': { backgroundPosition: '200%' },
+                  },
+                }}
+              >
+                Product Suite
+              </Box>
             </Typography>
           </Box>
 
-          {/* Grid Layout on Desktop / Horizontal Swipe Scroll Snap on Mobile */}
+          {/* Tabs Navigation Bar */}
           <Box
             sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: 'repeat(3, 85%)', sm: 'repeat(3, 1fr)' },
-              gap: 4,
-              overflowX: { xs: 'auto', sm: 'visible' },
-              scrollSnapType: { xs: 'x mandatory', sm: 'none' },
-              pb: { xs: 3, sm: 0 },
-              px: { xs: 2, sm: 0 },
-              mx: { xs: -2, sm: 0 },
-              // Hide Scrollbars
-              '&::-webkit-scrollbar': { display: 'none' },
-              scrollbarWidth: 'none',
+              display: 'flex',
+              justifyContent: 'center',
+              gap: { xs: 1.5, sm: 2.5 },
+              mb: 6,
+              flexWrap: 'wrap',
             }}
           >
             {productCards.map((prod, idx) => {
+              const isActive = activeTab === idx;
               const CardIcon = prod.icon;
               return (
-                <Card
+                <Box
                   key={prod.name}
-                  component={motion.div}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.15 }}
+                  component="button"
+                  onClick={() => setActiveTab(idx)}
                   sx={{
-                    scrollSnapAlign: 'start',
-                    minWidth: { xs: '80vw', sm: 'auto' },
-                    backgroundColor: modeColors.card,
-                    border: `1.5px solid ${modeColors.border}`,
-                    borderRadius: '24px',
-                    position: 'relative',
-                    overflow: 'hidden',
                     display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    boxShadow: '0 4px 20px rgba(0,0,0,0.01)',
-                    transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                    alignItems: 'center',
+                    gap: 1.2,
+                    px: { xs: 2.5, sm: 3.5 },
+                    py: 1.25,
+                    borderRadius: '999px',
+                    border: '1px solid',
+                    borderColor: isActive
+                      ? prod.color
+                      : isDark
+                      ? 'rgba(255, 255, 255, 0.08)'
+                      : 'rgba(0, 0, 0, 0.08)',
+                    backgroundColor: isActive
+                      ? `${prod.color}10`
+                      : isDark
+                      ? '#111827'
+                      : '#FFFFFF',
+                    color: isActive ? prod.color : 'text.secondary',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                    fontSize: { xs: '0.82rem', sm: '0.88rem' },
+                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                    boxShadow: isActive
+                      ? `0 4px 12px ${prod.color}15`
+                      : 'none',
                     '&:hover': {
-                      transform: 'translateY(-8px)',
-                      borderColor: prod.color,
-                      boxShadow: isDark
-                        ? `0 20px 45px -12px ${prod.glow}, 0 4px 15px -4px rgba(0,0,0,0.4)`
-                        : `0 20px 45px -12px ${prod.glow}, 0 4px 15px -4px rgba(0,0,0,0.03)`,
-                      '& .prod-icon-box': {
-                        transform: 'scale(1.1) rotate(2deg)',
-                        boxShadow: `0 4px 16px ${prod.color}25`,
-                      },
+                      borderColor: isActive ? prod.color : isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.15)',
+                      transform: 'translateY(-1px)',
                     },
                   }}
                 >
-                  {/* Subtle Top Gradient Accent line */}
-                  <Box
-                    sx={{
-                      height: 4,
-                      width: '100%',
-                      background: `linear-gradient(90deg, ${prod.color}70, ${prod.color})`,
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                    }}
-                  />
-
-                  <CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', height: '100%' }}>
-                    {/* Icon & Category Row */}
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-
-                      {/* Icon Tile */}
-                      <Box
-                        className="prod-icon-box"
-                        sx={{
-                          width: 48,
-                          height: 48,
-                          borderRadius: '12px',
-                          display: 'grid',
-                          placeItems: 'center',
-                          backgroundColor: `${prod.color}12`,
-                          color: prod.color,
-                          border: `1px solid ${prod.color}20`,
-                          transition: 'all 0.3s ease',
-                        }}
-                      >
-                        <CardIcon sx={{ fontSize: '1.4rem' }} />
-                      </Box>
-
-                      {/* Category Label */}
-                      <Box
-                        sx={{
-                          px: 1.6,
-                          py: 0.5,
-                          borderRadius: '999px',
-                          border: `1.5px solid ${prod.color}15`,
-                          backgroundColor: `${prod.color}08`,
-                        }}
-                      >
-                        <Typography
-                          variant="caption"
-                          sx={{
-                            color: prod.color,
-                            fontWeight: 700,
-                            fontSize: '0.7rem',
-                            letterSpacing: '0.04em',
-                            textTransform: 'uppercase',
-                          }}
-                        >
-                          {prod.category}
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    {/* Title & Description */}
-                    <Box sx={{ mb: 3.5 }}>
-                      <Typography
-                        variant="h5"
-                        sx={{
-                          fontWeight: 800,
-                          fontSize: '1.35rem',
-                          color: modeColors.text,
-                          letterSpacing: '-0.02em',
-                          mb: 1.5,
-                        }}
-                      >
-                        {prod.name}
-                      </Typography>
-
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          color: modeColors.textMuted,
-                          lineHeight: 1.6,
-                          fontSize: '0.92rem',
-                          fontWeight: 500,
-                        }}
-                      >
-                        {prod.description}
-                      </Typography>
-                    </Box>
-
-                    {/* Bottom CTA inline link */}
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, mt: 'auto', color: prod.color, cursor: 'pointer', fontWeight: 650, fontSize: '0.88rem' }}>
-                      Learn more
-                      <PlayArrowIcon sx={{ fontSize: '0.9rem', transition: 'transform 0.25s ease' }} className="arrow-play" />
-                    </Box>
-                  </CardContent>
-                </Card>
+                  <CardIcon sx={{ fontSize: { xs: '1.05rem', sm: '1.2rem' } }} />
+                  {prod.name}
+                </Box>
               );
             })}
           </Box>
+
+          {/* Active Product Panel */}
+          {productCards.map((prod, idx) => {
+            if (activeTab !== idx) return null;
+            
+            // Map visual mockups
+            const mockupImg = idx === 0 ? AgentGuardImg : idx === 1 ? ShiftLeftImg : LangOrcImg;
+
+            // Map bullet features
+            const features = idx === 0 
+              ? ['Real-time AI Guardrails', 'Automated Policy Auditing', 'Observability & Compliance Reports']
+              : idx === 1
+              ? ['No-Code AI Agent Builder', 'Workflow Automation', 'Enterprise Integrations']
+              : ['Multi-Agent Flow Orchestration', 'Enterprise API Integration', 'Intelligent Query Routing'];
+
+            return (
+              <Box
+                key={prod.name}
+                component={motion.div}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' },
+                  gap: { xs: 4, md: 5 },
+                  alignItems: 'center',
+                  backgroundColor: isDark ? 'rgba(17, 24, 39, 0.35)' : 'rgba(255, 255, 255, 0.35)',
+                  backdropFilter: 'blur(20px)',
+                  border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)'}`,
+                  borderRadius: '20px',
+                  p: { xs: 3, sm: 4 },
+                }}
+              >
+                {/* Left Side: Product Info */}
+                <Box>
+                  {/* Category Tag */}
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: prod.color,
+                      fontWeight: 700,
+                      fontSize: '0.72rem',
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      display: 'block',
+                      mb: 1,
+                    }}
+                  >
+                    {prod.category}
+                  </Typography>
+
+                  {/* Title */}
+                  <Typography
+                    variant="h4"
+                    sx={{
+                      fontWeight: 800,
+                      fontSize: { xs: '1.75rem', sm: '2.1rem' },
+                      color: modeColors.text,
+                      letterSpacing: '-0.02em',
+                      mb: 1.25,
+                    }}
+                  >
+                    {prod.name}
+                  </Typography>
+
+                  {/* Description */}
+                  <Typography
+                    variant="body1"
+                    sx={{
+                      color: modeColors.textMuted,
+                      lineHeight: 1.65,
+                      fontSize: '0.98rem',
+                      mb: 2.5,
+                    }}
+                  >
+                    {prod.description}
+                  </Typography>
+
+                  {/* Bullet features */}
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mb: 3 }}>
+                    {features.map((feat) => (
+                      <Box key={feat} sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                        <Box
+                          sx={{
+                            width: 6,
+                            height: 6,
+                            borderRadius: '50%',
+                            backgroundColor: prod.color,
+                          }}
+                        />
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: modeColors.text,
+                            fontWeight: 550,
+                            fontSize: '0.9rem',
+                          }}
+                        >
+                          {feat}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Box>
+
+                  {/* CTA Button */}
+                  <Button
+                    variant="contained"
+                    component="a"
+                    href={prod.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{
+                      backgroundColor: prod.color,
+                      color: '#FFFFFF',
+                      borderRadius: '999px',
+                      px: 3.5,
+                      py: 1.25,
+                      fontWeight: 600,
+                      fontSize: '0.9rem',
+                      textTransform: 'none',
+                      boxShadow: `0 8px 24px -6px ${prod.color}45`,
+                      '&:hover': {
+                        backgroundColor: prod.color,
+                        filter: 'brightness(0.9)',
+                        boxShadow: `0 12px 30px -4px ${prod.color}60`,
+                        transform: 'translateY(-1px)',
+                      },
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                  {prod.name}
+                  </Button>
+                </Box>
+
+                {/* Right Side: Mockup Image */}
+                <Box
+                  sx={{
+                    borderRadius: '16px',
+                    border: `1.5px solid ${modeColors.border}`,
+                    boxShadow: isDark ? '0 20px 40px -15px rgba(0,0,0,0.5)' : '0 20px 40px -15px rgba(0,0,0,0.06)',
+                    overflow: 'hidden',
+                    transition: 'all 0.3s ease',
+                    '&:hover': {
+                      transform: 'translateY(-2px)',
+                      boxShadow: isDark ? '0 25px 50px -10px rgba(0,0,0,0.6)' : '0 25px 50px -10px rgba(0,0,0,0.1)',
+                    },
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src={mockupImg}
+                    alt={`${prod.name} Dashboard Mockup`}
+                    sx={{
+                      width: '100%',
+                      height: 'auto',
+                      display: 'block',
+                    }}
+                  />
+                </Box>
+              </Box>
+            );
+          })}
         </Box>
 
       </Container>

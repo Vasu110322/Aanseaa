@@ -38,7 +38,7 @@ const defaultFeatures: FeatureItem[] = [
     title: 'Digital Transformation',
     subtitle: 'Business Evolution',
     description:
-      'As the world undergoes a digital shift, it becomes imperative to proactively advance and actively participate in this transformative revolution. Our team is prepared to Facilitate this digital transformation via software development and digital services.',
+      'As businesses embrace digital transformation, we deliver innovative software and digital solutions that drive efficiency, agility, and sustainable growth.',
     icon: <AutoGraphIcon fontSize="medium" />,
     image: '/images/features/digital-transformation.webp?v=7',
     badge: 'Trending',
@@ -56,7 +56,7 @@ const defaultFeatures: FeatureItem[] = [
     title: 'Bespoke Development',
     subtitle: 'Tailored Solutions',
     description:
-      'Each organization possesses its distinct business style and uniqueness. To address the evolving requirements of your business, you require an application tailored to accommodate these highly specific needs, especially in situations where no off-the-shelf products are viable. Our team is prepared to elevate your business to new heights.',
+      'Custom software built to match your unique business requirements, helping you improve efficiency and achieve sustainable growth.',
     icon: <CodeIcon fontSize="medium" />,
     image: '/images/features/bespoke-development.webp?v=2',
     badge: 'Popular',
@@ -74,7 +74,7 @@ const defaultFeatures: FeatureItem[] = [
     title: 'IoT',
     subtitle: 'Connected Devices',
     description:
-      'The Internet of Things (IoT) has ascended the ranks, emerging as a highly potent technological solution in contemporary times. Invite our team of IoT experts to seamlessly integrate into your development process and begin generating prompt, tangible outcomes.',
+      'Empower your business with innovative IoT solutions that enhance connectivity, automate processes, and improve operational performance',
     icon: <DeviceHubIcon fontSize="medium" />,
     image: '/images/features/iot.webp?v=2',
     badge: 'Advanced',
@@ -92,7 +92,7 @@ const defaultFeatures: FeatureItem[] = [
     title: 'Artificial Intelligence',
     subtitle: 'Smart Automation',
     description:
-      'AI is here. And it is disrupting industries, communities and the world at large. For your business, it’s no longer a “nice to have” but an imperative that should be woven into the core fabric of your enterprise. To do this effectively requires a partner who goes beyond technology implementation.',
+      'Build trusted AI solutions that automate workflows, enhance decision-making, and enable secure, responsible AI adoption across your enterprise.',
     icon: <SmartToyIcon fontSize="medium" />,
     image: '/images/features/ai.webp?v=6',
     badge: 'Hot',
@@ -110,7 +110,7 @@ const defaultFeatures: FeatureItem[] = [
     title: 'Contracted Support',
     subtitle: 'Long-term Partnership',
     description:
-      'We are committed to providing sustained support for your IT team over the long term, addressing everything from end-of-life legacy platforms, such as Microsoft Technologies, to classic technology. Count on us for ongoing assistance, support, and enhancement.',
+      'Benefit from dedicated support services that maintain, optimize, and enhance your applications, infrastructure, and business-critical systems.',
     icon: <SupportAgentIcon fontSize="medium" />,
     image: '/images/features/support.webp?v=2',
     badge: 'Reliable',
@@ -128,7 +128,7 @@ const defaultFeatures: FeatureItem[] = [
     title: 'Mobile Applications',
     subtitle: 'iOS & Android',
     description:
-      'Embracing mobile technology can optimize your business operations, fostering increased focus and more engaging communication with customers, vendors, and employees. Our team is dedicated to ensuring the success of your mobile strategy.',
+      'Transform ideas into powerful mobile applications designed to improve user experiences and accelerate business growth.',
     icon: <PhoneIphoneIcon fontSize="medium" />,
     image: '/images/features/mobile-apps.webp?v=2',
     badge: 'Success',
@@ -277,7 +277,7 @@ const Features: React.FC<FeaturesProps> = ({
                 key={feature.title}
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                sx={{ height: 350, position: 'relative', cursor: 'pointer' }}
+                sx={{ height: 300, position: 'relative', cursor: 'pointer' }}
               >
                 <Card
                   sx={{
@@ -288,7 +288,7 @@ const Features: React.FC<FeaturesProps> = ({
                     WebkitBackdropFilter: 'blur(20px)',
                     border: '1px solid',
                     borderColor: 'divider',
-                    height: 350,
+                    height: 300,
                     overflow: 'hidden',
                     transition: 'all 0.4s cubic-bezier(0.25, 1, 0.5, 1)',
                     '&:hover': {
@@ -302,7 +302,7 @@ const Features: React.FC<FeaturesProps> = ({
                     sx={{
                       position: 'absolute',
                       inset: 0,
-                      p: 3.5,
+                      p: 3,
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
@@ -367,7 +367,7 @@ const Features: React.FC<FeaturesProps> = ({
                           fontWeight: 800,
                           fontSize: '1.25rem',
                           lineHeight: 1.25,
-                          mb: 1.5,
+                          mb: 1,
                           letterSpacing: '-0.02em',
                         }}
                       >
@@ -377,10 +377,10 @@ const Features: React.FC<FeaturesProps> = ({
                         variant="body2"
                         sx={{
                           color: 'text.secondary',
-                          fontSize: '0.88rem',
-                          lineHeight: 1.6,
+                          fontSize: '0.85rem',
+                          lineHeight: 1.5,
                           display: '-webkit-box',
-                          WebkitLineClamp: 5,
+                          WebkitLineClamp: 4,
                           WebkitBoxOrient: 'vertical',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
