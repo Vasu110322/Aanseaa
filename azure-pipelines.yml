@@ -26,7 +26,19 @@ steps:
 
 # Build the Vite application
 - script: npm run build
-  displayName: 'Build application'
+- script: |
+    echo "Current directory:"
+    pwd
+
+    echo "Root files:"
+    ls -la
+
+    echo "Dist folder:"
+    ls -la dist
+
+    echo "Number of files in dist:"
+    find dist -type f | wc -l
+  displayName: 'Verify build output'
 
 # Deploy to Azure Static Web Apps
 - task: AzureStaticWebApp@0
