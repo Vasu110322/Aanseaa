@@ -11,10 +11,8 @@ variables:
   NODE_VERSION: '20.x'
 
 steps:
-
-# Checkout the repository
+# Checkout source
 - checkout: self
-  submodules: true
 
 # Install Node.js
 - task: NodeTool@0
@@ -23,21 +21,19 @@ steps:
   displayName: 'Install Node.js'
 
 # Install dependencies
-- script: |
-    npm ci
+- script: npm ci
   displayName: 'Install dependencies'
 
-# Build the application
-- script: |
-    npm run build
-  displayName: 'Build Next.js'
+# Build the Vite application
+- script: npm run build
+  displayName: 'Build application'
 
 # Deploy to Azure Static Web Apps
 - task: AzureStaticWebApp@0
-  displayName: 'Deploy to Azure Static Web Apps'
+  displayName: 'Deploy to Azure Static Web App'
   inputs:
-    app_location: "/"
-    api_location: ""
-    output_location: ".next"
+    app_location: '/'
+    api_location: ''
+    output_location: 'dist'
     skip_app_build: true
     azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)
