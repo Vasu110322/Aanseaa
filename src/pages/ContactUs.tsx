@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Box, Typography, Container, TextField, Button, Stack, CircularProgress } from '@mui/material';
+import { Box, Typography, Container, TextField, Button, Stack, CircularProgress, SvgIcon } from '@mui/material';
 import type { Theme } from '@mui/material';
 import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence } from 'framer-motion';
 import {
@@ -14,6 +14,12 @@ import {
 } from '@mui/icons-material';
 
 // ── DESIGN TOKENS ─────────────────────────────────────────────────────────────
+const XIcon = (props: any) => (
+  <SvgIcon {...props} viewBox="0 0 24 24">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </SvgIcon>
+);
+
 const FONT = '"Plus Jakarta Sans", sans-serif';
 
 const C = {
@@ -422,9 +428,15 @@ const contactCards = [
           Social Media
         </Typography>
         <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.83rem', lineHeight: 1.85, mb: 2 }}>
-          Join the conversation on LinkedIn, or visit us on Instagram.
+          Join the conversation on LinkedIn, visit us on Instagram, or follow us on X.
         </Typography>
-        <Stack direction="row" spacing={1.5} sx={{ mb: 3, flexWrap: 'wrap', rowGap: 1 }}>
+        <Box sx={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: 1.5,
+          mb: 3,
+          width: '100%'
+        }}>
           {[
             {
               icon: <LinkedInIcon sx={{ fontSize: 16 }} />,
@@ -436,6 +448,11 @@ const contactCards = [
               label: 'Instagram',
               href: 'https://www.instagram.com/tech_aanseaa/',
             },
+            {
+              icon: <XIcon sx={{ fontSize: 16 }} />,
+              label: 'X',
+              href: 'https://x.com/tech_aanseaa',
+            },
           ].map((s) => (
             <Box
               key={s.label}
@@ -446,9 +463,8 @@ const contactCards = [
               sx={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 0.8,
-                px: 1.8,
-                py: 0.9,
+                justifyContent: 'center',
+                py: 1.1,
                 borderRadius: '8px',
                 border: '1px solid rgba(0, 124, 196,0.25)',
                 background: C.blueBg,
@@ -456,16 +472,14 @@ const contactCards = [
                 cursor: 'pointer',
                 textDecoration: 'none',
                 transition: 'all 0.25s',
+                boxSizing: 'border-box',
                 '&:hover': { background: 'rgba(0, 124, 196,0.22)', borderColor: 'rgba(0, 124, 196,0.5)' },
               }}
             >
               {s.icon}
-              <Typography sx={{ fontFamily: FONT, fontSize: '0.74rem', fontWeight: 500, color: C.blueLight }}>
-                {s.label}
-              </Typography>
             </Box>
           ))}
-        </Stack>
+        </Box>
         <Box sx={{ height: '1px', background: C.divider, mb: 2 }} />
         <Typography
           sx={{

@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import WhoWeAreSection from '../components/about_us/WhoWeAreSection';
 import WhyChooseUs from '../components/about_us/WhyChooseUs';
 import MissionVision from '../components/about_us/MissionVision';
+import Features from '../components/home/Features';
 import { revealUp, staggerReveal } from '../design';
 
 
@@ -172,6 +173,7 @@ const AboutUs: React.FC = () => {
         <Box sx={{ position: 'relative', zIndex: 1 }}>
           <WhoWeAreSection />
           <MissionVision />
+          <Features />
           <WhyChooseUs />
         </Box>
       </Box>

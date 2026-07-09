@@ -68,7 +68,7 @@ const PRODUCTS: Product[] = [
   },
   {
     key: 'ecommerce',
-    title: 'ECommerce',
+    title: 'E-Commerce',
     tag: 'Commerce',
     tagline: 'Sell anywhere, scale everywhere',
     desc: 'Multi-vendor commerce with intelligent recommendations, fast checkout, and order operations.',

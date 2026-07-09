@@ -208,7 +208,7 @@ const RenderTitleWithGradient: React.FC<{ title: string }> = ({ title }) => {
 // ── Section Header ────────────────────────────────────────────────────────────
 const SectionHeader: React.FC<{ subtitle: string; title: string }> = ({ subtitle, title }) => (
   <Box sx={{ mb: 5 }}>
-    <Typography sx={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: V.mid, mb: 1.5 }}>
+    <Typography sx={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : V.mid, mb: 1.5 }}>
       {subtitle}
     </Typography>
     <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', letterSpacing: '-0.025em', fontSize: { xs: '1.3rem', md: '1.6rem' } }}>
@@ -787,7 +787,7 @@ const Services: React.FC = () => {
                 '&::-webkit-scrollbar-thumb:hover': { backgroundColor: 'action.hover' },
               }}
             >
-              <Stack spacing={12} sx={{ pb: 12 }}>
+              <Stack spacing={5} sx={{ pb: 5 }}>
                 {servicesData.map((service, index) => (
                   <Box
                     key={service.key}
@@ -843,7 +843,7 @@ const Services: React.FC = () => {
 
                       {/* Highlights */}
                       <SectionHeader subtitle="Deliverables" title="Key Highlights" />
-                      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 7 }}>
+                      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 0 }}>
                         {service.bullets?.map((b, i) => <BulletCard key={i} text={b} index={i} />)}
                       </Box>
 

@@ -3,7 +3,6 @@ import { Box } from '@mui/material';
 import Hero from '../components/home/Hero';
 import LogoMarquee from '../components/home/LogoMarquee';
 import ProductShowcase from '../components/home/ProductShowcase';
-import Features from '../components/home/Features';
 import OurServices from '../components/home/OurServices';
 import Testimonials from '../components/home/Testimonials';
 
@@ -16,7 +15,6 @@ const Home: React.FC = () => {
     >
       <Hero />
       <LogoMarquee />
-      <Features />
       <ProductShowcase />
       <OurServices />
       <Testimonials />

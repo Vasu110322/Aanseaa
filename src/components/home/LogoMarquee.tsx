@@ -59,7 +59,7 @@ const LogoChip: React.FC<{ logo: string; name: string; scale?: number; filter?: 
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        height: '50px',
+        height: '65px',
         transition: 'transform 0.3s ease',
         '&:hover': {
           transform: 'scale(1.08)',
@@ -71,10 +71,10 @@ const LogoChip: React.FC<{ logo: string; name: string; scale?: number; filter?: 
         src={logo}
         alt={name}
         sx={{
-          maxHeight: { xs: `${28 * scale}px`, md: `${36 * scale}px` },
-          maxWidth: { xs: `${100 * scale}px`, md: `${140 * scale}px` },
+          maxHeight: { xs: `${36 * scale}px`, md: `${48 * scale}px` },
+          maxWidth: { xs: `${120 * scale}px`, md: `${180 * scale}px` },
           objectFit: 'contain',
-          opacity: 0.8,
+          opacity: 0.85,
           filter: resolvedFilter,
           transition: 'opacity 0.3s ease, filter 0.3s ease',
           '&:hover': {

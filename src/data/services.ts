@@ -126,47 +126,6 @@ export const servicesData: ServiceData[] = [
       'Generative AI applications',
       'Robotic Process Engineering (RPA)',
     ],
-    subSections: [
-      {
-        title: 'AI-Driven Business Intelligence',
-        body: 'Artificial Intelligence is no longer aspirational — it\'s actionable. We architect AI solutions that process complex data, uncover hidden insights, and enable intelligent decisions at scale. Whether you\'re enhancing customer interactions or fine-tuning operations, our AI systems are designed to think ahead.',
-        bullets: [
-          'Decision automation frameworks',
-          'Conversational AI and smart assistants',
-          'Insight engines tailored to business outcomes',
-        ],
-      },
-      {
-        title: 'Adaptive Machine Learning Solutions',
-        body: 'We design learning systems that evolve with your data. Our machine learning models aren\'t just trained — they\'re tuned to continuously reflect the dynamic realities of your customers, markets, and internal processes.',
-        bullets: [
-          'Predictive and behavioral modeling',
-          'Dynamic risk scoring engines',
-          'Recommendation and personalization logic',
-          'Forecasting systems linked to real-world triggers',
-        ],
-      },
-      {
-        title: 'Generative AI Applications',
-        body: 'We enable businesses to move from automation to creation. Leveraging cutting-edge generative models, we develop tools that produce content, code, and structured knowledge — tailored entirely to your brand voice and operational context.',
-        bullets: [
-          'Intelligent document and content generation',
-          'AI-led product descriptions and summaries',
-          'Auto-generated dashboards, narratives, and UI wireframes',
-          'Secure, domain-specific GPT model integration',
-        ],
-      },
-      {
-        title: 'Robotic Process Engineering (RPA)',
-        body: 'RPA at our core isn\'t just about cutting time — it\'s about designing bots that understand context. Our solutions automate structured tasks across legacy systems and cloud environments, orchestrating workflows with precision and auditability.',
-        bullets: [
-          'High-volume data reconciliations',
-          'Cross-platform process syncing',
-          'Complex form processing and compliance reporting',
-          'Assisted automation (attended + unattended bots)',
-        ],
-      },
-    ],
     accent: { from: V.v3, to: V.v2 },
   },
   {
@@ -181,32 +140,6 @@ export const servicesData: ServiceData[] = [
       'Pay-Per-Click (PPC) Advertising',
       'Social Media Marketing',
       'Email Marketing & Automation',
-    ],
-    subSections: [
-      {
-        title: 'Search Engine Optimization (SEO)',
-        body: 'Optimize your website for search engines and drive organic traffic. We focus on technical SEO, on-page optimization, keyword strategies, and content improvements that convert.',
-      },
-      {
-        title: 'Pay-Per-Click (PPC) Advertising',
-        body: 'Maximize ROI with targeted ad campaigns on Google Ads, Meta (Facebook/Instagram), and LinkedIn. We handle everything from strategy to A/B testing and performance reporting.',
-      },
-      {
-        title: 'Social Media Marketing',
-        body: 'Engage your audience where they live online. We create and manage social media campaigns that build community and brand loyalty across platforms.',
-      },
-      {
-        title: 'Email Marketing & Automation',
-        body: 'Convert leads and retain customers with personalized email campaigns, automation workflows, and performance tracking.',
-      },
-      {
-        title: 'Content Strategy & Creation',
-        body: 'From blog posts to video scripts and infographics, we create compelling content that speaks to your audience and supports SEO and brand goals.',
-      },
-      {
-        title: 'Analytics & Reporting',
-        body: 'Every click counts. We provide real-time dashboards and actionable insights to continuously improve your campaigns.',
-      },
     ],
     accent: { from: V.v2, to: V.v1 },
   },
@@ -223,32 +156,6 @@ export const servicesData: ServiceData[] = [
       'Network & Endpoint Security',
       'Compliance: GDPR, HIPAA, ISO 27001, SOC 2',
     ],
-    subSections: [
-      {
-        title: 'Vulnerability Assessment & Penetration Testing (VAPT)',
-        body: 'Identify security gaps before attackers do. Our VAPT services uncover potential vulnerabilities in your infrastructure, applications, and endpoints.',
-      },
-      {
-        title: 'Security Consulting & Risk Assessment',
-        body: 'Understand your threat landscape and get actionable insights with our detailed security audits, risk assessments, and compliance gap analysis.',
-      },
-      {
-        title: 'Network & Endpoint Security',
-        body: 'Deploy and manage advanced threat protection tools, firewalls, and endpoint security systems to defend your network perimeter and internal assets.',
-      },
-      {
-        title: 'Compliance & Data Privacy (GDPR, HIPAA, ISO 27001, SOC 2)',
-        body: 'We help you navigate and meet regulatory requirements with audit-ready documentation, process alignment, and staff training.',
-      },
-      {
-        title: 'Security Operations Center (SOC) & Managed Services',
-        body: '24/7 monitoring, threat detection, and incident response through our Managed SOC — ideal for businesses seeking continuous protection without building an in-house team.',
-      },
-      {
-        title: 'Cloud Security',
-        body: 'Secure your AWS, Azure, or GCP environments with architecture reviews, IAM policy assessments, and data protection best practices.',
-      },
-    ],
     accent: { from: V.v1, to: V.v3 },
   },
   {
@@ -264,32 +171,6 @@ export const servicesData: ServiceData[] = [
       'Interface Design (UI)',
       'Mobile Experience Design',
     ],
-    subSections: [
-      {
-        title: 'User Research & Strategy',
-        body: 'We begin with a deep dive into your audience — gathering insights through interviews, surveys, and analytics. This guides our approach and ensures we solve real user problems.',
-      },
-      {
-        title: 'UX Architecture & Flows',
-        body: 'We structure your app or website for clarity and efficiency, mapping out user journeys and interactions to create intuitive, frustration-free experiences.',
-      },
-      {
-        title: 'Interface Design (UI)',
-        body: 'With a keen eye for detail, we design interfaces that reflect your brand, engage your audience, and adapt seamlessly across devices.',
-      },
-      {
-        title: 'Mobile Experience Design',
-        body: 'From native mobile apps to cross-platform solutions, we specialize in designing responsive, gesture-friendly mobile interfaces that feel natural and fast.',
-      },
-      {
-        title: 'User Testing & Feedback Loops',
-        body: 'Before development begins, we validate concepts through user testing and prototyping to reduce guesswork and enhance usability.',
-      },
-      {
-        title: 'Design Systems & Guidelines',
-        body: 'We create scalable UI frameworks and component libraries that promote design consistency and speed up development for multi-product environments.',
-      },
-    ],
     accent: { from: V.v4, to: V.v1 },
   },
   {
@@ -304,42 +185,6 @@ export const servicesData: ServiceData[] = [
       'Automation Testing (Selenium, Cypress, Playwright)',
       'CI/CD & Test Pipeline Integration',
       'Performance, Load & Security Testing',
-    ],
-    subSections: [
-      {
-        title: 'Functional & Manual Testing',
-        body: 'Thorough scenario-based testing across use cases, platforms, and roles. We identify edge cases, UX breaks, and logic flaws through structured and exploratory testing.',
-      },
-      {
-        title: 'Automation Testing',
-        body: 'Accelerate regression and sanity checks with custom-built test automation frameworks using tools like Selenium, Cypress, Playwright, and Appium.',
-      },
-      {
-        title: 'CI/CD & Test Pipeline Integration',
-        body: 'We tightly integrate test automation with your CI/CD workflows using Jenkins, GitHub Actions, Azure DevOps, and others — enabling continuous testing and real-time feedback.',
-      },
-      {
-        title: 'API & Integration Testing',
-        body: 'Ensure reliable data flow and system communication using tools like Postman, REST Assured, and SoapUI — all scriptable and CI-compatible.',
-      },
-      {
-        title: 'Cross-Browser & Mobile Testing',
-        body: 'Test across real devices, operating systems, and browsers using platforms like BrowserStack, Sauce Labs, and Kobiton for guaranteed compatibility.',
-      },
-      {
-        title: 'Performance, Load & Security Testing',
-        body: 'Simulate traffic, detect bottlenecks, and test application resilience under pressure using tools like JMeter, Gatling, and Burp Suite.',
-      },
-      {
-        title: 'Test Management & Jira Integration',
-        body: 'We ensure full traceability of requirements → test cases → defects by integrating test tools directly with Jira.',
-        bullets: [
-          'Zephyr for Jira, Xray, QMetry, TestRail, PractiTest',
-          'Epics/Stories ↔ Test Cases traceability',
-          'Test Runs ↔ Bugs/Defects linkage',
-          'Custom dashboards and traceability matrices within Jira',
-        ],
-      },
     ],
     accent: { from: V.v3, to: V.v1 },
   },

@@ -945,7 +945,8 @@ const Careers: React.FC = () => {
           <Box
             sx={{
               textAlign: 'center',
-              p: { xs: 4, sm: 6, md: 9 },
+              py: { xs: 2.5, sm: 3.5, md: 4 },
+              px: { xs: 4, sm: 6, md: 9 },
               borderRadius: { xs: '20px', md: '28px' },
               background: 'rgba(255,255,255,0.02)',
               border: '1px solid',

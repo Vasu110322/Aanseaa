@@ -16,6 +16,7 @@ import {
   Tooltip,
   useTheme,
   Typography,
+  SvgIcon,
 } from '@mui/material';
 import type { Theme } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
@@ -28,7 +29,6 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import {
   Facebook as FacebookIcon,
-  Twitter as TwitterIcon,
   LinkedIn as LinkedInIcon,
   Pinterest as PinterestIcon,
   Instagram as InstagramIcon,
@@ -38,6 +38,12 @@ import { motion } from 'framer-motion';
 import aanseaaLogo from '../assets/aanseaa-logo.webp';
 import { useThemeMode } from '../ThemeContext';
 import TalkToUsDialog from './TalkToUsDialog';
+
+const XIcon = (props: any) => (
+  <SvgIcon {...props} viewBox="0 0 24 24">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </SvgIcon>
+);
 
 const FONT = '"Plus Jakarta Sans", sans-serif';
 
@@ -183,6 +189,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const theme = useTheme();
   const { mode, toggleTheme } = useThemeMode();
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const corporatePages = ['/about', '/careers', '/contact'];
@@ -238,34 +245,66 @@ const Navbar: React.FC<NavbarProps> = ({
     setIsPersistent(false);
   }, [clearCloseTimer]);
 
+  // Reset visibility and scroll state on route change
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+    setVisible(true);
+    setHasScrolled(false);
+    lastScrollY.current = 0;
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleScroll = (event?: Event) => {
+      const target = event?.target;
+      let currentScrollY = 0;
+
+      if (!target || target === document || target === window.document) {
+        currentScrollY = window.scrollY;
+      } else if (target instanceof HTMLElement) {
+        // Only track scroll containers that have significant height (like the services content container)
+        if (target.clientHeight < 300) {
+          return;
+        }
+        currentScrollY = target.scrollTop;
+      } else {
+        return;
+      }
 
       // Avoid running if scroll position hasn't changed
       if (currentScrollY === lastScrollY.current) {
         return;
       }
 
-      if (currentScrollY >= 10) {
+      if (currentScrollY < 10) {
+        // Always show header at the very top
+        setVisible(true);
+        lastScrollY.current = currentScrollY;
+      } else {
         const diff = currentScrollY - lastScrollY.current;
-        // Scroll down threshold: 5px
-        if (diff > 5) {
+        // Accumulate scroll distance and trigger based on standard intent thresholds (e.g. 35px)
+        if (diff > 35) {
           // Close menus on scroll down
           closeAllMenus();
           setMobileOpen(false);
+
+          // Hide header on scroll down if we have scrolled past a threshold
+          if (currentScrollY > 120) {
+            setVisible(false);
+          }
+          lastScrollY.current = currentScrollY;
+        } else if (diff < -35) {
+          // Show header on scroll up
+          setVisible(true);
+          lastScrollY.current = currentScrollY;
         }
       }
-
-      lastScrollY.current = currentScrollY;
       setHasScrolled(currentScrollY > 0);
     };
 
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { capture: true, passive: true });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', handleScroll, { capture: true });
     };
   }, [closeAllMenus]);
 
@@ -967,7 +1006,7 @@ const Navbar: React.FC<NavbarProps> = ({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.2, mt: 1 }}>
           {[
             { icon: <FacebookIcon sx={{ fontSize: 18 }} />, href: 'https://www.facebook.com/profile.php?id=61558237976865' },
-            { icon: <TwitterIcon sx={{ fontSize: 18 }} />, href: 'https://x.com/tech_aanseaa' },
+            { icon: <XIcon sx={{ fontSize: 18 }} />, href: 'https://x.com/tech_aanseaa' },
             { icon: <LinkedInIcon sx={{ fontSize: 18 }} />, href: 'https://www.linkedin.com/company/aanseaa-technologies/posts/?feedView=all' },
             { icon: <PinterestIcon sx={{ fontSize: 18 }} />, href: '#' },
             { icon: <InstagramIcon sx={{ fontSize: 18 }} />, href: 'https://www.instagram.com/tech_aanseaa/' },
@@ -1004,8 +1043,8 @@ const Navbar: React.FC<NavbarProps> = ({
     <AppBar
       component={motion.header}
       initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      animate={{ y: visible ? 0 : -90, opacity: visible ? 1 : 0 }}
+      transition={{ duration: 0.6, ease: 'easeInOut' }}
       position="fixed"
       elevation={0}
       sx={{

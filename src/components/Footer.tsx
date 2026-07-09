@@ -49,7 +49,7 @@ const Footer: React.FC = () => {
         borderColor: 'divider',
         position: 'relative',
         overflow: 'hidden',
-        pt: isContactPage ? { xs: 6, md: 8 } : { xs: 5, md: 6 },
+        pt: isContactPage ? { xs: 4, md: 5 } : { xs: 3, md: 4 },
       }}
     >
       {/* CTA Banner */}
@@ -62,7 +62,7 @@ const Footer: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             sx={{
-              py: { xs: 8, md: 10 },
+              py: { xs: 6, md: 8 },
               px: { xs: 4, md: 8 },
               borderRadius: '32px',
               border: '1px solid',
@@ -73,7 +73,7 @@ const Footer: React.FC = () => {
               textAlign: 'center',
               position: 'relative',
               overflow: 'hidden',
-              mb: { xs: 8, md: 10 },
+              mb: { xs: 5, md: 6 },
             }}
           >
             {/* Decorative glow */}
@@ -159,7 +159,7 @@ const Footer: React.FC = () => {
       )}
 
       {/* Footer Content */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 2.5, md: 3.5 } }}>
+      <Container maxWidth="lg" sx={{ pb: { xs: 2, md: 3 } }}>
         <Box
           sx={{
             display: 'grid',
@@ -168,7 +168,7 @@ const Footer: React.FC = () => {
           }}
         >
           <Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
               <Box
                 component="img"
                 src={aanseaaLogo}
@@ -203,7 +203,7 @@ const Footer: React.FC = () => {
           </Box>
 
           <Box>
-            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: 'text.primary' }}>
+            <Typography sx={{ fontWeight: 700, mb: 2, fontSize: '1.1rem', color: 'text.primary' }}>
               Useful Links
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -233,7 +233,7 @@ const Footer: React.FC = () => {
           </Box>
 
           <Box>
-            <Typography sx={{ fontWeight: 700, mb: 3, fontSize: '1.1rem', color: 'text.primary' }}>
+            <Typography sx={{ fontWeight: 700, mb: 2, fontSize: '1.1rem', color: 'text.primary' }}>
               Our Services
             </Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -259,7 +259,7 @@ const Footer: React.FC = () => {
           </Box>
         </Box>
 
-        <Divider sx={{ my: { xs: 5, md: 6 }, borderColor: 'divider' }} />
+        <Divider sx={{ my: { xs: 3, md: 4 }, borderColor: 'divider' }} />
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 3, flexWrap: 'wrap' }}>
           <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
