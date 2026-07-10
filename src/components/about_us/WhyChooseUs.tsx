@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { alpha, Box, Container, Typography, useTheme, Grid } from '@mui/material';
+import { Box, Container, Typography, useTheme, Grid } from '@mui/material';
 import { motion } from 'framer-motion';
 import PublicRoundedIcon from '@mui/icons-material/PublicRounded';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
@@ -44,16 +44,6 @@ const WhyChooseUs: React.FC = () => {
                 zIndex: 1,
             }}
         >
-            {/* Premium Glow Background */}
-            <Box
-                sx={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: `radial-gradient(circle at 50% 50%, ${alpha(theme.palette.primary.main, 0.07)}, transparent 65%)`,
-                    pointerEvents: 'none',
-                    zIndex: 0,
-                }}
-            />
 
             <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
                 {/* Section Header */}

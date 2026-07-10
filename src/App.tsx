@@ -49,6 +49,17 @@ function ScrollToTop() {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
 
+    // Dynamically update document title based on path
+    const titleMap: Record<string, string> = {
+      '/': 'AANSEAA - Next-Gen IT Solutions & AI Services',
+      '/about': 'About Us | AANSEAA - Partner for Digital Growth & Innovation',
+      '/products': 'Products & Solutions | AANSEAA - Next-Gen AI Platforms',
+      '/services': 'Services | AANSEAA - Deep Tech, Custom Software & AI Automation',
+      '/careers': 'Careers | AANSEAA - Join Our Robust & Growing Team',
+      '/contact': 'Contact Us | AANSEAA - Let\'s Connect & Innovate',
+    };
+    document.title = titleMap[pathname] || 'AANSEAA - Next-Gen IT Solutions & AI Services';
+
     // Ensure scroll resets after React has committed the new layout
     const timeoutId = setTimeout(() => {
       window.scrollTo(0, 0);

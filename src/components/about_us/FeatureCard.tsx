@@ -39,21 +39,18 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 border: '1px solid',
                 borderColor: 'divider',
                 boxShadow: (theme) => theme.palette.mode === 'light'
-                    ? '0 10px 30px -10px rgba(0, 124, 196, 0.05)'
+                    ? '0 10px 30px -10px rgba(0, 0, 0, 0.05)'
                     : '0 20px 40px -15px rgba(0, 0, 0, 0.3)',
                 height: '100%',
                 overflow: 'hidden',
                 cursor: 'pointer',
                 transition: 'background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                 '&:hover': {
-                    borderColor: 'rgba(0, 124, 196,0.45)',
+                    borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.25)' : 'rgba(255, 255, 255, 0.2)',
                     boxShadow: (theme) => theme.palette.mode === 'light'
-                        ? '0 20px 40px -10px rgba(0, 124, 196, 0.18)'
-                        : '0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px rgba(0, 124, 196, 0.15)',
+                        ? '0 20px 40px -10px rgba(0, 0, 0, 0.08)'
+                        : '0 30px 60px -15px rgba(0, 0, 0, 0.6)',
                     ...iconRippleTriggerSx('.feature-icon-container'),
-                    '& .feature-glow': {
-                        opacity: 1,
-                    },
                     '& .feature-title': {
                         color: 'text.primary',
                     },
@@ -63,22 +60,6 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 }
             }}
         >
-            {/* Interactive Glow Effect on Hover */}
-            <Box
-                className="feature-glow"
-                sx={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    background: `radial-gradient(ellipse at 0% 0%, rgba(0, 124, 196,0.13) 0%, transparent 60%)`,
-                    opacity: 0,
-                    transition: 'opacity 0.4s ease',
-                    pointerEvents: 'none',
-                    zIndex: 0,
-                }}
-            />
 
             {/* Icon Container with Interaction */}
             <Box
@@ -92,8 +73,8 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.03)',
-                    border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.18)' : 'rgba(255, 255, 255, 0.05)'}`,
+                    background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.03)',
+                    border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.05)'}`,
                     color: (theme) => theme.palette.mode === 'light' ? 'primary.main' : 'rgba(255, 255, 255, 0.7)',
                     transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                     zIndex: 1,

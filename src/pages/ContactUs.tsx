@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Box, Typography, Container, TextField, Button, Stack, CircularProgress, SvgIcon } from '@mui/material';
-import type { Theme } from '@mui/material';
+import type { Theme, SvgIconProps } from '@mui/material';
 import { motion, useScroll, useTransform, useSpring, useInView, AnimatePresence } from 'framer-motion';
 import {
   LocationOn as LocationOnIcon,
@@ -14,7 +14,7 @@ import {
 } from '@mui/icons-material';
 
 // ── DESIGN TOKENS ─────────────────────────────────────────────────────────────
-const XIcon = (props: any) => (
+const XIcon = (props: SvgIconProps) => (
   <SvgIcon {...props} viewBox="0 0 24 24">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </SvgIcon>
@@ -528,9 +528,10 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
         sx={{
           p: { xs: 3, sm: 3.5, md: 4 },
           borderRadius: '16px',
-          backgroundColor: C.cardBg,
-          border: '1px solid transparent',
-          borderColor: hovered ? C.cardBorderHover : 'transparent',
+          backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+          backdropFilter: 'blur(20px)',
+          border: '1px solid',
+          borderColor: hovered ? C.cardBorderHover : C.cardBorder,
           position: 'relative',
           overflow: 'hidden',
           transition: 'border-color 0.3s ease, transform 0.3s ease',
@@ -674,8 +675,10 @@ function BottomSection() {
   const panelStyle = {
     p: { xs: 3, sm: 3.5, md: 4 },
     borderRadius: '16px',
-    backgroundColor: C.cardBg,
-    border: `1px solid ${C.cardBorder}`,
+    backgroundColor: (theme: Theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+    backdropFilter: 'blur(20px)',
+    border: '1px solid',
+    borderColor: 'divider',
     boxSizing: 'border-box' as const,
   };
 
@@ -1010,7 +1013,7 @@ const ContactUs: React.FC = () => {
                   variant="h1"
                   sx={{
                     fontFamily: FONT,
-                    fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
+                    fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' },
                     fontWeight: 700,
                     lineHeight: 1.08,
                     letterSpacing: '-0.04em',

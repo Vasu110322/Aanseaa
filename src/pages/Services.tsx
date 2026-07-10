@@ -236,8 +236,8 @@ const SubSectionCard: React.FC<{
         p: { xs: '20px', md: '28px 32px' },
         borderRadius: '20px',
         border: '1px solid', borderColor: 'divider',
-        backgroundColor: 'background.paper',
-        backdropFilter: 'blur(16px)',
+        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
+        backdropFilter: 'blur(20px)',
         overflow: 'hidden',
         transition: 'all 0.4s ease',
         '&:hover': {
@@ -549,7 +549,8 @@ const BulletCard: React.FC<{ text: string; index: number }> = ({ text, index }) 
       <Box sx={{
         p: '18px 22px', borderRadius: '16px',
         border: '1px solid', borderColor: 'divider',
-        backgroundColor: 'background.paper',
+        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
+        backdropFilter: 'blur(20px)',
         display: 'flex', gap: 2, alignItems: 'center',
         transition: 'all 0.3s ease',
         '&:hover': {
@@ -726,7 +727,7 @@ const Services: React.FC = () => {
               </Typography>
             </Box>
 
-            <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
+            <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
               What We{' '}
               <Box component="span" sx={{ background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
                 Deliver
@@ -749,8 +750,8 @@ const Services: React.FC = () => {
                 overflow: 'hidden',
                 border: '1px solid',
                 borderColor: 'divider',
-                backgroundColor: 'background.paper',
-                backdropFilter: 'blur(16px)',
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
+                backdropFilter: 'blur(20px)',
                 boxShadow: (theme) => theme.palette.mode === 'light'
                   ? '0 12px 32px -12px rgba(0, 124, 196, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
                   : '0 16px 40px rgba(0, 0, 0, 0.4)'
@@ -801,7 +802,7 @@ const Services: React.FC = () => {
                         p: { xs: '32px 28px', md: '52px 48px' },
                         borderRadius: '28px',
                         border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.16)' : 'rgba(102, 182, 229, 0.24)'}`,
-                        backgroundColor: 'background.paper',
+                        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
                         backdropFilter: 'blur(24px)',
                         position: 'relative',
                         overflow: 'hidden',

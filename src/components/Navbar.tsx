@@ -18,7 +18,7 @@ import {
   Typography,
   SvgIcon,
 } from '@mui/material';
-import type { Theme } from '@mui/material';
+import type { Theme, SvgIconProps } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
@@ -39,7 +39,7 @@ import aanseaaLogo from '../assets/aanseaa-logo.webp';
 import { useThemeMode } from '../ThemeContext';
 import TalkToUsDialog from './TalkToUsDialog';
 
-const XIcon = (props: any) => (
+const XIcon = (props: SvgIconProps) => (
   <SvgIcon {...props} viewBox="0 0 24 24">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </SvgIcon>
@@ -247,15 +247,18 @@ const Navbar: React.FC<NavbarProps> = ({
 
   // Reset visibility and scroll state on route change
   useEffect(() => {
-    setVisible(true);
-    setHasScrolled(false);
+    const timer = setTimeout(() => {
+      setVisible(true);
+      setHasScrolled(false);
+    }, 0);
     lastScrollY.current = 0;
+    return () => clearTimeout(timer);
   }, [location.pathname]);
 
   useEffect(() => {
     const handleScroll = (event?: Event) => {
       const target = event?.target;
-      let currentScrollY = 0;
+      let currentScrollY: number;
 
       if (!target || target === document || target === window.document) {
         currentScrollY = window.scrollY;
@@ -607,7 +610,7 @@ const Navbar: React.FC<NavbarProps> = ({
             src={logoSrc}
             alt="Aanseaa Technologies"
             sx={{
-              width: 152,
+              width: 180,
               height: 'auto',
               display: 'block',
             }}
@@ -852,7 +855,7 @@ const Navbar: React.FC<NavbarProps> = ({
             '&:hover': { color: (theme) => theme.palette.mode === 'light' ? '#000000' : 'rgba(255,255,255,0.92)' },
           }}
         >
-          Sign in
+          Team Login
         </MuiLink>
       </Box>
 
@@ -1100,7 +1103,7 @@ const Navbar: React.FC<NavbarProps> = ({
               src={logoSrc}
               alt="Aanseaa Technologies"
               sx={{
-                width: 210,
+                width: 245,
                 height: 'auto',
                 display: 'block',
               }}
@@ -1177,7 +1180,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     : `${normalColor} !important`,
                 }}
               >
-                Sign in
+                Team Login
               </MuiLink>
             );
           })()}
@@ -1255,7 +1258,7 @@ const Navbar: React.FC<NavbarProps> = ({
               src={logoSrc}
               alt="Aanseaa Technologies"
               sx={{
-                width: 170,
+                width: 200,
                 height: 'auto',
                 display: 'block',
               }}

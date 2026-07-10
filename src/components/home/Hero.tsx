@@ -1,6 +1,6 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Box, Typography, Button, Container, useTheme } from '@mui/material';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import WorkRoundedIcon from '@mui/icons-material/WorkRounded';
@@ -9,21 +9,19 @@ import PeopleRoundedIcon from '@mui/icons-material/PeopleRounded';
 import { Link as RouterLink } from 'react-router-dom';
 import AnimatedCounter from './AnimatedCounter';
 
-
-
 /* ─── Framer variants ─────────────────────────────────────────────────────── */
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.18, delayChildren: 0.1 } },
+  visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 const itemUp = {
-  hidden: { opacity: 0, y: 50, filter: 'blur(8px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const } },
+  hidden: { opacity: 0, y: 30, filter: 'blur(4px)' },
+  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } },
 };
 
 /* ─── Premium Custom Background ───────────────────────────────────────────── */
 const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => {
-  const glowColor = isLightMode ? 'rgba(193, 158, 90, 0.04)' : 'rgba(193, 158, 90, 0.08)';
+  const glowColor = isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(0, 124, 196, 0.1)';
 
   return (
     <Box
@@ -40,7 +38,7 @@ const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => 
   );
 };
 
-/* ─── Simp Stats Panel ─────────────────────────────────────────────────── */
+/* ─── Premium Stats Panel ─────────────────────────────────────────────────── */
 const SimpleStats: React.FC = () => {
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
@@ -54,81 +52,85 @@ const SimpleStats: React.FC = () => {
   return (
     <Box
       component={motion.div}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
       sx={{
         width: '100%',
-        maxWidth: 860,
+        maxWidth: 960,
         mx: 'auto',
-        mt: { xs: 6, md: 9 },
-        px: { xs: 2, sm: 4, md: 5 },
-        py: { xs: 2.5, sm: 3 },
-        borderRadius: '24px',
-        backgroundColor: isLight ? 'rgba(255, 255, 255, 0.4)' : 'rgba(30, 41, 59, 0.35)',
-        backdropFilter: 'blur(24px)',
-        border: `1px solid ${isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.05)'}`,
+        mt: { xs: 8, md: 10 },
+        px: { xs: 3, sm: 5, md: 6 },
+        py: { xs: 3, sm: 4 },
+        borderRadius: '32px',
+        backgroundColor: isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(15, 23, 42, 0.3)',
+        backdropFilter: 'blur(30px)',
+        border: `1.5px solid ${isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.05)'}`,
         boxShadow: isLight
-          ? '0 12px 30px -10px rgba(0, 124, 196, 0.04)'
-          : '0 20px 40px -15px rgba(0, 0, 0, 0.2)',
+          ? '0 20px 50px -15px rgba(0, 124, 196, 0.05)'
+          : '0 30px 60px -20px rgba(0, 0, 0, 0.35)',
         display: 'flex',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        gap: { xs: 1.5, sm: 3 },
+        gap: { xs: 2, sm: 4 },
       }}
     >
       {stats.map((stat, index) => (
         <Box
           key={stat.label}
+          component={motion.div}
+          whileHover={{ y: -4 }}
           sx={{
             display: 'flex',
             flexDirection: { xs: 'column', sm: 'row' },
             alignItems: 'center',
             justifyContent: 'center',
-            gap: { xs: 0.75, sm: 2 },
+            gap: { xs: 1, sm: 2.5 },
             flex: 1,
-            px: { xs: 0.5, sm: 1 },
+            px: { xs: 1, sm: 2 },
             borderRight: index === stats.length - 1
               ? 'none'
-              : `1px solid ${isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.06)'}`
+              : `1px solid ${isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.08)'}`
           }}
         >
           <Box
             sx={{
-              display: { xs: 'none', sm: 'flex' },
+              display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: 38,
-              height: 38,
-              borderRadius: '10px',
+              width: { xs: 40, sm: 48 },
+              height: { xs: 40, sm: 48 },
+              borderRadius: '14px',
               backgroundColor: isLight ? 'rgba(0, 124, 196, 0.06)' : 'rgba(102, 182, 229, 0.08)',
               color: isLight ? '#007CC4' : '#66B6E5',
               flexShrink: 0,
+              boxShadow: `0 4px 12px ${isLight ? 'rgba(0, 124, 196, 0.04)' : 'rgba(102, 182, 229, 0.02)'}`,
+              transition: 'all 0.3s ease',
             }}
           >
-            {React.cloneElement(stat.icon, { sx: { fontSize: '1.25rem' } })}
+            {React.cloneElement(stat.icon, { sx: { fontSize: { xs: '1.2rem', sm: '1.45rem' } } })}
           </Box>
-          <Box sx={{ textAlign: 'center' }}>
+          <Box sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
             <Typography
               sx={{
-                fontSize: { xs: '1.15rem', sm: '1.35rem', md: '1.5rem' },
-                fontWeight: 700,
+                fontSize: { xs: '1.25rem', sm: '1.6rem', md: '1.8rem' },
+                fontWeight: 800,
                 color: 'text.primary',
-                lineHeight: 1.15,
+                lineHeight: 1.1,
               }}
             >
               <AnimatedCounter value={stat.value} suffix={stat.suffix} />
             </Typography>
             <Typography
               sx={{
-                fontSize: { xs: '0.62rem', sm: '0.72rem' },
-                fontWeight: 600,
+                fontSize: { xs: '0.62rem', sm: '0.75rem' },
+                fontWeight: 700,
                 color: 'text.secondary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                lineHeight: 1.25,
-                mt: 0.25,
+                letterSpacing: '0.1em',
+                lineHeight: 1.3,
+                mt: 0.5,
               }}
             >
               {stat.label}
@@ -141,6 +143,8 @@ const SimpleStats: React.FC = () => {
 };
 
 /* ─── Main Hero component ─────────────────────────────────────────────────── */
+const words = ['Smarter Future', 'Secure Enterprise', 'Scalable AI Agents', 'Accelerated Growth'];
+
 export interface HeroProps {
   subheadline?: string;
   primaryCtaText?: string;
@@ -157,6 +161,15 @@ const Hero: React.FC<HeroProps> = ({
   const theme = useTheme();
   const isLightMode = theme.palette.mode === 'light';
 
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setHeadlineIndex((prev) => (prev + 1) % words.length);
+    }, 3800);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <Box
       ref={ref}
@@ -164,24 +177,30 @@ const Hero: React.FC<HeroProps> = ({
         position: 'relative',
         overflow: 'hidden',
         backgroundColor: 'transparent',
-        minHeight: 'clamp(500px, 65vh, 750px)',
+        minHeight: { xs: 'auto', md: 'clamp(550px, 75vh, 850px)' },
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'center',
+        justifyContent: 'center',
+        py: { xs: 10, md: 0 },
       }}
     >
-      {/* Premium background radial glow and mask-grid */}
+      {/* Background gradients/grids */}
       <HeroBackground isLightMode={isLightMode} />
 
-      {/* Content wrapper with gentle animation */}
-      <motion.div style={{ y, opacity, width: '100%' }}>
-        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 15 }, pb: { xs: 6, md: 9 } }}>
+      {/* Content layout */}
+      <motion.div style={{ y, opacity, width: '100%', zIndex: 2 }}>
+        <Container maxWidth="lg" sx={{ pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
           <Box
             component={motion.div}
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            sx={{ textAlign: 'center' }}
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
           >
             {/* Pill Badge */}
             <motion.div variants={itemUp}>
@@ -194,13 +213,14 @@ const Hero: React.FC<HeroProps> = ({
                   gap: 1.2,
                   px: 2.2,
                   py: 0.75,
-                  mb: 3.5,
+                  mb: 4,
                   borderRadius: '999px',
                   border: isLightMode ? '1px solid rgba(0, 124, 196, 0.15)' : '1px solid rgba(255, 255, 255, 0.08)',
                   backgroundColor: isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.03)',
                   backdropFilter: 'blur(12px)',
                   cursor: 'default',
-                  transition: 'border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease',
+                  transition: 'all 0.3s ease',
+                  boxShadow: `0 4px 12px ${isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(0, 0, 0, 0.15)'}`,
                   '&:hover': {
                     borderColor: isLightMode ? 'rgba(0, 124, 196, 0.3)' : 'rgba(255, 255, 255, 0.15)',
                     boxShadow: isLightMode ? '0 0 16px rgba(0, 124, 196, 0.08)' : '0 0 16px rgba(255, 255, 255, 0.04)',
@@ -217,7 +237,7 @@ const Hero: React.FC<HeroProps> = ({
                   sx={{
                     color: isLightMode ? '#0063A6' : '#66B6E5',
                     fontSize: '0.75rem',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: '0.08em',
                   }}
                 >
@@ -231,35 +251,47 @@ const Hero: React.FC<HeroProps> = ({
               <Typography
                 component="h1"
                 sx={{
-                  fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
-                  fontWeight: 800,
-                  lineHeight: 1.12,
+                  fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' },
+                  fontWeight: 900,
+                  lineHeight: 1.15,
                   letterSpacing: '-0.03em',
-                  mb: 3,
+                  mb: 3.5,
                   color: 'text.primary',
                 }}
               >
                 Building Intelligent Solutions
                 <br />
+                for a{' '}
                 <Box
                   component="span"
                   sx={{
-                    background: isLightMode
-                      ? 'linear-gradient(120deg, #0063A6, #007CC4, #2693D4)'
-                      : 'linear-gradient(120deg, #89CAF0, #66B6E5, #007CC4)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                    backgroundSize: '200%',
-                    animation: 'shimmer 5s ease infinite',
-                    display: 'inline',
-                    '@keyframes shimmer': {
-                      '0%': { backgroundPosition: '0%' },
-                      '100%': { backgroundPosition: '200%' },
-                    },
+                    display: 'inline-flex',
+                    position: 'relative',
+                    minWidth: { xs: 200, sm: 260, md: 350 },
+                    justifyContent: 'center',
                   }}
                 >
-                  for a Smarter Future
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={headlineIndex}
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -15 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      style={{
+                        background: isLightMode
+                          ? 'linear-gradient(120deg, #0063A6, #007CC4, #2693D4)'
+                          : 'linear-gradient(120deg, #89CAF0, #66B6E5, #007CC4)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        backgroundClip: 'text',
+                        backgroundSize: '200%',
+                        display: 'inline-block',
+                      }}
+                    >
+                      {words[headlineIndex]}
+                    </motion.span>
+                  </AnimatePresence>
                 </Box>
               </Typography>
             </motion.div>
@@ -268,12 +300,11 @@ const Hero: React.FC<HeroProps> = ({
             <motion.div variants={itemUp}>
               <Typography
                 sx={{
-                  maxWidth: '620px',
-                  mx: 'auto',
-                  fontSize: { xs: '0.95rem', sm: '1.05rem', md: '1.1rem' },
-                  lineHeight: 1.6,
+                  maxWidth: '650px',
+                  fontSize: { xs: '1.02rem', sm: '1.1rem', md: '1.15rem' },
+                  lineHeight: 1.65,
                   color: 'text.secondary',
-                  mb: 4.5,
+                  mb: 5,
                 }}
               >
                 {subheadline}
@@ -282,7 +313,7 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* CTA Buttons */}
             <motion.div variants={itemUp}>
-              <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'nowrap', justifyContent: 'center', gap: 1.5, mb: 1 }}>
+              <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'nowrap', gap: 2, mb: 1, justifyContent: 'center' }}>
                 <Button
                   component={RouterLink}
                   to="/contact"
@@ -292,9 +323,9 @@ const Hero: React.FC<HeroProps> = ({
                   sx={{
                     flex: 'none',
                     width: { xs: 145, sm: 200 },
-                    height: { xs: 44, sm: 54 },
+                    height: { xs: 46, sm: 54 },
                     borderRadius: '999px',
-                    fontSize: { xs: '0.8rem', sm: '0.95rem' },
+                    fontSize: { xs: '0.85rem', sm: '0.95rem' },
                     fontWeight: 700,
                     backgroundColor: '#007CC4',
                     color: '#FFFFFF',
@@ -310,7 +341,7 @@ const Hero: React.FC<HeroProps> = ({
                       boxShadow: '0 6px 20px rgba(0, 124, 196, 0.4)',
                       transform: 'translateY(-2px)',
                     },
-                    transition: 'all 0.2s ease',
+                    transition: 'all 0.25s ease',
                   }}
                 >
                   {primaryCtaText}
@@ -323,13 +354,14 @@ const Hero: React.FC<HeroProps> = ({
                   sx={{
                     flex: 'none',
                     width: { xs: 145, sm: 200 },
-                    height: { xs: 44, sm: 54 },
+                    height: { xs: 46, sm: 54 },
                     borderRadius: '999px',
-                    fontSize: { xs: '0.8rem', sm: '0.95rem' },
-                    fontWeight: 600,
+                    fontSize: { xs: '0.85rem', sm: '0.95rem' },
+                    fontWeight: 700,
                     borderColor: isLightMode ? 'rgba(0, 124, 196, 0.25)' : 'rgba(255, 255, 255, 0.12)',
                     color: isLightMode ? '#007CC4' : '#FFFFFF',
-                    backgroundColor: 'transparent',
+                    backgroundColor: isLightMode ? 'transparent' : 'rgba(255, 255, 255, 0.02)',
+                    backdropFilter: 'blur(10px)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -341,7 +373,7 @@ const Hero: React.FC<HeroProps> = ({
                       backgroundColor: isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.04)',
                       transform: 'translateY(-2px)',
                     },
-                    transition: 'all 0.2s ease',
+                    transition: 'all 0.25s ease',
                   }}
                 >
                   Explore our work
@@ -362,7 +394,7 @@ const Hero: React.FC<HeroProps> = ({
           bottom: 0,
           left: 0,
           right: 0,
-          height: '150px',
+          height: '120px',
           zIndex: 1,
           background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
           pointerEvents: 'none',

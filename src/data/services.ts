@@ -41,9 +41,9 @@ export const servicesData: ServiceData[] = [
   {
     key: 'application-development',
     title: 'Custom Application Development',
-    tagline: 'Transforming Ideas into Marketable Products',
+    tagline: 'Transforming Ideas into Market-Ready Products',
     description:
-      'Bringing a product to market is a key strategy for enhancing profits and extending a brand\'s reach for clients and businesses alike. Nevertheless, navigating the intricate process of transforming an idea into a viable, marketable product can be challenging.\n\nOur role is to assist businesses in this transformative journey, seamlessly transitioning ideas into marketable products. We provide comprehensive application development services, encompassing planning, design, and ongoing application management throughout the entire lifecycle.',
+      'We transform your ideas into scalable, market-ready applications with end-to-end development—from strategy and design to deployment and ongoing support.',
     badge: 'Application',
     bullets: [
       'Discovery & product strategy',
@@ -58,7 +58,7 @@ export const servicesData: ServiceData[] = [
     title: 'Mobile & Web Application Development',
     tagline: 'Complete Lifecycle App Design, Integration & Administration',
     description:
-      'We offer comprehensive services covering the complete lifecycle of application design, integration, and administration. Whether it\'s a consumer-focused app or a transformative enterprise-class solution, our business oversees every facet of the mobile app development process – from initial inspiration and concept to delivery and ongoing support.\n\nWith over a decade of experience, our mobile app developers specialize in crafting solutions that meet market demands, enhance corporate brand identities, and drive company growth.',
+      'Delivering end-to-end mobile and web application development, from concept and design to deployment and ongoing support, with scalable solutions tailored to business needs.',
     badge: 'Development',
     bullets: [
       'Responsive native iOS & Android apps',
@@ -73,7 +73,7 @@ export const servicesData: ServiceData[] = [
     title: 'Managed Services',
     tagline: 'Strategic IT Reliability, Cost-Effectiveness & Agility',
     description:
-      'Managed IT services represent a strategic approach to ensuring the reliability, cost-effectiveness, and relevance of your IT infrastructure and applications in response to evolving business needs.\n\nA Managed Service Provider (MSP) is an external entity tasked with remotely overseeing an end-IT user\'s infrastructure and applications. SMBs, charitable organizations, and government entities often engage MSPs to handle a specific set of ongoing management tasks.',
+      'End-to-end managed services that ensure your IT infrastructure remains secure, scalable, and high-performing through continuous monitoring, maintenance, and expert management.',
     badge: 'Managed',
     bullets: [
       'Network & infrastructure management',
@@ -88,7 +88,7 @@ export const servicesData: ServiceData[] = [
     title: 'Data Services',
     tagline: 'Empowering Businesses with Intelligent Data Management',
     description:
-      'In the realm of IT, data services pertain to external services that assist clients in effectively managing their data. This term is often synonymous with "data as a service" (DaaS), referring to web-delivered services offered by cloud vendors that perform various operations on data.\n\nA diverse array of data services exists, ranging from constructing a central data center repository to aggregating data from multiple components within an architecture.',
+      'Providing scalable data solutions that simplify data management, improve accessibility, and empower organizations with actionable insights for smarter decisions.',
     badge: 'Data',
     bullets: [
       'Central data repository design',
@@ -103,7 +103,7 @@ export const servicesData: ServiceData[] = [
     title: 'IoT Development Services',
     tagline: 'Harnessing the Complete Potential of the Internet of Things',
     description:
-      'We offer comprehensive IoT development services across various sectors and industries, enabling businesses to harness the complete potential of the Internet of Things.\n\nOur services encompass a broad spectrum, including middleware engineering, IoT data pipeline design, and the creation of sleek and functional web and mobile applications for users of interconnected systems.',
+      'Building scalable IoT solutions that integrate smart devices, automate processes, and deliver secure, data-driven experiences across industries.',
     badge: 'IoT',
     bullets: [
       'Middleware engineering & IoT pipelines',
@@ -118,7 +118,7 @@ export const servicesData: ServiceData[] = [
     title: 'Intelligent Automation & AI Services',
     tagline: 'Advanced, Purpose-Driven Automation and Intelligence Layers',
     description:
-      'We build advanced, purpose-driven automation and intelligence layers that work seamlessly across your existing technology ecosystem. Our focus is not just on what\'s possible — but what\'s most impactful for your business.',
+      'Empowering businesses with intelligent automation and AI solutions that optimize workflows, reduce manual effort, and drive innovation at scale.',
     badge: 'AI',
     bullets: [
       'AI-driven business intelligence',
@@ -133,7 +133,7 @@ export const servicesData: ServiceData[] = [
     title: 'Digital Marketing Solutions',
     tagline: 'Drive Results with Data-Driven Digital Marketing',
     description:
-      'In today\'s digital-first world, visibility is everything. At Aanseaa tech, we offer end-to-end digital marketing services designed to boost your brand presence, generate leads, and increase revenue — all powered by strategy, creativity, and technology.\n\nWhether you\'re launching a product, scaling your business, or rebranding, our digital marketing experts help you stand out in a crowded market.',
+      'Delivering data-driven digital marketing solutions that strengthen brand visibility, generate qualified leads, and accelerate business growth across digital channels.',
     badge: 'Marketing',
     bullets: [
       'Search Engine Optimization (SEO)',
@@ -148,7 +148,7 @@ export const servicesData: ServiceData[] = [
     title: 'Cybersecurity Services',
     tagline: 'Protect What Matters Most – Your Data, People, and Reputation',
     description:
-      'In an era of growing digital threats, cybersecurity is not optional — it\'s essential. We offer comprehensive cybersecurity solutions that help businesses prevent breaches, mitigate risks, and ensure compliance with global standards.\n\nWhether you\'re a startup or an enterprise, our tailored cybersecurity services secure your systems, data, and operations — so you can innovate without fear.',
+      'Advanced cybersecurity solutions designed to protect systems, secure digital assets, and minimize cyber risks through proactive threat detection and continuous protection.',
     badge: 'Security',
     bullets: [
       'Vulnerability Assessment & Penetration Testing (VAPT)',
@@ -163,7 +163,7 @@ export const servicesData: ServiceData[] = [
     title: 'UI/UX Design Services',
     tagline: 'Intuitive Design. Exceptional Experience. Real Results.',
     description:
-      'We don\'t just design interfaces — we craft digital journeys that feel natural, look elegant, and function flawlessly. Our UI/UX solutions focus on aligning user behavior with business objectives, ensuring every interaction adds value.\n\nFrom discovery workshops to final design handoffs, we help bring your product vision to life through human-centered design.',
+      'Crafting intuitive UI/UX solutions that enhance user experiences, improve usability, and transform ideas into seamless digital products.',
     badge: 'Design',
     bullets: [
       'User Research & Strategy',
@@ -178,7 +178,7 @@ export const servicesData: ServiceData[] = [
     title: 'QA & Automation Services',
     tagline: 'Build Faster. Test Smarter. Deliver Quality at Scale.',
     description:
-      'In today\'s agile-driven world, software quality can\'t be an afterthought. Our technology experts provide end-to-end Quality Assurance (QA) and Test Automation services tailored to your product, tech stack, and release velocity.\n\nOur focus is on early defect detection, test coverage, and seamless integration into your development pipeline.',
+      'Scalable QA and test automation services that strengthen software performance, reduce release risks, and support faster, more confident deployments.',
     badge: 'QA',
     bullets: [
       'Functional & Manual Testing',
@@ -193,7 +193,7 @@ export const servicesData: ServiceData[] = [
     title: 'DevOps and Cloud Services',
     tagline: 'Enhance Agility, Reduce Time to Market & Improve Efficiency',
     description:
-      'Empower your company with cloud and DevOps solutions to enhance agility, reduce time to market, and improve overall efficiency.\n\nDevOps, as a software engineering methodology, synergizes seamlessly with cloud computing. In a DevOps environment, developers collaborate with various teams, including IT operations, fostering a cohesive approach. Going beyond the realms of continuous integration and continuous delivery (CI/CD), DevOps facilitates near-instantaneous deployment of cloud products and services.',
+      'Accelerating digital transformation with cloud and DevOps services that enhance collaboration, automate workflows, and ensure reliable software delivery.',
     badge: 'Cloud',
     bullets: [
       'CI/CD pipeline design & automation',
@@ -208,7 +208,7 @@ export const servicesData: ServiceData[] = [
     title: 'Staff Augmentation',
     tagline: 'Access Ready-to-Deploy Developers for Your Project',
     description:
-      'Access ready-to-deploy developers tailored to meet your project\'s specific requirements.\n\nRecognizing the myriad challenges inherent in IT projects, we offer assistance through our staff augmentation services, providing access to knowledgeable IT specialists. With our team\'s support, you can trust that your projects will be completed on time and within budget.',
+      'Flexible staff augmentation services that connect your business with experienced technology professionals to scale teams and deliver projects efficiently.',
     badge: 'Teams',
     bullets: [
       'Dedicated software development specialists',

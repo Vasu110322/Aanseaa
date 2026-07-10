@@ -116,7 +116,7 @@ const AboutUs: React.FC = () => {
                       letterSpacing: '-0.04em',
                       lineHeight: 1.08,
                       pb: 0.5,
-                      fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
+                      fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' },
                       color: 'text.primary',
                       mb: 2.5, // Reduced from 3 to 2.5
                     }}

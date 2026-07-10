@@ -563,7 +563,8 @@ const OurServices: React.FC = () => {
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       sx={{
-        py: { xs: 4, md: 6 },
+        pt: { xs: 3, md: 4 },
+        pb: { xs: 4, md: 6 },
         backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',

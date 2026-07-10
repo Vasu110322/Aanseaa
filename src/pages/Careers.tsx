@@ -811,7 +811,7 @@ const Careers: React.FC = () => {
               sx={{
                 fontFamily: FONT,
                 fontWeight: 700,
-                fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
+                fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' },
                 letterSpacing: '-0.04em',
                 lineHeight: 1.08,
                 mb: 2,

@@ -18,8 +18,6 @@ import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettin
 import AgentGuardImg from '../../assets/AgentGuard.webp';
 import ShiftLeftImg from '../../assets/ShiftLeft.webp';
 import LangOrcImg from '../../assets/Langorc.webp';
-import PlumblineImg from '../../assets/Plumbline.png';
-import ActacladAgentGuard from '../../assets/ActacladAgentGuard.png'
 
 // Inline SVG wordmark component to handle adaptive coloring
 interface ActaCladWordmarkProps {
@@ -97,8 +95,8 @@ const ProductShowcase: React.FC = () => {
     primary: '#007CC4', // Aanseaa Blue Accent
     secondary: '#0063A6', // Secondary brand blue
     accent: '#2693D4',
-    background: isDark ? '#080F25' : '#FFFDF5', // Matching site theme background
-    card: isDark ? '#101935' : '#FFFFFF', // Pop white cards on light cream background
+    background: isDark ? '#0F172A' : '#FFFDF5', // Matching site theme background
+    card: isDark ? '#1E293B' : '#FFFFFF', // Pop white cards on light cream background
     text: isDark ? '#FFFFFF' : '#111827',
     border: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
     textMuted: isDark ? '#94A3B8' : '#5F6B84',
@@ -115,15 +113,6 @@ const ProductShowcase: React.FC = () => {
 
   // Bottom Product Suite Cards
   const productCards = [
-    {
-      name: 'AgentGuard',
-      category: 'AI Safety & Compliance',
-      description: 'Policy-aware AI governance, runtime protection, observability, and enterprise compliance.',
-      icon: SecurityOutlinedIcon,
-      color: '#C79C53',
-      glow: 'rgba(199, 156, 83, 0.15)',
-      link: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/auth/sign-in',
-    },
     {
       name: 'ShiftLeft',
       category: 'AI Quality & Productivity',
@@ -148,7 +137,8 @@ const ProductShowcase: React.FC = () => {
     <Box
       id="actaclad-showcase"
       sx={{
-        py: { xs: 8, md: 12 },
+        pt: { xs: 6, md: 9 },
+        pb: { xs: 4, md: 5 },
         backgroundColor: modeColors.background,
         position: 'relative',
         overflow: 'hidden',
@@ -159,41 +149,11 @@ const ProductShowcase: React.FC = () => {
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
 
-        {/* Section Header */}
-        <Box sx={{ mb: { xs: 5, md: 7 }, textAlign: 'left', maxWidth: 860 }}>
-          <Typography
-            component="span"
-            sx={eyebrowSx}
-          >
-            PART OF THE AANSEAA ECOSYSTEM
-          </Typography>
-
-          <Box
-            component={motion.div}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            sx={{
-              display: 'flex',
-              justifyContent: 'flex-start',
-              alignItems: 'center',
-              mb: 0,
-              mt: 1,
-            }}
-          >
-            <ActaCladWordmark
-              isDark={isDark}
-              height={{ xs: 35, sm: 44, md: 52 }}
-            />
-          </Box>
-        </Box>
-
         {/* Two-Column Hero Showcase */}
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            gridTemplateColumns: { xs: '1fr', md: '4.2fr 5.8fr' },
             gap: { xs: 6, lg: 8 },
             alignItems: 'center',
             mb: { xs: 6, md: 8 },
@@ -208,17 +168,46 @@ const ProductShowcase: React.FC = () => {
             whileInView="visible"
             viewport={{ once: true }}
           >
+            {/* Section Header */}
+            <Box sx={{ mb: { xs: 3, md: 4 }, textAlign: 'left', maxWidth: 860 }}>
+              <Typography
+                component="span"
+                sx={eyebrowSx}
+              >
+                PART OF THE AANSEAA ECOSYSTEM
+              </Typography>
+
+              <Box
+                component={motion.div}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'flex-start',
+                  alignItems: 'center',
+                  mb: 0,
+                  mt: 1,
+                }}
+              >
+                <ActaCladWordmark
+                  isDark={isDark}
+                  height={{ xs: 24, sm: 30, md: 36 }}
+                />
+              </Box>
+            </Box>
 
             <Typography
               variant="body1"
               sx={{
                 color: modeColors.textMuted,
                 lineHeight: 1.7,
-                mb: 4.5,
+                mb: 3,
                 fontSize: '1.02rem',
               }}
             >
-              ActaClad delivers a comprehensive platform for managing the safety, reliability, and lifecycle of Agentic AI. We empower enterprises with modular tools to evaluate, protect, and orchestrate AI applications securely.
+              ActaClad, an Aanseaa Group company, empowers enterprises with <Box component="span" sx={{ fontWeight: 700, color: modeColors.primary }}>AgentGuard</Box>, a unified platform for securing, monitoring, and governing Agentic AI. It enables organizations to deploy production-ready AI agents with confidence.
             </Typography>
 
             {/* Feature Icons Grid */}
@@ -226,8 +215,8 @@ const ProductShowcase: React.FC = () => {
               sx={{
                 display: 'grid',
                 gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
-                gap: 3.5,
-                mb: 5,
+                gap: 2,
+                mb: 3.5,
               }}
             >
               {leftFeatures.map((feat) => {
@@ -238,8 +227,8 @@ const ProductShowcase: React.FC = () => {
                     sx={{
                       display: 'flex',
                       gap: 2,
-                      alignItems: 'flex-start',
-                      p: 1.5,
+                      alignItems: 'center',
+                      p: 0.75,
                       borderRadius: '12px',
                       transition: 'all 0.2s ease',
                       '&:hover': {
@@ -264,15 +253,9 @@ const ProductShowcase: React.FC = () => {
                     <Box>
                       <Typography
                         variant="subtitle2"
-                        sx={{ fontWeight: 700, color: modeColors.text, mb: 0.25 }}
+                        sx={{ fontWeight: 700, color: modeColors.text }}
                       >
                         {feat.title}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{ color: modeColors.textMuted, fontSize: '0.85rem', lineHeight: 1.4 }}
-                      >
-                        {feat.desc}
                       </Typography>
                     </Box>
                   </Box>
@@ -281,7 +264,7 @@ const ProductShowcase: React.FC = () => {
             </Box>
 
             {/* CTA Buttons & Trust Text */}
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, alignItems: 'center' }}>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
               <Button
                 variant="contained"
                 component="a"
@@ -307,23 +290,20 @@ const ProductShowcase: React.FC = () => {
               >
                 Explore Actaclad
               </Button>
+              <Typography
+                variant="caption"
+                sx={{
+                  color: modeColors.textMuted,
+                  fontSize: '0.82rem',
+                  fontStyle: 'italic',
+                }}
+              >
+                Trusted by enterprises building Agentic AI.
+              </Typography>
             </Box>
-
-            <Typography
-              variant="caption"
-              sx={{
-                display: 'block',
-                mt: 3.5,
-                color: modeColors.textMuted,
-                fontSize: '0.82rem',
-                fontStyle: 'italic',
-              }}
-            >
-              Trusted by enterprises building Agentic AI.
-            </Typography>
           </Box>
 
-          {/* Right Column (50%) - Stacked Mockup Images */}
+          {/* Right Column (58%) - AgentGuard Mockup Image */}
           <Box
             component={motion.div}
             variants={revealUp}
@@ -331,15 +311,11 @@ const ProductShowcase: React.FC = () => {
             whileInView="visible"
             viewport={{ once: true }}
             sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 4,
               width: '100%',
-              maxWidth: 650,
+              maxWidth: 780,
               ml: { md: 'auto' },
             }}
           >
-            {/* First Image: AgentGuard Mockup */}
             <Box
               sx={{
                 width: '100%',
@@ -356,35 +332,8 @@ const ProductShowcase: React.FC = () => {
             >
               <Box
                 component="img"
-                src={ActacladAgentGuard}
+                src={AgentGuardImg}
                 alt="AgentGuard Dashboard Mockup"
-                sx={{
-                  width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                }}
-              />
-            </Box>
-
-            {/* Second Image: Plumbline Mockup */}
-            <Box
-              sx={{
-                width: '100%',
-                borderRadius: '20px',
-                border: `1.5px solid ${modeColors.border}`,
-                boxShadow: isDark ? '0 25px 60px -15px rgba(0,0,0,0.6)' : '0 25px 60px -15px rgba(0,0,0,0.08)',
-                overflow: 'hidden',
-                transition: 'all 0.3s ease',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: isDark ? '0 30px 70px -10px rgba(0,0,0,0.7)' : '0 30px 70px -10px rgba(0,0,0,0.12)',
-                },
-              }}
-            >
-              <Box
-                component="img"
-                src={PlumblineImg}
-                alt="Plumbline Dashboard Mockup"
                 sx={{
                   width: '100%',
                   height: 'auto',
@@ -430,6 +379,37 @@ const ProductShowcase: React.FC = () => {
                 Product Suite
               </Box>
             </Typography>
+            <Typography
+              variant="body1"
+              sx={{
+                color: modeColors.textMuted,
+                lineHeight: 1.7,
+                fontSize: '1.02rem',
+                mt: 1.8,
+              }}
+            >
+              Build intelligent Agentic AI faster with{' '}
+              <Box
+                component="span"
+                sx={{
+                  color: modeColors.primary,
+                  fontWeight: 700,
+                }}
+              >
+                ShiftLeft
+              </Box>{' '}
+              and{' '}
+              <Box
+                component="span"
+                sx={{
+                  color: modeColors.primary,
+                  fontWeight: 700,
+                }}
+              >
+                Langorc
+              </Box>
+              , Aanseaa's powerful no-code AI platforms.
+            </Typography>
           </Box>
 
           {/* Tabs Navigation Bar */}
@@ -461,13 +441,13 @@ const ProductShowcase: React.FC = () => {
                     borderColor: isActive
                       ? prod.color
                       : isDark
-                      ? 'rgba(255, 255, 255, 0.08)'
-                      : 'rgba(0, 0, 0, 0.08)',
+                        ? 'rgba(255, 255, 255, 0.08)'
+                        : 'rgba(0, 0, 0, 0.08)',
                     backgroundColor: isActive
                       ? `${prod.color}10`
                       : isDark
-                      ? '#111827'
-                      : '#FFFFFF',
+                        ? '#111827'
+                        : '#FFFFFF',
                     color: isActive ? prod.color : 'text.secondary',
                     cursor: 'pointer',
                     fontWeight: 600,
@@ -492,14 +472,12 @@ const ProductShowcase: React.FC = () => {
           {/* Active Product Panel */}
           {productCards.map((prod, idx) => {
             if (activeTab !== idx) return null;
-            
+
             // Map visual mockups
-            const mockupImg = idx === 0 ? AgentGuardImg : idx === 1 ? ShiftLeftImg : LangOrcImg;
+            const mockupImg = prod.name === 'ShiftLeft' ? ShiftLeftImg : LangOrcImg;
 
             // Map bullet features
-            const features = idx === 0 
-              ? ['Real-time AI Guardrails', 'Automated Policy Auditing', 'Observability & Compliance Reports']
-              : idx === 1
+            const features = prod.name === 'ShiftLeft'
               ? ['No-Code AI Agent Builder', 'Workflow Automation', 'Enterprise Integrations']
               : ['Multi-Agent Flow Orchestration', 'Enterprise API Integration', 'Intelligent Query Routing'];
 
@@ -512,7 +490,7 @@ const ProductShowcase: React.FC = () => {
                 transition={{ duration: 0.45 }}
                 sx={{
                   display: 'grid',
-                  gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' },
+                  gridTemplateColumns: { xs: '1fr', md: '1fr 1.25fr' },
                   gap: { xs: 4, md: 5 },
                   alignItems: 'center',
                   backgroundColor: isDark ? 'rgba(17, 24, 39, 0.35)' : 'rgba(255, 255, 255, 0.35)',
@@ -619,7 +597,7 @@ const ProductShowcase: React.FC = () => {
                       transition: 'all 0.2s ease',
                     }}
                   >
-                  {prod.name}
+                    {prod.name}
                   </Button>
                 </Box>
 

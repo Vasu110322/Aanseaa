@@ -16,7 +16,6 @@ import { keyframes } from '@mui/system';
 import { motion } from 'framer-motion';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import LocalHospitalOutlinedIcon from '@mui/icons-material/LocalHospitalOutlined';
 import DirectionsCarFilledOutlinedIcon from '@mui/icons-material/DirectionsCarFilledOutlined';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
@@ -239,7 +238,7 @@ const Products: React.FC = () => {
             variant="h1"
             sx={{
               fontFamily: FONT,
-              fontSize: { xs: '1.9rem', sm: '2.6rem', md: '3.4rem', lg: '4.0rem' },
+              fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' },
               fontWeight: 700,
               lineHeight: 1.08,
               letterSpacing: '-0.04em',
@@ -464,16 +463,7 @@ const Products: React.FC = () => {
                   />
                 </Box>
 
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
-                  <Button
-                    variant="contained"
-                    color="secondary"
-                    endIcon={<ArrowForwardIcon />}
-                    href="/contact"
-                    sx={{ px: 2.15, py: 0.88 }}
-                  >
-                    View Details
-                  </Button>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 2, flexWrap: 'wrap' }}>
                   <Stack direction="row" spacing={1}>
                     <IconButton aria-label="Previous product" onClick={goPrev} sx={{ width: 38, height: 38, border: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }}>
                       <ChevronLeftIcon />

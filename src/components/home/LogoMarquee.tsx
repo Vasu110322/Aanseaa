@@ -14,8 +14,6 @@ import savicLogo from '../../assets/clients/Savic.webp';
 import techMahindraLogo from '../../assets/clients/Tech_Mahindra.webp';
 import xactlyLogo from '../../assets/clients/Xactly.webp';
 import agilitweLogo from '../../assets/clients/agilitwe.webp';
-import baxterLogo from '../../assets/clients/baxter.webp';
-import dexigaLogo from '../../assets/clients/dexiga.webp';
 import finderecLogo from '../../assets/clients/finderec.webp';
 import powerschoolLogo from '../../assets/clients/powerschool.webp';
 import solarsysLogo from '../../assets/clients/solarsys.webp';
@@ -34,8 +32,6 @@ const clients = [
   { name: 'Tech Mahindra', logo: techMahindraLogo, scale: 0.75 }, // Very wide logo, needs reduction to not look huge
   { name: 'Xactly', logo: xactlyLogo, scale: 0.5 }, // Wide logo, needs slight reduction
   { name: 'Agilite Group', logo: agilitweLogo, scale: 2.0 }, // agilitwe is compact icon+text (square)
-  { name: 'Baxter', logo: baxterLogo, scale: 1.5 }, // slightly taller aspect ratio
-  { name: 'Dexiga', logo: dexigaLogo, scale: 1.25 }, // Square logo, needs scale to match visual weight
   { name: 'FindeRec', logo: finderecLogo, scale: 1.3 }, // finderec has high padding, needs scale up
   { name: 'PowerSchool', logo: powerschoolLogo, scale: 2.0 },
   { name: 'Solarsys', logo: solarsysLogo, scale: 1.75, filter: (theme: Theme) => theme.palette.mode === 'light' ? 'brightness(0)' : 'brightness(0) invert(1)' }, // solarsys square badge makes it smaller
@@ -45,7 +41,7 @@ const clients = [
 
 const LogoChip: React.FC<{ logo: string; name: string; scale?: number; filter?: string | ((theme: Theme) => string) }> = ({ logo, name, scale = 1.0, filter }) => {
   const theme = useTheme();
-  
+
   // Resolve filter based on light/dark mode
   const resolvedFilter = filter
     ? (typeof filter === 'function' ? filter(theme) : filter)
