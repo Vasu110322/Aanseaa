@@ -57,38 +57,38 @@ const SimpleStats: React.FC = () => {
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
       sx={{
         width: '100%',
-        maxWidth: 960,
+        maxWidth: 720,
         mx: 'auto',
-        mt: { xs: 8, md: 10 },
-        px: { xs: 3, sm: 5, md: 6 },
-        py: { xs: 3, sm: 4 },
-        borderRadius: '32px',
+        mt: { xs: 5, md: 7 },
+        px: { xs: 2, sm: 3.5, md: 4 },
+        py: { xs: 1.5, sm: 2 },
+        borderRadius: '20px',
         backgroundColor: isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(15, 23, 42, 0.3)',
         backdropFilter: 'blur(30px)',
         border: `1.5px solid ${isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.05)'}`,
         boxShadow: isLight
-          ? '0 20px 50px -15px rgba(0, 124, 196, 0.05)'
-          : '0 30px 60px -20px rgba(0, 0, 0, 0.35)',
+          ? '0 15px 35px -10px rgba(0, 124, 196, 0.04)'
+          : '0 20px 40px -15px rgba(0, 0, 0, 0.25)',
         display: 'flex',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        gap: { xs: 2, sm: 4 },
+        gap: { xs: 1, sm: 2 },
       }}
     >
       {stats.map((stat, index) => (
         <Box
           key={stat.label}
           component={motion.div}
-          whileHover={{ y: -4 }}
+          whileHover={{ y: -3 }}
           sx={{
             display: 'flex',
             flexDirection: { xs: 'column', sm: 'row' },
             alignItems: 'center',
             justifyContent: 'center',
-            gap: { xs: 1, sm: 2.5 },
+            gap: { xs: 0.75, sm: 1.75 },
             flex: 1,
-            px: { xs: 1, sm: 2 },
+            px: { xs: 0.5, sm: 1 },
             borderRight: index === stats.length - 1
               ? 'none'
               : `1px solid ${isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.08)'}`
@@ -99,22 +99,22 @@ const SimpleStats: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: { xs: 40, sm: 48 },
-              height: { xs: 40, sm: 48 },
-              borderRadius: '14px',
+              width: { xs: 32, sm: 38 },
+              height: { xs: 32, sm: 38 },
+              borderRadius: '10px',
               backgroundColor: isLight ? 'rgba(0, 124, 196, 0.06)' : 'rgba(102, 182, 229, 0.08)',
               color: isLight ? '#007CC4' : '#66B6E5',
               flexShrink: 0,
-              boxShadow: `0 4px 12px ${isLight ? 'rgba(0, 124, 196, 0.04)' : 'rgba(102, 182, 229, 0.02)'}`,
+              boxShadow: `0 4px 10px ${isLight ? 'rgba(0, 124, 196, 0.03)' : 'rgba(102, 182, 229, 0.01)'}`,
               transition: 'all 0.3s ease',
             }}
           >
-            {React.cloneElement(stat.icon, { sx: { fontSize: { xs: '1.2rem', sm: '1.45rem' } } })}
+            {React.cloneElement(stat.icon, { sx: { fontSize: { xs: '0.95rem', sm: '1.25rem' } } })}
           </Box>
           <Box sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
             <Typography
               sx={{
-                fontSize: { xs: '1.25rem', sm: '1.6rem', md: '1.8rem' },
+                fontSize: { xs: '1.05rem', sm: '1.3rem', md: '1.4rem' },
                 fontWeight: 800,
                 color: 'text.primary',
                 lineHeight: 1.1,
@@ -124,13 +124,13 @@ const SimpleStats: React.FC = () => {
             </Typography>
             <Typography
               sx={{
-                fontSize: { xs: '0.62rem', sm: '0.75rem' },
+                fontSize: { xs: '0.58rem', sm: '0.64rem' },
                 fontWeight: 700,
                 color: 'text.secondary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                lineHeight: 1.3,
-                mt: 0.5,
+                letterSpacing: '0.08em',
+                lineHeight: 1.2,
+                mt: 0.25,
               }}
             >
               {stat.label}
@@ -181,7 +181,7 @@ const Hero: React.FC<HeroProps> = ({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        py: { xs: 10, md: 0 },
+        py: { xs: 4, md:0 },
       }}
     >
       {/* Background gradients/grids */}
@@ -189,7 +189,7 @@ const Hero: React.FC<HeroProps> = ({
 
       {/* Content layout */}
       <motion.div style={{ y, opacity, width: '100%', zIndex: 2 }}>
-        <Container maxWidth="lg" sx={{ pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
+        <Container maxWidth="lg" sx={{ pt: { xs: 8, md: 15 }, pb: { xs: 2, md: 6 } }}>
           <Box
             component={motion.div}
             variants={containerVariants}
