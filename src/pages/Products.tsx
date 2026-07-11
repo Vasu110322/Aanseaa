@@ -25,13 +25,13 @@ import LocalGroceryStoreOutlinedIcon from '@mui/icons-material/LocalGroceryStore
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 const FONT = '"Plus Jakarta Sans", sans-serif';
 
-const healthcareImg = '/images/Product_Images/healthcare.webp';
-const rentalCarImg = '/images/Product_Images/rental-car.webp';
-const ecommerceImg = '/images/Product_Images/ecommerce.webp';
-const homeRentalImg = '/images/Product_Images/home-rental.webp';
-const restaurantImg = '/images/Product_Images/restaurant.webp';
-const groceryImg = '/images/Product_Images/grocery.webp';
-const aiDoctorImg = '/images/Product_Images/ai-doctor.webp';
+import healthcareImg from '../assets/Product_Images/healthcare.webp';
+import rentalCarImg from '../assets/Product_Images/rental-car.webp';
+import ecommerceImg from '../assets/Product_Images/ecommerce.webp';
+import homeRentalImg from '../assets/Product_Images/home-rental.webp';
+import restaurantImg from '../assets/Product_Images/restaurant.webp';
+import groceryImg from '../assets/Product_Images/grocery.webp';
+import aiDoctorImg from '../assets/Product_Images/ai-doctor.webp';
 
 type Product = {
   key: string;
@@ -211,10 +211,10 @@ const Products: React.FC = () => {
                 width: 6,
                 height: 6,
                 borderRadius: '50%',
-                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                 animation: 'pringRingProducts 2s ease-out infinite',
                 '@keyframes pringRingProducts': {
-                  '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                  '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
                   '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
                   '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                 }
@@ -305,9 +305,9 @@ const Products: React.FC = () => {
             borderColor: 'divider',
             borderRadius: { xs: 3, md: 4 },
             overflow: 'hidden',
-            bgcolor: alpha(theme.palette.background.paper, theme.palette.mode === 'light' ? 0.72 : 0.52),
-            backdropFilter: 'blur(18px)',
-            WebkitBackdropFilter: 'blur(18px)',
+            bgcolor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
             boxShadow: theme.palette.mode === 'light'
               ? '0 26px 80px rgba(15, 23, 42, 0.08)'
               : '0 28px 90px rgba(0, 0, 0, 0.42)',
@@ -500,7 +500,11 @@ const Products: React.FC = () => {
                   p: { xs: 1.35, md: 1.45 },
                   cursor: 'pointer',
                   borderRadius: 2,
-                  bgcolor: isActive ? alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.08 : 0.14) : 'background.paper',
+                  bgcolor: (theme) => isActive
+                    ? alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.08 : 0.14)
+                    : (theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)'),
+                  backdropFilter: 'blur(20px)',
+                  WebkitBackdropFilter: 'blur(20px)',
                   borderColor: isActive ? alpha(theme.palette.primary.main, 0.38) : 'divider',
                   boxShadow: 'none',
                   transition: 'background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',

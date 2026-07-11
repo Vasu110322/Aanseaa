@@ -216,6 +216,7 @@ const TestimonialCard: React.FC<{
           fontSize: '0.86rem',
           color: 'text.primary',
           lineHeight: 1.6,
+          fontVariantLigatures: 'none',
         }}
       >
         "{text}"
@@ -330,7 +331,8 @@ const Testimonials: React.FC = () => {
                 color: 'text.secondary',
                 lineHeight: 1.7,
                 textAlign: 'left',
-                mb: 4
+                mb: 4,
+                fontVariantLigatures: 'none',
               }}
             >
               Our clients’ success stories reflect our commitment to innovation, quality, and delivering technology solutions that create measurable business impact.

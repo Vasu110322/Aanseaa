@@ -12,7 +12,7 @@ const WhoWeAreSection: React.FC = () => {
             component="section"
             sx={{
                 ...sectionSx,
-                py: { xs: 4, md: 6 },
+                py: { xs: 2, md: 6 },
                 ...sectionBgSx(theme),
             }}
         >

@@ -3,18 +3,14 @@ import {
   Box,
   Typography,
   Container,
-  Button,
   useTheme,
 } from '@mui/material';
 import { motion } from 'framer-motion';
 import { eyebrowSx, revealUp } from '../../design';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
-import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
-import AnalyticsOutlinedIcon from '@mui/icons-material/AnalyticsOutlined';
-import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
 import AgentGuardImg from '../../assets/AgentGuard.webp';
 import ShiftLeftImg from '../../assets/ShiftLeft.webp';
 import LangOrcImg from '../../assets/Langorc.webp';
@@ -85,6 +81,265 @@ const ActaCladWordmark: React.FC<ActaCladWordmarkProps> = ({ isDark, height }) =
   );
 };
 
+interface ImageScrollerProps {
+  images: string[];
+  isDark: boolean;
+  borderColor: string;
+}
+
+const ImageScroller: React.FC<ImageScrollerProps> = ({ images, isDark, borderColor }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      const index = Math.round(scrollLeft / clientWidth);
+      setActiveIndex(index);
+    }
+  };
+
+  const scrollTo = (index: number) => {
+    if (scrollRef.current) {
+      const clientWidth = scrollRef.current.clientWidth;
+      scrollRef.current.scrollTo({
+        left: index * clientWidth,
+        behavior: 'smooth',
+      });
+      setActiveIndex(index);
+    }
+  };
+
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        zIndex: 1, // Keep above background glow
+        width: '100%',
+        borderRadius: '20px',
+        border: `1.5px solid ${borderColor}`,
+        boxShadow: isDark ? '0 25px 60px -15px rgba(0,0,0,0.6)' : '0 25px 60px -15px rgba(0,0,0,0.08)',
+        overflow: 'hidden',
+        transition: 'all 0.3s ease',
+        '&:hover': {
+          transform: 'translateY(-4px)',
+          boxShadow: isDark ? '0 30px 70px -10px rgba(0,0,0,0.7)' : '0 30px 70px -10px rgba(0,0,0,0.12)',
+        },
+      }}
+    >
+      {/* Browser Header Bar */}
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 1.1,
+          px: 2.2,
+          py: 1.3,
+          backgroundColor: isDark ? 'rgba(30, 41, 59, 0.75)' : 'rgba(248, 250, 252, 0.85)',
+          borderBottom: `1.5px solid ${borderColor}`,
+          backdropFilter: 'blur(20px)',
+        }}
+      >
+        {/* Dot Controls */}
+        <Box sx={{ display: 'flex', gap: 0.8 }}>
+          <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FF5F56' }} />
+          <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FFBD2E' }} />
+          <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#27C93F' }} />
+        </Box>
+        {/* Fake URL Bar */}
+        <Box
+          sx={{
+            flex: 1,
+            mx: { xs: 2.2, sm: 6 },
+            height: 22,
+            borderRadius: '6px',
+            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.45)' : 'rgba(255, 255, 255, 0.75)',
+            border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)'}`,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '0.66rem',
+            color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)',
+            fontFamily: '"SF Pro Text", -apple-system, sans-serif',
+            letterSpacing: '0.02em',
+            userSelect: 'none',
+          }}
+        >
+          actaclad.agentguard.com
+        </Box>
+      </Box>
+      {/* Horizontal Scroll Snap Container */}
+      <Box
+        ref={scrollRef}
+        onScroll={handleScroll}
+        sx={{
+          display: 'flex',
+          overflowX: 'auto',
+          scrollSnapType: 'x mandatory',
+          scrollBehavior: 'smooth',
+          msOverflowStyle: 'none', // IE/Edge
+          scrollbarWidth: 'none', // Firefox
+          '&::-webkit-scrollbar': {
+            display: 'none', // Chrome/Safari
+          },
+        }}
+      >
+        {images.map((img, index) => (
+          <Box
+            key={index}
+            sx={{
+              flex: '0 0 100%',
+              scrollSnapAlign: 'start',
+              width: '100%',
+              display: 'block',
+            }}
+          >
+            <Box
+              component="img"
+              src={img}
+              alt={`AgentGuard Dashboard Mockup Slide ${index + 1}`}
+              sx={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                userSelect: 'none',
+              }}
+            />
+          </Box>
+        ))}
+      </Box>
+
+
+      {/* Bottom Dot Indicators */}
+      {images.length > 1 && (
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: 16,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex',
+            gap: 1,
+            zIndex: 2,
+            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.4)',
+            backdropFilter: 'blur(10px)',
+            py: 0.75,
+            px: 1.5,
+            borderRadius: '999px',
+            border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.03)'}`,
+          }}
+        >
+          {images.map((_, index) => (
+            <Box
+              key={index}
+              onClick={() => scrollTo(index)}
+              sx={{
+                width: activeIndex === index ? 16 : 6,
+                height: 6,
+                borderRadius: '999px',
+                backgroundColor: activeIndex === index
+                  ? '#c79c53' // ActaClad Gold Color
+                  : (isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.2)'),
+                cursor: 'pointer',
+                transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+              }}
+            />
+          ))}
+        </Box>
+      )}
+    </Box>
+  );
+};
+
+interface PremiumExploreButtonProps {
+  href: string;
+  label: string;
+  color?: string;
+  hoverColor?: string;
+}
+
+const PremiumExploreButton: React.FC<PremiumExploreButtonProps> = ({
+  href,
+  label,
+  color = '#c79c53',
+  hoverColor = '#e2be7a',
+}) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <Box
+      component={motion.a}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      whileTap={{ scale: 0.98 }}
+      sx={{
+        position: 'relative',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 1,
+        color: color,
+        textDecoration: 'none',
+        cursor: 'pointer',
+        py: 0.5,
+        fontWeight: 700,
+        fontSize: '1.05rem',
+        transition: 'color 0.3s ease',
+        '&:hover': {
+          color: hoverColor,
+        },
+      }}
+    >
+      {/* Button Text */}
+      <Typography
+        component="span"
+        sx={{
+          fontWeight: 700,
+          fontSize: '1.05rem',
+          letterSpacing: '0.02em',
+          userSelect: 'none',
+        }}
+      >
+        {label}
+      </Typography>
+
+      {/* Animated Arrow Icon */}
+      <Box
+        component={motion.div}
+        animate={{
+          x: isHovered ? 6 : 0,
+        }}
+        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
+        <ArrowForwardIcon sx={{ fontSize: '1.25rem' }} />
+      </Box>
+
+      {/* Underline Animation */}
+      <Box
+        component={motion.div}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: isHovered ? 1 : 0 }}
+        transition={{ duration: 0.3, ease: 'easeInOut' }}
+        sx={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: '2px',
+          backgroundColor: 'currentColor',
+          transformOrigin: 'left',
+        }}
+      />
+    </Box>
+  );
+};
+
 const ProductShowcase: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   const theme = useTheme();
@@ -103,13 +358,7 @@ const ProductShowcase: React.FC = () => {
     glow: isDark ? 'rgba(0, 124, 196, 0.15)' : 'rgba(0, 124, 196, 0.04)',
   };
 
-  // Feature Points Left Column
-  const leftFeatures = [
-    { title: 'Observability', desc: 'See every agent decision, trace, and workflow in real time.', icon: VisibilityOutlinedIcon, color: '#007CC4' },
-    { title: 'Evaluation', desc: 'Measure AI quality, reliability, and performance across every release.', icon: AnalyticsOutlinedIcon, color: '#0D9488' },
-    { title: 'Security', desc: 'Protect AI systems with guardrails, red-team testing, and runtime defense.', icon: SecurityOutlinedIcon, color: '#2693D4' },
-    { title: 'Governance', desc: 'Audit-ready policies, compliance, and enterprise AI trust.', icon: AdminPanelSettingsOutlinedIcon, color: '#7C3AED' },
-  ];
+
 
   // Bottom Product Suite Cards
   const productCards = [
@@ -119,6 +368,7 @@ const ProductShowcase: React.FC = () => {
       description: 'Improve AI quality with testing, evaluation, benchmarking, and continuous optimization.',
       icon: AutoAwesomeOutlinedIcon,
       color: '#EA580C',
+      hoverColor: '#FF7C33', // Bright Orange
       glow: 'rgba(234, 88, 12, 0.15)',
       link: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/auth/sign-in',
     },
@@ -128,6 +378,7 @@ const ProductShowcase: React.FC = () => {
       description: 'Build and orchestrate intelligent AI workflows across enterprise systems.',
       icon: AccountTreeOutlinedIcon,
       color: '#9C6644',
+      hoverColor: '#B6825F', // Bright Tan/Wood
       glow: 'rgba(156, 102, 68, 0.15)',
       link: 'https://agentgaurd-a0acc6egbhced0dc.centralindia-01.azurewebsites.net/auth/sign-in',
     },
@@ -207,89 +458,17 @@ const ProductShowcase: React.FC = () => {
                 fontSize: '1.02rem',
               }}
             >
-              ActaClad, an Aanseaa Group company, empowers enterprises with <Box component="span" sx={{ fontWeight: 700, color: modeColors.primary }}>AgentGuard</Box>, a unified platform for securing, monitoring, and governing Agentic AI. It enables organizations to deploy production-ready AI agents with confidence.
+              ActaClad, an Aanseaa Group company, empowers enterprises with <Box component="span" sx={{ fontWeight: 700, color: modeColors.primary }}>AgentGuard</Box>, a unified platform for securing, monitoring, and governing Agentic AI. Built on four core pillars—<Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Observability</Box>, <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Evaluation</Box>, <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Security</Box>, and <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Governance</Box>—it enables organizations to deploy production-ready AI agents with confidence.
             </Typography>
 
-            {/* Feature Icons Grid */}
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
-                gap: 2,
-                mb: 3.5,
-              }}
-            >
-              {leftFeatures.map((feat) => {
-                const FeatIcon = feat.icon;
-                return (
-                  <Box
-                    key={feat.title}
-                    sx={{
-                      display: 'flex',
-                      gap: 2,
-                      alignItems: 'center',
-                      p: 0.75,
-                      borderRadius: '12px',
-                      transition: 'all 0.2s ease',
-                      '&:hover': {
-                        backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-                        transform: 'translateX(4px)',
-                      },
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        display: 'grid',
-                        placeItems: 'center',
-                        p: 1,
-                        borderRadius: '10px',
-                        backgroundColor: `${feat.color}15`,
-                        color: feat.color,
-                        boxShadow: `0 4px 12px ${feat.color}08`,
-                      }}
-                    >
-                      <FeatIcon fontSize="small" />
-                    </Box>
-                    <Box>
-                      <Typography
-                        variant="subtitle2"
-                        sx={{ fontWeight: 700, color: modeColors.text }}
-                      >
-                        {feat.title}
-                      </Typography>
-                    </Box>
-                  </Box>
-                );
-              })}
-            </Box>
+
 
             {/* CTA Buttons & Trust Text */}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
-              <Button
-                variant="contained"
-                component="a"
+              <PremiumExploreButton
                 href="https://actaclad.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{
-                  backgroundColor: '#c79c53',
-                  color: '#FFFFFF',
-                  borderRadius: '999px',
-                  px: 4,
-                  py: 1.5,
-                  fontWeight: 600,
-                  fontSize: '0.95rem',
-                  textTransform: 'none',
-                  boxShadow: '0 8px 24px -6px rgba(199, 156, 83, 0.45)',
-                  '&:hover': {
-                    backgroundColor: '#b08744',
-                    boxShadow: '0 12px 30px -4px rgba(199, 156, 83, 0.60)',
-                    transform: 'translateY(-2px)',
-                  },
-                }}
-              >
-                Explore Actaclad
-              </Button>
+                label="Actaclad"
+              />
               <Typography
                 variant="caption"
                 sx={{
@@ -303,7 +482,7 @@ const ProductShowcase: React.FC = () => {
             </Box>
           </Box>
 
-          {/* Right Column (58%) - AgentGuard Mockup Image */}
+          {/* Right Column (58%) - AgentGuard Mockup Image Carousel */}
           <Box
             component={motion.div}
             variants={revealUp}
@@ -314,33 +493,31 @@ const ProductShowcase: React.FC = () => {
               width: '100%',
               maxWidth: 780,
               ml: { md: 'auto' },
+              position: 'relative', // Position context for background glow
             }}
           >
+            {/* Ambient Background Glow Accent */}
             <Box
               sx={{
-                width: '100%',
-                borderRadius: '20px',
-                border: `1.5px solid ${modeColors.border}`,
-                boxShadow: isDark ? '0 25px 60px -15px rgba(0,0,0,0.6)' : '0 25px 60px -15px rgba(0,0,0,0.08)',
-                overflow: 'hidden',
-                transition: 'all 0.3s ease',
-                '&:hover': {
-                  transform: 'translateY(-4px)',
-                  boxShadow: isDark ? '0 30px 70px -10px rgba(0,0,0,0.7)' : '0 30px 70px -10px rgba(0,0,0,0.12)',
-                },
+                position: 'absolute',
+                top: '-10%',
+                left: '-10%',
+                right: '-10%',
+                bottom: '-10%',
+                background: isDark
+                  ? 'radial-gradient(circle, rgba(0, 124, 196, 0.22) 0%, rgba(199, 156, 83, 0.12) 50%, transparent 75%)'
+                  : 'radial-gradient(circle, rgba(0, 124, 196, 0.08) 0%, rgba(199, 156, 83, 0.04) 50%, transparent 75%)',
+                filter: 'blur(50px)',
+                zIndex: 0,
+                pointerEvents: 'none',
               }}
-            >
-              <Box
-                component="img"
-                src={AgentGuardImg}
-                alt="AgentGuard Dashboard Mockup"
-                sx={{
-                  width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                }}
-              />
-            </Box>
+            />
+
+            <ImageScroller
+              images={[AgentGuardImg, AgentGuardImg, AgentGuardImg]}
+              isDark={isDark}
+              borderColor={modeColors.border}
+            />
           </Box>
         </Box>
 
@@ -572,33 +749,12 @@ const ProductShowcase: React.FC = () => {
                   </Box>
 
                   {/* CTA Button */}
-                  <Button
-                    variant="contained"
-                    component="a"
+                  <PremiumExploreButton
                     href={prod.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    sx={{
-                      backgroundColor: prod.color,
-                      color: '#FFFFFF',
-                      borderRadius: '999px',
-                      px: 3.5,
-                      py: 1.25,
-                      fontWeight: 600,
-                      fontSize: '0.9rem',
-                      textTransform: 'none',
-                      boxShadow: `0 8px 24px -6px ${prod.color}45`,
-                      '&:hover': {
-                        backgroundColor: prod.color,
-                        filter: 'brightness(0.9)',
-                        boxShadow: `0 12px 30px -4px ${prod.color}60`,
-                        transform: 'translateY(-1px)',
-                      },
-                      transition: 'all 0.2s ease',
-                    }}
-                  >
-                    {prod.name}
-                  </Button>
+                    label={prod.name}
+                    color={prod.color}
+                    hoverColor={prod.hoverColor}
+                  />
                 </Box>
 
                 {/* Right Side: Mockup Image */}

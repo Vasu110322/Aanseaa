@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Box, Typography, Button, Container, useTheme } from '@mui/material';
+import { Box, Typography, Container, useTheme } from '@mui/material';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
@@ -59,9 +59,9 @@ const SimpleStats: React.FC = () => {
         width: '100%',
         maxWidth: 720,
         mx: 'auto',
-        mt: { xs: 5, md: 7 },
-        px: { xs: 2, sm: 3.5, md: 4 },
-        py: { xs: 1.5, sm: 2 },
+        mt: { xs: 3, md: 7 },
+        px: { xs: 1.2, sm: 3.5, md: 4 },
+        py: { xs: 1, sm: 2 },
         borderRadius: '20px',
         backgroundColor: isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(15, 23, 42, 0.3)',
         backdropFilter: 'blur(30px)',
@@ -73,7 +73,7 @@ const SimpleStats: React.FC = () => {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        gap: { xs: 1, sm: 2 },
+        gap: { xs: 0.5, sm: 2 },
       }}
     >
       {stats.map((stat, index) => (
@@ -86,9 +86,9 @@ const SimpleStats: React.FC = () => {
             flexDirection: { xs: 'column', sm: 'row' },
             alignItems: 'center',
             justifyContent: 'center',
-            gap: { xs: 0.75, sm: 1.75 },
+            gap: { xs: 0.4, sm: 1.75 },
             flex: 1,
-            px: { xs: 0.5, sm: 1 },
+            px: { xs: 0.25, sm: 1 },
             borderRight: index === stats.length - 1
               ? 'none'
               : `1px solid ${isLight ? 'rgba(0, 124, 196, 0.08)' : 'rgba(255, 255, 255, 0.08)'}`
@@ -99,9 +99,9 @@ const SimpleStats: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: { xs: 32, sm: 38 },
-              height: { xs: 32, sm: 38 },
-              borderRadius: '10px',
+              width: { xs: 24, sm: 38 },
+              height: { xs: 24, sm: 38 },
+              borderRadius: { xs: '6px', sm: '10px' },
               backgroundColor: isLight ? 'rgba(0, 124, 196, 0.06)' : 'rgba(102, 182, 229, 0.08)',
               color: isLight ? '#007CC4' : '#66B6E5',
               flexShrink: 0,
@@ -109,12 +109,12 @@ const SimpleStats: React.FC = () => {
               transition: 'all 0.3s ease',
             }}
           >
-            {React.cloneElement(stat.icon, { sx: { fontSize: { xs: '0.95rem', sm: '1.25rem' } } })}
+            {React.cloneElement(stat.icon, { sx: { fontSize: { xs: '0.8rem', sm: '1.25rem' } } })}
           </Box>
           <Box sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
             <Typography
               sx={{
-                fontSize: { xs: '1.05rem', sm: '1.3rem', md: '1.4rem' },
+                fontSize: { xs: '0.85rem', sm: '1.3rem', md: '1.4rem' },
                 fontWeight: 800,
                 color: 'text.primary',
                 lineHeight: 1.1,
@@ -124,13 +124,13 @@ const SimpleStats: React.FC = () => {
             </Typography>
             <Typography
               sx={{
-                fontSize: { xs: '0.58rem', sm: '0.64rem' },
+                fontSize: { xs: '0.48rem', sm: '0.64rem' },
                 fontWeight: 700,
                 color: 'text.secondary',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
                 lineHeight: 1.2,
-                mt: 0.25,
+                mt: { xs: 0.1, sm: 0.25 },
               }}
             >
               {stat.label}
@@ -142,17 +142,108 @@ const SimpleStats: React.FC = () => {
   );
 };
 
+interface PremiumHeroLinkProps {
+  to: string;
+  label: string;
+  isPrimary?: boolean;
+}
+
+const PremiumHeroLink: React.FC<PremiumHeroLinkProps> = ({ to, label }) => {
+  const [isHovered, setIsHovered] = useState(false);
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+
+  // Bright brand blue color for both links
+  const textColor = isLight ? '#007CC4' : '#66B6E5';
+  const hoverColor = isLight ? '#0063A6' : '#89CAF0';
+
+  return (
+    <Box
+      component={RouterLink}
+      to={to}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      sx={{
+        position: 'relative',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 1,
+        color: textColor,
+        textDecoration: 'none',
+        cursor: 'pointer',
+        py: 0.5,
+        px: 1,
+        transition: 'color 0.25s ease',
+        '&:hover': {
+          color: hoverColor,
+        },
+      }}
+    >
+      <Box
+        component={motion.div}
+        whileTap={{ scale: 0.98 }}
+        sx={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 1,
+        }}
+      >
+        <Typography
+          component="span"
+          sx={{
+            fontWeight: 700,
+            fontSize: { xs: '0.95rem', sm: '1.05rem' },
+            letterSpacing: '0.02em',
+            userSelect: 'none',
+          }}
+        >
+          {label}
+        </Typography>
+
+        <Box
+          component={motion.div}
+          animate={{
+            x: isHovered ? 6 : 0,
+          }}
+          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+          }}
+        >
+          <ArrowForwardIcon sx={{ fontSize: { xs: '1.15rem', sm: '1.25rem' } }} />
+        </Box>
+      </Box>
+
+      {/* Animated Underline */}
+      <Box
+        component={motion.div}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: isHovered ? 1 : 0 }}
+        transition={{ duration: 0.25, ease: 'easeInOut' }}
+        sx={{
+          position: 'absolute',
+          bottom: 0,
+          left: 8,
+          right: 8,
+          height: '2px',
+          backgroundColor: 'currentColor',
+          transformOrigin: 'left',
+        }}
+      />
+    </Box>
+  );
+};
+
 /* ─── Main Hero component ─────────────────────────────────────────────────── */
-const words = ['Smarter Future', 'Secure Enterprise', 'Scalable AI Agents', 'Accelerated Growth'];
+const words = ['a Smarter Future', 'a Secure Enterprise', 'Scalable AI Agents', 'Accelerated Growth'];
 
 export interface HeroProps {
   subheadline?: string;
-  primaryCtaText?: string;
 }
 
 const Hero: React.FC<HeroProps> = ({
   subheadline = 'Beyond Solutions — AANSEAA empowers startups and enterprises with innovative AI-driven digital services that deliver real business outcomes.',
-  primaryCtaText = "Let's Talk",
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -181,7 +272,7 @@ const Hero: React.FC<HeroProps> = ({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        py: { xs: 4, md:0 },
+        py: { xs: 4, md: 0 },
       }}
     >
       {/* Background gradients/grids */}
@@ -259,20 +350,23 @@ const Hero: React.FC<HeroProps> = ({
                   color: 'text.primary',
                 }}
               >
-                Building Intelligent Solutions
-                <br />
-                for a{' '}
+                Building Intelligent Solutions{" "}
+                <Box component="br" sx={{ display: { xs: 'none', sm: 'block' } }} />
+                <motion.span layout style={{ display: 'inline-block', marginRight: '0.25em' }}>
+                  for
+                </motion.span>
                 <Box
-                  component="span"
+                  component={motion.span}
+                  layout
                   sx={{
                     display: 'inline-flex',
                     position: 'relative',
-                    minWidth: { xs: 200, sm: 260, md: 350 },
-                    justifyContent: 'center',
+                    justifyContent: 'flex-start',
                   }}
                 >
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence mode="popLayout">
                     <motion.span
+                      layout
                       key={headlineIndex}
                       initial={{ opacity: 0, y: 15 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -313,71 +407,12 @@ const Hero: React.FC<HeroProps> = ({
 
             {/* CTA Buttons */}
             <motion.div variants={itemUp}>
-              <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'nowrap', gap: 2, mb: 1, justifyContent: 'center' }}>
-                <Button
-                  component={RouterLink}
-                  to="/contact"
-                  variant="contained"
-                  size="large"
-                  endIcon={<ArrowForwardIcon sx={{ fontSize: '1.1rem', display: { xs: 'none', sm: 'inline-flex' } }} />}
-                  sx={{
-                    flex: 'none',
-                    width: { xs: 145, sm: 200 },
-                    height: { xs: 46, sm: 54 },
-                    borderRadius: '999px',
-                    fontSize: { xs: '0.85rem', sm: '0.95rem' },
-                    fontWeight: 700,
-                    backgroundColor: '#007CC4',
-                    color: '#FFFFFF',
-                    boxShadow: '0 4px 14px rgba(0, 124, 196, 0.25)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxSizing: 'border-box',
-                    whiteSpace: 'nowrap',
-                    px: { xs: 1, sm: 3 },
-                    '&:hover': {
-                      backgroundColor: '#0063A6',
-                      boxShadow: '0 6px 20px rgba(0, 124, 196, 0.4)',
-                      transform: 'translateY(-2px)',
-                    },
-                    transition: 'all 0.25s ease',
-                  }}
-                >
-                  {primaryCtaText}
-                </Button>
-                <Button
-                  component={RouterLink}
+              <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: { xs: 3, sm: 5 }, mb: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <PremiumHeroLink
                   to="/services"
-                  variant="outlined"
-                  size="large"
-                  sx={{
-                    flex: 'none',
-                    width: { xs: 145, sm: 200 },
-                    height: { xs: 46, sm: 54 },
-                    borderRadius: '999px',
-                    fontSize: { xs: '0.85rem', sm: '0.95rem' },
-                    fontWeight: 700,
-                    borderColor: isLightMode ? 'rgba(0, 124, 196, 0.25)' : 'rgba(255, 255, 255, 0.12)',
-                    color: isLightMode ? '#007CC4' : '#FFFFFF',
-                    backgroundColor: isLightMode ? 'transparent' : 'rgba(255, 255, 255, 0.02)',
-                    backdropFilter: 'blur(10px)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxSizing: 'border-box',
-                    whiteSpace: 'nowrap',
-                    px: { xs: 1, sm: 3 },
-                    '&:hover': {
-                      borderColor: isLightMode ? '#007CC4' : 'rgba(255, 255, 255, 0.3)',
-                      backgroundColor: isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.04)',
-                      transform: 'translateY(-2px)',
-                    },
-                    transition: 'all 0.25s ease',
-                  }}
-                >
-                  Explore our work
-                </Button>
+                  label="Explore our Service"
+                  isPrimary={false}
+                />
               </Box>
             </motion.div>
           </Box>

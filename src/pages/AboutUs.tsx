@@ -34,7 +34,7 @@ const AboutUs: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             pt: { xs: 12, md: 15 },
-            pb: { xs: 5, md: 6 },
+            pb: { xs: 1, md: 6 },
             position: 'relative',
             overflow: 'hidden',
           }}
@@ -86,10 +86,10 @@ const AboutUs: React.FC = () => {
                         width: 6,
                         height: 6,
                         borderRadius: '50%',
-                        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
+                        backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                         animation: 'pringRingAboutUs 2s ease-out infinite',
                         '@keyframes pringRingAboutUs': {
-                          '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                          '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
                           '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
                           '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                         }
@@ -149,7 +149,7 @@ const AboutUs: React.FC = () => {
                       color: 'text.secondary',
                       maxWidth: 640,
                       mx: 'auto',
-                      mb: 4,
+                      mb: { xs: 2.5, sm: 4 },
                       lineHeight: 1.6,
                       fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
                     }}
@@ -163,7 +163,7 @@ const AboutUs: React.FC = () => {
 
           {/* Bottom gradient fade to next section */}
           <Box sx={{
-            position: 'absolute', bottom: 0, left: 0, right: 0, height: '140px', zIndex: 1,
+            position: 'absolute', bottom: 0, left: 0, right: 0, height: { xs: 60, md: 140 }, zIndex: 1,
             background: (theme) => `linear-gradient(to top, ${theme.palette.background.default} 0%, transparent 100%)`,
             pointerEvents: 'none',
           }} />

@@ -1,0 +1,23 @@
+{
+  "name": "AANSEAA - Next-Gen IT Solutions & AI Services",
+  "short_name": "AANSEAA",
+  "description": "Beyond Solutions — AANSEAA empowers startups and enterprises with innovative AI-driven digital services, next-gen IT solutions, custom software, and Agentic AI platforms.",
+  "icons": [
+    {
+      "src": "/AANSEAA_LOGO.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/AANSEAA_LOGO.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#007CC4",
+  "background_color": "#0a0f1e",
+  "display": "standalone",
+  "start_url": "/"
+}

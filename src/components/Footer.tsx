@@ -180,7 +180,15 @@ const Footer: React.FC = () => {
               />
             </Box>
 
-            <Typography variant="body2" sx={{ color: 'text.secondary', maxWidth: 420, lineHeight: 1.8 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: 'text.secondary',
+                maxWidth: 420,
+                lineHeight: 1.8,
+                fontVariantLigatures: 'none',
+              }}
+            >
               We are a team of highly seasoned tech enthusiasts, confident in our ability to deliver optimal solutions
               for our clients. With a wealth of experience and innovative thinking, we position ourselves as the
               ideal partner for your software requirements.

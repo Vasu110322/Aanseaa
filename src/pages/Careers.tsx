@@ -21,12 +21,12 @@ const useV = () => {
   const isLight = theme.palette.mode === 'light';
   return {
     deep: '#007CC4',
-    mid: isLight ? '#004B82' : '#66B6E5',
+    mid: isLight ? '#0063A6' : '#66B6E5',
     light: '#89CAF0',
-    tagBg: isLight ? 'rgba(0, 75, 130, 0.1)' : 'rgba(0, 124, 196,0.10)',
-    tagBd: isLight ? 'rgba(0, 75, 130, 0.3)' : 'rgba(102, 182, 229,0.28)',
-    glow: isLight ? 'rgba(0, 75, 130, 0.12)' : 'rgba(0, 124, 196,0.18)',
-    glowMd: isLight ? 'rgba(0, 75, 130, 0.20)' : 'rgba(0, 124, 196,0.30)',
+    tagBg: isLight ? 'rgba(0, 99, 166, 0.08)' : 'rgba(0, 124, 196, 0.10)',
+    tagBd: isLight ? 'rgba(0, 99, 166, 0.3)' : 'rgba(102, 182, 229, 0.28)',
+    glow: isLight ? 'rgba(0, 99, 166, 0.12)' : 'rgba(0, 124, 196, 0.18)',
+    glowMd: isLight ? 'rgba(0, 99, 166, 0.20)' : 'rgba(0, 124, 196, 0.30)',
   };
 };
 
@@ -782,10 +782,10 @@ const Careers: React.FC = () => {
                   width: 6,
                   height: 6,
                   borderRadius: '50%',
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                   animation: 'pringRingCareers 2s ease-out infinite',
                   '@keyframes pringRingCareers': {
-                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
                     '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
                     '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                   }

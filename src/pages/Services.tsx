@@ -704,10 +704,10 @@ const Services: React.FC = () => {
                   width: 6,
                   height: 6,
                   borderRadius: '50%',
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
+                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                   animation: 'pringRingServices 2s ease-out infinite',
                   '@keyframes pringRingServices': {
-                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
                     '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
                     '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
                   }
@@ -822,8 +822,8 @@ const Services: React.FC = () => {
                             py: 0.6,
                             mb: 3.5,
                             borderRadius: '8px',
-                            border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.22)' : 'rgba(102, 182, 229, 0.28)'}`,
-                            background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.06)' : V.tagBg,
+                            border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.22)' : 'rgba(102, 182, 229, 0.28)'}`,
+                            background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.06)' : V.tagBg,
                             color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : V.mid,
                             fontSize: '0.68rem',
                             fontWeight: 700,

@@ -996,7 +996,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 width: 'fit-content',
                 transition: 'color 0.2s ease',
                 '&:hover': {
-                  color: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#89CAF0',
+                  color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#89CAF0',
                 },
               }}
             >
@@ -1228,7 +1228,7 @@ const Navbar: React.FC<NavbarProps> = ({
               fontWeight: 500,
               lineHeight: 1.2,
               '&:hover': {
-                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#F2F2F2',
+                backgroundColor: (theme) => theme.palette.mode === 'light' ? '#00528a' : '#F2F2F2',
               },
             }}
           >

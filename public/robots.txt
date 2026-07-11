@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aanseaa.com/sitemap.xml

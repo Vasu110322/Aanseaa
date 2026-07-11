@@ -12,8 +12,8 @@ export const eyebrowSx = (theme: Theme) => {
     const mainColor = isLight ? '#0063A6' : '#66B6E5';
     const borderColor = isLight ? 'rgba(0, 124, 196, 0.35)' : 'rgba(0, 124, 196, 0.35)';
     const bgColor = 'rgba(0, 124, 196, 0.1)';
-    const dotColor = isLight ? '#004B82' : '#66B6E5';
-
+    const dotColor = isLight ? '#0063A6' : '#66B6E5';
+ 
     return {
         display: 'inline-flex',
         alignItems: 'center',
@@ -34,7 +34,7 @@ export const eyebrowSx = (theme: Theme) => {
         transition: 'transform 0.2s ease, box-shadow 0.2s ease',
         '&:hover': {
             transform: 'scale(1.05)',
-            boxShadow: `0 0 16px ${isLight ? 'rgba(0, 75, 130,0.22)' : 'rgba(0, 124, 196,0.28)'}`,
+            boxShadow: `0 0 16px ${isLight ? 'rgba(0, 99, 166, 0.22)' : 'rgba(0, 124, 196, 0.28)'}`,
         },
         '&::before': {
             content: '""',
@@ -46,7 +46,7 @@ export const eyebrowSx = (theme: Theme) => {
             animation: 'pringRing 2s ease-out infinite',
         },
         '@keyframes pringRing': {
-            '0%': { boxShadow: `0 0 0 0px ${isLight ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229,0.7)'}` },
+            '0%': { boxShadow: `0 0 0 0px ${isLight ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
             '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229,0)' },
             '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229,0)' },
         }

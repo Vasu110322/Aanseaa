@@ -85,10 +85,10 @@ function AnimatedGetInTouchBadge() {
             width: 6,
             height: 6,
             borderRadius: '50%',
-            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#004B82' : '#66B6E5',
+            backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
             animation: 'pringRingContact 2s ease-out infinite',
             '@keyframes pringRingContact': {
-              '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 75, 130, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
+              '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
               '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
               '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
             }
@@ -503,9 +503,9 @@ const contactCards = [
 ];
 
 const whyReachOut = [
-  'Professional response and clear next steps.',
-  'Hiring queries go directly to our HR mailbox.',
-  'Partnerships and product discussions welcomed.',
+  'Your inquiry reaches the appropriate technical or business team.',
+  'Get a prompt response with clear next steps.',
+  'Explore tailored technology solutions for your business.',
 ];
 
 // ── CARD ITEM ─────────────────────────────────────────────────────────────────
@@ -705,7 +705,7 @@ function BottomSection() {
             We Route It Right Away
           </Typography>
           <Typography sx={{ color: C.textMuted, fontFamily: FONT, fontSize: '0.85rem', lineHeight: 1.85, mb: 3 }}>
-            Share your requirement and we'll route it to the right team — HR, business, or technical support.
+            Become part of a collaborative workplace where innovation, learning, and career growth come together.
           </Typography>
           <Stack spacing={2}>
             {whyReachOut.map((item, i) => (
