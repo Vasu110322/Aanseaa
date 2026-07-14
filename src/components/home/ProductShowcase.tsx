@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Typography,
@@ -6,12 +6,14 @@ import {
   useTheme,
 } from '@mui/material';
 import { motion } from 'framer-motion';
-import { eyebrowSx, revealUp } from '../../design';
+import { eyebrowSx, revealUp, premiumGlassCardSx } from '../../design';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 
 import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
-import AgentGuardImg from '../../assets/AgentGuard.webp';
+import AgentGuard1 from '../../assets/AgentGuard1.webp';
+import AgentGuard2 from '../../assets/AgentGuard2.webp';
+import AgentGuard3 from '../../assets/AgentGuard3.webp';
 import ShiftLeftImg from '../../assets/ShiftLeft.webp';
 import LangOrcImg from '../../assets/Langorc.webp';
 
@@ -84,171 +86,229 @@ const ActaCladWordmark: React.FC<ActaCladWordmarkProps> = ({ isDark, height }) =
 interface ImageScrollerProps {
   images: string[];
   isDark: boolean;
-  borderColor: string;
 }
 
-const ImageScroller: React.FC<ImageScrollerProps> = ({ images, isDark, borderColor }) => {
+const ImageScroller: React.FC<ImageScrollerProps> = ({ images, isDark }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const scrollRef = React.useRef<HTMLDivElement>(null);
+  const [isResetting, setIsResetting] = useState(false);
+
+  // **Double-ended Seamless Swiping Loop**: Appended a clone of Slide 3 to the beginning and a clone of Slide 1 to the end of the slide array (`[Slide 3, Slide 1, Slide 2, Slide 3, Slide 1]`). Configured a scroll listener that instantly resets the scroll position silently when swiping past the boundaries (jumping from index 0 -> index 3, and index 4 -> index 1), enabling continuous infinite manual swiping in both directions.
+  const extendedImages = images.length > 1
+    ? [images[images.length - 1], ...images, images[0]]
+    : images;
+
+  // Initialize scroll position to index 1 (actual first image) once clientWidth is known
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (scrollRef.current && images.length > 1) {
+        scrollRef.current.scrollLeft = scrollRef.current.clientWidth;
+      }
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [images.length]);
 
   const handleScroll = () => {
-    if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
-      const index = Math.round(scrollLeft / clientWidth);
-      setActiveIndex(index);
+    if (!scrollRef.current || isResetting || images.length <= 1) return;
+
+    const { scrollLeft, clientWidth } = scrollRef.current;
+    if (clientWidth > 0) {
+      const rawIndex = scrollLeft / clientWidth;
+      const index = Math.round(rawIndex);
+
+      // Handle loop reset at boundaries:
+      // Case A: Swiped left past first slide and reached the cloned last image at index 0
+      if (Math.abs(rawIndex) < 0.01) {
+        setIsResetting(true);
+        scrollRef.current.scrollLeft = images.length * clientWidth; // Jump to index 3 (actual last image)
+        setActiveIndex(images.length - 1);
+        requestAnimationFrame(() => {
+          setIsResetting(false);
+        });
+        return;
+      }
+
+      // Case B: Swiped right past last slide and reached the cloned first image at index images.length + 1 (i.e. index 4)
+      if (Math.abs(rawIndex - (images.length + 1)) < 0.01) {
+        setIsResetting(true);
+        scrollRef.current.scrollLeft = clientWidth; // Jump to index 1 (actual first image)
+        setActiveIndex(0);
+        requestAnimationFrame(() => {
+          setIsResetting(false);
+        });
+        return;
+      }
+
+      // Map raw index (1 to images.length) to active index (0 to images.length - 1)
+      const mappedIndex = index - 1;
+      if (mappedIndex !== activeIndex && mappedIndex >= 0 && mappedIndex < images.length) {
+        setActiveIndex(mappedIndex);
+      }
     }
   };
 
   const scrollTo = (index: number) => {
-    if (scrollRef.current) {
+    if (scrollRef.current && !isResetting) {
       const clientWidth = scrollRef.current.clientWidth;
       scrollRef.current.scrollTo({
-        left: index * clientWidth,
+        left: (index + 1) * clientWidth,
         behavior: 'smooth',
       });
-      setActiveIndex(index);
+      setActiveIndex(index % images.length);
     }
   };
 
   return (
-    <Box
-      sx={{
-        position: 'relative',
-        zIndex: 1, // Keep above background glow
-        width: '100%',
-        borderRadius: '20px',
-        border: `1.5px solid ${borderColor}`,
-        boxShadow: isDark ? '0 25px 60px -15px rgba(0,0,0,0.6)' : '0 25px 60px -15px rgba(0,0,0,0.08)',
-        overflow: 'hidden',
-        transition: 'all 0.3s ease',
-        '&:hover': {
-          transform: 'translateY(-4px)',
-          boxShadow: isDark ? '0 30px 70px -10px rgba(0,0,0,0.7)' : '0 30px 70px -10px rgba(0,0,0,0.12)',
-        },
-      }}
-    >
-      {/* Browser Header Bar */}
+    <>
       <Box
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 1.1,
-          px: 2.2,
-          py: 1.3,
-          backgroundColor: isDark ? 'rgba(30, 41, 59, 0.75)' : 'rgba(248, 250, 252, 0.85)',
-          borderBottom: `1.5px solid ${borderColor}`,
+          position: 'relative',
+          zIndex: 1, // Keep above background glow
+          width: '100%',
+          borderRadius: '20px',
+          backgroundColor: isDark ? 'rgba(15, 23, 42, 0.25)' : 'rgba(255, 255, 255, 0.25)',
           backdropFilter: 'blur(20px)',
-        }}
-      >
-        {/* Dot Controls */}
-        <Box sx={{ display: 'flex', gap: 0.8 }}>
-          <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FF5F56' }} />
-          <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FFBD2E' }} />
-          <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#27C93F' }} />
-        </Box>
-        {/* Fake URL Bar */}
-        <Box
-          sx={{
-            flex: 1,
-            mx: { xs: 2.2, sm: 6 },
-            height: 22,
-            borderRadius: '6px',
-            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.45)' : 'rgba(255, 255, 255, 0.75)',
-            border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)'}`,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: '0.66rem',
-            color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)',
-            fontFamily: '"SF Pro Text", -apple-system, sans-serif',
-            letterSpacing: '0.02em',
-            userSelect: 'none',
-          }}
-        >
-          actaclad.agentguard.com
-        </Box>
-      </Box>
-      {/* Horizontal Scroll Snap Container */}
-      <Box
-        ref={scrollRef}
-        onScroll={handleScroll}
-        sx={{
-          display: 'flex',
-          overflowX: 'auto',
-          scrollSnapType: 'x mandatory',
-          scrollBehavior: 'smooth',
-          msOverflowStyle: 'none', // IE/Edge
-          scrollbarWidth: 'none', // Firefox
-          '&::-webkit-scrollbar': {
-            display: 'none', // Chrome/Safari
+          WebkitBackdropFilter: 'blur(20px)',
+          border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'}`,
+          boxShadow: isDark
+            ? '0 25px 60px -15px rgba(0,0,0,0.5), inset 0 1px 0 0 rgba(255,255,255,0.05)'
+            : '0 25px 60px -15px rgba(0, 124, 196, 0.05), inset 0 1px 0 0 rgba(255,255,255,0.4)',
+          overflow: 'hidden',
+          transition: 'all 0.3s ease',
+          '&:hover': {
+            transform: 'translateY(-4px)',
+            boxShadow: isDark
+              ? '0 30px 70px -10px rgba(0,0,0,0.65), inset 0 1px 0 0 rgba(255,255,255,0.08)'
+              : '0 30px 70px -10px rgba(0, 124, 196, 0.08), inset 0 1px 0 0 rgba(255,255,255,0.5)',
           },
         }}
       >
-        {images.map((img, index) => (
+        {/* Browser Header Bar */}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.1,
+            px: 2.2,
+            py: 1.3,
+            backgroundColor: isDark ? 'rgba(22, 27, 34, 0.55)' : 'rgba(248, 250, 252, 0.65)',
+            borderBottom: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'}`,
+            backdropFilter: 'blur(20px)',
+          }}
+        >
+          {/* Dot Controls */}
+          <Box sx={{ display: 'flex', gap: 0.8 }}>
+            <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FF5F56' }} />
+            <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FFBD2E' }} />
+            <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#27C93F' }} />
+          </Box>
+          {/* Fake URL Bar */}
           <Box
-            key={index}
             sx={{
-              flex: '0 0 100%',
-              scrollSnapAlign: 'start',
-              width: '100%',
-              display: 'block',
+              flex: 1,
+              mx: { xs: 2.2, sm: 6 },
+              height: 22,
+              borderRadius: '6px',
+              backgroundColor: isDark ? 'rgba(15, 23, 42, 0.45)' : 'rgba(255, 255, 255, 0.75)',
+              border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)'}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '0.66rem',
+              color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)',
+              fontFamily: '"SF Pro Text", -apple-system, sans-serif',
+              letterSpacing: '0.02em',
+              userSelect: 'none',
             }}
           >
-            <Box
-              component="img"
-              src={img}
-              alt={`AgentGuard Dashboard Mockup Slide ${index + 1}`}
-              loading="lazy"
-              sx={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                userSelect: 'none',
-              }}
-            />
+            actaclad.agentguard.com
           </Box>
-        ))}
+        </Box>
+        {/* Horizontal Scroll Snap Container */}
+        <Box
+          ref={scrollRef}
+          onScroll={handleScroll}
+          sx={{
+            display: 'flex',
+            overflowX: 'auto',
+            scrollSnapType: 'x mandatory',
+            msOverflowStyle: 'none', // IE/Edge
+            scrollbarWidth: 'none', // Firefox
+            '&::-webkit-scrollbar': {
+              display: 'none', // Chrome/Safari
+            },
+          }}
+        >
+          {extendedImages.map((img, index) => (
+            <Box
+              key={index}
+              sx={{
+                flex: '0 0 100%',
+                scrollSnapAlign: 'start',
+                width: '100%',
+                display: 'block',
+              }}
+            >
+              <Box
+                component="img"
+                src={img}
+                alt={`AgentGuard Dashboard Mockup Slide ${index}`}
+                loading="lazy"
+                sx={{
+                  width: '100%',
+                  height: 'auto',
+                  display: 'block',
+                  userSelect: 'none',
+                }}
+              />
+            </Box>
+          ))}
+        </Box>
       </Box>
 
-
-      {/* Bottom Dot Indicators */}
+      {/* Bottom Dot Indicators - Placed outside the card mockup */}
       {images.length > 1 && (
         <Box
           sx={{
-            position: 'absolute',
-            bottom: 16,
-            left: '50%',
-            transform: 'translateX(-50%)',
             display: 'flex',
-            gap: 1,
-            zIndex: 2,
-            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.4)',
-            backdropFilter: 'blur(10px)',
-            py: 0.75,
-            px: 1.5,
-            borderRadius: '999px',
-            border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.03)'}`,
+            justifyContent: 'center',
+            mt: 2.5,
           }}
         >
-          {images.map((_, index) => (
-            <Box
-              key={index}
-              onClick={() => scrollTo(index)}
-              sx={{
-                width: activeIndex === index ? 16 : 6,
-                height: 6,
-                borderRadius: '999px',
-                backgroundColor: activeIndex === index
-                  ? '#c79c53' // ActaClad Gold Color
-                  : (isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.2)'),
-                cursor: 'pointer',
-                transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-              }}
-            />
-          ))}
+          <Box
+            sx={{
+              display: 'flex',
+              gap: 1.1,
+              zIndex: 2,
+              backgroundColor: isDark ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.4)',
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              py: 0.75,
+              px: 1.5,
+              borderRadius: '999px',
+              border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.03)'}`,
+            }}
+          >
+            {images.map((_, index) => (
+              <Box
+                key={index}
+                onClick={() => scrollTo(index)}
+                sx={{
+                  width: activeIndex === index ? 16 : 6,
+                  height: 6,
+                  borderRadius: '999px',
+                  backgroundColor: activeIndex === index
+                    ? '#c79c53' // ActaClad Gold Color
+                    : (isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.2)'),
+                  cursor: 'pointer',
+                  transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+                }}
+              />
+            ))}
+          </Box>
         </Box>
       )}
-    </Box>
+    </>
   );
 };
 
@@ -311,6 +371,66 @@ const PremiumExploreButton: React.FC<PremiumExploreButtonProps> = ({
   );
 };
 
+interface ProductBackgroundSvgProps {
+  productName: string;
+  color: string;
+}
+
+const ProductBackgroundSvg: React.FC<ProductBackgroundSvgProps> = ({ productName, color }) => {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  const opacity = isLight ? 0.04 : 0.09;
+
+  const svgStyle: React.CSSProperties = {
+    position: 'absolute',
+    bottom: '-25px',
+    left: '-20px',
+    width: '180px',
+    height: '180px',
+    opacity: opacity,
+    pointerEvents: 'none',
+    transform: 'rotate(-5deg)',
+    color: color,
+    zIndex: 0,
+    transition: 'all 0.35s ease',
+  };
+
+  if (productName === 'ShiftLeft') {
+    return (
+      <svg className="bg-dec-product-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.2" style={svgStyle}>
+        <rect x="15" y="15" width="90" height="90" rx="10" strokeDasharray="3 3" />
+        <path d="M 25 70 C 45 40, 75 90, 95 60" strokeWidth="1.8" />
+        <circle cx="25" cy="70" r="4" fill="currentColor" />
+        <circle cx="95" cy="60" r="4" fill="currentColor" />
+        <path d="M 60 25 L 62 35 L 72 37 L 62 39 L 60 49 L 58 39 L 48 37 L 58 35 Z" fill="currentColor" opacity="0.8" />
+        <line x1="20" y1="20" x2="100" y2="20" strokeWidth="0.8" opacity="0.3" />
+        <line x1="20" y1="100" x2="100" y2="100" strokeWidth="0.8" opacity="0.3" />
+        <line x1="20" y1="20" x2="20" y2="100" strokeWidth="0.8" opacity="0.3" />
+        <line x1="100" y1="20" x2="100" y2="100" strokeWidth="0.8" opacity="0.3" />
+      </svg>
+    );
+  }
+
+  if (productName === 'LangOrch') {
+    return (
+      <svg className="bg-dec-product-svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.2" style={svgStyle}>
+        <circle cx="60" cy="30" r="8" strokeWidth="1.5" />
+        <circle cx="35" cy="75" r="8" strokeWidth="1.5" />
+        <circle cx="85" cy="75" r="8" strokeWidth="1.5" />
+        <path d="M 54 36 L 41 69" strokeWidth="1.5" strokeDasharray="2 2" />
+        <path d="M 66 36 L 79 69" strokeWidth="1.5" strokeDasharray="2 2" />
+        <path d="M 43 75 L 77 75" strokeWidth="1.5" />
+        <path d="M 60 10 A 50 50 0 0 1 110 60 A 50 50 0 0 1 60 110 A 50 50 0 0 1 10 60" strokeWidth="0.8" opacity="0.4" />
+        <circle cx="60" cy="110" r="3" fill="currentColor" />
+        <circle cx="10" cy="60" r="3" fill="currentColor" />
+        <circle cx="110" cy="60" r="3" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  return null;
+};
+
 const ProductShowcase: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   const theme = useTheme();
@@ -321,7 +441,7 @@ const ProductShowcase: React.FC = () => {
     primary: '#007CC4', // Aanseaa Blue Accent
     secondary: '#0063A6', // Secondary brand blue
     accent: '#2693D4',
-    background: isDark ? '#0D1117' : '#FFFDF5', // Matching site theme background
+    background: isDark ? '#0D1117' : '#FFFFFF', // Matching site theme background
     card: isDark ? '#161B22' : '#FFFFFF', // Pop white cards on light cream background
     text: isDark ? '#FFFFFF' : '#111827',
     border: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
@@ -361,7 +481,7 @@ const ProductShowcase: React.FC = () => {
       sx={{
         pt: { xs: 6, md: 9 },
         pb: { xs: 4, md: 5 },
-        backgroundColor: modeColors.background,
+        backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',
         transition: 'background-color 0.4s ease',
@@ -466,9 +586,8 @@ const ProductShowcase: React.FC = () => {
             }}
           >
             <ImageScroller
-              images={[AgentGuardImg, AgentGuardImg, AgentGuardImg]}
+              images={[AgentGuard1, AgentGuard2, AgentGuard3]}
               isDark={isDark}
-              borderColor={modeColors.border}
             />
           </Box>
         </Box>
@@ -618,18 +737,32 @@ const ProductShowcase: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
                 sx={{
+                  ...premiumGlassCardSx(theme),
                   display: 'grid',
                   gridTemplateColumns: { xs: '1fr', md: '1fr 1.25fr' },
                   gap: { xs: 4, md: 5 },
                   alignItems: 'center',
-                  backgroundColor: isDark ? '#161B22' : '#FFFFFF',
-                  border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)'}`,
-                  borderRadius: '20px',
                   p: { xs: 3, sm: 4 },
+                  position: 'relative',
+                  overflow: 'hidden',
+                  '&:hover': {
+                    borderColor: prod.color,
+                    boxShadow: isDark
+                      ? `0 30px 60px -15px ${prod.color}22, inset 0 1px 0 0 rgba(255, 255, 255, 0.12)`
+                      : `0 30px 60px -15px ${prod.color}12, inset 0 1px 0 0 rgba(255, 255, 255, 0.6)`,
+                    transform: 'translateY(-4px)',
+                    '& .bg-dec-product-svg': {
+                      transform: 'rotate(12deg) scale(1.06)',
+                      opacity: isDark ? 0.22 : 0.14,
+                    }
+                  }
                 }}
               >
+                {/* Background Decorative SVG */}
+                <ProductBackgroundSvg productName={prod.name} color={prod.color} />
+
                 {/* Left Side: Product Info */}
-                <Box>
+                <Box sx={{ position: 'relative', zIndex: 1 }}>
                   {/* Category Tag */}
                   <Typography
                     variant="caption"
@@ -710,8 +843,10 @@ const ProductShowcase: React.FC = () => {
                 {/* Right Side: Mockup Image */}
                 <Box
                   sx={{
+                    position: 'relative',
+                    zIndex: 1,
                     borderRadius: '16px',
-                    border: `1.5px solid ${modeColors.border}`,
+                    border: `1px solid ${modeColors.border}`,
                     boxShadow: isDark ? '0 20px 40px -15px rgba(0,0,0,0.5)' : '0 20px 40px -15px rgba(0,0,0,0.06)',
                     overflow: 'hidden',
                     transition: 'all 0.3s ease',

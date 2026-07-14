@@ -97,6 +97,32 @@ export const glassCardSx = (theme: Theme) => ({
     },
 });
 
+// Premium high-fidelity glassmorphism card styling with inner borders and multi-layered shadows
+export const premiumGlassCardSx = (theme: Theme) => {
+    const isDark = theme.palette.mode === 'dark';
+    return {
+        backgroundColor: isDark ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.35)',
+        backdropFilter: 'blur(24px) saturate(120%)',
+        WebkitBackdropFilter: 'blur(24px) saturate(120%)',
+        border: '1px solid',
+        borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
+        boxShadow: isDark
+            ? '0 8px 32px 0 rgba(0, 0, 0, 0.37), inset 0 1px 0 0 rgba(255, 255, 255, 0.08)'
+            : '0 8px 32px 0 rgba(0, 124, 196, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.4)',
+        borderRadius: '24px',
+        transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        '&:hover': {
+            backgroundColor: isDark ? 'rgba(15, 23, 42, 0.5)' : 'rgba(255, 255, 255, 0.45)',
+            borderColor: isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 124, 196, 0.22)',
+            boxShadow: isDark
+                ? '0 24px 48px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.12)'
+                : '0 24px 48px -12px rgba(0, 99, 166, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.6)',
+            transform: 'translateY(-6px)',
+        },
+    };
+};
+
+
 // Icon container styling
 export const iconTileSx = (theme: Theme) => ({
     width: 52,

@@ -13,7 +13,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
       contrastText: mode === 'dark' ? '#000000' : '#FFFFFF',
     },
     background: {
-      default: mode === 'dark' ? '#0D1117' : '#FFFDF5', // Near-white with a warm hint of gold
+      default: mode === 'dark' ? '#0D1117' : '#FFFFFF', // Near-white
       paper: mode === 'dark' ? '#161B22' : '#FFFFFF',   // Pure white paper in light mode
     },
     text: {
@@ -116,7 +116,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         body: {
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'manipulation',
-          backgroundColor: mode === 'dark' ? '#0D1117' : '#FFFDF5',
+          backgroundColor: mode === 'dark' ? '#0D1117' : '#FFFFFF',
         },
         '*': {
           WebkitTapHighlightColor: 'transparent',

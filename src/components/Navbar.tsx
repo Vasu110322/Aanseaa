@@ -271,6 +271,14 @@ const Navbar: React.FC<NavbarProps> = ({
         if (!target || target === document || target === window.document) {
           currentScrollY = window.scrollY;
         } else if (target instanceof HTMLElement) {
+          // Ignore scroll events originating from inside drawers, popovers, or dialogs (e.g. mobile drawer menu)
+          if (
+            target.closest('.MuiDrawer-root') ||
+            target.closest('.MuiPopover-root') ||
+            target.closest('.MuiDialog-root')
+          ) {
+            return;
+          }
           // Only track scroll containers that have significant height (like the services content container)
           if (target.clientHeight < 300) {
             return;

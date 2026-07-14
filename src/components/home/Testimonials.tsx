@@ -1,10 +1,10 @@
 import React from 'react';
-import { Box, Typography, Container, Avatar } from '@mui/material';
+import { Box, Typography, Container, Avatar, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
 import StarIcon from '@mui/icons-material/Star';
 import StarHalfIcon from '@mui/icons-material/StarHalf';
 import StarBorderIcon from '@mui/icons-material/StarBorder';
-import { eyebrowSx } from '../../design';
+import { eyebrowSx, premiumGlassCardSx } from '../../design';
 import AnimatedCounter from './AnimatedCounter';
 
 
@@ -132,6 +132,34 @@ const StarRating: React.FC<{ rating: number }> = ({ rating }) => {
   return <Box sx={{ display: 'flex', gap: '2px', mt: 0.5 }}>{stars}</Box>;
 };
 
+// ── Quote Background SVG ──────────────────────────────────────────────────
+const TestimonialQuoteSvg: React.FC<{ color: string }> = ({ color }) => {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      style={{
+        position: 'absolute',
+        bottom: '-10px',
+        right: '-10px',
+        width: '90px',
+        height: '90px',
+        opacity: isLight ? 0.04 : 0.08,
+        pointerEvents: 'none',
+        color: color,
+        zIndex: 0,
+      }}
+    >
+      <path d="M25,45 C25,30 35,20 45,20 C45,20 38,30 38,40 C43,40 48,45 48,52 C48,60 41,66 33,66 C25,66 25,58 25,45 Z" fill="currentColor" stroke="none" />
+      <path d="M55,45 C55,30 65,20 75,20 C75,20 68,30 68,40 C73,40 78,45 78,52 C78,60 71,66 63,66 C55,66 55,58 55,45 Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+};
+
 // ── Single Testimonial Card ──────────────────────────────────────────────────
 const TestimonialCard: React.FC<{
   name: string;
@@ -140,89 +168,92 @@ const TestimonialCard: React.FC<{
   text: string;
   avatar: string;
   color: string;
-}> = ({ name, role, rating, text, avatar, color }) => (
-  <Box
-    sx={{
-      p: 2.6,
-      borderRadius: '20px',
-      border: '1px solid',
-      borderColor: 'divider',
-      backgroundColor: 'background.paper',
-      position: 'relative',
-      transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-      cursor: 'default',
-      overflow: 'hidden',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 1.6,
-      '&:hover': {
-        transform: 'translateY(-5px)',
-        borderColor: 'rgba(0, 124, 196, 0.4)',
-        boxShadow: (theme) => theme.palette.mode === 'light'
-          ? '0 16px 40px rgba(0, 124, 196, 0.08)'
-          : '0 16px 40px rgba(0, 124, 196, 0.16)',
-        '& .card-glow': { opacity: 0.12 }
-      },
-    }}
-  >
-    {/* Spotlight Glow Overlay */}
+}> = ({ name, role, rating, text, avatar, color }) => {
+  const theme = useTheme();
+  const isLight = theme.palette.mode === 'light';
+  return (
     <Box
-      className="card-glow"
       sx={{
-        position: 'absolute',
-        inset: 0,
-        borderRadius: 'inherit',
-        background: 'radial-gradient(circle at 50% 50%, #007CC4, transparent 65%)',
-        opacity: 0,
-        pointerEvents: 'none',
-        transition: 'opacity 0.4s ease',
-        zIndex: 0
+        ...premiumGlassCardSx(theme),
+        p: 2.6,
+        position: 'relative',
+        transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        cursor: 'default',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1.6,
+        '&:hover': {
+          transform: 'translateY(-5px)',
+          borderColor: `${color}40`,
+          boxShadow: isLight
+            ? `0 16px 40px ${color}15, inset 0 1px 0 0 rgba(255, 255, 255, 0.6)`
+            : `0 16px 40px ${color}25, inset 0 1px 0 0 rgba(255, 255, 255, 0.12)`,
+          '& .card-glow': { opacity: 0.14 }
+        },
       }}
-    />
-
-    <Box sx={{ zIndex: 1, position: 'relative' }}>
-      {/* Header Row: Avatar, Name, Role Info */}
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <Avatar
-            sx={{
-              width: 42,
-              height: 42,
-              backgroundColor: color,
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              border: `2px solid ${color}40`,
-              boxShadow: `0 4px 10px ${color}20`
-            }}
-          >
-            {avatar}
-          </Avatar>
-          <Box>
-            <Typography sx={{ fontWeight: 700, fontSize: '0.92rem', color: 'text.primary', lineHeight: 1.2 }}>
-              {name}
-            </Typography>
-            <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary' }}>
-              {role}
-            </Typography>
-          </Box>
-        </Box>
-        <StarRating rating={rating} />
-      </Box>
-
-      {/* Review Text */}
-      <Typography
+    >
+      {/* Spotlight Glow Overlay */}
+      <Box
+        className="card-glow"
         sx={{
-          fontSize: '0.86rem',
-          color: 'text.primary',
-          lineHeight: 1.6,
-          fontVariantLigatures: 'none',
+          position: 'absolute',
+          inset: 0,
+          borderRadius: 'inherit',
+          background: `radial-gradient(circle at 50% 50%, ${color}, transparent 65%)`,
+          opacity: 0,
+          pointerEvents: 'none',
+          transition: 'opacity 0.4s ease',
+          zIndex: 0
         }}
-      >
-        "{text}"
-      </Typography>
+      />
+
+      <TestimonialQuoteSvg color={color} />
+
+      <Box sx={{ zIndex: 1, position: 'relative' }}>
+        {/* Header Row: Avatar, Name, Role Info */}
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <Avatar
+              sx={{
+                width: 42,
+                height: 42,
+                backgroundColor: color,
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                border: `2px solid ${color}40`,
+                boxShadow: `0 4px 10px ${color}20`
+              }}
+            >
+              {avatar}
+            </Avatar>
+            <Box>
+              <Typography sx={{ fontWeight: 700, fontSize: '0.92rem', color: 'text.primary', lineHeight: 1.2 }}>
+                {name}
+              </Typography>
+              <Typography sx={{ fontSize: '0.72rem', color: 'text.secondary' }}>
+                {role}
+              </Typography>
+            </Box>
+          </Box>
+          <StarRating rating={rating} />
+        </Box>
+
+        {/* Review Text */}
+        <Typography
+          sx={{
+            fontSize: '0.86rem',
+            color: 'text.primary',
+            lineHeight: 1.6,
+            fontVariantLigatures: 'none',
+          }}
+        >
+          "{text}"
+        </Typography>
+      </Box>
     </Box>
-  </Box>
-);
+  );
+};
 
 
 // ── Main Testimonials Component ──────────────────────────────────────────────
