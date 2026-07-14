@@ -173,6 +173,7 @@ const Footer: React.FC = () => {
                 component="img"
                 src={aanseaaLogo}
                 alt="Aanseaa Technologies"
+                loading="lazy"
                 sx={{
                   width: 170,
                   height: 'auto',

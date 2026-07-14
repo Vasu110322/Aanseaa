@@ -198,6 +198,7 @@ const ImageScroller: React.FC<ImageScrollerProps> = ({ images, isDark, borderCol
               component="img"
               src={img}
               alt={`AgentGuard Dashboard Mockup Slide ${index + 1}`}
+              loading="lazy"
               sx={{
                 width: '100%',
                 height: 'auto',
@@ -255,14 +256,12 @@ interface PremiumExploreButtonProps {
   href: string;
   label: string;
   color?: string;
-  hoverColor?: string;
 }
 
 const PremiumExploreButton: React.FC<PremiumExploreButtonProps> = ({
   href,
   label,
   color = '#c79c53',
-  hoverColor = '#e2be7a',
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -274,66 +273,38 @@ const PremiumExploreButton: React.FC<PremiumExploreButtonProps> = ({
       rel="noopener noreferrer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      whileHover={{ scale: 1.03, y: -2 }}
       whileTap={{ scale: 0.98 }}
       sx={{
-        position: 'relative',
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 1,
+        gap: 1.2,
+        px: 3,
+        py: 1.2,
+        borderRadius: '30px',
+        border: '1.5px solid',
+        borderColor: color,
         color: color,
+        backgroundColor: 'transparent',
         textDecoration: 'none',
         cursor: 'pointer',
-        py: 0.5,
         fontWeight: 700,
-        fontSize: '1.05rem',
-        transition: 'color 0.3s ease',
+        fontSize: '0.9rem',
+        letterSpacing: '0.03em',
+        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         '&:hover': {
-          color: hoverColor,
+          backgroundColor: color,
+          color: '#ffffff',
+          boxShadow: `0 8px 24px ${color}25`,
         },
       }}
     >
-      {/* Button Text */}
-      <Typography
-        component="span"
+      <span>{label}</span>
+      <ArrowForwardIcon
         sx={{
-          fontWeight: 700,
-          fontSize: '1.05rem',
-          letterSpacing: '0.02em',
-          userSelect: 'none',
-        }}
-      >
-        {label}
-      </Typography>
-
-      {/* Animated Arrow Icon */}
-      <Box
-        component={motion.div}
-        animate={{
-          x: isHovered ? 6 : 0,
-        }}
-        transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-        }}
-      >
-        <ArrowForwardIcon sx={{ fontSize: '1.25rem' }} />
-      </Box>
-
-      {/* Underline Animation */}
-      <Box
-        component={motion.div}
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
-        sx={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: '2px',
-          backgroundColor: 'currentColor',
-          transformOrigin: 'left',
+          fontSize: '1.1rem',
+          transform: isHovered ? 'translateX(3px)' : 'none',
+          transition: 'transform 0.2s ease',
         }}
       />
     </Box>
@@ -350,8 +321,8 @@ const ProductShowcase: React.FC = () => {
     primary: '#007CC4', // Aanseaa Blue Accent
     secondary: '#0063A6', // Secondary brand blue
     accent: '#2693D4',
-    background: isDark ? '#0F172A' : '#FFFDF5', // Matching site theme background
-    card: isDark ? '#1E293B' : '#FFFFFF', // Pop white cards on light cream background
+    background: isDark ? '#0D1117' : '#FFFDF5', // Matching site theme background
+    card: isDark ? '#161B22' : '#FFFFFF', // Pop white cards on light cream background
     text: isDark ? '#FFFFFF' : '#111827',
     border: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
     textMuted: isDark ? '#94A3B8' : '#5F6B84',
@@ -461,8 +432,6 @@ const ProductShowcase: React.FC = () => {
               ActaClad, an Aanseaa Group company, empowers enterprises with <Box component="span" sx={{ fontWeight: 700, color: modeColors.primary }}>AgentGuard</Box>, a unified platform for securing, monitoring, and governing Agentic AI. Built on four core pillars—<Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Observability</Box>, <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Evaluation</Box>, <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Security</Box>, and <Box component="span" sx={{ fontWeight: 700, color: 'text.primary' }}>Governance</Box>—it enables organizations to deploy production-ready AI agents with confidence.
             </Typography>
 
-
-
             {/* CTA Buttons & Trust Text */}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
               <PremiumExploreButton
@@ -496,23 +465,6 @@ const ProductShowcase: React.FC = () => {
               position: 'relative', // Position context for background glow
             }}
           >
-            {/* Ambient Background Glow Accent */}
-            <Box
-              sx={{
-                position: 'absolute',
-                top: '-10%',
-                left: '-10%',
-                right: '-10%',
-                bottom: '-10%',
-                background: isDark
-                  ? 'radial-gradient(circle, rgba(0, 124, 196, 0.22) 0%, rgba(199, 156, 83, 0.12) 50%, transparent 75%)'
-                  : 'radial-gradient(circle, rgba(0, 124, 196, 0.08) 0%, rgba(199, 156, 83, 0.04) 50%, transparent 75%)',
-                filter: 'blur(50px)',
-                zIndex: 0,
-                pointerEvents: 'none',
-              }}
-            />
-
             <ImageScroller
               images={[AgentGuardImg, AgentGuardImg, AgentGuardImg]}
               isDark={isDark}
@@ -670,8 +622,7 @@ const ProductShowcase: React.FC = () => {
                   gridTemplateColumns: { xs: '1fr', md: '1fr 1.25fr' },
                   gap: { xs: 4, md: 5 },
                   alignItems: 'center',
-                  backgroundColor: isDark ? 'rgba(17, 24, 39, 0.35)' : 'rgba(255, 255, 255, 0.35)',
-                  backdropFilter: 'blur(20px)',
+                  backgroundColor: isDark ? '#161B22' : '#FFFFFF',
                   border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)'}`,
                   borderRadius: '20px',
                   p: { xs: 3, sm: 4 },
@@ -753,7 +704,6 @@ const ProductShowcase: React.FC = () => {
                     href={prod.link}
                     label={prod.name}
                     color={prod.color}
-                    hoverColor={prod.hoverColor}
                   />
                 </Box>
 
@@ -775,6 +725,7 @@ const ProductShowcase: React.FC = () => {
                     component="img"
                     src={mockupImg}
                     alt={`${prod.name} Dashboard Mockup`}
+                    loading="lazy"
                     sx={{
                       width: '100%',
                       height: 'auto',

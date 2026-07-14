@@ -199,8 +199,7 @@ const Products: React.FC = () => {
               mb: { xs: 3, sm: 4 },
               borderRadius: '999px',
               border: '1px solid rgba(0, 124, 196, 0.35)',
-              backgroundColor: 'rgba(0, 124, 196, 0.1)',
-              backdropFilter: 'blur(8px)',
+              backgroundColor: 'rgba(0, 124, 196, 0.12)',
               cursor: 'default',
               transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
               '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
@@ -305,9 +304,7 @@ const Products: React.FC = () => {
             borderColor: 'divider',
             borderRadius: { xs: 3, md: 4 },
             overflow: 'hidden',
-            bgcolor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
+            bgcolor: 'background.paper',
             boxShadow: theme.palette.mode === 'light'
               ? '0 26px 80px rgba(15, 23, 42, 0.08)'
               : '0 28px 90px rgba(0, 0, 0, 0.42)',
@@ -364,13 +361,12 @@ const Products: React.FC = () => {
                       label={feature}
                       size="small"
                       sx={{
-                        bgcolor: 'rgba(255,255,255,0.12)',
+                        bgcolor: 'rgba(255,255,255,0.15)',
                         border: '1px solid rgba(255,255,255,0.18)',
                         color: '#fff',
                         fontWeight: 650,
                         fontSize: '0.68rem',
                         height: 24,
-                        backdropFilter: 'blur(8px)',
                       }}
                     />
                   ))}
@@ -502,9 +498,7 @@ const Products: React.FC = () => {
                   borderRadius: 2,
                   bgcolor: (theme) => isActive
                     ? alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.08 : 0.14)
-                    : (theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)'),
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
+                    : 'background.paper',
                   borderColor: isActive ? alpha(theme.palette.primary.main, 0.38) : 'divider',
                   boxShadow: 'none',
                   transition: 'background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',

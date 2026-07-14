@@ -1,5 +1,4 @@
-import React from 'react';
-import { Box, Typography, useTheme } from '@mui/material';
+import { Box, useTheme } from '@mui/material';
 import type { Theme } from '@mui/material';
 import { motion } from 'framer-motion';
 
@@ -66,6 +65,7 @@ const LogoChip: React.FC<{ logo: string; name: string; scale?: number; filter?: 
         component="img"
         src={logo}
         alt={name}
+        loading="lazy"
         sx={{
           maxHeight: { xs: `${36 * scale}px`, md: `${48 * scale}px` },
           maxWidth: { xs: `${120 * scale}px`, md: `${180 * scale}px` },
@@ -97,25 +97,8 @@ const LogoMarquee: React.FC = () => {
         backgroundColor: 'transparent',
         position: 'relative',
         overflow: 'hidden',
-        borderTop: '1px solid',
-        borderBottom: '1px solid',
-        borderColor: 'divider',
       }}
     >
-      {/* Section label */}
-      <Typography
-        sx={{
-          textAlign: 'center',
-          fontSize: '0.78rem',
-          fontWeight: 600,
-          color: (theme: Theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-          mb: 3,
-        }}
-      >
-        Our Clients
-      </Typography>
 
       {/* Edge fade masks */}
       <Box
@@ -132,6 +115,7 @@ const LogoMarquee: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             width: 'max-content',
+            willChange: 'transform',
             '@keyframes marqueeBrands': {
               '0%': { transform: 'translateX(0)' },
               '100%': { transform: 'translateX(-50%)' },

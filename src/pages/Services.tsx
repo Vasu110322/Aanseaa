@@ -123,7 +123,16 @@ const ScrollToTopFab: React.FC = () => {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const fn = () => setShow(window.scrollY > 320);
+    let ticking = false;
+    const fn = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const nextShow = window.scrollY > 320;
+        setShow((prev) => (prev !== nextShow ? nextShow : prev));
+      });
+    };
     window.addEventListener('scroll', fn, { passive: true });
     return () => window.removeEventListener('scroll', fn);
   }, []);
@@ -236,8 +245,7 @@ const SubSectionCard: React.FC<{
         p: { xs: '20px', md: '28px 32px' },
         borderRadius: '20px',
         border: '1px solid', borderColor: 'divider',
-        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
-        backdropFilter: 'blur(20px)',
+        backgroundColor: 'background.paper',
         overflow: 'hidden',
         transition: 'all 0.4s ease',
         '&:hover': {
@@ -549,8 +557,7 @@ const BulletCard: React.FC<{ text: string; index: number }> = ({ text, index }) 
       <Box sx={{
         p: '18px 22px', borderRadius: '16px',
         border: '1px solid', borderColor: 'divider',
-        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
-        backdropFilter: 'blur(20px)',
+        backgroundColor: 'background.paper',
         display: 'flex', gap: 2, alignItems: 'center',
         transition: 'all 0.3s ease',
         '&:hover': {
@@ -692,8 +699,7 @@ const Services: React.FC = () => {
                 mb: { xs: 3.5, sm: 5 },
                 borderRadius: '999px',
                 border: '1px solid rgba(0, 124, 196, 0.35)',
-                backgroundColor: 'rgba(0, 124, 196, 0.1)',
-                backdropFilter: 'blur(8px)',
+                backgroundColor: 'rgba(0, 124, 196, 0.12)',
                 cursor: 'default',
                 transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
                 '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
@@ -750,8 +756,7 @@ const Services: React.FC = () => {
                 overflow: 'hidden',
                 border: '1px solid',
                 borderColor: 'divider',
-                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
-                backdropFilter: 'blur(20px)',
+                backgroundColor: 'background.paper',
                 boxShadow: (theme) => theme.palette.mode === 'light'
                   ? '0 12px 32px -12px rgba(0, 124, 196, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
                   : '0 16px 40px rgba(0, 0, 0, 0.4)'
@@ -802,8 +807,7 @@ const Services: React.FC = () => {
                         p: { xs: '32px 28px', md: '52px 48px' },
                         borderRadius: '28px',
                         border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.16)' : 'rgba(102, 182, 229, 0.24)'}`,
-                        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'background.paper',
-                        backdropFilter: 'blur(24px)',
+                        backgroundColor: 'background.paper',
                         position: 'relative',
                         overflow: 'hidden',
                         mb: 7,

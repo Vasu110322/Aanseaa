@@ -34,8 +34,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, isLarge: originalIsL
                 gap: isLarge ? 3 : 2,
                 p: { xs: 2.5, md: isLarge ? 4 : 3 },
                 borderRadius: '32px',
-                backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-                backdropFilter: 'blur(20px)',
+                backgroundColor: 'background.paper',
                 border: '1px solid',
                 borderColor: 'divider',
                 boxShadow: (theme) => theme.palette.mode === 'light'

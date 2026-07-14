@@ -21,7 +21,8 @@ const itemUp = {
 
 /* ─── Premium Custom Background ───────────────────────────────────────────── */
 const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => {
-  const glowColor = isLightMode ? 'rgba(0, 124, 196, 0.04)' : 'rgba(0, 124, 196, 0.1)';
+  const glowColor1 = isLightMode ? 'rgba(6, 182, 212, 0.12)' : 'rgba(6, 182, 212, 0.22)';
+  const glowColor2 = isLightMode ? 'rgba(139, 92, 246, 0.08)' : 'rgba(139, 92, 246, 0.22)';
 
   return (
     <Box
@@ -32,9 +33,55 @@ const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => 
         zIndex: 0,
         overflow: 'hidden',
         pointerEvents: 'none',
-        background: `radial-gradient(circle 800px at 50% -100px, ${glowColor}, transparent 80%)`,
       }}
-    />
+    >
+      {/* Glow 1: Cyan/Blue (Left side behind text) */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '30%',
+          left: '35%',
+          transform: 'translate(-50%, -50%)',
+          width: '75vw',
+          height: '75vw',
+          maxHeight: 700,
+          maxWidth: 700,
+          borderRadius: '50%',
+          background: `radial-gradient(circle, ${glowColor1} 0%, transparent 70%)`,
+          filter: 'blur(100px)',
+        }}
+      />
+
+      {/* Glow 2: Purple/Indigo (Right side behind text) */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '40%',
+          left: '65%',
+          transform: 'translate(-50%, -50%)',
+          width: '70vw',
+          height: '70vw',
+          maxHeight: 650,
+          maxWidth: 650,
+          borderRadius: '50%',
+          background: `radial-gradient(circle, ${glowColor2} 0%, transparent 70%)`,
+          filter: 'blur(90px)',
+        }}
+      />
+
+      {/* Vertical Column Grid Pattern with Faded Edges */}
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: isLightMode
+            ? 'linear-gradient(90deg, rgba(0, 124, 196, 0.04) 1px, transparent 1px), repeating-linear-gradient(90deg, rgba(0, 124, 196, 0.015) 0px, rgba(0, 124, 196, 0.015) 60px, transparent 60px, transparent 120px)'
+            : 'linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.008) 0px, rgba(255, 255, 255, 0.008) 60px, transparent 60px, transparent 120px)',
+          backgroundSize: '60px 100%, 100% 100%',
+          opacity: 0.95,
+        }}
+      />
+    </Box>
   );
 };
 
@@ -153,10 +200,6 @@ const PremiumHeroLink: React.FC<PremiumHeroLinkProps> = ({ to, label }) => {
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
 
-  // Bright brand blue color for both links
-  const textColor = isLight ? '#007CC4' : '#66B6E5';
-  const hoverColor = isLight ? '#0063A6' : '#89CAF0';
-
   return (
     <Box
       component={RouterLink}
@@ -164,19 +207,34 @@ const PremiumHeroLink: React.FC<PremiumHeroLinkProps> = ({ to, label }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       sx={{
-        position: 'relative',
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 1,
-        color: textColor,
+        justifyContent: 'center',
+        gap: 1.5,
+        px: { xs: 3.5, sm: 4.5 },
+        py: { xs: 1.2, sm: 1.5 },
+        borderRadius: '999px',
+        fontWeight: 700,
+        fontSize: { xs: '0.85rem', sm: '0.95rem' },
+        letterSpacing: '0.01em',
         textDecoration: 'none',
-        cursor: 'pointer',
-        py: 0.5,
-        px: 1,
-        transition: 'color 0.25s ease',
+        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+        border: '1.5px solid',
+        borderColor: isHovered
+          ? (isLight ? '#007CC4' : '#66B6E5')
+          : (isLight ? 'rgba(0, 99, 166, 0.3)' : 'rgba(102, 182, 229, 0.3)'),
+        color: isHovered
+          ? (isLight ? '#0063A6' : '#89CAF0')
+          : (isLight ? '#007CC4' : '#66B6E5'),
+        backgroundColor: isHovered
+          ? (isLight ? 'rgba(0, 124, 196, 0.04)' : 'rgba(102, 182, 229, 0.06)')
+          : 'transparent',
         '&:hover': {
-          color: hoverColor,
+          transform: 'translateY(-1px)',
         },
+        '&:active': {
+          transform: 'translateY(1px)',
+        }
       }}
     >
       <Box
@@ -192,7 +250,7 @@ const PremiumHeroLink: React.FC<PremiumHeroLinkProps> = ({ to, label }) => {
           component="span"
           sx={{
             fontWeight: 700,
-            fontSize: { xs: '0.95rem', sm: '1.05rem' },
+            fontSize: { xs: '0.85rem', sm: '0.95rem' },
             letterSpacing: '0.02em',
             userSelect: 'none',
           }}
@@ -203,7 +261,7 @@ const PremiumHeroLink: React.FC<PremiumHeroLinkProps> = ({ to, label }) => {
         <Box
           component={motion.div}
           animate={{
-            x: isHovered ? 6 : 0,
+            x: isHovered ? 5 : 0,
           }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
           sx={{
@@ -211,29 +269,14 @@ const PremiumHeroLink: React.FC<PremiumHeroLinkProps> = ({ to, label }) => {
             alignItems: 'center',
           }}
         >
-          <ArrowForwardIcon sx={{ fontSize: { xs: '1.15rem', sm: '1.25rem' } }} />
+          <ArrowForwardIcon sx={{ fontSize: { xs: '0.95rem', sm: '1.1rem' } }} />
         </Box>
       </Box>
-
-      {/* Animated Underline */}
-      <Box
-        component={motion.div}
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.25, ease: 'easeInOut' }}
-        sx={{
-          position: 'absolute',
-          bottom: 0,
-          left: 8,
-          right: 8,
-          height: '2px',
-          backgroundColor: 'currentColor',
-          transformOrigin: 'left',
-        }}
-      />
     </Box>
   );
 };
+
+
 
 /* ─── Main Hero component ─────────────────────────────────────────────────── */
 const words = ['a Smarter Future', 'a Secure Enterprise', 'Scalable AI Agents', 'Accelerated Growth'];
@@ -267,7 +310,9 @@ const Hero: React.FC<HeroProps> = ({
       sx={{
         position: 'relative',
         overflow: 'hidden',
-        backgroundColor: 'transparent',
+        background: isLightMode
+          ? 'linear-gradient(135deg, #EAF5FD 0%, #F5F3FF 100%)'
+          : 'linear-gradient(135deg, #030712 0%, #0D1117 100%)',
         minHeight: { xs: 'auto', md: 'clamp(550px, 75vh, 850px)' },
         display: 'flex',
         flexDirection: 'column',
@@ -373,13 +418,7 @@ const Hero: React.FC<HeroProps> = ({
                       exit={{ opacity: 0, y: -15 }}
                       transition={{ duration: 0.35, ease: 'easeOut' }}
                       style={{
-                        background: isLightMode
-                          ? 'linear-gradient(120deg, #0063A6, #007CC4, #2693D4)'
-                          : 'linear-gradient(120deg, #89CAF0, #66B6E5, #007CC4)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text',
-                        backgroundSize: '200%',
+                        color: isLightMode ? '#0063A6' : '#66B6E5',
                         display: 'inline-block',
                       }}
                     >
@@ -410,7 +449,7 @@ const Hero: React.FC<HeroProps> = ({
               <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: { xs: 3, sm: 5 }, mb: 1, justifyContent: 'center', alignItems: 'center' }}>
                 <PremiumHeroLink
                   to="/services"
-                  label="Explore our Service"
+                  label="Explore our Services"
                   isPrimary={false}
                 />
               </Box>

@@ -72,8 +72,7 @@ function AnimatedGetInTouchBadge() {
           mb: { xs: 3, sm: 4 },
           borderRadius: '999px',
           border: '1px solid rgba(0, 124, 196, 0.35)',
-          backgroundColor: 'rgba(0, 124, 196, 0.1)',
-          backdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(0, 124, 196, 0.12)',
           cursor: 'default',
           transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
           '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
@@ -528,8 +527,7 @@ function CardItem({ card, index }: { card: (typeof contactCards)[0]; index: numb
         sx={{
           p: { xs: 3, sm: 3.5, md: 4 },
           borderRadius: '16px',
-          backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-          backdropFilter: 'blur(20px)',
+          backgroundColor: 'background.paper',
           border: '1px solid',
           borderColor: hovered ? C.cardBorderHover : C.cardBorder,
           position: 'relative',
@@ -675,8 +673,7 @@ function BottomSection() {
   const panelStyle = {
     p: { xs: 3, sm: 3.5, md: 4 },
     borderRadius: '16px',
-    backgroundColor: (theme: Theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-    backdropFilter: 'blur(20px)',
+    backgroundColor: 'background.paper',
     border: '1px solid',
     borderColor: 'divider',
     boxSizing: 'border-box' as const,
@@ -831,8 +828,8 @@ function BottomSection() {
                 {/* Action row */}
                 <Stack
                   direction={{ xs: 'column', sm: 'row' }}
-                  spacing={{ xs: 1.6, sm: 0 }}
-                  sx={{ alignItems: { xs: 'stretch', sm: 'center' }, gap: 0 }}
+                  spacing={{ xs: 2, sm: 5 }}
+                  sx={{ alignItems: { xs: 'stretch', sm: 'center' } }}
                 >
                   {/* Send button group */}
                   <Box sx={{ display: 'flex', width: { xs: '100%', sm: 'auto' }, flexShrink: 0 }}>
@@ -904,19 +901,6 @@ function BottomSection() {
                       </Typography>
                     </Box>
                   </Box>
-                  {/* Divider dot (desktop only) */}
-                  <Typography
-                    sx={{
-                      display: { xs: 'none', sm: 'inline' },
-                      color: 'rgba(255,255,255,0.12)',
-                      fontFamily: FONT,
-                      fontSize: '1rem',
-                      mx: 2,
-                      userSelect: 'none',
-                    }}
-                  >
-                    ·
-                  </Typography>
 
                   {/* FIX 3: mailto link in action row */}
                   <Box

@@ -113,8 +113,7 @@ const MissionVisionOverview: React.FC = () => {
                   position: 'relative',
                   p: 4,
                   borderRadius: '24px',
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-                  backdropFilter: 'blur(20px)',
+                  backgroundColor: 'background.paper',
                   border: (theme) => `1px solid ${theme.palette.mode === 'light' ? theme.palette.divider : 'rgba(255, 255, 255, 0.06)'}`,
                   boxShadow: (theme) => theme.palette.mode === 'light'
                     ? '0 10px 30px -10px rgba(0, 124, 196, 0.05)'

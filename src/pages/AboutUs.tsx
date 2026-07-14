@@ -74,8 +74,7 @@ const AboutUs: React.FC = () => {
                       mb: { xs: 2, sm: 2.5 }, // Reduced mb from 3.5 to 2.5
                       borderRadius: '999px',
                       border: '1px solid rgba(0, 124, 196, 0.35)',
-                      backgroundColor: 'rgba(0, 124, 196, 0.1)',
-                      backdropFilter: 'blur(8px)',
+                      backgroundColor: 'rgba(0, 124, 196, 0.12)',
                       cursor: 'default',
                       transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
                       '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.28)' },

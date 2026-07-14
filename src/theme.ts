@@ -13,12 +13,12 @@ export const getTheme = (mode: PaletteMode) => createTheme({
       contrastText: mode === 'dark' ? '#000000' : '#FFFFFF',
     },
     background: {
-      default: mode === 'dark' ? '#0F172A' : '#FFFDF5', // Near-white with a warm hint of gold
-      paper: mode === 'dark' ? '#1E293B' : '#FAF5E6',   // Very light goldish-cream paper
+      default: mode === 'dark' ? '#0D1117' : '#FFFDF5', // Near-white with a warm hint of gold
+      paper: mode === 'dark' ? '#161B22' : '#FFFFFF',   // Pure white paper in light mode
     },
     text: {
-      primary: mode === 'dark' ? '#ffffffff' : '#111827',
-      secondary: mode === 'dark' ? '#94A3B8' : '#5F6B84',
+      primary: mode === 'dark' ? '#FFFFFF' : '#111827',
+      secondary: mode === 'dark' ? '#94A3B8' : '#334155',
     },
     divider: 'rgba(140, 140, 140, 0.22)',
   },
@@ -85,20 +85,20 @@ export const getTheme = (mode: PaletteMode) => createTheme({
     },
     subtitle1: {
       fontSize: '1.25rem',
-      color: mode === 'dark' ? '#999999' : '#666666',
+      color: mode === 'dark' ? '#94A3B8' : '#1E293B',
       lineHeight: 1.6,
       fontWeight: 400,
     },
     body1: {
       fontSize: '1rem',
       lineHeight: 1.6,
-      color: mode === 'dark' ? '#999999' : '#666666',
+      color: mode === 'dark' ? '#94A3B8' : '#334155',
     },
     body2: {
       fontSize: '0.875rem',
       lineHeight: 1.5,
-      fontWeight: 500,
-      color: mode === 'dark' ? 'rgba(255, 255, 255, 0.72)' : 'rgba(0, 0, 0, 0.72)',
+      fontWeight: 400,
+      color: mode === 'dark' ? '#94A3B8' : '#334155',
     },
     button: {
       textTransform: 'none',
@@ -116,7 +116,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         body: {
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'manipulation',
-          backgroundColor: mode === 'dark' ? '#0F172A' : '#FFFDF5',
+          backgroundColor: mode === 'dark' ? '#0D1117' : '#FFFDF5',
         },
         '*': {
           WebkitTapHighlightColor: 'transparent',
@@ -263,10 +263,10 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         {
           props: { variant: 'contained', color: 'secondary' },
           style: ({ theme }) => ({
-            backgroundColor: theme.palette.mode === 'dark' ? '#FFFFFF' : '#0F172A',
+            backgroundColor: theme.palette.mode === 'dark' ? '#FFFFFF' : '#0D1117',
             color: theme.palette.mode === 'dark' ? '#000000' : '#FFFFFF',
             '&:hover': {
-              backgroundColor: theme.palette.mode === 'dark' ? '#E5E5E5' : '#1E293B',
+              backgroundColor: theme.palette.mode === 'dark' ? '#E5E5E5' : '#161B22',
               boxShadow: theme.palette.mode === 'dark' ? '0 0 20px rgba(255, 255, 255, 0.2)' : '0 0 20px rgba(0, 0, 0, 0.2)',
             },
           }),

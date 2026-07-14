@@ -147,9 +147,7 @@ const TestimonialCard: React.FC<{
       borderRadius: '20px',
       border: '1px solid',
       borderColor: 'divider',
-      backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-      backdropFilter: 'blur(20px)',
-      WebkitBackdropFilter: 'blur(20px)',
+      backgroundColor: 'background.paper',
       position: 'relative',
       transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
       cursor: 'default',
@@ -160,8 +158,9 @@ const TestimonialCard: React.FC<{
       '&:hover': {
         transform: 'translateY(-5px)',
         borderColor: 'rgba(0, 124, 196, 0.4)',
-        boxShadow: '0 16px 40px rgba(0, 124, 196, 0.12)',
-        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.65)' : 'rgba(17, 17, 17, 0.4)',
+        boxShadow: (theme) => theme.palette.mode === 'light'
+          ? '0 16px 40px rgba(0, 124, 196, 0.08)'
+          : '0 16px 40px rgba(0, 124, 196, 0.16)',
         '& .card-glow': { opacity: 0.12 }
       },
     }}
@@ -237,32 +236,6 @@ const Testimonials: React.FC = () => {
         position: 'relative',
       }}
     >
-      {/* Aurora / Blurred Gradient Orbs */}
-      <Box sx={{
-        position: 'absolute',
-        top: '20%',
-        left: '5%',
-        width: '350px',
-        height: '350px',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(0, 124, 196, 0.08) 0%, transparent 70%)',
-        filter: 'blur(50px)',
-        pointerEvents: 'none',
-        zIndex: 1
-      }} />
-      <Box sx={{
-        position: 'absolute',
-        bottom: '15%',
-        right: '5%',
-        width: '400px',
-        height: '400px',
-        borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(102, 182, 229, 0.06) 0%, transparent 70%)',
-        filter: 'blur(60px)',
-        pointerEvents: 'none',
-        zIndex: 1
-      }} />
-
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
         <Box sx={{
           display: 'grid',
@@ -391,6 +364,7 @@ const Testimonials: React.FC = () => {
                 flexDirection: 'column',
                 gap: 3,
                 animation: 'scrollUpVertical 40s linear infinite',
+                willChange: 'transform',
                 '&:hover': {
                   animationPlayState: 'paused'
                 },

@@ -221,7 +221,7 @@ function JobCard({
             : (open
               ? 'linear-gradient(145deg, rgba(102, 182, 229, 0.06), rgba(0, 124, 196, 0.01))'
               : 'background.paper'),
-          backdropFilter: 'blur(12px)',
+          backdropFilter: 'none',
           cursor: 'pointer',
           overflow: 'hidden',
           transition: 'all 0.35s',
@@ -447,8 +447,7 @@ function OfferCard({ offer, index }: { offer: (typeof offers)[0]; index: number 
         ...iconRippleKeyframes,
         p: { xs: 3, md: 3.5 },
         borderRadius: '24px',
-        backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-        backdropFilter: 'blur(20px)',
+        backgroundColor: 'background.paper',
         border: '1px solid',
         borderColor: 'divider',
         boxShadow: (theme) => theme.palette.mode === 'light'
@@ -770,8 +769,7 @@ const Careers: React.FC = () => {
                 mb: { xs: 3, sm: 4 },
                 borderRadius: '999px',
                 border: '1px solid rgba(0, 124, 196, 0.35)',
-                backgroundColor: 'rgba(0, 124, 196, 0.1)',
-                backdropFilter: 'blur(8px)',
+                backgroundColor: 'rgba(0, 124, 196, 0.12)',
                 cursor: 'default',
                 transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
                 '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },

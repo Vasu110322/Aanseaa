@@ -283,9 +283,7 @@ const Features: React.FC<FeaturesProps> = ({
                   sx={{
                     position: 'relative',
                     borderRadius: '16px',
-                    backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.45)' : 'rgba(17, 17, 17, 0.4)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)',
+                    backgroundColor: 'background.paper',
                     border: '1px solid',
                     borderColor: 'divider',
                     height: 300,

@@ -11,15 +11,7 @@ interface AnimatedCounterProps {
 const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value, decimals = 0, suffix = '', duration = 1.5 }) => {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: false, margin: "-50px 0px" });
-
-  const [prevIsInView, setPrevIsInView] = useState(isInView);
-  if (isInView !== prevIsInView) {
-    setPrevIsInView(isInView);
-    if (!isInView) {
-      setCount(0);
-    }
-  }
+  const isInView = useInView(ref, { once: true, margin: "-50px 0px" });
 
   useEffect(() => {
     if (!isInView || value <= 0) return;

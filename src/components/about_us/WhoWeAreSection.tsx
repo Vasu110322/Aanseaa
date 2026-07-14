@@ -156,6 +156,7 @@ const WhoWeAreSection: React.FC = () => {
                                 className="about-team-img"
                                 src={aboutimg}
                                 alt="Technology Solutions Team"
+                                loading="lazy"
                                 sx={{
                                     width: '100%',
                                     height: '100%',

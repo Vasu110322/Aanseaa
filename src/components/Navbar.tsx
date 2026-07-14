@@ -96,7 +96,7 @@ const getMenuPaperSx = (theme: Theme, hasScrolled: boolean) => {
 
   const bgColor = isLight
     ? (hasScrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.85)')
-    : (hasScrolled ? 'rgba(8, 15, 37, 0.95)' : 'rgba(16, 25, 53, 0.85)');
+    : (hasScrolled ? 'rgba(13, 17, 23, 0.95)' : 'rgba(22, 27, 34, 0.85)');
 
   const borderColor = isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
   const textColor = isLight ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)';
@@ -256,51 +256,62 @@ const Navbar: React.FC<NavbarProps> = ({
   }, [location.pathname]);
 
   useEffect(() => {
-    const handleScroll = (event?: Event) => {
-      const target = event?.target;
-      let currentScrollY: number;
+    let ticking = false;
 
-      if (!target || target === document || target === window.document) {
-        currentScrollY = window.scrollY;
-      } else if (target instanceof HTMLElement) {
-        // Only track scroll containers that have significant height (like the services content container)
-        if (target.clientHeight < 300) {
+    const handleScroll = (event?: Event) => {
+      if (ticking) return;
+      ticking = true;
+
+      requestAnimationFrame(() => {
+        ticking = false;
+
+        const target = event?.target;
+        let currentScrollY: number;
+
+        if (!target || target === document || target === window.document) {
+          currentScrollY = window.scrollY;
+        } else if (target instanceof HTMLElement) {
+          // Only track scroll containers that have significant height (like the services content container)
+          if (target.clientHeight < 300) {
+            return;
+          }
+          currentScrollY = target.scrollTop;
+        } else {
           return;
         }
-        currentScrollY = target.scrollTop;
-      } else {
-        return;
-      }
 
-      // Avoid running if scroll position hasn't changed
-      if (currentScrollY === lastScrollY.current) {
-        return;
-      }
-
-      if (currentScrollY < 10) {
-        // Always show header at the very top
-        setVisible(true);
-        lastScrollY.current = currentScrollY;
-      } else {
-        const diff = currentScrollY - lastScrollY.current;
-        // Accumulate scroll distance and trigger based on standard intent thresholds (e.g. 35px)
-        if (diff > 35) {
-          // Close menus on scroll down
-          closeAllMenus();
-          setMobileOpen(false);
-
-          // Hide header on scroll down if we have scrolled past a threshold
-          if (currentScrollY > 120) {
-            setVisible(false);
-          }
-          lastScrollY.current = currentScrollY;
-        } else if (diff < -35) {
-          // Show header on scroll up
-          setVisible(true);
-          lastScrollY.current = currentScrollY;
+        // Avoid running if scroll position hasn't changed
+        if (currentScrollY === lastScrollY.current) {
+          return;
         }
-      }
-      setHasScrolled(currentScrollY > 0);
+
+        if (currentScrollY < 10) {
+          // Always show header at the very top
+          setVisible((prev) => (prev !== true ? true : prev));
+          lastScrollY.current = currentScrollY;
+        } else {
+          const diff = currentScrollY - lastScrollY.current;
+          // Accumulate scroll distance and trigger based on standard intent thresholds (e.g. 35px)
+          if (diff > 35) {
+            // Close menus on scroll down
+            closeAllMenus();
+            setMobileOpen((prev) => (prev !== false ? false : prev));
+
+            // Hide header on scroll down if we have scrolled past a threshold
+            if (currentScrollY > 120) {
+              setVisible((prev) => (prev !== false ? false : prev));
+            }
+            lastScrollY.current = currentScrollY;
+          } else if (diff < -35) {
+            // Show header on scroll up
+            setVisible((prev) => (prev !== true ? true : prev));
+            lastScrollY.current = currentScrollY;
+          }
+        }
+        
+        const scrolled = currentScrollY > 0;
+        setHasScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+      });
     };
 
     handleScroll();
@@ -1038,8 +1049,8 @@ const Navbar: React.FC<NavbarProps> = ({
     </Box>
   );
   const isLightMode = theme.palette.mode === 'light';
-  const scrolledBg = isLightMode ? 'rgba(255, 253, 245, 0.95)' : 'rgba(8, 15, 37, 0.94)';
-  const idleBg = isLightMode ? 'rgba(255, 253, 245, 0.4)' : 'rgba(8, 15, 37, 0.4)';
+  const scrolledBg = isLightMode ? 'rgba(255, 253, 245, 0.95)' : 'rgba(13, 17, 23, 0.94)';
+  const idleBg = isLightMode ? 'rgba(255, 253, 245, 0.4)' : 'rgba(13, 17, 23, 0.4)';
   const scrolledBorder = isLightMode ? 'rgba(192, 185, 174, 0.2)' : 'rgba(255, 255, 255, 0.08)';
   const idleBorder = isLightMode ? 'rgba(192, 185, 174, 0.1)' : 'rgba(255, 255, 255, 0.04)';
   return (
