@@ -874,7 +874,7 @@ const Navbar: React.FC<NavbarProps> = ({
             '&:hover': { color: (theme) => theme.palette.mode === 'light' ? '#000000' : 'rgba(255,255,255,0.92)' },
           }}
         >
-          Team Login
+          Employee Login
         </MuiLink>
       </Box>
 
@@ -1057,10 +1057,10 @@ const Navbar: React.FC<NavbarProps> = ({
     </Box>
   );
   const isLightMode = theme.palette.mode === 'light';
-  const scrolledBg = isLightMode ? 'rgba(255, 253, 245, 0.95)' : 'rgba(13, 17, 23, 0.94)';
-  const idleBg = isLightMode ? 'rgba(255, 253, 245, 0.4)' : 'rgba(13, 17, 23, 0.4)';
-  const scrolledBorder = isLightMode ? 'rgba(192, 185, 174, 0.2)' : 'rgba(255, 255, 255, 0.08)';
-  const idleBorder = isLightMode ? 'rgba(192, 185, 174, 0.1)' : 'rgba(255, 255, 255, 0.04)';
+  const scrolledBg = isLightMode ? 'rgba(255, 255, 255, 0.95)' : 'rgba(13, 17, 23, 0.94)';
+  const idleBg = isLightMode ? 'rgba(255, 255, 255, 0.4)' : 'rgba(13, 17, 23, 0.4)';
+  const scrolledBorder = isLightMode ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+  const idleBorder = isLightMode ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.04)';
   return (
     <AppBar
       component={motion.header}
@@ -1199,7 +1199,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     : `${normalColor} !important`,
                 }}
               >
-                Team Login
+                Employee Login
               </MuiLink>
             );
           })()}
