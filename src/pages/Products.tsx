@@ -3,7 +3,6 @@ import {
   Box,
   Button,
   Card,
-  Chip,
   Container,
   IconButton,
   Stack,
@@ -16,21 +15,19 @@ import { keyframes } from '@mui/system';
 import { motion } from 'framer-motion';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import LocalHospitalOutlinedIcon from '@mui/icons-material/LocalHospitalOutlined';
-import DirectionsCarFilledOutlinedIcon from '@mui/icons-material/DirectionsCarFilledOutlined';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import HomeWorkOutlinedIcon from '@mui/icons-material/HomeWorkOutlined';
-import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
-import LocalGroceryStoreOutlinedIcon from '@mui/icons-material/LocalGroceryStoreOutlined';
+import SecurityOutlinedIcon from '@mui/icons-material/SecurityOutlined';
+import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
+import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import MapOutlinedIcon from '@mui/icons-material/MapOutlined';
 import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 const FONT = '"Plus Jakarta Sans", sans-serif';
 
-import healthcareImg from '../assets/Product_Images/healthcare.webp';
-import rentalCarImg from '../assets/Product_Images/rental-car.webp';
-import ecommerceImg from '../assets/Product_Images/ecommerce.webp';
-import homeRentalImg from '../assets/Product_Images/home-rental.webp';
-import restaurantImg from '../assets/Product_Images/restaurant.webp';
-import groceryImg from '../assets/Product_Images/grocery.webp';
+import agentGuardImg from '../assets/Product_Images/Agentguard.webp';
+import shiftLeftImg from '../assets/Product_Images/Shiftleft.webp';
+import langorcImg from '../assets/Product_Images/Langorc.webp';
+import bentoBasketImg from '../assets/Product_Images/Ai recipe.webp';
+import geofenceImg from '../assets/Product_Images/Geofence.webp';
 import aiDoctorImg from '../assets/Product_Images/ai-doctor.webp';
 
 type Product = {
@@ -40,71 +37,56 @@ type Product = {
   tagline: string;
   desc: string;
   img: string;
-  features: string[];
-  Icon: typeof LocalHospitalOutlinedIcon;
+  Icon: React.ElementType;
 };
 
 const PRODUCTS: Product[] = [
   {
-    key: 'healthcare',
-    title: 'Healthcare',
-    tag: 'MedTech',
-    tagline: 'Smart patient-care, reimagined',
-    desc: 'Unified EHR, appointments, teleconsultation, and billing workflows for modern healthcare teams.',
-    img: healthcareImg,
-    Icon: LocalHospitalOutlinedIcon,
-    features: ['Scheduling', 'EHR & Billing', 'Telemedicine'],
+    key: 'agent-guard',
+    title: 'AgentGuard',
+    tag: 'AI Security',
+    tagline: 'Securing AI agents in real-time',
+    desc: 'Dynamic guardrails, prompt injection shield, PII redaction, and continuous security compliance for LLM agents.',
+    img: agentGuardImg,
+    Icon: SecurityOutlinedIcon,
   },
   {
-    key: 'rental-car',
-    title: 'Rental Car App',
-    tag: 'Mobility',
-    tagline: 'Fleet management on the move',
-    desc: 'Live vehicle availability, dynamic pricing, booking flows, and GPS tracking at business scale.',
-    img: rentalCarImg,
-    Icon: DirectionsCarFilledOutlinedIcon,
-    features: ['Live Tracking', 'Dynamic Pricing', 'Driver Mgmt'],
+    key: 'shift-left',
+    title: 'ShiftLeft',
+    tag: 'AI Agent Builder',
+    tagline: 'Secure code, right from the start',
+    desc: 'Create, customize, and deploy AI-powered applications with an intuitive visual builder, pre-built AI blocks, and seamless integrations.',
+    img: shiftLeftImg,
+    Icon: CodeOutlinedIcon,
   },
   {
-    key: 'ecommerce',
-    title: 'E-Commerce',
-    tag: 'Commerce',
-    tagline: 'Sell anywhere, scale everywhere',
-    desc: 'Multi-vendor commerce with intelligent recommendations, fast checkout, and order operations.',
-    img: ecommerceImg,
-    Icon: ShoppingCartOutlinedIcon,
-    features: ['Multi-Vendor', 'AI Recs', 'Fast Checkout'],
+    key: 'langorc',
+    title: 'Langorc',
+    tag: 'AI Orchestration',
+    tagline: 'Visual AI agent orchestrator',
+    desc: 'Create, deploy, and manage enterprise AI workflows with visual automation, intelligent agents, and seamless integrations.',
+    img: langorcImg,
+    Icon: HubOutlinedIcon,
   },
   {
-    key: 'home-rental',
-    title: 'Home Rental App',
-    tag: 'PropTech',
-    tagline: 'Find home, feel at home',
-    desc: 'Property discovery, lease automation, tenant communication, and maintenance ticketing in one place.',
-    img: homeRentalImg,
-    Icon: HomeWorkOutlinedIcon,
-    features: ['Smart Search', 'Lease Auto', 'Tickets'],
+    key: 'bento-basket',
+    title: 'BentoBasket',
+    tag: 'AI Recipe',
+    tagline: 'AI-powered smart recipe generator',
+    desc: 'AI-driven culinary analysis generating instant recipes, structured cooking guides, ingredient checklists, and nutritional profiling from text queries or food photos.',
+    img: bentoBasketImg,
+    Icon: MenuBookOutlinedIcon,
   },
   {
-    key: 'restaurant',
-    title: 'Restaurant Delivery',
-    tag: 'FoodTech',
-    tagline: 'Kitchen to doorstep, fast',
-    desc: 'Kitchen display, dispatch management, live order tracking, and delivery orchestration.',
-    img: restaurantImg,
-    Icon: RestaurantOutlinedIcon,
-    features: ['Kitchen Display', 'Dispatch', 'Live ETA'],
+    key: 'geofence',
+    title: 'GeoFence',
+    tag: 'GeoTech',
+    tagline: 'Precision coordinates and location tagging',
+    desc: 'Advanced web application for real-time geofencing and geotagging, enabling automated coordinates tracking, zone triggers, and location-based tagging.',
+    img: geofenceImg,
+    Icon: MapOutlinedIcon,
   },
-  {
-    key: 'grocery',
-    title: 'Grocery Delivery',
-    tag: 'Q-Commerce',
-    tagline: 'Grocery delivery, engineered',
-    desc: 'Dark-store operations, delivery slots, substitutions, and inventory replenishment workflows.',
-    img: groceryImg,
-    Icon: LocalGroceryStoreOutlinedIcon,
-    features: ['Dark Store', 'Slot Delivery', 'Auto Replenish'],
-  },
+
   {
     key: 'ai-doctor',
     title: 'AI Doctor',
@@ -113,7 +95,6 @@ const PRODUCTS: Product[] = [
     desc: 'Symptom intake, diagnostic assistance, care-pathway routing, and guided patient engagement.',
     img: aiDoctorImg,
     Icon: SmartToyOutlinedIcon,
-    features: ['Symptom AI', 'Diagnostics', 'Care Paths'],
   },
 ];
 
@@ -177,14 +158,14 @@ const Products: React.FC = () => {
       }}
     >
 
-      <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
+      <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 8, md: 10 }, pb: { xs: 2.5, md: 3.5 } }}>
         {/* ── HERO ── */}
         <Box
           component={motion.div}
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          sx={{ textAlign: 'center', mb: { xs: 8, md: 12 } }}
+          sx={{ textAlign: 'center', mb: { xs: 4, md: 5 } }}
         >
           {/* Badge */}
           <Box
@@ -293,7 +274,7 @@ const Products: React.FC = () => {
               px: { xs: 1, sm: 0 },
             }}
           >
-            Browse ready-to-customize platforms for healthcare, commerce, logistics, rentals, and AI-enabled customer journeys.
+            Explore our ready-to-customize platforms for enterprise AI security, orchestration, and industry-focused automation.
           </Typography>
         </Box>
 
@@ -310,6 +291,49 @@ const Products: React.FC = () => {
               : '0 28px 90px rgba(0, 0, 0, 0.42)',
           }}
         >
+          {/* Mobile Selector - Displayed at the top on mobile views */}
+          <Box
+            sx={{
+              display: { xs: 'flex', md: 'none' },
+              flexWrap: 'wrap',
+              gap: 0.75,
+              p: 2,
+              borderBottom: '1px solid',
+              borderColor: 'divider',
+              justifyContent: 'center',
+              bgcolor: theme.palette.mode === 'light' ? '#f8fafc' : '#0B0F19',
+            }}
+          >
+            {PRODUCTS.map((product, index) => {
+              const isActive = index === activeIndex;
+              return (
+                <Button
+                  key={`${product.key}-mobile`}
+                  onClick={() => goTo(index)}
+                  variant={isActive ? 'contained' : 'outlined'}
+                  size="small"
+                  sx={{
+                    px: 1.3,
+                    py: 0.55,
+                    minWidth: 0,
+                    borderRadius: 999,
+                    fontWeight: 700,
+                    fontSize: '0.72rem',
+                    color: isActive ? '#fff' : 'text.primary',
+                    borderColor: isActive ? 'transparent' : 'divider',
+                    bgcolor: isActive ? 'primary.main' : 'transparent',
+                    '&:hover': {
+                      bgcolor: isActive ? 'primary.main' : alpha(theme.palette.primary.main, 0.08),
+                      borderColor: isActive ? 'transparent' : alpha(theme.palette.primary.main, 0.26),
+                    },
+                  }}
+                >
+                  {product.title}
+                </Button>
+              );
+            })}
+          </Box>
+
           <Box
             sx={{
               display: 'grid',
@@ -325,58 +349,61 @@ const Products: React.FC = () => {
                 borderBottom: { xs: '1px solid', md: 'none' },
                 borderColor: 'divider',
                 overflow: 'hidden',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                p: { xs: 2.2, sm: 3, md: 3.5 },
+                backgroundColor: theme.palette.mode === 'light' ? '#F8FAFC' : '#0B0F19',
               }}
             >
               <Box
-                key={activeProduct.key}
-                component={motion.img}
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                src={activeProduct.img}
-                alt={activeProduct.title}
                 sx={{
-                  position: 'absolute',
-                  inset: 0,
+                  position: 'relative',
                   width: '100%',
                   height: '100%',
-                  objectFit: 'cover',
-                  display: 'block',
+                  minHeight: { xs: 190, sm: 240, md: 320 },
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  boxShadow: theme.palette.mode === 'light'
+                    ? '0 10px 30px rgba(15,23,42,0.06)'
+                    : '0 12px 35px rgba(0,0,0,0.3)',
                 }}
-              />
-              <Box
-                sx={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: theme.palette.mode === 'light'
-                    ? 'linear-gradient(180deg, rgba(15,23,42,0.04), rgba(15,23,42,0.68))'
-                    : 'linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.78))',
-                }}
-              />
-              <Box sx={{ position: 'absolute', left: { xs: 18, md: 22 }, right: { xs: 18, md: 22 }, bottom: { xs: 18, md: 22 } }}>
-                <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 0.75, mb: 1.35 }}>
-                  {activeProduct.features.map((feature) => (
-                    <Chip
-                      key={feature}
-                      label={feature}
-                      size="small"
-                      sx={{
-                        bgcolor: 'rgba(255,255,255,0.15)',
-                        border: '1px solid rgba(255,255,255,0.18)',
-                        color: '#fff',
-                        fontWeight: 650,
-                        fontSize: '0.68rem',
-                        height: 24,
-                      }}
-                    />
-                  ))}
-                </Stack>
-                <Typography sx={{ color: 'rgba(255,255,255,0.82)', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontSize: '0.72rem' }}>
-                  {activeProduct.tag}
-                </Typography>
-                <Typography variant="h3" sx={{ color: '#fff', fontWeight: 760, letterSpacing: '-0.03em', lineHeight: 1.08, mt: 0.5, fontSize: { xs: '1.35rem', md: '1.75rem' } }}>
-                  {activeProduct.title}
-                </Typography>
+              >
+                <Box
+                  key={activeProduct.key}
+                  component={motion.img}
+                  initial={{ opacity: 0, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  src={activeProduct.img}
+                  alt={activeProduct.title}
+                  sx={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
+                />
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, rgba(15,23,42,0.02) 0%, rgba(15,23,42,0.68) 100%)',
+                    zIndex: 1,
+                  }}
+                />
+                <Box sx={{ position: 'absolute', left: 16, right: 16, bottom: 16, zIndex: 2 }}>
+                  <Typography sx={{ color: 'rgba(255,255,255,0.82)', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontSize: '0.72rem' }}>
+                    {activeProduct.tag}
+                  </Typography>
+                  <Typography variant="h3" sx={{ color: '#fff', fontWeight: 760, letterSpacing: '-0.03em', lineHeight: 1.08, mt: 0.5, fontSize: { xs: '1.35rem', md: '1.75rem' } }}>
+                    {activeProduct.title}
+                  </Typography>
+                </Box>
               </Box>
             </Box>
 
@@ -410,7 +437,7 @@ const Products: React.FC = () => {
                 </Typography>
               </Box>
 
-              <Box sx={{ mt: { xs: 2, md: 2.25 }, display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
+              <Box sx={{ mt: 2.25, display: { xs: 'none', md: 'flex' }, flexWrap: 'wrap', gap: 0.75 }}>
                 {PRODUCTS.map((product, index) => {
                   const isActive = index === activeIndex;
                   return (

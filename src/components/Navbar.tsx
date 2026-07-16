@@ -30,7 +30,6 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import {
   Facebook as FacebookIcon,
   LinkedIn as LinkedInIcon,
-  Pinterest as PinterestIcon,
   Instagram as InstagramIcon,
 } from '@mui/icons-material';
 import { Link, useLocation } from 'react-router-dom';
@@ -293,6 +292,14 @@ const Navbar: React.FC<NavbarProps> = ({
           return;
         }
 
+        if (Reflect.get(window, 'isProgrammaticScroll')) {
+          const scrolled = currentScrollY > 0;
+          setHasScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+          setVisible(false);
+          lastScrollY.current = currentScrollY;
+          return;
+        }
+
         if (currentScrollY < 10) {
           // Always show header at the very top
           setVisible((prev) => (prev !== true ? true : prev));
@@ -316,7 +323,7 @@ const Navbar: React.FC<NavbarProps> = ({
             lastScrollY.current = currentScrollY;
           }
         }
-        
+
         const scrolled = currentScrollY > 0;
         setHasScrolled((prev) => (prev !== scrolled ? scrolled : prev));
       });
@@ -1030,7 +1037,6 @@ const Navbar: React.FC<NavbarProps> = ({
             { icon: <FacebookIcon sx={{ fontSize: 18 }} />, href: 'https://www.facebook.com/profile.php?id=61558237976865' },
             { icon: <XIcon sx={{ fontSize: 18 }} />, href: 'https://x.com/tech_aanseaa' },
             { icon: <LinkedInIcon sx={{ fontSize: 18 }} />, href: 'https://www.linkedin.com/company/aanseaa-technologies/posts/?feedView=all' },
-            { icon: <PinterestIcon sx={{ fontSize: 18 }} />, href: '#' },
             { icon: <InstagramIcon sx={{ fontSize: 18 }} />, href: 'https://www.instagram.com/tech_aanseaa/' },
           ].map((social, i) => (
             <IconButton

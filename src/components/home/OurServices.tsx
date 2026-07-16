@@ -252,7 +252,7 @@ const OurServices: React.FC = () => {
           }}
         >
           <Typography component="span" sx={eyebrowSx}>
-            OUR SERVICES
+            OUR EXPERTISE
           </Typography>
           <Typography
             variant="h2"

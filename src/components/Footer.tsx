@@ -1,11 +1,85 @@
 import React, { useState } from 'react';
-import { Box, Container, Typography, Divider, Link as MuiLink, Button, IconButton, Tooltip } from '@mui/material';
-import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { Box, Container, Typography, Link as MuiLink, Button, IconButton, Tooltip, SvgIcon } from '@mui/material';
+import type { SvgIconProps } from '@mui/material';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import {
+  Facebook as FacebookIcon,
+  LinkedIn as LinkedInIcon,
+  Instagram as InstagramIcon,
+} from '@mui/icons-material';
+import PhoneIcon from '@mui/icons-material/Phone';
+import EmailIcon from '@mui/icons-material/Email';
 import aanseaaLogo from '../assets/aanseaa-logo.webp';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import TalkToUsDialog from './TalkToUsDialog';
+
+const XIcon = (props: SvgIconProps) => (
+  <SvgIcon {...props} viewBox="0 0 24 24">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </SvgIcon>
+);
+
+const FONT = '"Plus Jakarta Sans", sans-serif';
+
+
+
+const ContactItem: React.FC<{ href: string; label: string; icon: React.ReactNode }> = ({ href, label, icon }) => {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <MuiLink
+      href={href}
+      underline="none"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      sx={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 1.5,
+        width: 'fit-content',
+      }}
+    >
+      <Box
+        sx={{
+          width: 28,
+          height: 28,
+          borderRadius: '50%',
+          display: 'grid',
+          placeItems: 'center',
+          backgroundColor: (theme) => hovered
+            ? (theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.08)' : 'rgba(102, 182, 229, 0.12)')
+            : (theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.04)'),
+          border: (theme) => hovered
+            ? `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.25)' : 'rgba(102, 182, 229, 0.35)'}`
+            : `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'}`,
+          color: (theme) => hovered
+            ? (theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5')
+            : 'text.secondary',
+          transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+          transform: hovered ? 'scale(1.08)' : 'scale(1)',
+        }}
+      >
+        {icon}
+      </Box>
+      <Typography
+        component="span"
+        sx={{
+          fontFamily: FONT,
+          fontSize: '0.85rem',
+          fontWeight: 500,
+          color: hovered
+            ? (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5'
+            : 'text.secondary',
+          transition: 'color 0.3s ease',
+        }}
+      >
+        {label}
+      </Typography>
+    </MuiLink>
+  );
+};
 
 const Footer: React.FC = () => {
   const location = useLocation();
@@ -22,24 +96,7 @@ const Footer: React.FC = () => {
     document.body.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const usefulLinks = [
-    { label: 'Home', path: '/' },
-    { label: 'Products', path: '/products' },
-    { label: 'Services', path: '/services' },
-    { label: 'Careers', path: '/careers' },
-    { label: 'Employee Login', path: 'https://payroll.razorpay.com/login?redirect=%2Fdashboard' },
-    { label: 'Contact Us', path: '/contact' },
-  ];
 
-  const ourServices = [
-    'Custom Application Development',
-    'Mobile & Web Application Development',
-    'Managed Services',
-    'Data Services',
-    'IoT Development Services',
-    'DevOps and Cloud Services',
-    'Staff Augmentation',
-  ];
 
   return (
     <Box
@@ -49,7 +106,8 @@ const Footer: React.FC = () => {
         borderColor: 'divider',
         position: 'relative',
         overflow: 'hidden',
-        pt: isContactPage ? { xs: 4, md: 5 } : { xs: 3, md: 4 },
+        pt: isContactPage ? { xs: 3.5, md: 4 } : { xs: 3.5, md: 4.5 },
+        pb: { xs: 2.5, md: 3 },
       }}
     >
       {/* CTA Banner */}
@@ -62,9 +120,9 @@ const Footer: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             sx={{
-              py: { xs: 6, md: 8 },
-              px: { xs: 4, md: 8 },
-              borderRadius: '32px',
+              py: { xs: 5, md: 6 },
+              px: { xs: 3, md: 6 },
+              borderRadius: '24px',
               border: '1px solid',
               borderColor: 'divider',
               background: (theme) => theme.palette.mode === 'dark'
@@ -73,7 +131,7 @@ const Footer: React.FC = () => {
               textAlign: 'center',
               position: 'relative',
               overflow: 'hidden',
-              mb: { xs: 5, md: 6 },
+              mb: { xs: 2.5, md: 3 },
             }}
           >
             {/* Decorative glow */}
@@ -95,11 +153,11 @@ const Footer: React.FC = () => {
               sx={{
                 fontWeight: 800,
                 letterSpacing: '-0.03em',
-                mb: 2,
+                mb: 1.5,
                 color: 'text.primary',
                 position: 'relative',
                 zIndex: 1,
-                fontSize: { xs: '1.6rem', sm: '2.0rem', md: '2.5rem' },
+                fontSize: { xs: '1.45rem', sm: '1.8rem', md: '2.2rem' },
               }}
             >
               Let's Build Something{' '}
@@ -125,12 +183,12 @@ const Footer: React.FC = () => {
             </Typography>
             <Typography
               sx={{
-                fontSize: '1.15rem',
+                fontSize: '1rem',
                 color: (theme) => theme.palette.mode === 'light' ? 'rgba(15, 23, 42, 0.75)' : 'rgba(255, 255, 255, 0.75)',
-                maxWidth: 540,
+                maxWidth: 500,
                 mx: 'auto',
-                mb: 4,
-                lineHeight: 1.7,
+                mb: 3,
+                lineHeight: 1.6,
                 position: 'relative',
                 zIndex: 1,
               }}
@@ -141,13 +199,13 @@ const Footer: React.FC = () => {
               onClick={() => setIsTalkToUsOpen(true)}
               variant="contained"
               color="primary"
-              size="large"
+              size="medium"
               endIcon={<ArrowForwardIcon />}
               sx={{
-                px: 4,
-                py: 1.5,
+                px: 3.5,
+                py: 1.2,
                 borderRadius: 999,
-                fontSize: '1rem',
+                fontSize: '0.92rem',
                 position: 'relative',
                 zIndex: 1,
               }}
@@ -158,25 +216,40 @@ const Footer: React.FC = () => {
         </Container>
       )}
 
-      {/* Footer Content */}
-      <Container maxWidth="lg" sx={{ pb: { xs: 2, md: 3 } }}>
+      {/* Footer Content Wrapper */}
+      <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3 } }}>
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr 1fr' },
-            gap: { xs: 5, md: 6 },
+            gridTemplateAreas: {
+              xs: '"brand" "contact"',
+              md: '"brand contact"',
+            },
+            gridTemplateColumns: {
+              xs: '1fr',
+              md: '1.3fr 2.7fr',
+            },
+            gap: { xs: 3, md: 0 },
           }}
         >
-          <Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+          {/* Column 1: Brand Info */}
+          <Box
+            sx={{
+              gridArea: 'brand',
+              pr: { md: 4.5 },
+              pb: { xs: 2, md: 0 },
+            }}
+          >
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.8 }}>
               <Box
                 component="img"
                 src={aanseaaLogo}
                 alt="Aanseaa Technologies"
                 loading="lazy"
                 sx={{
-                  width: 170,
+                  width: 140,
                   height: 'auto',
+                  display: 'block',
                 }}
               />
             </Box>
@@ -186,104 +259,79 @@ const Footer: React.FC = () => {
               sx={{
                 color: 'text.secondary',
                 maxWidth: 420,
-                lineHeight: 1.8,
+                lineHeight: 1.6,
                 fontVariantLigatures: 'none',
+                mb: 2.2,
+                fontSize: '0.82rem',
               }}
             >
-              We are a team of highly seasoned tech enthusiasts, confident in our ability to deliver optimal solutions
-              for our clients. With a wealth of experience and innovative thinking, we position ourselves as the
-              ideal partner for your software requirements.
+              We are seasoned tech experts dedicated to delivering optimal, innovative software solutions for your business.
             </Typography>
 
-            <Box sx={{ mt: 4, display: 'flex', flexDirection: 'column', gap: 1 }}>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                +91 96004 74842
-              </Typography>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                +91 97895 98428
-              </Typography>
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                +1(615)502-2132
-              </Typography>
-              <Typography variant="body2" sx={{ color: '#007CC4', fontWeight: 600 }}>
-                info@aanseaa.com
-              </Typography>
-            </Box>
-          </Box>
-
-          <Box>
-            <Typography sx={{ fontWeight: 700, mb: 2, fontSize: '1.1rem', color: 'text.primary' }}>
-              Useful Links
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-              {usefulLinks.map((l) => {
-                const isExternal = /^https?:\/\//i.test(l.path);
-                return (
-                  <MuiLink
-                    key={l.label}
-                    {...(isExternal
-                      ? { href: l.path, target: '_blank', rel: 'noopener noreferrer' }
-                      : { component: RouterLink, to: l.path })}
-                    underline="none"
-                    sx={{
-                      color: 'text.secondary',
-                      fontSize: '0.9rem',
-                      transition: 'color 0.3s ease, transform 0.3s ease',
-                      '&:hover': { color: '#007CC4', transform: 'translateX(4px)' },
-                      width: 'fit-content',
-                      display: 'inline-block',
-                    }}
-                  >
-                    {l.label}
-                  </MuiLink>
-                );
-              })}
-            </Box>
-          </Box>
-
-          <Box>
-            <Typography sx={{ fontWeight: 700, mb: 2, fontSize: '1.1rem', color: 'text.primary' }}>
-              Our Services
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-              {ourServices.map((s) => (
-                <MuiLink
-                  key={s}
-                  component={RouterLink}
-                  to="/services"
-                  underline="none"
+            {/* Social Icons Row */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
+              {[
+                { icon: <FacebookIcon sx={{ fontSize: 16 }} />, href: 'https://www.facebook.com/profile.php?id=61558237976865' },
+                { icon: <XIcon sx={{ fontSize: 16 }} />, href: 'https://x.com/tech_aanseaa' },
+                { icon: <LinkedInIcon sx={{ fontSize: 16 }} />, href: 'https://www.linkedin.com/company/aanseaa-technologies/posts/?feedView=all' },
+                { icon: <InstagramIcon sx={{ fontSize: 16 }} />, href: 'https://www.instagram.com/tech_aanseaa/' },
+              ].map((social, i) => (
+                <IconButton
+                  key={i}
+                  component="a"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   sx={{
-                    color: 'text.secondary',
-                    fontSize: '0.9rem',
-                    transition: 'color 0.3s ease, transform 0.3s ease',
-                    '&:hover': { color: '#007CC4', transform: 'translateX(4px)' },
-                    width: 'fit-content',
-                    display: 'inline-block',
+                    p: 0.8,
+                    color: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.54)' : 'rgba(255, 255, 255, 0.7)',
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.04)',
+                    border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)'}`,
+                    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                    '&:hover': {
+                      color: (theme) => theme.palette.mode === 'light' ? '#007CC4' : '#66B6E5',
+                      backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.06)' : 'rgba(102, 182, 229, 0.08)',
+                      borderColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.2)' : 'rgba(102, 182, 229, 0.2)',
+                      transform: 'translateY(-2px)',
+                      boxShadow: (theme) => theme.palette.mode === 'light'
+                        ? '0 4px 10px rgba(0, 124, 196, 0.12)'
+                        : '0 4px 10px rgba(102, 182, 229, 0.12)',
+                    },
                   }}
                 >
-                  {s}
-                </MuiLink>
+                  {social.icon}
+                </IconButton>
               ))}
+            </Box>
+          </Box>
+
+          {/* Column 2: Get In Touch */}
+          <Box
+            sx={{
+              gridArea: 'contact',
+              justifySelf: { md: 'center' },
+              pt: { xs: 2.2, md: 0 },
+            }}
+          >
+            <Typography sx={{ fontWeight: 800, fontSize: '0.92rem', color: 'text.primary', fontFamily: FONT, letterSpacing: '0.04em', textTransform: 'uppercase', mb: 2 }}>
+              Get in Touch
+            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, flexWrap: 'wrap', gap: { xs: 1.5, sm: 3 } }}>
+              <ContactItem href="tel:+919600474842" label="+91 96004 74842" icon={<PhoneIcon sx={{ fontSize: 13 }} />} />
+              <ContactItem href="tel:+919789598428" label="+91 97895 98428" icon={<PhoneIcon sx={{ fontSize: 13 }} />} />
+              <ContactItem href="tel:+16155022132" label="+1 (615) 502-2132" icon={<PhoneIcon sx={{ fontSize: 13 }} />} />
+              <ContactItem href="mailto:info@aanseaa.com" label="info@aanseaa.com" icon={<EmailIcon sx={{ fontSize: 13 }} />} />
             </Box>
           </Box>
         </Box>
 
-        <Divider sx={{ my: { xs: 3, md: 4 }, borderColor: 'divider' }} />
-
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 3, flexWrap: 'wrap' }}>
-          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 3, flexWrap: 'wrap', mt: { xs: 2.5, md: 3 } }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
             Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
           </Typography>
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 3,
-              width: { xs: '100%', sm: 'auto' },
-              justifyContent: 'space-between'
-            }}
-          >
-            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.85rem' }}>
+
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
               CIN: U72900KA2022PTC156344
             </Typography>
             <Tooltip title="Scroll to Top">
@@ -291,8 +339,8 @@ const Footer: React.FC = () => {
                 onClick={scrollToTop}
                 aria-label="Scroll to top"
                 sx={{
-                  width: 36,
-                  height: 36,
+                  width: 32,
+                  height: 32,
                   backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)',
                   color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                   border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.2)' : 'rgba(102, 182, 229, 0.2)'}`,
@@ -310,7 +358,7 @@ const Footer: React.FC = () => {
                   }
                 }}
               >
-                <KeyboardArrowUpIcon sx={{ fontSize: 20 }} />
+                <KeyboardArrowUpIcon sx={{ fontSize: 18 }} />
               </IconButton>
             </Tooltip>
           </Box>

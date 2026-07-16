@@ -21,8 +21,8 @@ const itemUp = {
 
 /* ─── Premium Custom Background ───────────────────────────────────────────── */
 const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => {
-  const glowColor1 = isLightMode ? 'rgba(6, 182, 212, 0.12)' : 'rgba(6, 182, 212, 0.22)';
-  const glowColor2 = isLightMode ? 'rgba(139, 92, 246, 0.08)' : 'rgba(139, 92, 246, 0.22)';
+  const glowColor1 = isLightMode ? 'rgba(6, 182, 212, 0.06)' : 'rgba(6, 182, 212, 0.12)';
+  const glowColor2 = isLightMode ? 'rgba(139, 92, 246, 0.04)' : 'rgba(139, 92, 246, 0.12)';
 
   return (
     <Box
@@ -130,10 +130,10 @@ const SimpleStats: React.FC = () => {
           whileHover={{ y: -3 }}
           sx={{
             display: 'flex',
-            flexDirection: { xs: 'column', sm: 'row' },
+            flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: { xs: 0.4, sm: 1.75 },
+            gap: { xs: 0.8, sm: 1.75 },
             flex: 1,
             px: { xs: 0.25, sm: 1 },
             borderRight: index === stats.length - 1
@@ -158,7 +158,7 @@ const SimpleStats: React.FC = () => {
           >
             {React.cloneElement(stat.icon, { sx: { fontSize: { xs: '0.8rem', sm: '1.25rem' } } })}
           </Box>
-          <Box sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
+          <Box sx={{ textAlign: 'left' }}>
             <Typography
               sx={{
                 fontSize: { xs: '0.85rem', sm: '1.3rem', md: '1.4rem' },
