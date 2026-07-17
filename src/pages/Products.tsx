@@ -54,14 +54,14 @@ const PRODUCTS: Product[] = [
     key: 'shift-left',
     title: 'ShiftLeft',
     tag: 'AI Agent Builder',
-    tagline: 'Secure code, right from the start',
+    tagline: 'Drag. Connect. Deploy AI',
     desc: 'Create, customize, and deploy AI-powered applications with an intuitive visual builder, pre-built AI blocks, and seamless integrations.',
     img: shiftLeftImg,
     Icon: CodeOutlinedIcon,
   },
   {
-    key: 'langorc',
-    title: 'Langorc',
+    key: 'langorch',
+    title: 'LangOrch',
     tag: 'AI Orchestration',
     tagline: 'Visual AI agent orchestrator',
     desc: 'Create, deploy, and manage enterprise AI workflows with visual automation, intelligent agents, and seamless integrations.',
@@ -92,13 +92,13 @@ const PRODUCTS: Product[] = [
     title: 'AI Doctor',
     tag: 'AI Health',
     tagline: 'Clinical assistance with intelligence',
-    desc: 'Symptom intake, diagnostic assistance, care-pathway routing, and guided patient engagement.',
+    desc: 'AI Doctor empowers healthcare providers with AI-driven patient care, smart diagnostics, and seamless hospital management.',
     img: aiDoctorImg,
     Icon: SmartToyOutlinedIcon,
   },
 ];
 
-const DURATION = 6000;
+const DURATION = 12000;
 
 const wrapIndex = (idx: number) => ((idx % PRODUCTS.length) + PRODUCTS.length) % PRODUCTS.length;
 
@@ -158,7 +158,7 @@ const Products: React.FC = () => {
       }}
     >
 
-      <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 8, md: 10 }, pb: { xs: 2.5, md: 3.5 } }}>
+      <Container maxWidth="lg" sx={{ position: 'relative', pt: { xs: 12, md: 15 }, pb: { xs: 2.5, md: 3.5 } }}>
         {/* ── HERO ── */}
         <Box
           component={motion.div}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, Container, Typography, Link as MuiLink, Button, IconButton, Tooltip, SvgIcon } from '@mui/material';
+import { Box, Container, Typography, Button, IconButton, Tooltip, SvgIcon } from '@mui/material';
 import type { SvgIconProps } from '@mui/material';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -8,8 +8,6 @@ import {
   LinkedIn as LinkedInIcon,
   Instagram as InstagramIcon,
 } from '@mui/icons-material';
-import PhoneIcon from '@mui/icons-material/Phone';
-import EmailIcon from '@mui/icons-material/Email';
 import aanseaaLogo from '../assets/aanseaa-logo.webp';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
@@ -21,65 +19,7 @@ const XIcon = (props: SvgIconProps) => (
   </SvgIcon>
 );
 
-const FONT = '"Plus Jakarta Sans", sans-serif';
 
-
-
-const ContactItem: React.FC<{ href: string; label: string; icon: React.ReactNode }> = ({ href, label, icon }) => {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <MuiLink
-      href={href}
-      underline="none"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      sx={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 1.5,
-        width: 'fit-content',
-      }}
-    >
-      <Box
-        sx={{
-          width: 28,
-          height: 28,
-          borderRadius: '50%',
-          display: 'grid',
-          placeItems: 'center',
-          backgroundColor: (theme) => hovered
-            ? (theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.08)' : 'rgba(102, 182, 229, 0.12)')
-            : (theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.04)'),
-          border: (theme) => hovered
-            ? `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.25)' : 'rgba(102, 182, 229, 0.35)'}`
-            : `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'}`,
-          color: (theme) => hovered
-            ? (theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5')
-            : 'text.secondary',
-          transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-          transform: hovered ? 'scale(1.08)' : 'scale(1)',
-        }}
-      >
-        {icon}
-      </Box>
-      <Typography
-        component="span"
-        sx={{
-          fontFamily: FONT,
-          fontSize: '0.85rem',
-          fontWeight: 500,
-          color: hovered
-            ? (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5'
-            : 'text.secondary',
-          transition: 'color 0.3s ease',
-        }}
-      >
-        {label}
-      </Typography>
-    </MuiLink>
-  );
-};
 
 const Footer: React.FC = () => {
   const location = useLocation();
@@ -305,62 +245,68 @@ const Footer: React.FC = () => {
             </Box>
           </Box>
 
-          {/* Column 2: Get In Touch */}
+          {/* Column 2: CIN & Copyright */}
           <Box
             sx={{
               gridArea: 'contact',
-              justifySelf: { md: 'center' },
+              justifySelf: { md: 'end' },
+              alignSelf: 'center',
               pt: { xs: 2.2, md: 0 },
             }}
           >
-            <Typography sx={{ fontWeight: 800, fontSize: '0.92rem', color: 'text.primary', fontFamily: FONT, letterSpacing: '0.04em', textTransform: 'uppercase', mb: 2 }}>
-              Get in Touch
-            </Typography>
-            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, flexWrap: 'wrap', gap: { xs: 1.5, sm: 3 } }}>
-              <ContactItem href="tel:+919600474842" label="+91 96004 74842" icon={<PhoneIcon sx={{ fontSize: 13 }} />} />
-              <ContactItem href="tel:+919789598428" label="+91 97895 98428" icon={<PhoneIcon sx={{ fontSize: 13 }} />} />
-              <ContactItem href="tel:+16155022132" label="+1 (615) 502-2132" icon={<PhoneIcon sx={{ fontSize: 13 }} />} />
-              <ContactItem href="mailto:info@aanseaa.com" label="info@aanseaa.com" icon={<EmailIcon sx={{ fontSize: 13 }} />} />
-            </Box>
-          </Box>
-        </Box>
-
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 3, flexWrap: 'wrap', mt: { xs: 2.5, md: 3 } }}>
-          <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
-            Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
-          </Typography>
-
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
-              CIN: U72900KA2022PTC156344
-            </Typography>
-            <Tooltip title="Scroll to Top">
-              <IconButton
-                onClick={scrollToTop}
-                aria-label="Scroll to top"
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 2.5,
+              }}
+            >
+              <Box
                 sx={{
-                  width: 32,
-                  height: 32,
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)',
-                  color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-                  border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.2)' : 'rgba(102, 182, 229, 0.2)'}`,
-                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                  '&:hover': {
-                    backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-                    color: '#FFFFFF',
-                    transform: 'translateY(-3px)',
-                    boxShadow: (theme) => theme.palette.mode === 'light'
-                      ? '0 6px 16px rgba(0, 124, 196, 0.25)'
-                      : '0 6px 16px rgba(102, 182, 229, 0.25)',
-                  },
-                  '&:active': {
-                    transform: 'translateY(0)',
-                  }
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: { xs: 'flex-start', md: 'flex-end' },
+                  gap: 0.5,
+                  textAlign: { xs: 'left', md: 'right' },
                 }}
               >
-                <KeyboardArrowUpIcon sx={{ fontSize: 18 }} />
-              </IconButton>
-            </Tooltip>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
+                  CIN: U72900KA2022PTC156344
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
+                  Copyright © {new Date().getFullYear()} - Aanseaa Technologies Private Limited, All Rights Reserved.
+                </Typography>
+              </Box>
+
+              <Tooltip title="Scroll to Top">
+                <IconButton
+                  onClick={scrollToTop}
+                  aria-label="Scroll to top"
+                  sx={{
+                    width: 32,
+                    height: 32,
+                    p: 0,
+                    backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)',
+                    color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+                    border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.2)' : 'rgba(102, 182, 229, 0.2)'}`,
+                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                    '&:hover': {
+                      backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
+                      color: '#FFFFFF',
+                      transform: 'translateY(-3px)',
+                      boxShadow: (theme) => theme.palette.mode === 'light'
+                        ? '0 6px 16px rgba(0, 124, 196, 0.25)'
+                        : '0 6px 16px rgba(102, 182, 229, 0.25)',
+                    },
+                    '&:active': {
+                      transform: 'translateY(0)',
+                    }
+                  }}
+                >
+                  <KeyboardArrowUpIcon sx={{ fontSize: 18 }} />
+                </IconButton>
+              </Tooltip>
+            </Box>
           </Box>
         </Box>
       </Container>

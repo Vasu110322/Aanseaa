@@ -26,7 +26,6 @@ import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
-import SmartToyIcon from '@mui/icons-material/SmartToy';
 import {
   Facebook as FacebookIcon,
   LinkedIn as LinkedInIcon,
@@ -41,6 +40,22 @@ import TalkToUsDialog from './TalkToUsDialog';
 const XIcon = (props: SvgIconProps) => (
   <SvgIcon {...props} viewBox="0 0 24 24">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </SvgIcon>
+);
+
+const AIChatIcon = (props: SvgIconProps) => (
+  <SvgIcon {...props} viewBox="0 0 24 24">
+    <path
+      d="M 13 6 H 17 A 3 3 0 0 1 20 9 V 15 A 3 3 0 0 1 17 18 H 13 L 11 21 L 9 18 H 7 A 3 3 0 0 1 4 15 V 10 A 3 3 0 0 1 7 7"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+    />
+    <path d="M 10 7.5 Q 10 11 13.5 11 Q 10 11 10 14.5 Q 10 11 6.5 11 Q 10 11 10 7.5 Z" fill="currentColor" />
+    <path d="M 15 3.5 Q 15 5.5 17 5.5 Q 15 5.5 15 7.5 Q 15 5.5 13 5.5 Q 15 5.5 15 3.5 Z" fill="currentColor" />
+    <path d="M 11 1.5 Q 11 2.7 12.2 2.7 Q 11 2.7 11 3.9 Q 11 2.7 9.8 2.7 Q 11 2.7 11 1.5 Z" fill="currentColor" />
   </SvgIcon>
 );
 
@@ -847,7 +862,7 @@ const Navbar: React.FC<NavbarProps> = ({
           sx={getMobileNavItemSx(theme)}
         >
           <ListItemText primary="AI Assistant" slotProps={{ primary: { variant: 'body2' } }} />
-          <SmartToyIcon sx={{ fontSize: 18, color: isLight ? '#007CC4' : '#66B6E5' }} />
+          <AIChatIcon sx={{ fontSize: 18, color: isLight ? '#007CC4' : '#66B6E5' }} />
         </ListItemButton>
       </List>
       <Box
@@ -1235,7 +1250,7 @@ const Navbar: React.FC<NavbarProps> = ({
               onClick={onChatToggle}
               sx={chatbotButtonSx}
             >
-              <SmartToyIcon sx={{ fontSize: 18 }} />
+              <AIChatIcon sx={{ fontSize: 18 }} />
             </IconButton>
           </Tooltip>
           <Button
@@ -1302,7 +1317,7 @@ const Navbar: React.FC<NavbarProps> = ({
               onClick={onChatToggle}
               sx={chatbotButtonSx}
             >
-              <SmartToyIcon sx={{ fontSize: 18 }} />
+              <AIChatIcon sx={{ fontSize: 18 }} />
             </IconButton>
             <IconButton
               color="inherit"

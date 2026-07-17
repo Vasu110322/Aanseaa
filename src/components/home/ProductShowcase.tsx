@@ -456,7 +456,7 @@ const ProductShowcase: React.FC = () => {
     {
       name: 'ShiftLeft',
       category: 'AI Quality & Productivity',
-      description: 'Improve AI quality with testing, evaluation, benchmarking, and continuous optimization.',
+      description: 'ShiftLeft enables business teams to rapidly create and deploy AI agents through intuitive visual workflows.',
       icon: AutoAwesomeOutlinedIcon,
       color: '#EA580C',
       hoverColor: '#FF7C33', // Bright Orange
@@ -654,7 +654,7 @@ const ProductShowcase: React.FC = () => {
                   fontWeight: 700,
                 }}
               >
-                Langorc
+                LangOrch
               </Box>
               , Aanseaa's powerful no-code AI platforms.
             </Typography>

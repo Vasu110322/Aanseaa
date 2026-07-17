@@ -32,24 +32,24 @@ const contentData: Record<TabKey, {
     eyebrow: 'OUR MISSION',
     heading: 'Empowering Customer Success',
     paragraphs: [
-      'We build solutions that empower organizations to operate efficiently and effectively, enabling individuals to achieve remarkable feats.',
+      'We empower organizations with intelligent AI and digital solutions that streamline operations, accelerate innovation, and drive sustainable growth.',
     ],
     bullets: [
       'Optimizing workflows to automate processes and enhance efficiency.',
-      "Provide outstanding services tailored to our customers' needs.",
-      'Accelerate growth through the collaborative integration of people, processes, and technology.',
+      "Build scalable digital experiences for modern enterprises.",
+      'Drive innovation through intelligent platforms and workflows.',
     ],
   },
   vision: {
     eyebrow: 'OUR VISION',
     heading: 'To evolve innovative and sustainable solutions',
     paragraphs: [
-      'Our vision is to fulfill the worldwide demand for IT services and solutions. We prioritize supporting companies whose values align with ours.',
+      'Our values define how we innovate, collaborate, and deliver meaningful technology solutions that create lasting value for our customers.',
     ],
     bullets: [
-      'Our overarching goal is to excel in every aspect of our work.',
-      'Ensure every client receives the utmost care and attention.',
-      'Provide sustainable frameworks for IT scalability.',
+      'Continuously creating solutions that solve real business challenges',
+      'Building lasting partnerships through trust and exceptional service.',
+      'Delivering high-quality, reliable, and scalable technology solutions.',
     ],
   },
   values: {
