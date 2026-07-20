@@ -48,13 +48,15 @@ const WaveBackground: React.FC = () => {
           position: 'absolute',
           top: '12%',
           left: '-8%',
-          width: '50vw',
-          height: '50vw',
-          maxHeight: '600px',
+          width: { xs: '70vw', md: '50vw' },
+          height: { xs: '70vw', md: '50vw' },
+          maxHeight: { xs: '300px', md: '600px' },
           borderRadius: '50%',
           background: `radial-gradient(circle, ${glow1} 0%, transparent 70%)`,
-          filter: 'blur(100px)',
+          filter: { xs: 'blur(40px)', md: 'blur(100px)' },
           pointerEvents: 'none',
+          transform: 'translateZ(0)',
+          willChange: 'transform',
         }}
       />
       <Box
@@ -62,13 +64,15 @@ const WaveBackground: React.FC = () => {
           position: 'absolute',
           top: '48%',
           right: '-12%',
-          width: '60vw',
-          height: '60vw',
-          maxHeight: '700px',
+          width: { xs: '80vw', md: '60vw' },
+          height: { xs: '80vw', md: '60vw' },
+          maxHeight: { xs: '350px', md: '700px' },
           borderRadius: '50%',
           background: `radial-gradient(circle, ${glow2} 0%, transparent 75%)`,
-          filter: 'blur(120px)',
+          filter: { xs: 'blur(50px)', md: 'blur(120px)' },
           pointerEvents: 'none',
+          transform: 'translateZ(0)',
+          willChange: 'transform',
         }}
       />
       <Box
@@ -76,13 +80,15 @@ const WaveBackground: React.FC = () => {
           position: 'absolute',
           bottom: '8%',
           left: '12%',
-          width: '45vw',
-          height: '45vw',
-          maxHeight: '550px',
+          width: { xs: '65vw', md: '45vw' },
+          height: { xs: '65vw', md: '45vw' },
+          maxHeight: { xs: '280px', md: '550px' },
           borderRadius: '50%',
           background: `radial-gradient(circle, ${glow3} 0%, transparent 70%)`,
-          filter: 'blur(90px)',
+          filter: { xs: 'blur(35px)', md: 'blur(90px)' },
           pointerEvents: 'none',
+          transform: 'translateZ(0)',
+          willChange: 'transform',
         }}
       />
 
@@ -205,6 +211,8 @@ const WaveBackground: React.FC = () => {
             boxShadow: `0 0 12px 3px ${lineGradientStart}`,
             top: 0,
             left: 0,
+            transform: 'translateZ(0)',
+            willChange: 'transform, opacity',
           }}
         />
 
@@ -231,6 +239,8 @@ const WaveBackground: React.FC = () => {
             boxShadow: `0 0 10px 3px ${lineGradientMiddle}`,
             top: 0,
             left: 0,
+            transform: 'translateZ(0)',
+            willChange: 'transform, opacity',
           }}
         />
 
@@ -257,6 +267,8 @@ const WaveBackground: React.FC = () => {
             boxShadow: `0 0 12px 4px ${lineGradientEnd}`,
             top: 0,
             left: 0,
+            transform: 'translateZ(0)',
+            willChange: 'transform, opacity',
           }}
         />
       </Box>

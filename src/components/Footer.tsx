@@ -268,6 +268,7 @@ const Footer: React.FC = () => {
                   alignItems: { xs: 'flex-start', md: 'flex-end' },
                   gap: 0.5,
                   textAlign: { xs: 'left', md: 'right' },
+                  pr: { xs: 5, md: 0 },
                 }}
               >
                 <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: '0.8rem' }}>
@@ -286,6 +287,9 @@ const Footer: React.FC = () => {
                     width: 32,
                     height: 32,
                     p: 0,
+                    position: { xs: 'absolute', md: 'static' },
+                    right: { xs: '20px', sm: '24px', md: 'auto' },
+                    bottom: { xs: '20px', sm: '24px', md: 'auto' },
                     backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.08)' : 'rgba(102, 182, 229, 0.08)',
                     color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                     border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.2)' : 'rgba(102, 182, 229, 0.2)'}`,
@@ -293,7 +297,7 @@ const Footer: React.FC = () => {
                     '&:hover': {
                       backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
                       color: '#FFFFFF',
-                      transform: 'translateY(-3px)',
+                      transform: { xs: 'none', md: 'translateY(-3px)' },
                       boxShadow: (theme) => theme.palette.mode === 'light'
                         ? '0 6px 16px rgba(0, 124, 196, 0.25)'
                         : '0 6px 16px rgba(102, 182, 229, 0.25)',

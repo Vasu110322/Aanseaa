@@ -41,14 +41,15 @@ const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => 
           position: 'absolute',
           top: '30%',
           left: '35%',
-          transform: 'translate(-50%, -50%)',
-          width: '75vw',
-          height: '75vw',
-          maxHeight: 700,
-          maxWidth: 700,
+          transform: 'translate(-50%, -50%) translateZ(0)',
+          width: { xs: '90vw', md: '75vw' },
+          height: { xs: '90vw', md: '75vw' },
+          maxHeight: { xs: 350, md: 700 },
+          maxWidth: { xs: 350, md: 700 },
           borderRadius: '50%',
           background: `radial-gradient(circle, ${glowColor1} 0%, transparent 70%)`,
-          filter: 'blur(100px)',
+          filter: { xs: 'blur(40px)', md: 'blur(100px)' },
+          willChange: 'transform',
         }}
       />
 
@@ -58,14 +59,15 @@ const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => 
           position: 'absolute',
           top: '40%',
           left: '65%',
-          transform: 'translate(-50%, -50%)',
-          width: '70vw',
-          height: '70vw',
-          maxHeight: 650,
-          maxWidth: 650,
+          transform: 'translate(-50%, -50%) translateZ(0)',
+          width: { xs: '85vw', md: '70vw' },
+          height: { xs: '85vw', md: '70vw' },
+          maxHeight: { xs: 320, md: 650 },
+          maxWidth: { xs: 320, md: 650 },
           borderRadius: '50%',
           background: `radial-gradient(circle, ${glowColor2} 0%, transparent 70%)`,
-          filter: 'blur(90px)',
+          filter: { xs: 'blur(35px)', md: 'blur(90px)' },
+          willChange: 'transform',
         }}
       />
 
