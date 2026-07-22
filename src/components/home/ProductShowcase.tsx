@@ -807,7 +807,7 @@ const ProductShowcase: React.FC = () => {
                   </Typography>
 
                   {/* Bullet features */}
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mb: 3 }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mb: 0 }}>
                     {features.map((feat) => (
                       <Box key={feat} sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                         <Box
@@ -831,13 +831,6 @@ const ProductShowcase: React.FC = () => {
                       </Box>
                     ))}
                   </Box>
-
-                  {/* CTA Button */}
-                  <PremiumExploreButton
-                    href={prod.link}
-                    label={prod.name}
-                    color={prod.color}
-                  />
                 </Box>
 
                 {/* Right Side: Mockup Image */}

@@ -3,8 +3,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box, Container, Typography, Stack, Tooltip, useTheme,
 } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import { motion, useInView, AnimatePresence, type Variants } from 'framer-motion';
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { useLocation } from 'react-router-dom';
 import { servicesData, technologiesData } from '../data/services';
@@ -27,7 +27,6 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import TransformIcon from '@mui/icons-material/Transform';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
-
 const FONT = '"Plus Jakarta Sans", sans-serif';
 
 const V = {
@@ -545,55 +544,38 @@ const AccordionTechCards: React.FC = () => {
   );
 };
 
-// ── Bullet Card ───────────────────────────────────────────────────────────────
-const BulletCard: React.FC<{ text: string }> = ({ text }) => {
-  return (
-    <Box sx={{
-      p: '18px 22px', borderRadius: '16px',
-      border: '1px solid', borderColor: 'divider',
-      backgroundColor: 'background.paper',
-      display: 'flex', gap: 2, alignItems: 'center',
-      transition: 'all 0.3s ease',
-      '&:hover': {
-        borderColor: 'primary.main',
-        background: 'linear-gradient(135deg, rgba(0, 124, 196,0.08), rgba(102, 182, 229,0.04))',
-        boxShadow: `0 4px 24px ${V.glow}`,
-        '& .bullet-dot': { boxShadow: `0 0 16px ${V.mid}` },
-      },
-    }}>
-      <Box className="bullet-dot" sx={{ width: 7, height: 7, borderRadius: '50%', flexShrink: 0, background: `linear-gradient(135deg,${V.mid},${V.light})`, boxShadow: `0 0 8px ${V.mid}`, transition: 'box-shadow 0.3s' }} />
-      <Typography sx={{ color: 'text.secondary', fontSize: '0.88rem', fontWeight: 500, lineHeight: 1.5 }}>{text}</Typography>
-    </Box>
-  );
-};
 
 // ── Service Details Panel (Shared between Desktop view and Mobile Accordion) ────
 const ServiceDetailsPane: React.FC<{ service: typeof servicesData[0] }> = ({ service }) => {
   return (
     <Box sx={{ width: '100%' }}>
-      {/* Hero Card */}
+      {/* Hero Card containing both text and bullet highlights in a unified layout */}
       <Box sx={{
-        p: { xs: '24px 20px', md: '52px 48px' },
-        borderRadius: '28px',
-        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.16)' : 'rgba(102, 182, 229, 0.24)'}`,
+        p: { xs: '32px 24px', md: '48px 32px' },
+        borderRadius: '32px',
+        border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.14)' : 'rgba(102, 182, 229, 0.2)'}`,
         backgroundColor: 'background.paper',
         position: 'relative',
         overflow: 'hidden',
-        mb: 5,
+        mb: service.subSections ? 5 : 0,
         boxShadow: (theme) => theme.palette.mode === 'light'
           ? `0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 16px 48px -12px rgba(0, 124, 196, 0.12), 0 8px 24px -16px rgba(0, 0, 0, 0.08)`
           : `0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 24px 64px -12px rgba(0, 0, 0, 0.5)`
       }}>
+        {/* Glow Effects */}
         <Box sx={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at 80% 0%,${V.glowMd},transparent 60%)`, pointerEvents: 'none' }} />
         <Box sx={{ position: 'absolute', top: 0, left: '5%', right: '5%', height: '1px', background: `linear-gradient(90deg,transparent,${V.mid}55,transparent)` }} />
+
+        {/* Card Content Stack */}
         <Box sx={{ position: 'relative', zIndex: 1 }}>
+          {/* Badge */}
           <Box sx={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: 1,
             px: 1.8,
             py: 0.6,
-            mb: 3.5,
+            mb: 3,
             borderRadius: '8px',
             border: (theme) => `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.22)' : 'rgba(102, 182, 229, 0.28)'}`,
             background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.06)' : V.tagBg,
@@ -605,19 +587,122 @@ const ServiceDetailsPane: React.FC<{ service: typeof servicesData[0] }> = ({ ser
           }}>
             {service.badge ?? 'Service'}
           </Box>
-          <Typography variant="h2" sx={{ fontWeight: 700, color: 'text.primary', fontSize: { xs: '1.5rem', md: '2.2rem' }, letterSpacing: '-0.03em', mb: 2.5, lineHeight: 1.1 }}>
+
+          <Typography variant="h2" sx={{ fontWeight: 800, color: 'text.primary', fontSize: { xs: '1.6rem', md: '2.4rem' }, letterSpacing: '-0.04em', mb: 2, lineHeight: 1.15 }}>
             <RenderTitleWithGradient title={service.title} />
           </Typography>
-          {service.tagline && <Typography sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, color: V.mid, mb: 3.5 }}>{service.tagline}</Typography>}
-          {service.description.split('\n\n').map((para, i) => (
-            <Typography key={i} sx={{ color: 'text.secondary', lineHeight: 1.85, fontSize: '0.975rem', mb: 2 }}>{para}</Typography>
-          ))}
-        </Box>
-      </Box>
 
-      {/* Highlights */}
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2, mb: 5 }}>
-        {service.bullets?.map((b, i) => <BulletCard key={i} text={b} />)}
+          {service.tagline && (
+            <Typography sx={{ fontSize: { xs: '1.05rem', md: '1.15rem' }, color: V.mid, mb: 3.5, fontWeight: 550 }}>
+              {service.tagline}
+            </Typography>
+          )}
+
+          {/* Descriptive text */}
+          <Box sx={{ maxWidth: '900px' }}>
+            {service.description.split('\n\n').map((para, i) => (
+              <Typography key={i} sx={{ color: 'text.secondary', lineHeight: 1.8, fontSize: '0.96rem', mb: 2.5 }}>
+                {para}
+              </Typography>
+            ))}
+          </Box>
+
+          {/* Interactive Lifecycle Timeline (Nodes along a glowing brand-colored path) */}
+          <Box sx={{ mt: 5.5, position: 'relative' }}>
+            {/* Connection Line */}
+            <Box
+              sx={{
+                position: 'absolute',
+                top: '20px',
+                bottom: { xs: '20px', sm: 'auto' },
+                left: { xs: '20px', sm: '12.5%' },
+                right: { xs: 'auto', sm: '12.5%' },
+                height: { xs: 'calc(100% - 40px)', sm: '2px' },
+                width: { xs: '2px', sm: 'auto' },
+                bgcolor: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)',
+                zIndex: 0
+              }}
+            />
+
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                gap: { xs: 4, sm: 2 },
+                position: 'relative',
+                zIndex: 1
+              }}
+            >
+              {service.bullets?.map((bulletText, i) => (
+                <Box
+                  key={i}
+                  sx={{
+                    flex: 1,
+                    display: 'flex',
+                    flexDirection: { xs: 'row', sm: 'column' },
+                    alignItems: 'center',
+                    textAlign: { xs: 'left', sm: 'center' },
+                    gap: 2,
+                    width: '100%',
+                    '&:hover': {
+                      '& .timeline-badge': {
+                        background: `linear-gradient(135deg, ${V.deep}, ${V.mid})`,
+                        boxShadow: `0 0 16px ${alpha(V.deep, 0.4)}`,
+                        borderColor: 'transparent',
+                        color: '#FFFFFF',
+                        transform: 'scale(1.15)',
+                      },
+                      '& .bullet-text': {
+                        color: 'text.primary',
+                      }
+                    }
+                  }}
+                >
+                  {/* Number badge */}
+                  <Box
+                    className="timeline-badge"
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: '50%',
+                      border: '2px solid',
+                      borderColor: alpha(V.deep, 0.35),
+                      bgcolor: 'background.paper',
+                      color: V.deep,
+                      display: 'grid',
+                      placeItems: 'center',
+                      fontWeight: 800,
+                      fontSize: '0.85rem',
+                      transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                      flexShrink: 0,
+                      mb: { sm: 2 }
+                    }}
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </Box>
+
+                  <Typography
+                    className="bullet-text"
+                    sx={{
+                      color: 'text.secondary',
+                      fontSize: { xs: '0.88rem', sm: '0.90rem' },
+                      fontWeight: 450,
+                      lineHeight: 1.45,
+                      transition: 'color 0.25s ease',
+                      px: { xs: 0, sm: 0.5 },
+                      textAlign: { xs: 'left', sm: 'center' },
+                      maxWidth: { xs: '100%', sm: '240px' }
+                    }}
+                  >
+                    {bulletText}
+                  </Typography>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        </Box>
       </Box>
 
       {/* Subsections */}
@@ -634,6 +719,8 @@ const ServiceDetailsPane: React.FC<{ service: typeof servicesData[0] }> = ({ ser
     </Box>
   );
 };
+
+
 
 // ── Main Services Page ────────────────────────────────────────────────────────
 const Services: React.FC = () => {
@@ -768,71 +855,139 @@ const Services: React.FC = () => {
             </Typography>
           </Box>
 
-          {/* ── DESKTOP DASHBOARD GRID LAYOUT ── */}
-          <Box id="services-section" sx={{ display: { xs: 'none', md: 'grid' }, gridTemplateColumns: '260px 1fr', gap: 8, alignItems: 'start' }}>
+          {/* ── DASHBOARD GRID LAYOUT (Desktop Only) ── */}
+          <Box id="services-section" sx={{ display: { xs: 'none', md: 'grid' }, gridTemplateColumns: '280px 1fr', gap: 6, alignItems: 'stretch', height: '540px' }}>
 
-            {/* Sidebar Tab Navigation */}
-            <Box sx={{ position: 'sticky', top: 100, height: 'fit-content' }}>
+            {/* Sidebar Tab Navigation (Flat 1-Column List) */}
+            <Box sx={{ display: 'block', height: '100%' }}>
               <Box sx={{
-                borderRadius: '22px',
-                overflow: 'hidden',
+                height: '100%',
+                borderRadius: '24px',
                 border: '1px solid',
                 borderColor: 'divider',
                 backgroundColor: 'background.paper',
+                p: 1,
                 boxShadow: (theme) => theme.palette.mode === 'light'
                   ? '0 12px 32px -12px rgba(0, 124, 196, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
-                  : '0 16px 40px rgba(0, 0, 0, 0.4)'
+                  : '0 16px 40px rgba(0, 0, 0, 0.4)',
+                display: 'grid',
+                gridTemplateColumns: '1fr',
+                gridTemplateRows: 'repeat(12, 1fr)',
+                gap: 0.3
               }}>
                 {servicesData.map((service, index) => {
                   const isActive = selectedIndex === index;
+                  const activeColor = V.deep;
+
                   return (
                     <Box
                       key={service.key}
                       onClick={() => handleSelect(index)}
                       sx={{
                         position: 'relative',
-                        px: 2.5,
-                        py: 2.2,
+                        px: 1.5,
+                        height: '100%',
                         cursor: 'pointer',
-                        borderBottom: '1px solid rgba(255,255,255,0.04)',
-                        background: isActive ? 'linear-gradient(90deg,rgba(0, 124, 196,0.14),rgba(0, 124, 196,0.04))' : 'transparent',
-                        transition: 'all 0.3s',
-                        '&:last-child': { borderBottom: 'none' },
+                        borderRadius: '10px',
+                        background: isActive 
+                          ? `linear-gradient(90deg, ${alpha(activeColor, 0.08)}, ${alpha(activeColor, 0.02)})` 
+                          : 'transparent',
+                        border: '1px solid',
+                        borderColor: isActive ? alpha(activeColor, 0.15) : 'transparent',
+                        transition: 'all 0.25s ease',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 1.5,
                         '&:hover': {
-                          background: isActive ? 'linear-gradient(90deg,rgba(0, 124, 196,0.14),rgba(0, 124, 196,0.04))' : 'rgba(255,255,255,0.04)'
+                          background: isActive 
+                            ? `linear-gradient(90deg, ${alpha(activeColor, 0.08)}, ${alpha(activeColor, 0.02)})` 
+                            : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.02)',
+                          borderColor: isActive ? alpha(activeColor, 0.15) : 'divider',
+                          '& .menu-text': {
+                            color: 'text.primary'
+                          }
                         }
                       }}
                     >
-                      {isActive && <Box component={motion.div} layoutId="sidebar-bar" sx={{ position: 'absolute', left: 0, top: '15%', bottom: '15%', width: 3, background: `linear-gradient(180deg,${V.mid},${V.deep})`, borderRadius: '0 3px 3px 0', boxShadow: `0 0 12px ${V.mid}` }} />}
-                      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <Typography sx={{ fontSize: '0.855rem', fontWeight: isActive ? 700 : 400, color: isActive ? 'text.primary' : 'text.secondary', transition: 'color 0.2s', lineHeight: 1.4 }}>{service.title}</Typography>
-                        {isActive && <ArrowForwardIosIcon sx={{ fontSize: 9, color: V.mid }} />}
-                      </Box>
+                      {/* Active Glowing Indicator Bar */}
+                      {isActive && (
+                        <Box
+                          component={motion.div}
+                          layoutId="sidebar-active-bar"
+                          sx={{
+                            position: 'absolute',
+                            left: 0,
+                            top: '20%',
+                            bottom: '20%',
+                            width: 3,
+                            bgcolor: activeColor,
+                            borderRadius: '0 3px 3px 0',
+                            boxShadow: `0 0 10px ${activeColor}`
+                          }}
+                        />
+                      )}
+
+                      {/* Tiny dot */}
+                      <Box sx={{ width: 5, height: 5, borderRadius: '50%', bgcolor: isActive ? activeColor : 'text.disabled', transition: 'background-color 0.25s', flexShrink: 0 }} />
+
+                      <Typography
+                        className="menu-text"
+                        sx={{
+                          fontSize: '0.82rem',
+                          fontWeight: isActive ? 700 : 500,
+                          color: isActive ? 'text.primary' : 'text.secondary',
+                          transition: 'color 0.25s ease',
+                          fontFamily: FONT,
+                          lineHeight: 1.25
+                        }}
+                      >
+                        {service.title}
+                      </Typography>
                     </Box>
                   );
                 })}
               </Box>
             </Box>
 
-            {/* Desktop Details View (Animate Cross-Fade on tab change) */}
-            <AnimatePresence mode="wait">
-              <Box
-                key={selectedIndex}
-                component={motion.div}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                sx={{ width: '100%' }}
-              >
-                {selectedIndex >= 0 && selectedIndex < servicesData.length && (
-                  <ServiceDetailsPane service={servicesData[selectedIndex]} />
-                )}
-              </Box>
-            </AnimatePresence>
+            {/* Desktop Details View (Animate Cross-Fade on tab change with custom scrollbar) */}
+            <Box sx={{
+              display: 'block',
+              height: '100%',
+              overflowY: 'auto',
+              pr: 1.5,
+              '&::-webkit-scrollbar': {
+                width: '6px'
+              },
+              '&::-webkit-scrollbar-track': {
+                background: 'transparent'
+              },
+              '&::-webkit-scrollbar-thumb': {
+                background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.15)' : 'rgba(255, 255, 255, 0.1)',
+                borderRadius: '999px',
+                '&:hover': {
+                  background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.3)' : 'rgba(255, 255, 255, 0.2)'
+                }
+              }
+            }}>
+              <AnimatePresence mode="wait">
+                <Box
+                  key={selectedIndex}
+                  component={motion.div}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -15 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  sx={{ width: '100%' }}
+                >
+                  {selectedIndex >= 0 && selectedIndex < servicesData.length && (
+                    <ServiceDetailsPane service={servicesData[selectedIndex]} />
+                  )}
+                </Box>
+              </AnimatePresence>
+            </Box>
           </Box>
 
-          {/* ── MOBILE SCROLLING LAYOUT ── */}
+          {/* ── MOBILE SCROLLING LAYOUT (Mobile Only) ── */}
           <Box sx={{ display: { xs: 'flex', md: 'none' }, flexDirection: 'column', gap: 6 }}>
             {servicesData.map((service) => (
               <Box key={service.key} id={`mobile-service-${service.key}`}>
@@ -842,7 +997,7 @@ const Services: React.FC = () => {
           </Box>
 
           {/* ── TECHNOLOGIES — ACCORDION ── */}
-          <Box sx={{ mt: { xs: 10, md: 16 } }}>
+          <Box sx={{ mt: { xs: 6, md: 8 } }}>
             <SectionHeader subtitle="Expertise" title="Technologies That We Use" />
             <AccordionTechCards />
           </Box>

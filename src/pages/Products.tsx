@@ -1,13 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Box,
-  Button,
   Card,
   Container,
   IconButton,
   Stack,
   Typography,
-  useMediaQuery,
   useTheme,
 } from '@mui/material';
 import { alpha } from '@mui/material/styles';
@@ -38,6 +36,7 @@ type Product = {
   desc: string;
   img: string;
   Icon: React.ElementType;
+  features: string[];
 };
 
 const PRODUCTS: Product[] = [
@@ -46,55 +45,60 @@ const PRODUCTS: Product[] = [
     title: 'AgentGuard',
     tag: 'AI Security',
     tagline: 'Securing AI agents in real-time',
-    desc: 'Dynamic guardrails, prompt injection shield, PII redaction, and continuous security compliance for LLM agents.',
+    desc: 'AgentGuard is a observability platform for LLM applications that provides tracing, prompt management, evaluations, performance monitoring, and cost analytics. It also supports AI governance with security guardrails, OWASP LLM Top 10 alignment, red teaming, security indicators, and comprehensive observability to help teams build, monitor, optimize, and deploy secure, reliable AI applications.',
     img: agentGuardImg,
     Icon: SecurityOutlinedIcon,
+    features: ['Vulnerability & Red Teaming', 'OWASP Top 10 Alignment', 'Observability Tracing'],
   },
   {
     key: 'shift-left',
     title: 'ShiftLeft',
     tag: 'AI Agent Builder',
     tagline: 'Drag. Connect. Deploy AI',
-    desc: 'Create, customize, and deploy AI-powered applications with an intuitive visual builder, pre-built AI blocks, and seamless integrations.',
+    desc: 'Shiftleft is a low-code visual platform for building AI applications and agentic workflows using drag-and-drop components. It supports multiple LLMs, vector databases, memory, tools, APIs, and retrieval-augmented generation (RAG). Developers can create, test, deploy, and monitor AI chatbots and autonomous agents with minimal coding and seamless integrations.',
     img: shiftLeftImg,
     Icon: CodeOutlinedIcon,
+    features: ['Low-Code Visual Builder', 'RAG & Vector Database', 'Multi-LLM Integrations'],
   },
   {
     key: 'langorch',
     title: 'LangOrch',
     tag: 'AI Orchestration',
     tagline: 'Visual AI agent orchestrator',
-    desc: 'Create, deploy, and manage enterprise AI workflows with visual automation, intelligent agents, and seamless integrations.',
+    desc: 'Langorch is a workflow automation platform that connects applications, APIs, and AI services through a visual, low-code interface. It enables users to automate repetitive tasks, orchestrate complex workflows, integrate hundreds of tools, and build intelligent AI-powered automations with flexibility, self-hosting options, and extensive customization for business and development needs.',
     img: langorcImg,
     Icon: HubOutlinedIcon,
+    features: ['Enterprise Automations', 'API & App Orchestrator', 'Low-Code Workspace'],
   },
   {
     key: 'bento-basket',
     title: 'BentoBasket',
     tag: 'AI Recipe',
     tagline: 'AI-powered smart recipe generator',
-    desc: 'AI-driven culinary analysis generating instant recipes, structured cooking guides, ingredient checklists, and nutritional profiling from text queries or food photos.',
+    desc: 'Bento Basket is an AI-powered kitchen assistant that creates personalized recipes from your available ingredients, helps manage pantry inventory, reduces food waste, and simplifies grocery shopping with a built-in shopping list. Cook smarter, save time and money, discover delicious meals effortlessly, and enjoy healthier everyday cooking experiences.',
     img: bentoBasketImg,
     Icon: MenuBookOutlinedIcon,
+    features: ['Ingredient Matching AI', 'Pantry Inventory Control', 'Smart Shopping Lists'],
   },
   {
     key: 'geofence',
     title: 'GeoFence',
     tag: 'GeoTech',
     tagline: 'Precision coordinates and location tagging',
-    desc: 'Advanced web application for real-time geofencing and geotagging, enabling automated coordinates tracking, zone triggers, and location-based tagging.',
+    desc: 'Geofence is an intelligent location and workforce management platform that enables real-time GPS tracking, geofencing, attendance monitoring, and route optimization. It helps organizations improve operational efficiency, ensure employee accountability, enhance field service management, and gain actionable location insights through a secure, centralized dashboard.',
     img: geofenceImg,
     Icon: MapOutlinedIcon,
+    features: ['Real-Time Zone Triggers', 'Coordinates Tracking API', 'Location-Based Tagging'],
   },
-
   {
     key: 'ai-doctor',
     title: 'AI Doctor',
     tag: 'AI Health',
     tagline: 'Clinical assistance with intelligence',
-    desc: 'AI Doctor empowers healthcare providers with AI-driven patient care, smart diagnostics, and seamless hospital management.',
+    desc: 'Aanseaa’s Hospital Management Software is a comprehensive end-to-end healthcare solution. It streamlines patient services with appointment booking, cancellation, and rescheduling, digital health records, secure medical record sharing, pharmacy inventory management, staff communication, AI-powered virtual assistance, billing, and more—all on a unified platform.',
     img: aiDoctorImg,
     Icon: SmartToyOutlinedIcon,
+    features: ['Appointment Scheduling', 'Digital Health Records', 'Pharmacy & Billing Systems'],
   },
 ];
 
@@ -114,15 +118,10 @@ const shimmerAnimation = keyframes`
 
 const Products: React.FC = () => {
   const theme = useTheme();
-  const isMdUp = useMediaQuery(theme.breakpoints.up('md'));
   const [activeIndex, setActiveIndex] = useState(0);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeProduct = PRODUCTS[activeIndex];
-  const visibleIndexes = useMemo(
-    () => (isMdUp ? [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)] : [activeIndex]),
-    [activeIndex, isMdUp],
-  );
 
   const clearTimers = useCallback(() => {
     if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
@@ -278,6 +277,60 @@ const Products: React.FC = () => {
           </Typography>
         </Box>
 
+        {/* Product Preview Selector Cards (Moved to Top) */}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)', md: 'repeat(6, 1fr)' },
+            gap: { xs: 1.5, md: 2 },
+            mb: { xs: 4, md: 5 },
+          }}
+        >
+          {PRODUCTS.map((product, index) => {
+            const isActive = index === activeIndex;
+            const Icon = product.Icon;
+            return (
+              <Card
+                key={`${product.key}-preview`}
+                component={motion.div}
+                whileHover={{ y: -4 }}
+                onClick={() => goTo(index)}
+                sx={{
+                  p: { xs: 1.25, md: 1.4 },
+                  cursor: 'pointer',
+                  borderRadius: '12px',
+                  bgcolor: (theme) => isActive
+                    ? alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.08 : 0.14)
+                    : 'background.paper',
+                  borderColor: isActive ? alpha(theme.palette.primary.main, 0.38) : 'divider',
+                  boxShadow: isActive
+                    ? (theme.palette.mode === 'light' ? '0 12px 24px rgba(0, 124, 196, 0.06)' : '0 12px 24px rgba(0, 0, 0, 0.2)')
+                    : 'none',
+                  transition: 'background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
+                  '&:hover': {
+                    borderColor: alpha(theme.palette.primary.main, 0.34),
+                    boxShadow: theme.palette.mode === 'light' ? '0 12px 24px rgba(15,23,42,0.05)' : '0 12px 24px rgba(0,0,0,0.22)',
+                  },
+                }}
+              >
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.15 }}>
+                  <Box sx={{ width: 34, height: 34, borderRadius: 1.6, display: 'grid', placeItems: 'center', color: 'primary.main', bgcolor: alpha(theme.palette.primary.main, 0.1), flexShrink: 0 }}>
+                    <Icon fontSize="small" />
+                  </Box>
+                  <Box sx={{ minWidth: 0 }}>
+                    <Typography sx={{ color: 'text.primary', fontWeight: 730, lineHeight: 1.2, fontSize: '0.86rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {product.title}
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 0.15, color: 'text.secondary', fontSize: '0.72rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: { xs: 'none', sm: 'block' } }}>
+                      {product.tagline}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Card>
+            );
+          })}
+        </Box>
+
         <Box
           sx={{
             position: 'relative',
@@ -291,60 +344,19 @@ const Products: React.FC = () => {
               : '0 28px 90px rgba(0, 0, 0, 0.42)',
           }}
         >
-          {/* Mobile Selector - Displayed at the top on mobile views */}
-          <Box
-            sx={{
-              display: { xs: 'flex', md: 'none' },
-              flexWrap: 'wrap',
-              gap: 0.75,
-              p: 2,
-              borderBottom: '1px solid',
-              borderColor: 'divider',
-              justifyContent: 'center',
-              bgcolor: theme.palette.mode === 'light' ? '#f8fafc' : '#0B0F19',
-            }}
-          >
-            {PRODUCTS.map((product, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <Button
-                  key={`${product.key}-mobile`}
-                  onClick={() => goTo(index)}
-                  variant={isActive ? 'contained' : 'outlined'}
-                  size="small"
-                  sx={{
-                    px: 1.3,
-                    py: 0.55,
-                    minWidth: 0,
-                    borderRadius: 999,
-                    fontWeight: 700,
-                    fontSize: '0.72rem',
-                    color: isActive ? '#fff' : 'text.primary',
-                    borderColor: isActive ? 'transparent' : 'divider',
-                    bgcolor: isActive ? 'primary.main' : 'transparent',
-                    '&:hover': {
-                      bgcolor: isActive ? 'primary.main' : alpha(theme.palette.primary.main, 0.08),
-                      borderColor: isActive ? 'transparent' : alpha(theme.palette.primary.main, 0.26),
-                    },
-                  }}
-                >
-                  {product.title}
-                </Button>
-              );
-            })}
-          </Box>
+
 
           <Box
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', md: '0.96fr 1.04fr' },
-              minHeight: { md: 405 },
+              height: { md: '430px' },
             }}
           >
             <Box
               sx={{
                 position: 'relative',
-                minHeight: { xs: 230, sm: 300, md: 'auto' },
+                height: { xs: 'auto', md: '100%' },
                 borderRight: { md: '1px solid' },
                 borderBottom: { xs: '1px solid', md: 'none' },
                 borderColor: 'divider',
@@ -352,16 +364,61 @@ const Products: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                p: { xs: 2.2, sm: 3, md: 3.5 },
-                backgroundColor: theme.palette.mode === 'light' ? '#F8FAFC' : '#0B0F19',
+                p: { xs: 1.5, sm: 2, md: 2.25 },
+                background: (theme) => theme.palette.mode === 'light'
+                  ? 'repeating-radial-gradient(circle at 50% 50%, transparent, transparent 18px, rgba(0, 124, 196, 0.03) 19px, rgba(0, 124, 196, 0.03) 20px), linear-gradient(135deg, #EEF2F6 0%, #DDE3EC 100%)'
+                  : 'repeating-radial-gradient(circle at 50% 50%, transparent, transparent 18px, rgba(255, 255, 255, 0.015) 19px, rgba(255, 255, 255, 0.015) 20px), linear-gradient(135deg, #070B13 0%, #0F172A 100%)',
               }}
             >
+              {/* Aurora Glow Mesh Bubbles */}
+              <Box
+                sx={{
+                  position: 'absolute',
+                  top: '10%',
+                  left: '10%',
+                  width: '220px',
+                  height: '220px',
+                  borderRadius: '50%',
+                  background: (theme) => `radial-gradient(circle, ${alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.35 : 0.45)} 0%, transparent 70%)`,
+                  filter: 'blur(55px)',
+                  zIndex: 0,
+                  pointerEvents: 'none',
+                }}
+              />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  bottom: '10%',
+                  right: '10%',
+                  width: '200px',
+                  height: '200px',
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, transparent 70%)',
+                  filter: 'blur(55px)',
+                  zIndex: 0,
+                  pointerEvents: 'none',
+                }}
+              />
+              <Box
+                sx={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)',
+                  width: '180px',
+                  height: '180px',
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, transparent 70%)',
+                  filter: 'blur(50px)',
+                  zIndex: 0,
+                  pointerEvents: 'none',
+                }}
+              />
               <Box
                 sx={{
                   position: 'relative',
                   width: '100%',
-                  height: '100%',
-                  minHeight: { xs: 190, sm: 240, md: 320 },
+                  aspectRatio: '3/2',
                   borderRadius: '16px',
                   overflow: 'hidden',
                   border: '1px solid',
@@ -407,66 +464,80 @@ const Products: React.FC = () => {
               </Box>
             </Box>
 
-            <Box sx={{ p: { xs: 2, sm: 2.4, md: 2.75 }, display: 'flex', flexDirection: 'column' }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: { xs: 1.75, md: 2 } }}>
+            <Box sx={{
+              p: { xs: 1.75, sm: 2, md: 2.25 },
+              display: 'flex',
+              flexDirection: 'column',
+              height: '100%',
+              overflow: 'hidden',
+            }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 1.5 }}>
                 <Box
                   sx={{
-                    width: 42,
-                    height: 42,
+                    width: 38,
+                    height: 38,
                     borderRadius: 2,
                     display: 'grid',
                     placeItems: 'center',
                     color: 'primary.main',
-                    bgcolor: alpha(theme.palette.primary.main, 0.1),
-                    border: `1px solid ${alpha(theme.palette.primary.main, 0.18)}`,
+                    bgcolor: alpha(theme.palette.primary.main, 0.08),
+                    border: `1px solid ${alpha(theme.palette.primary.main, 0.16)}`,
                   }}
                 >
-                  <activeProduct.Icon sx={{ fontSize: 22 }} />
+                  <activeProduct.Icon sx={{ fontSize: 20 }} />
                 </Box>
-                <Typography sx={{ color: 'text.disabled', fontWeight: 700, fontSize: '0.84rem' }}>
+                <Typography sx={{ color: 'text.disabled', fontWeight: 700, fontSize: '0.8rem' }}>
                   {String(activeIndex + 1).padStart(2, '0')} / {String(PRODUCTS.length).padStart(2, '0')}
                 </Typography>
               </Box>
 
-              <Box key={`${activeProduct.key}-copy`} component={motion.div} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
-                <Typography variant="h2" sx={{ fontWeight: 740, letterSpacing: '-0.04em', lineHeight: 1.08, fontSize: { xs: '1.25rem', md: '1.75rem' }, color: 'text.primary' }}>
+              <Box key={`${activeProduct.key}-copy`} component={motion.div} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+                <Typography variant="h2" sx={{ fontWeight: 750, letterSpacing: '-0.04em', lineHeight: 1.1, fontSize: { xs: '1.25rem', md: '1.75rem' }, color: 'text.primary' }}>
                   {activeProduct.tagline}
                 </Typography>
-                <Typography variant="body1" sx={{ mt: 1.35, color: 'text.secondary', lineHeight: 1.55, maxWidth: 570, fontSize: { xs: '0.88rem', md: '0.94rem' } }}>
+                <Typography variant="body1" sx={{ mt: 1.25, color: 'text.secondary', lineHeight: 1.55, maxWidth: 570, fontSize: { xs: '0.86rem', md: '0.92rem' } }}>
                   {activeProduct.desc}
                 </Typography>
               </Box>
 
-              <Box sx={{ mt: 2.25, display: { xs: 'none', md: 'flex' }, flexWrap: 'wrap', gap: 0.75 }}>
-                {PRODUCTS.map((product, index) => {
-                  const isActive = index === activeIndex;
-                  return (
-                    <Button
-                      key={product.key}
-                      onClick={() => goTo(index)}
-                      variant={isActive ? 'contained' : 'outlined'}
-                      size="small"
+              {/* Premium Dashboard Metrics Specs Bar */}
+              {/* Horizontal Numbered Nodes Row */}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 2.2, sm: 3.5 }, flexWrap: 'wrap', mt: 3.2 }}>
+                {activeProduct.features.map((feat, i) => (
+                  <Box key={feat} sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
+                    <Box
                       sx={{
-                        px: 1.45,
-                        py: 0.65,
-                        minWidth: 0,
-                        borderRadius: 999,
-                        fontWeight: 700,
-                        fontSize: '0.76rem',
-                        color: isActive ? '#fff' : 'text.primary',
-                        borderColor: isActive ? 'transparent' : 'divider',
-                        bgcolor: isActive ? 'primary.main' : 'transparent',
-                        '&:hover': {
-                          bgcolor: isActive ? 'primary.main' : alpha(theme.palette.primary.main, 0.08),
-                          borderColor: isActive ? 'transparent' : alpha(theme.palette.primary.main, 0.26),
-                        },
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.25)}`,
+                        backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.06),
+                        color: 'primary.main',
+                        display: 'grid',
+                        placeItems: 'center',
+                        fontSize: '0.68rem',
+                        fontWeight: 800,
+                        fontFamily: FONT,
+                        flexShrink: 0,
                       }}
                     >
-                      {product.title}
-                    </Button>
-                  );
-                })}
+                      {i + 1}
+                    </Box>
+                    <Typography
+                      sx={{
+                        fontSize: '0.84rem',
+                        fontWeight: 600,
+                        color: 'text.secondary',
+                        fontFamily: FONT,
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {feat}
+                    </Typography>
+                  </Box>
+                ))}
               </Box>
+
 
               <Box sx={{ mt: 'auto', pt: { xs: 2.25, md: 2.75 } }}>
                 <Box sx={{ height: 3, borderRadius: 999, bgcolor: alpha(theme.palette.text.primary, 0.09), overflow: 'hidden', mb: 1.65 }}>
@@ -501,57 +572,6 @@ const Products: React.FC = () => {
           </Box>
         </Box>
 
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-            gap: { xs: 2, md: 2.5 },
-            mt: { xs: 1.5, md: 1.75 },
-          }}
-        >
-          {visibleIndexes.map((index) => {
-            const product = PRODUCTS[index];
-            const isActive = index === activeIndex;
-            const Icon = product.Icon;
-            return (
-              <Card
-                key={`${product.key}-preview`}
-                component={motion.div}
-                whileHover={{ y: -4 }}
-                onClick={() => goTo(index)}
-                sx={{
-                  p: { xs: 1.35, md: 1.45 },
-                  cursor: 'pointer',
-                  borderRadius: 2,
-                  bgcolor: (theme) => isActive
-                    ? alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.08 : 0.14)
-                    : 'background.paper',
-                  borderColor: isActive ? alpha(theme.palette.primary.main, 0.38) : 'divider',
-                  boxShadow: 'none',
-                  transition: 'background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
-                  '&:hover': {
-                    borderColor: alpha(theme.palette.primary.main, 0.34),
-                    boxShadow: theme.palette.mode === 'light' ? '0 18px 38px rgba(15,23,42,0.08)' : '0 18px 38px rgba(0,0,0,0.28)',
-                  },
-                }}
-              >
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.15 }}>
-                  <Box sx={{ width: 34, height: 34, borderRadius: 1.6, display: 'grid', placeItems: 'center', color: 'primary.main', bgcolor: alpha(theme.palette.primary.main, 0.1), flexShrink: 0 }}>
-                    <Icon fontSize="small" />
-                  </Box>
-                  <Box sx={{ minWidth: 0 }}>
-                    <Typography sx={{ color: 'text.primary', fontWeight: 730, lineHeight: 1.2, fontSize: '0.9rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {product.title}
-                    </Typography>
-                    <Typography variant="body2" sx={{ mt: 0.15, color: 'text.secondary', fontSize: '0.76rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {product.tagline}
-                    </Typography>
-                  </Box>
-                </Box>
-              </Card>
-            );
-          })}
-        </Box>
       </Container>
     </Box>
   );
