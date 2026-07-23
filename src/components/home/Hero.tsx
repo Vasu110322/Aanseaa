@@ -21,9 +21,6 @@ const itemUp = {
 
 /* ─── Premium Custom Background ───────────────────────────────────────────── */
 const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => {
-  const glowColor1 = isLightMode ? 'rgba(6, 182, 212, 0.06)' : 'rgba(6, 182, 212, 0.12)';
-  const glowColor2 = isLightMode ? 'rgba(139, 92, 246, 0.04)' : 'rgba(139, 92, 246, 0.12)';
-
   return (
     <Box
       aria-hidden="true"
@@ -35,41 +32,6 @@ const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => 
         pointerEvents: 'none',
       }}
     >
-      {/* Glow 1: Cyan/Blue (Left side behind text) */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: '30%',
-          left: '35%',
-          transform: 'translate(-50%, -50%) translateZ(0)',
-          width: { xs: '90vw', md: '75vw' },
-          height: { xs: '90vw', md: '75vw' },
-          maxHeight: { xs: 350, md: 700 },
-          maxWidth: { xs: 350, md: 700 },
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${glowColor1} 0%, transparent 70%)`,
-          filter: { xs: 'blur(40px)', md: 'blur(100px)' },
-          willChange: 'transform',
-        }}
-      />
-
-      {/* Glow 2: Purple/Indigo (Right side behind text) */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: '40%',
-          left: '65%',
-          transform: 'translate(-50%, -50%) translateZ(0)',
-          width: { xs: '85vw', md: '70vw' },
-          height: { xs: '85vw', md: '70vw' },
-          maxHeight: { xs: 320, md: 650 },
-          maxWidth: { xs: 320, md: 650 },
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${glowColor2} 0%, transparent 70%)`,
-          filter: { xs: 'blur(35px)', md: 'blur(90px)' },
-          willChange: 'transform',
-        }}
-      />
 
       {/* Vertical Column Grid Pattern with Faded Edges */}
       <Box
@@ -314,7 +276,7 @@ const Hero: React.FC<HeroProps> = ({
         overflow: 'hidden',
         background: isLightMode
           ? 'linear-gradient(135deg, #EAF5FD 0%, #F5F3FF 100%)'
-          : 'linear-gradient(135deg, #030712 0%, #0D1117 100%)',
+          : 'linear-gradient(135deg, #070B19 0%, #0F172A 100%)',
         minHeight: { xs: 'auto', md: 'clamp(550px, 75vh, 850px)' },
         display: 'flex',
         flexDirection: 'column',

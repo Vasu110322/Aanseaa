@@ -148,7 +148,7 @@ const TestimonialQuoteSvg: React.FC<{ color: string }> = ({ color }) => {
         right: '-10px',
         width: '90px',
         height: '90px',
-        opacity: isLight ? 0.04 : 0.08,
+        opacity: isLight ? 0.09 : 0.08,
         pointerEvents: 'none',
         color: color,
         zIndex: 0,

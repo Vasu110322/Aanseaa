@@ -370,50 +370,7 @@ const Products: React.FC = () => {
                   : 'repeating-radial-gradient(circle at 50% 50%, transparent, transparent 18px, rgba(255, 255, 255, 0.015) 19px, rgba(255, 255, 255, 0.015) 20px), linear-gradient(135deg, #070B13 0%, #0F172A 100%)',
               }}
             >
-              {/* Aurora Glow Mesh Bubbles */}
-              <Box
-                sx={{
-                  position: 'absolute',
-                  top: '10%',
-                  left: '10%',
-                  width: '220px',
-                  height: '220px',
-                  borderRadius: '50%',
-                  background: (theme) => `radial-gradient(circle, ${alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.35 : 0.45)} 0%, transparent 70%)`,
-                  filter: 'blur(55px)',
-                  zIndex: 0,
-                  pointerEvents: 'none',
-                }}
-              />
-              <Box
-                sx={{
-                  position: 'absolute',
-                  bottom: '10%',
-                  right: '10%',
-                  width: '200px',
-                  height: '200px',
-                  borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, transparent 70%)',
-                  filter: 'blur(55px)',
-                  zIndex: 0,
-                  pointerEvents: 'none',
-                }}
-              />
-              <Box
-                sx={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  width: '180px',
-                  height: '180px',
-                  borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, transparent 70%)',
-                  filter: 'blur(50px)',
-                  zIndex: 0,
-                  pointerEvents: 'none',
-                }}
-              />
+
               <Box
                 sx={{
                   position: 'relative',

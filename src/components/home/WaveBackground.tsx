@@ -6,11 +6,6 @@ const WaveBackground: React.FC = () => {
   const theme = useTheme();
   const isLight = theme.palette.mode === 'light';
 
-  // Gradient configurations adjusting to Light/Dark modes
-  const glow1 = isLight ? 'rgba(0, 124, 196, 0.04)' : 'rgba(0, 124, 196, 0.12)';
-  const glow2 = isLight ? 'rgba(139, 92, 246, 0.03)' : 'rgba(139, 92, 246, 0.1)';
-  const glow3 = isLight ? 'rgba(16, 185, 129, 0.03)' : 'rgba(16, 185, 129, 0.08)';
-
   const gridColor = isLight ? 'rgba(0, 124, 196, 0.04)' : 'rgba(102, 182, 229, 0.02)';
   const lineGradientStart = isLight ? '#007CC4' : '#00A8FF';
   const lineGradientMiddle = isLight ? '#8B5CF6' : '#a855f7';
@@ -42,55 +37,6 @@ const WaveBackground: React.FC = () => {
         }}
       />
 
-      {/* 2. Soft Gradient Glow Blobs */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: '12%',
-          left: '-8%',
-          width: { xs: '70vw', md: '50vw' },
-          height: { xs: '70vw', md: '50vw' },
-          maxHeight: { xs: '300px', md: '600px' },
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${glow1} 0%, transparent 70%)`,
-          filter: { xs: 'blur(40px)', md: 'blur(100px)' },
-          pointerEvents: 'none',
-          transform: 'translateZ(0)',
-          willChange: 'transform',
-        }}
-      />
-      <Box
-        sx={{
-          position: 'absolute',
-          top: '48%',
-          right: '-12%',
-          width: { xs: '80vw', md: '60vw' },
-          height: { xs: '80vw', md: '60vw' },
-          maxHeight: { xs: '350px', md: '700px' },
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${glow2} 0%, transparent 75%)`,
-          filter: { xs: 'blur(50px)', md: 'blur(120px)' },
-          pointerEvents: 'none',
-          transform: 'translateZ(0)',
-          willChange: 'transform',
-        }}
-      />
-      <Box
-        sx={{
-          position: 'absolute',
-          bottom: '8%',
-          left: '12%',
-          width: { xs: '65vw', md: '45vw' },
-          height: { xs: '65vw', md: '45vw' },
-          maxHeight: { xs: '280px', md: '550px' },
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${glow3} 0%, transparent 70%)`,
-          filter: { xs: 'blur(35px)', md: 'blur(90px)' },
-          pointerEvents: 'none',
-          transform: 'translateZ(0)',
-          willChange: 'transform',
-        }}
-      />
 
       {/* 3. Wavy SVG Lines */}
       <Box
