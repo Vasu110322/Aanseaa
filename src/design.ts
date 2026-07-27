@@ -13,7 +13,7 @@ export const eyebrowSx = (theme: Theme) => {
     const borderColor = isLight ? 'rgba(0, 124, 196, 0.35)' : 'rgba(0, 124, 196, 0.35)';
     const bgColor = 'rgba(0, 124, 196, 0.1)';
     const dotColor = isLight ? '#0063A6' : '#66B6E5';
- 
+
     return {
         display: 'inline-flex',
         alignItems: 'center',

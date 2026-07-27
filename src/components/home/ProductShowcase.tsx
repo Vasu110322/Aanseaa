@@ -5,6 +5,7 @@ import {
   Container,
   useTheme,
 } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import { motion } from 'framer-motion';
 import { eyebrowSx, revealUp, premiumGlassCardSx } from '../../design';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
@@ -163,107 +164,62 @@ const ImageScroller: React.FC<ImageScrollerProps> = ({ images, isDark }) => {
       <Box
         sx={{
           position: 'relative',
-          zIndex: 1, // Keep above background glow
+          zIndex: 1,
           width: '100%',
-          borderRadius: '20px',
-          backgroundColor: isDark ? 'rgba(15, 23, 42, 0.25)' : 'rgba(255, 255, 255, 0.25)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'}`,
-          boxShadow: isDark
-            ? '0 25px 60px -15px rgba(0,0,0,0.5), inset 0 1px 0 0 rgba(255,255,255,0.05)'
-            : '0 25px 60px -15px rgba(0, 124, 196, 0.05), inset 0 1px 0 0 rgba(255,255,255,0.4)',
           overflow: 'hidden',
-          transition: 'all 0.3s ease',
-          '&:hover': {
-            transform: 'translateY(-4px)',
-            boxShadow: isDark
-              ? '0 30px 70px -10px rgba(0,0,0,0.65), inset 0 1px 0 0 rgba(255,255,255,0.08)'
-              : '0 30px 70px -10px rgba(0, 124, 196, 0.08), inset 0 1px 0 0 rgba(255,255,255,0.5)',
-          },
         }}
       >
-        {/* Browser Header Bar */}
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 1.1,
-            px: 2.2,
-            py: 1.3,
-            backgroundColor: isDark ? 'rgba(22, 27, 34, 0.55)' : 'rgba(248, 250, 252, 0.65)',
-            borderBottom: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'}`,
-            backdropFilter: 'blur(20px)',
-          }}
+        <ShowcaseImageWrapper
+          baseColor={isDark ? '#3D3321' : '#EADBB9'}
+          accentColor={isDark ? '#7ae8d6ff' : '#57b9abff'}
+          isDark={isDark}
         >
-          {/* Dot Controls */}
-          <Box sx={{ display: 'flex', gap: 0.8 }}>
-            <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FF5F56' }} />
-            <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#FFBD2E' }} />
-            <Box sx={{ width: 9, height: 9, borderRadius: '50%', backgroundColor: '#27C93F' }} />
-          </Box>
-          {/* Fake URL Bar */}
+          {/* Horizontal Scroll Snap Container */}
           <Box
+            ref={scrollRef}
+            onScroll={handleScroll}
             sx={{
-              flex: 1,
-              mx: { xs: 2.2, sm: 6 },
-              height: 22,
-              borderRadius: '6px',
-              backgroundColor: isDark ? 'rgba(15, 23, 42, 0.45)' : 'rgba(255, 255, 255, 0.75)',
-              border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)'}`,
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '0.66rem',
-              color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)',
-              fontFamily: '"SF Pro Text", -apple-system, sans-serif',
-              letterSpacing: '0.02em',
-              userSelect: 'none',
+              overflowX: 'auto',
+              scrollSnapType: 'x mandatory',
+              msOverflowStyle: 'none',
+              scrollbarWidth: 'none',
+              width: '100%',
+              '&::-webkit-scrollbar': {
+                display: 'none',
+              },
             }}
           >
-            actaclad.agentguard.com
-          </Box>
-        </Box>
-        {/* Horizontal Scroll Snap Container */}
-        <Box
-          ref={scrollRef}
-          onScroll={handleScroll}
-          sx={{
-            display: 'flex',
-            overflowX: 'auto',
-            scrollSnapType: 'x mandatory',
-            msOverflowStyle: 'none', // IE/Edge
-            scrollbarWidth: 'none', // Firefox
-            '&::-webkit-scrollbar': {
-              display: 'none', // Chrome/Safari
-            },
-          }}
-        >
-          {extendedImages.map((img, index) => (
-            <Box
-              key={index}
-              sx={{
-                flex: '0 0 100%',
-                scrollSnapAlign: 'start',
-                width: '100%',
-                display: 'block',
-              }}
-            >
+            {extendedImages.map((img, index) => (
               <Box
-                component="img"
-                src={img}
-                alt={`AgentGuard Dashboard Mockup Slide ${index}`}
-                loading="lazy"
+                key={index}
                 sx={{
+                  flex: '0 0 100%',
+                  scrollSnapAlign: 'start',
                   width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                  userSelect: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  position: 'relative',
+                  overflow: 'hidden',
                 }}
-              />
-            </Box>
-          ))}
-        </Box>
+              >
+                <Box
+                  component="img"
+                  src={img}
+                  alt={`AgentGuard Dashboard Mockup Slide ${index}`}
+                  loading="lazy"
+                  sx={{
+                    width: '100%',
+                    height: 'auto',
+                    display: 'block',
+                    userSelect: 'none',
+                  }}
+                />
+              </Box>
+            ))}
+          </Box>
+        </ShowcaseImageWrapper>
       </Box>
 
       {/* Bottom Dot Indicators - Placed outside the card mockup */}
@@ -371,6 +327,177 @@ const PremiumExploreButton: React.FC<PremiumExploreButtonProps> = ({
   );
 };
 
+interface ShowcaseImageWrapperProps {
+  children: React.ReactNode;
+  baseColor: string;
+  accentColor: string;
+  isDark: boolean;
+}
+
+const ShowcaseImageWrapper: React.FC<ShowcaseImageWrapperProps> = ({
+  children,
+  baseColor,
+  accentColor,
+  isDark,
+}) => {
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        p: { xs: 2, sm: 3, md: 4 },
+        // Glassmorphic background with shifting highlight animation
+        background: isDark
+          ? `linear-gradient(135deg, ${alpha(baseColor, 0.45)} 0%, ${alpha(baseColor, 0.3)} 50%, ${alpha(baseColor, 0.55)} 100%)`
+          : `linear-gradient(135deg, ${alpha(baseColor, 0.2)} 0%, ${alpha(baseColor, 0.12)} 50%, ${alpha(baseColor, 0.28)} 100%)`,
+        backgroundSize: '200% 200%',
+        animation: 'glassShimmer 12s infinite alternate ease-in-out',
+        '@keyframes glassShimmer': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '100%': { backgroundPosition: '100% 50%' },
+        },
+        backdropFilter: 'blur(30px)',
+        WebkitBackdropFilter: 'blur(30px)',
+        borderRadius: '16px',
+        overflow: 'hidden',
+        border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.35)'}`,
+        boxShadow: isDark
+          ? '0 20px 40px -10px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255, 255, 255, 0.08)'
+          : '0 20px 40px -10px rgba(0, 0, 0, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.6)',
+        transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+      }}
+    >
+      {/* Dynamic Animated Glowing Bubbles inside the background card */}
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          overflow: 'hidden',
+        }}
+      >
+        {/* Glow Bubble 1 */}
+        <Box
+          sx={{
+            position: 'absolute',
+            top: '-30%',
+            right: '-10%',
+            width: '180px',
+            height: '180px',
+            borderRadius: '50%',
+            background: isDark
+              ? 'radial-gradient(circle, rgba(199, 156, 83, 0.35) 0%, transparent 70%)'
+              : 'radial-gradient(circle, rgba(199, 156, 83, 0.22) 0%, transparent 70%)',
+            filter: 'blur(30px)',
+            animation: 'showcaseFloat1 18s infinite alternate ease-in-out',
+            '@keyframes showcaseFloat1': {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '100%': { transform: 'translate(-40px, 30px) scale(1.15)' },
+            }
+          }}
+        />
+
+        {/* Glow Bubble 2 */}
+        <Box
+          sx={{
+            position: 'absolute',
+            bottom: '-20%',
+            left: '20%',
+            width: '160px',
+            height: '160px',
+            borderRadius: '50%',
+            background: isDark
+              ? 'radial-gradient(circle, rgba(0, 124, 196, 0.24) 0%, transparent 70%)'
+              : 'radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, transparent 70%)',
+            filter: 'blur(25px)',
+            animation: 'showcaseFloat2 22s infinite alternate ease-in-out',
+            '@keyframes showcaseFloat2': {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '100%': { transform: 'translate(30px, -20px) scale(0.9)' },
+            }
+          }}
+        />
+
+        {/* Noise overlay for glass texture */}
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            opacity: isDark ? 0.02 : 0.015,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+            backgroundSize: '128px 128px',
+          }}
+        />
+      </Box>
+
+      {/* Tilted Shape at the bottom left */}
+      <Box
+        sx={{
+          position: 'absolute',
+          bottom: '-25%',
+          left: '-25%',
+          width: '55%',
+          height: '55%',
+          backgroundColor: accentColor,
+          transform: 'rotate(-12deg)',
+          transformOrigin: 'bottom left',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Decorative semi-transparent circle at top left */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '10%',
+          left: '10%',
+          width: '28px',
+          height: '28px',
+          borderRadius: '50%',
+          backgroundColor: 'rgba(255, 255, 255, 0.22)',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Decorative semi-transparent circle at middle right */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '45%',
+          right: '5%',
+          width: '16px',
+          height: '16px',
+          borderRadius: '50%',
+          backgroundColor: 'rgba(255, 255, 255, 0.16)',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Centered Image with border and shadow */}
+      <Box
+        sx={{
+          position: 'relative',
+          zIndex: 1,
+          width: '100%',
+          borderRadius: '8px',
+          overflow: 'hidden',
+          boxShadow: isDark
+            ? '0 16px 36px rgba(0, 0, 0, 0.6)'
+            : '0 16px 36px rgba(0, 0, 0, 0.25)',
+          border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'}`,
+          display: 'flex',
+        }}
+      >
+        {children}
+      </Box>
+    </Box>
+  );
+};
+
 interface ProductBackgroundSvgProps {
   productName: string;
   color: string;
@@ -438,14 +565,14 @@ const ProductShowcase: React.FC = () => {
 
   // Modern UI Colors aligned with the global theme
   const modeColors = {
-    primary: '#007CC4', // Aanseaa Blue Accent
-    secondary: '#0063A6', // Secondary brand blue
+    primary: theme.palette.primary.main,
+    secondary: theme.palette.primary.dark || '#0063A6',
     accent: '#2693D4',
-    background: isDark ? '#0D1117' : '#FFFFFF', // Matching site theme background
-    card: isDark ? '#161B22' : '#FFFFFF', // Pop white cards on light cream background
-    text: isDark ? '#FFFFFF' : '#111827',
-    border: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
-    textMuted: isDark ? '#94A3B8' : '#5F6B84',
+    background: theme.palette.background.default,
+    card: theme.palette.background.paper,
+    text: theme.palette.text.primary,
+    border: theme.palette.divider,
+    textMuted: theme.palette.text.secondary,
     glow: isDark ? 'rgba(0, 124, 196, 0.15)' : 'rgba(0, 124, 196, 0.04)',
   };
 
@@ -572,6 +699,7 @@ const ProductShowcase: React.FC = () => {
           </Box>
 
           {/* Right Column (58%) - AgentGuard Mockup Image Carousel */}
+          {/* Right Column (58%) - AgentGuard Mockup Image Carousel */}
           <Box
             component={motion.div}
             variants={revealUp}
@@ -583,12 +711,56 @@ const ProductShowcase: React.FC = () => {
               maxWidth: 780,
               ml: { md: 'auto' },
               position: 'relative', // Position context for background glow
+              '@keyframes floatBlob1': {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '100%': { transform: 'translate(40px, 30px) scale(1.15)' },
+              },
+              '@keyframes floatBlob2': {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '100%': { transform: 'translate(-30px, -40px) scale(1.1)' },
+              },
             }}
           >
-            <ImageScroller
-              images={[AgentGuard1, AgentGuard2, AgentGuard3]}
-              isDark={isDark}
+            {/* Background glowing blobs behind the glass card */}
+            <Box
+              sx={{
+                position: 'absolute',
+                width: '300px',
+                height: '300px',
+                borderRadius: '50%',
+                background: isDark
+                  ? 'radial-gradient(circle, rgba(0, 124, 196, 0.16) 0%, transparent 70%)'
+                  : 'radial-gradient(circle, rgba(0, 124, 196, 0.08) 0%, transparent 70%)',
+                top: '-40px',
+                left: '-40px',
+                zIndex: 0,
+                pointerEvents: 'none',
+                animation: 'floatBlob1 12s infinite alternate ease-in-out',
+              }}
             />
+            <Box
+              sx={{
+                position: 'absolute',
+                width: '320px',
+                height: '320px',
+                borderRadius: '50%',
+                background: isDark
+                  ? 'radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 70%)'
+                  : 'radial-gradient(circle, rgba(168, 85, 247, 0.06) 0%, transparent 70%)',
+                bottom: '-50px',
+                right: '-40px',
+                zIndex: 0,
+                pointerEvents: 'none',
+                animation: 'floatBlob2 15s infinite alternate ease-in-out',
+              }}
+            />
+
+            <Box sx={{ position: 'relative', zIndex: 1 }}>
+              <ImageScroller
+                images={[AgentGuard1, AgentGuard2, AgentGuard3]}
+                isDark={isDark}
+              />
+            </Box>
           </Box>
         </Box>
 
@@ -739,7 +911,7 @@ const ProductShowcase: React.FC = () => {
                 sx={{
                   ...premiumGlassCardSx(theme),
                   display: 'grid',
-                  gridTemplateColumns: { xs: '1fr', md: '1fr 1.25fr' },
+                  gridTemplateColumns: { xs: '1fr', md: '1.2fr 1fr' },
                   gap: { xs: 4, md: 5 },
                   alignItems: 'center',
                   p: { xs: 3, sm: 4 },
@@ -761,7 +933,45 @@ const ProductShowcase: React.FC = () => {
                 {/* Background Decorative SVG */}
                 <ProductBackgroundSvg productName={prod.name} color={prod.color} />
 
-                {/* Left Side: Product Info */}
+                {/* Left Side: Mockup Image */}
+                <Box
+                  sx={{
+                    position: 'relative',
+                    zIndex: 1,
+                    transition: 'transform 0.3s ease',
+                    '&:hover': {
+                      transform: 'translateY(-4px)',
+                    },
+                  }}
+                >
+                  <ShowcaseImageWrapper
+                    baseColor={
+                      prod.name === 'ShiftLeft'
+                        ? (isDark ? '#4A2A15' : '#FFA07A')
+                        : (isDark ? '#3D2F27' : '#D7C3B3')
+                    }
+                    accentColor={
+                      prod.name === 'ShiftLeft'
+                        ? (isDark ? '#FF6B00' : '#FF6B00')
+                        : (isDark ? '#A16E4E' : '#A16E4E')
+                    }
+                    isDark={isDark}
+                  >
+                    <Box
+                      component="img"
+                      src={mockupImg}
+                      alt={`${prod.name} Dashboard Mockup`}
+                      loading="lazy"
+                      sx={{
+                        width: '100%',
+                        height: 'auto',
+                        display: 'block',
+                      }}
+                    />
+                  </ShowcaseImageWrapper>
+                </Box>
+
+                {/* Right Side: Product Info */}
                 <Box sx={{ position: 'relative', zIndex: 1 }}>
                   {/* Category Tag */}
                   <Typography
@@ -831,35 +1041,6 @@ const ProductShowcase: React.FC = () => {
                       </Box>
                     ))}
                   </Box>
-                </Box>
-
-                {/* Right Side: Mockup Image */}
-                <Box
-                  sx={{
-                    position: 'relative',
-                    zIndex: 1,
-                    borderRadius: '16px',
-                    border: `1px solid ${modeColors.border}`,
-                    boxShadow: isDark ? '0 20px 40px -15px rgba(0,0,0,0.5)' : '0 20px 40px -15px rgba(0,0,0,0.06)',
-                    overflow: 'hidden',
-                    transition: 'all 0.3s ease',
-                    '&:hover': {
-                      transform: 'translateY(-2px)',
-                      boxShadow: isDark ? '0 25px 50px -10px rgba(0,0,0,0.6)' : '0 25px 50px -10px rgba(0,0,0,0.1)',
-                    },
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={mockupImg}
-                    alt={`${prod.name} Dashboard Mockup`}
-                    loading="lazy"
-                    sx={{
-                      width: '100%',
-                      height: 'auto',
-                      display: 'block',
-                    }}
-                  />
                 </Box>
               </Box>
             );

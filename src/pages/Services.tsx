@@ -1,11 +1,12 @@
 //services
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {Box, Container, Typography, Stack, Tooltip, useTheme} from '@mui/material';
+import { Box, Container, Typography, Stack, Tooltip, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { motion, useInView, AnimatePresence, type Variants } from 'framer-motion';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { useLocation } from 'react-router-dom';
 import { servicesData } from '../data/services';
+import ServicesHero from '../components/services/ServicesHero';
 
 const FONT = '"Plus Jakarta Sans", sans-serif';
 
@@ -432,217 +433,153 @@ const Services: React.FC = () => {
       {/* ── Scroll to Top FAB ── */}
       <ScrollToTopFab />
 
-      <Box sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 15 }, pb: { xs: 4, md: 6 } }}>
+      <ServicesHero />
+
+      <Box sx={{ position: 'relative', zIndex: 2, pb: { xs: 4, md: 6 } }}>
         <Container maxWidth="lg">
+          <Box sx={{ pt: { xs: 4, md: 6 } }}>
+            {/* ── DASHBOARD GRID LAYOUT (Desktop Only) ── */}
+            <Box id="services-section" sx={{ display: { xs: 'none', md: 'grid' }, gridTemplateColumns: '280px 1fr', gap: 6, alignItems: 'stretch', height: '540px' }}>
 
-          {/* ── HERO ── */}
-          <Box
-            component={motion.div}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease }}
-            sx={{ textAlign: 'center', mb: { xs: 12, md: 16 } }}
-          >
-            <Box
-              component={motion.span}
-              whileHover={{ scale: 1.05 }}
-              sx={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 1,
-                px: { xs: 1.8, sm: 2.5 },
-                py: { xs: 0.6, sm: 0.8 },
-                mb: { xs: 3.5, sm: 5 },
-                borderRadius: '999px',
-                border: '1px solid rgba(0, 124, 196, 0.35)',
-                backgroundColor: 'rgba(0, 124, 196, 0.12)',
-                cursor: 'default',
-                transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
-                '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
-              }}
-            >
-              <Box
-                sx={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: '50%',
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-                  animation: 'pringRingServices 2s ease-out infinite',
-                  '@keyframes pringRingServices': {
-                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
-                    '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
-                    '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
-                  }
-                }}
-              />
-              <Typography
-                sx={{
-                  color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-                  fontSize: { xs: '0.72rem', sm: '0.82rem' },
-                  fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  fontFamily: FONT,
-                }}
-              >
-                Our Services
-              </Typography>
-            </Box>
+              {/* Sidebar Tab Navigation (Flat 1-Column List) */}
+              <Box sx={{ display: 'block', height: '100%' }}>
+                <Box sx={{
+                  height: '100%',
+                  borderRadius: '24px',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  backgroundColor: 'background.paper',
+                  p: 1,
+                  boxShadow: (theme) => theme.palette.mode === 'light'
+                    ? '0 12px 32px -12px rgba(0, 124, 196, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
+                    : '0 16px 40px rgba(0, 0, 0, 0.4)',
+                  display: 'grid',
+                  gridTemplateColumns: '1fr',
+                  gridTemplateRows: 'repeat(12, 1fr)',
+                  gap: 0.3
+                }}>
+                  {servicesData.map((service, index) => {
+                    const isActive = selectedIndex === index;
+                    const activeColor = V.deep;
 
-            <Typography variant="h1" sx={{ fontFamily: FONT, fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' }, fontWeight: 700, lineHeight: 1.06, letterSpacing: '-0.04em', mb: 2, color: 'text.primary' }}>
-              What We{' '}
-              <Box component="span" sx={{ background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundSize: '200%', animation: 'shimmer 5s ease infinite', '@keyframes shimmer': { '0%': { backgroundPosition: '0%' }, '100%': { backgroundPosition: '200%' } } }}>
-                Deliver
-              </Box>
-            </Typography>
-
-            <Typography sx={{ color: 'text.secondary', fontFamily: FONT, fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' }, maxWidth: 640, mx: 'auto', lineHeight: 1.6 }}>
-              Precision Engineered Solutions
-            </Typography>
-          </Box>
-
-          {/* ── DASHBOARD GRID LAYOUT (Desktop Only) ── */}
-          <Box id="services-section" sx={{ display: { xs: 'none', md: 'grid' }, gridTemplateColumns: '280px 1fr', gap: 6, alignItems: 'stretch', height: '540px' }}>
-
-            {/* Sidebar Tab Navigation (Flat 1-Column List) */}
-            <Box sx={{ display: 'block', height: '100%' }}>
-              <Box sx={{
-                height: '100%',
-                borderRadius: '24px',
-                border: '1px solid',
-                borderColor: 'divider',
-                backgroundColor: 'background.paper',
-                p: 1,
-                boxShadow: (theme) => theme.palette.mode === 'light'
-                  ? '0 12px 32px -12px rgba(0, 124, 196, 0.12), 0 4px 16px -12px rgba(0, 0, 0, 0.08)'
-                  : '0 16px 40px rgba(0, 0, 0, 0.4)',
-                display: 'grid',
-                gridTemplateColumns: '1fr',
-                gridTemplateRows: 'repeat(12, 1fr)',
-                gap: 0.3
-              }}>
-                {servicesData.map((service, index) => {
-                  const isActive = selectedIndex === index;
-                  const activeColor = V.deep;
-
-                  return (
-                    <Box
-                      key={service.key}
-                      onClick={() => handleSelect(index)}
-                      sx={{
-                        position: 'relative',
-                        px: 1.5,
-                        height: '100%',
-                        cursor: 'pointer',
-                        borderRadius: '10px',
-                        background: isActive
-                          ? `linear-gradient(90deg, ${alpha(activeColor, 0.08)}, ${alpha(activeColor, 0.02)})`
-                          : 'transparent',
-                        border: '1px solid',
-                        borderColor: isActive ? alpha(activeColor, 0.15) : 'transparent',
-                        transition: 'all 0.25s ease',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1.5,
-                        '&:hover': {
+                    return (
+                      <Box
+                        key={service.key}
+                        onClick={() => handleSelect(index)}
+                        sx={{
+                          position: 'relative',
+                          px: 1.5,
+                          height: '100%',
+                          cursor: 'pointer',
+                          borderRadius: '10px',
                           background: isActive
                             ? `linear-gradient(90deg, ${alpha(activeColor, 0.08)}, ${alpha(activeColor, 0.02)})`
-                            : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.02)',
-                          borderColor: isActive ? alpha(activeColor, 0.15) : 'divider',
-                          '& .menu-text': {
-                            color: 'text.primary'
+                            : 'transparent',
+                          border: '1px solid',
+                          borderColor: isActive ? alpha(activeColor, 0.15) : 'transparent',
+                          transition: 'all 0.25s ease',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 1.5,
+                          '&:hover': {
+                            background: isActive
+                              ? `linear-gradient(90deg, ${alpha(activeColor, 0.08)}, ${alpha(activeColor, 0.02)})`
+                              : (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.04)' : 'rgba(255, 255, 255, 0.02)',
+                            borderColor: isActive ? alpha(activeColor, 0.15) : 'divider',
+                            '& .menu-text': {
+                              color: 'text.primary'
+                            }
                           }
-                        }
-                      }}
-                    >
-                      {/* Active Glowing Indicator Bar */}
-                      {isActive && (
-                        <Box
-                          component={motion.div}
-                          layoutId="sidebar-active-bar"
-                          sx={{
-                            position: 'absolute',
-                            left: 0,
-                            top: '20%',
-                            bottom: '20%',
-                            width: 3,
-                            bgcolor: activeColor,
-                            borderRadius: '0 3px 3px 0',
-                            boxShadow: `0 0 10px ${activeColor}`
-                          }}
-                        />
-                      )}
-
-                      {/* Tiny dot */}
-                      <Box sx={{ width: 5, height: 5, borderRadius: '50%', bgcolor: isActive ? activeColor : 'text.disabled', transition: 'background-color 0.25s', flexShrink: 0 }} />
-
-                      <Typography
-                        className="menu-text"
-                        sx={{
-                          fontSize: '0.82rem',
-                          fontWeight: isActive ? 700 : 500,
-                          color: isActive ? 'text.primary' : 'text.secondary',
-                          transition: 'color 0.25s ease',
-                          fontFamily: FONT,
-                          lineHeight: 1.25
                         }}
                       >
-                        {service.title}
-                      </Typography>
-                    </Box>
-                  );
-                })}
-              </Box>
-            </Box>
+                        {/* Active Glowing Indicator Bar */}
+                        {isActive && (
+                          <Box
+                            component={motion.div}
+                            layoutId="sidebar-active-bar"
+                            sx={{
+                              position: 'absolute',
+                              left: 0,
+                              top: '20%',
+                              bottom: '20%',
+                              width: 3,
+                              bgcolor: activeColor,
+                              borderRadius: '0 3px 3px 0',
+                              boxShadow: `0 0 10px ${activeColor}`
+                            }}
+                          />
+                        )}
 
-            {/* Desktop Details View (Animate Cross-Fade on tab change with custom scrollbar) */}
-            <Box sx={{
-              display: 'block',
-              height: '100%',
-              overflowY: 'auto',
-              pr: 1.5,
-              '&::-webkit-scrollbar': {
-                width: '6px'
-              },
-              '&::-webkit-scrollbar-track': {
-                background: 'transparent'
-              },
-              '&::-webkit-scrollbar-thumb': {
-                background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.15)' : 'rgba(255, 255, 255, 0.1)',
-                borderRadius: '999px',
-                '&:hover': {
-                  background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.3)' : 'rgba(255, 255, 255, 0.2)'
-                }
-              }
-            }}>
-              <AnimatePresence mode="wait">
-                <Box
-                  key={selectedIndex}
-                  component={motion.div}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  sx={{ width: '100%' }}
-                >
-                  {selectedIndex >= 0 && selectedIndex < servicesData.length && (
-                    <ServiceDetailsPane service={servicesData[selectedIndex]} />
-                  )}
+                        {/* Tiny dot */}
+                        <Box sx={{ width: 5, height: 5, borderRadius: '50%', bgcolor: isActive ? activeColor : 'text.disabled', transition: 'background-color 0.25s', flexShrink: 0 }} />
+
+                        <Typography
+                          className="menu-text"
+                          sx={{
+                            fontSize: '0.82rem',
+                            fontWeight: isActive ? 700 : 500,
+                            color: isActive ? 'text.primary' : 'text.secondary',
+                            transition: 'color 0.25s ease',
+                            fontFamily: FONT,
+                            lineHeight: 1.25
+                          }}
+                        >
+                          {service.title}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
                 </Box>
-              </AnimatePresence>
-            </Box>
-          </Box>
-
-          {/* ── MOBILE SCROLLING LAYOUT (Mobile Only) ── */}
-          <Box sx={{ display: { xs: 'flex', md: 'none' }, flexDirection: 'column', gap: 6 }}>
-            {servicesData.map((service) => (
-              <Box key={service.key} id={`mobile-service-${service.key}`}>
-                <ServiceDetailsPane service={service} />
               </Box>
-            ))}
+
+              {/* Desktop Details View (Animate Cross-Fade on tab change with custom scrollbar) */}
+              <Box sx={{
+                display: 'block',
+                height: '100%',
+                overflowY: 'auto',
+                pr: 1.5,
+                '&::-webkit-scrollbar': {
+                  width: '6px'
+                },
+                '&::-webkit-scrollbar-track': {
+                  background: 'transparent'
+                },
+                '&::-webkit-scrollbar-thumb': {
+                  background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.15)' : 'rgba(255, 255, 255, 0.1)',
+                  borderRadius: '999px',
+                  '&:hover': {
+                    background: (theme) => theme.palette.mode === 'light' ? 'rgba(0, 124, 196, 0.3)' : 'rgba(255, 255, 255, 0.2)'
+                  }
+                }
+              }}>
+                <AnimatePresence mode="wait">
+                  <Box
+                    key={selectedIndex}
+                    component={motion.div}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    sx={{ width: '100%' }}
+                  >
+                    {selectedIndex >= 0 && selectedIndex < servicesData.length && (
+                      <ServiceDetailsPane service={servicesData[selectedIndex]} />
+                    )}
+                  </Box>
+                </AnimatePresence>
+              </Box>
+            </Box>
+
+            {/* ── MOBILE SCROLLING LAYOUT (Mobile Only) ── */}
+            <Box sx={{ display: { xs: 'flex', md: 'none' }, flexDirection: 'column', gap: 6 }}>
+              {servicesData.map((service) => (
+                <Box key={service.key} id={`mobile-service-${service.key}`}>
+                  <ServiceDetailsPane service={service} />
+                </Box>
+              ))}
+            </Box>
+
           </Box>
-
-
 
         </Container>
       </Box>

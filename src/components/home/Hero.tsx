@@ -32,6 +32,36 @@ const HeroBackground: React.FC<{ isLightMode: boolean }> = ({ isLightMode }) => 
         pointerEvents: 'none',
       }}
     >
+      {/* Subtle Glow Backing in dark mode */}
+      {!isLightMode && (
+        <>
+          <Box
+            sx={{
+              position: 'absolute',
+              top: '-15%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: '80%',
+              height: '70%',
+              background: 'radial-gradient(circle, rgba(0, 124, 196, 0.16) 0%, rgba(102, 182, 229, 0.08) 45%, transparent 75%)',
+              filter: 'blur(80px)',
+              opacity: 0.6,
+            }}
+          />
+          <Box
+            sx={{
+              position: 'absolute',
+              bottom: '-25%',
+              right: '-10%',
+              width: '50%',
+              height: '60%',
+              background: 'radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%)',
+              filter: 'blur(90px)',
+              opacity: 0.5,
+            }}
+          />
+        </>
+      )}
 
       {/* Vertical Column Grid Pattern with Faded Edges */}
       <Box
@@ -276,7 +306,7 @@ const Hero: React.FC<HeroProps> = ({
         overflow: 'hidden',
         background: isLightMode
           ? 'linear-gradient(135deg, #EAF5FD 0%, #F5F3FF 100%)'
-          : 'linear-gradient(135deg, #070B19 0%, #0F172A 100%)',
+          : 'linear-gradient(135deg, #0C1E40 0%, #071126 100%)',
         minHeight: { xs: 'auto', md: 'clamp(550px, 75vh, 850px)' },
         display: 'flex',
         flexDirection: 'column',
@@ -412,9 +442,12 @@ const Hero: React.FC<HeroProps> = ({
             <motion.div variants={itemUp}>
               <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: { xs: 3, sm: 5 }, mb: 1, justifyContent: 'center', alignItems: 'center' }}>
                 <PremiumHeroLink
+                  to="/products"
+                  label="Products"
+                />
+                <PremiumHeroLink
                   to="/services"
-                  label="Explore our Services"
-                  isPrimary={false}
+                  label="Services"
                 />
               </Box>
             </motion.div>

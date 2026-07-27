@@ -13,8 +13,8 @@ export const getTheme = (mode: PaletteMode) => createTheme({
       contrastText: mode === 'dark' ? '#000000' : '#FFFFFF',
     },
     background: {
-      default: mode === 'dark' ? '#0D1117' : '#FFFFFF', // Near-white
-      paper: mode === 'dark' ? '#161B22' : '#FFFFFF',   // Pure white paper in light mode
+      default: mode === 'dark' ? '#071126' : '#FFFFFF', // Premium deep blueish-navy in dark mode
+      paper: mode === 'dark' ? '#0F172A' : '#FFFFFF',   // Modern slate-navy in dark mode
     },
     text: {
       primary: mode === 'dark' ? '#FFFFFF' : '#111827',
@@ -116,7 +116,7 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         body: {
           WebkitTapHighlightColor: 'transparent',
           touchAction: 'manipulation',
-          backgroundColor: mode === 'dark' ? '#0D1117' : '#FFFFFF',
+          backgroundColor: mode === 'dark' ? '#071126' : '#FFFFFF',
         },
         '*': {
           WebkitTapHighlightColor: 'transparent',
@@ -263,10 +263,10 @@ export const getTheme = (mode: PaletteMode) => createTheme({
         {
           props: { variant: 'contained', color: 'secondary' },
           style: ({ theme }) => ({
-            backgroundColor: theme.palette.mode === 'dark' ? '#FFFFFF' : '#0D1117',
+            backgroundColor: theme.palette.mode === 'dark' ? '#FFFFFF' : '#071126',
             color: theme.palette.mode === 'dark' ? '#000000' : '#FFFFFF',
             '&:hover': {
-              backgroundColor: theme.palette.mode === 'dark' ? '#E5E5E5' : '#161B22',
+              backgroundColor: theme.palette.mode === 'dark' ? '#E5E5E5' : '#0F172A',
               boxShadow: theme.palette.mode === 'dark' ? '0 0 20px rgba(255, 255, 255, 0.2)' : '0 0 20px rgba(0, 0, 0, 0.2)',
             },
           }),

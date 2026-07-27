@@ -110,7 +110,7 @@ const getMenuPaperSx = (theme: Theme, hasScrolled: boolean) => {
 
   const bgColor = isLight
     ? (hasScrolled ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.85)')
-    : (hasScrolled ? 'rgba(13, 17, 23, 0.95)' : 'rgba(22, 27, 34, 0.85)');
+    : (hasScrolled ? 'rgba(7, 17, 38, 0.95)' : 'rgba(15, 23, 42, 0.85)');
 
   const borderColor = isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
   const textColor = isLight ? 'rgba(15, 23, 42, 0.92)' : 'rgba(255, 255, 255, 0.92)';
@@ -1356,7 +1356,7 @@ const Navbar: React.FC<NavbarProps> = ({
               borderRadius: 2.5,
               overflow: 'hidden',
               filter: (theme) => theme.palette.mode === 'light' ? 'drop-shadow(0px 18px 44px rgba(0,0,0,0.1))' : 'drop-shadow(0px 18px 44px rgba(0,0,0,0.55))',
-              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.76)' : 'rgba(16, 25, 53, 0.76)',
+              backgroundColor: (theme) => theme.palette.mode === 'light' ? 'rgba(255, 255, 255, 0.76)' : 'rgba(15, 23, 42, 0.76)',
               backgroundImage: (theme) => theme.palette.mode === 'light'
                 ? 'linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.005))'
                 : 'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015))',

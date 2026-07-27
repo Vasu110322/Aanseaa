@@ -14,6 +14,7 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import BalanceIcon from '@mui/icons-material/Balance';
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import CareersHero from '../components/careers/CareersHero';
 
 // ── Design Tokens ────────────────────────────────────────────────────────────
 const useV = () => {
@@ -745,115 +746,17 @@ const Careers: React.FC = () => {
         * { box-sizing: border-box; }
       `}</style>
 
-      <Box sx={{ position: 'relative', zIndex: 2, pt: { xs: 12, md: 15 }, pb: { xs: 2, sm: 3, md: 4 } }}>
+      <CareersHero />
+
+      <Box sx={{ position: 'relative', zIndex: 2, pb: { xs: 2, sm: 3, md: 4 } }}>
         <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
-
-          {/* ── HERO ── */}
-          <Box
-            component={motion.div}
-            initial={{ opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            sx={{ textAlign: 'center', mb: { xs: 8, sm: 10, md: 14 } }}
-          >
-            {/* Badge */}
-            <Box
-              component={motion.span}
-              whileHover={{ scale: 1.05 }}
-              sx={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 1,
-                px: { xs: 1.8, sm: 2.5 },
-                py: { xs: 0.6, sm: 0.8 },
-                mb: { xs: 3, sm: 4 },
-                borderRadius: '999px',
-                border: '1px solid rgba(0, 124, 196, 0.35)',
-                backgroundColor: 'rgba(0, 124, 196, 0.12)',
-                cursor: 'default',
-                transition: 'box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease',
-                '&:hover': { boxShadow: '0 0 16px rgba(0, 124, 196,0.25)' },
-              }}
-            >
-              <Box
-                sx={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: '50%',
-                  backgroundColor: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-                  animation: 'pringRingCareers 2s ease-out infinite',
-                  '@keyframes pringRingCareers': {
-                    '0%': { boxShadow: (theme) => `0 0 0 0px ${theme.palette.mode === 'light' ? 'rgba(0, 99, 166, 0.7)' : 'rgba(102, 182, 229, 0.7)'}` },
-                    '70%': { boxShadow: '0 0 0 8px rgba(102, 182, 229, 0)' },
-                    '100%': { boxShadow: '0 0 0 0px rgba(102, 182, 229, 0)' },
-                  }
-                }}
-              />
-              <Typography
-                sx={{
-                  color: (theme) => theme.palette.mode === 'light' ? '#0063A6' : '#66B6E5',
-                  fontSize: { xs: '0.72rem', sm: '0.82rem' },
-                  fontWeight: 600,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  fontFamily: FONT,
-                }}
-              >
-                Careers
-              </Typography>
-            </Box>
-
-            {/* ── HEADING: now matches ContactUs h1 sizes exactly ── */}
-            <Typography
-              variant="h1"
-              sx={{
-                fontFamily: FONT,
-                fontWeight: 700,
-                fontSize: { xs: '1.7rem', sm: '2.2rem', md: '2.8rem', lg: '3.2rem' },
-                letterSpacing: '-0.04em',
-                lineHeight: 1.08,
-                mb: 2,
-                color: 'text.primary',
-              }}
-            >
-              We're{' '}
-              <Box
-                component="span"
-                sx={{
-                  background: (theme) => theme.palette.mode === 'light' ? 'linear-gradient(120deg,#0063A6,#007CC4,#2693D4)' : 'linear-gradient(120deg,#89CAF0,#66B6E5,#007CC4)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundSize: '200%',
-                  animation: 'shimmer 5s ease infinite',
-                  fontFamily: FONT,
-                }}
-              >
-                Hiring
-              </Box>
-            </Typography>
-
-            {/* ── SUBTITLE ── */}
-            <Typography
-              sx={{
-                color: 'text.secondary',
-                fontFamily: FONT,
-                fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
-                maxWidth: 640,
-                mx: 'auto',
-                lineHeight: 1.6,
-                px: { xs: 1, sm: 0 },
-              }}
-            >
-              Join Our Team
-            </Typography>
-          </Box>
-
           {/* ── TWO-COLUMN CONTENT ── */}
           <Box
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
               gap: { xs: 6, sm: 8, md: 10 },
+              pt: { xs: 4, md: 6 },
               mb: { xs: 8, sm: 10, md: 16 },
             }}
           >
